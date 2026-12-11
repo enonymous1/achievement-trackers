@@ -68,15 +68,18 @@
      closes another. Separate rounded items keep the old section
      cards' scanability instead of one joined block. */
   .guide-accordion{margin-bottom:1rem}
-  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
-  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:.75rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
   .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
   .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
   .guide-section-title{flex:1 1 auto;min-width:12rem}
   .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
   .guide-section-check{display:none;color:var(--at-green)}
   .guide-section.is-complete .guide-section-check{display:inline-block}
-  .section-body{padding:0 1rem 1rem}
+  /* Card inset matches the header padding, tighter than the
+     old 1rem so expanded sections do not carry a wide buffer
+     around the cards. */
+  .section-body{padding:0 .75rem .75rem}
   @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
   @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat

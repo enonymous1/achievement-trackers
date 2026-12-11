@@ -820,7 +820,8 @@ class TestRender(unittest.TestCase):
         for needle in ("openFirstIncompleteSection", "preFilterOpen",
                        "expandAllBtn", "collapseAllBtn",
                        "shown.bs.collapse", "prefers-reduced-motion",
-                       ".guide-section .accordion-collapse{display:block"):
+                       ".guide-section .accordion-collapse{display:block",
+                       ".section-body{padding:0 .75rem .75rem}"):
             self.assertIn(needle, template)
         self.assertNotIn("details[data-cat]", template)
 

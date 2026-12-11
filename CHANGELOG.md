@@ -34,6 +34,9 @@ versioned; the git log is the release history.
   ruff pinned, Dependabot grouped monthly for actions only, and
   `docs/workflows.md` documents every workflow and action with
   vendor, link and typical usage.
+- Accordion card inset tightened from 1rem to .75rem (header
+  padding and section gap to match), so expanded sections do
+  not carry a wide buffer around the cards.
 - README badges, recaptured screenshots, and How-it-works text
   for the picker and accordion. Sidebar gets a thin themed
   scrollbar with a stable gutter.
