@@ -1,0 +1,1502 @@
+{
+  "slug": "for-the-king-ii",
+  "title": "For The King II",
+  "tagline": "Turn-based roguelite RPG across Fahrul — solo or co-op, procedurally generated maps, brutal Master difficulty.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/aa2dece09777392d3403cc2907d24985.jpg",
+    "credit": "Amras2322",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Clear the five main chapters on a comfortable difficulty first, grabbing secret rooms and chapter feats; Lore Store unlocks make Master replays of every chapter (plus each adventure pack) the long tail. Cumulative counters (kills, Lore purchases, devotions, mercenary rescues) tick up across all runs and modes, co-op included — nothing requires multiplayer, but extra hands help on Master. Character-pack counters need those classes in the party, so rotate them in.",
+  "scope_note": "Full Xbox list as of December 2026: all 144 achievements / 2,495G — base game 72 / 1,000G plus eight DLC/update packs of 9 each (A Mother Below 185G, Dust to Dust 200G, The Child of Chaos 175G, Tinkerers of Fate 200G, A New Age 185G, Fallen Oaths 200G, Dungeon Crawl: Gauntlet 175G, Into The Wild 175G) totalling 72 / 1,495G. The list keeps growing with updates, so treat this as a snapshot. Base game alone is estimated 100–120 hours; full list considerably more. Route notes paraphrased from the sources below.",
+  "total_count": 144,
+  "total_gs": 2495,
+  "storage_key": "for-the-king-ii-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/for-the-king-ii/achievements"
+    },
+    {
+      "label": "Exophase — Xbox achievements",
+      "url": "https://www.exophase.com/game/for-the-king-ii-xbox/achievements/"
+    },
+    {
+      "label": "Steam — A Mother Below / Dust to Dust announcement",
+      "url": "https://steamcommunity.com/games/1676840/announcements/detail/704405023135629643"
+    }
+  ],
+  "sections": [
+    {
+      "id": "base-campaign",
+      "filter_label": "Campaign",
+      "title": "Base campaign — five chapters",
+      "subtitle": "26 achievements",
+      "intro": "Story clears, secret rooms, and in-chapter feats. Any difficulty.",
+      "achievements": [
+        {
+          "id": "ach-welcome-to-the-resistance",
+          "name": "Welcome to The Resistance",
+          "gs": 15,
+          "req": "Complete The Resistance on any difficulty.",
+          "how": "Chapter 1 of the main campaign; learn the ropes here."
+        },
+        {
+          "id": "ach-once-more-unto-the-breach",
+          "name": "Once More Unto the Breach",
+          "gs": 5,
+          "req": "Clear the Guardhouse.",
+          "how": "Early Resistance objective."
+        },
+        {
+          "id": "ach-through-the-cobwebs-and-casks",
+          "name": "Through the Cobwebs and Casks.",
+          "gs": 5,
+          "req": "Make it safely through the cellar.",
+          "how": "Resistance escape route."
+        },
+        {
+          "id": "ach-came-out-clean-on-the-other-side",
+          "name": "Came Out Clean On The Other Side",
+          "gs": 5,
+          "req": "Make it safely through the sewers.",
+          "how": "Resistance escape route."
+        },
+        {
+          "id": "ach-come-on-boogey",
+          "name": "Come On Boogey",
+          "gs": 15,
+          "req": "Find the secret room in The Resistance.",
+          "how": "Explore off the main path; secret rooms are per-chapter collectibles."
+        },
+        {
+          "id": "ach-save-the-primordial-oak",
+          "name": "Save the Primordial Oak",
+          "gs": 15,
+          "req": "Complete The Primordial Oak on any difficulty.",
+          "how": "Chapter 2."
+        },
+        {
+          "id": "ach-primordial-secrecy",
+          "name": "Primordial Secrecy",
+          "gs": 15,
+          "req": "Find the secret room in The Primordial Oak.",
+          "how": "Check side areas before finishing the chapter."
+        },
+        {
+          "id": "ach-one-does-not-simply-walk-into-a-siege",
+          "name": "One Does Not Simply Walk Into A Siege",
+          "gs": 5,
+          "req": "Clear three towns under siege.",
+          "how": "Break sieges when towns come under attack.",
+          "counters": [
+            {
+              "label": "Sieges cleared",
+              "target": 3,
+              "group": "sieges"
+            }
+          ]
+        },
+        {
+          "id": "ach-sea-ho",
+          "name": "Sea Ho!",
+          "gs": 5,
+          "req": "Claim your first landboat.",
+          "how": "Grab a landboat when one becomes available."
+        },
+        {
+          "id": "ach-halt-the-queen-s-mining-operation",
+          "name": "Halt the Queen's Mining Operation",
+          "gs": 15,
+          "req": "Complete The Royal Mines on any difficulty.",
+          "how": "Chapter 3."
+        },
+        {
+          "id": "ach-triumvirate",
+          "name": "Triumvirate",
+          "gs": 5,
+          "req": "Visit all three resistance members in The Royal Mines.",
+          "how": "Find all three contacts before finishing."
+        },
+        {
+          "id": "ach-double-crossed",
+          "name": "Double Crossed",
+          "gs": 15,
+          "req": "Find the secret room in The Royal Mines.",
+          "how": "Explore off the main path."
+        },
+        {
+          "id": "ach-rescue-hildebrant-again",
+          "name": "Rescue Hildebrant... again.",
+          "gs": 15,
+          "req": "Complete The Hangman's Noose on any difficulty.",
+          "how": "Chapter 4."
+        },
+        {
+          "id": "ach-we-re-a-rescue-team-not-assassins",
+          "name": "We're a Rescue Team. Not Assassins.",
+          "gs": 5,
+          "req": "Save all four resistance members in The Hangman's Noose.",
+          "how": "Prioritise all four rescues in one run."
+        },
+        {
+          "id": "ach-blimey",
+          "name": "Blimey!",
+          "gs": 15,
+          "req": "Find the secret room in The Hangman's Noose.",
+          "how": "Explore off the main path."
+        },
+        {
+          "id": "ach-bring-me-that-horizon",
+          "name": "Bring Me That Horizon",
+          "gs": 5,
+          "req": "Find Captain Johnsgrave's Lost Ship.",
+          "how": "Side discovery while sailing/exploring."
+        },
+        {
+          "id": "ach-long-live-the-queen",
+          "name": "Long Live The Queen",
+          "gs": 15,
+          "req": "Complete The Castle Gates on any difficulty.",
+          "how": "Final main-campaign chapter."
+        },
+        {
+          "id": "ach-let-s-go-party",
+          "name": "Let's Go Party",
+          "gs": 15,
+          "req": "Find the secret room in The Castle Gates.",
+          "how": "Explore off the main path."
+        },
+        {
+          "id": "ach-siege-tank",
+          "name": "Siege Tank",
+          "gs": 5,
+          "req": "Craft the Warmachine with Heartcrusher in The Castle Gates",
+          "how": "Follow Heartcrusher's crafting route in the finale."
+        },
+        {
+          "id": "ach-to-hell-and-back",
+          "name": "To Hell and Back",
+          "gs": 5,
+          "req": "Survive travelling the Ancient Teleporter with Pinecone in The Castle Gates.",
+          "how": "Take Pinecone's teleporter option in the finale."
+        },
+        {
+          "id": "ach-chaos-in-order",
+          "name": "Chaos In Order",
+          "gs": 5,
+          "req": "Defeat the chaos devices with Mooney in The Castle Gates.",
+          "how": "Side with Mooney's approach in the finale."
+        },
+        {
+          "id": "ach-through-the-shadows",
+          "name": "Through the Shadows",
+          "gs": 5,
+          "req": "Sneak through the sewers with Haypenny in The Castle Gates.",
+          "how": "Take Haypenny's sewer route in the finale."
+        },
+        {
+          "id": "ach-you-chose-that-one",
+          "name": "You Chose That One?",
+          "gs": 5,
+          "req": "Choose Hildebrant's plan to storm The Castle Gates.",
+          "how": "Pick Hildebrant's plan when offered — replay the chapter for the other approaches."
+        },
+        {
+          "id": "ach-the-droll",
+          "name": "The Droll",
+          "gs": 25,
+          "req": "Defeat the Royal Droll.",
+          "how": "Late-campaign boss."
+        },
+        {
+          "id": "ach-hildebrant-take-the-wheel",
+          "name": "Hildebrant, Take the Wheel",
+          "gs": 15,
+          "req": "Take fate into your own hands.",
+          "how": "Story beat in the finale."
+        },
+        {
+          "id": "ach-adventurers-assemble",
+          "name": "Adventurers Assemble",
+          "gs": 15,
+          "req": "Watch the post-credits cinematic.",
+          "how": "Finish the campaign and let the credits roll."
+        }
+      ]
+    },
+    {
+      "id": "base-master",
+      "filter_label": "Master & Carnival",
+      "title": "Base game — Master difficulty & Dark Carnival",
+      "subtitle": "9 achievements",
+      "intro": "Master replays of all five chapters, plus the Dark Carnival mode.",
+      "achievements": [
+        {
+          "id": "ach-so-you-fancy-yourself-a-master",
+          "name": "So You Fancy Yourself a Master",
+          "gs": 50,
+          "req": "Complete The Resistance on Master Difficulty.",
+          "how": "Master is the hardest difficulty; bring unlocked loadouts/classes from easier clears."
+        },
+        {
+          "id": "ach-drunken-master",
+          "name": "Drunken Master",
+          "gs": 50,
+          "req": "Complete The Primordial Oak on Master Difficulty.",
+          "how": "Replay chapter 2 on Master."
+        },
+        {
+          "id": "ach-puppet-master",
+          "name": "Puppet Master",
+          "gs": 50,
+          "req": "Complete The Royal Mines on Master Difficulty.",
+          "how": "Replay chapter 3 on Master."
+        },
+        {
+          "id": "ach-master-and-commander",
+          "name": "Master and Commander",
+          "gs": 50,
+          "req": "Complete The Hangman's Noose on Master Difficulty.",
+          "how": "Replay chapter 4 on Master."
+        },
+        {
+          "id": "ach-master-of-the-fahrul",
+          "name": "Master of the Fahrul",
+          "gs": 50,
+          "req": "Complete The Castle Gates on Master Difficulty.",
+          "how": "Replay the finale on Master."
+        },
+        {
+          "id": "ach-welcome-to-the-dark-carnival",
+          "name": "Welcome to the Dark Carnival",
+          "gs": 10,
+          "req": "Would you like to play a game?",
+          "how": "Enter the Dark Carnival mode."
+        },
+        {
+          "id": "ach-golden-er-purple-ticket",
+          "name": "Golden....er, Purple Ticket",
+          "gs": 5,
+          "req": "Visit the Dark Carnival for the first time.",
+          "how": "First Dark Carnival visit."
+        },
+        {
+          "id": "ach-here-we-go-again",
+          "name": "Here We Go Again",
+          "gs": 25,
+          "req": "Nobody gets to leave...",
+          "how": "Dark Carnival progression."
+        },
+        {
+          "id": "ach-endless-love",
+          "name": "Endless Love",
+          "gs": 50,
+          "req": "Defeat the Ringmaster.",
+          "how": "Dark Carnival boss."
+        }
+      ]
+    },
+    {
+      "id": "base-grinds",
+      "filter_label": "Grinds",
+      "title": "Base game — rescues, seals & cumulative grinds",
+      "subtitle": "37 achievements",
+      "intro": "Merc caravan rescues, dungeon seals, Lore Store, and counters that span every run.",
+      "achievements": [
+        {
+          "id": "ach-he-s-no-good-to-me-dead",
+          "name": "He's No Good To Me Dead",
+          "gs": 15,
+          "req": "Rescue a mercenary from a merc caravan.",
+          "how": "Free a captive from a merc caravan event."
+        },
+        {
+          "id": "ach-battle-toad",
+          "name": "Battle Toad",
+          "gs": 15,
+          "req": "Rescue Toadslayer from the Merc Caravan.",
+          "how": "Specific caravan rescue; caravans appear randomly, keep checking."
+        },
+        {
+          "id": "ach-land-or-water-choose-a-side",
+          "name": "Land or Water, Choose a Side",
+          "gs": 15,
+          "req": "Rescue Terratrout from the Merc Caravan.",
+          "how": "Specific caravan rescue."
+        },
+        {
+          "id": "ach-brother-s-grim",
+          "name": "Brother's Grim",
+          "gs": 15,
+          "req": "Rescue Grimshaw from the Merc Caravan.",
+          "how": "Specific caravan rescue."
+        },
+        {
+          "id": "ach-charred-general",
+          "name": "Charred General",
+          "gs": 15,
+          "req": "Rescue Sunderbone from the Merc Caravan.",
+          "how": "Specific caravan rescue."
+        },
+        {
+          "id": "ach-a-pirate-s-life-for-me",
+          "name": "A Pirate's Life For Me",
+          "gs": 15,
+          "req": "Rescue Johnsgrave from the Merc Caravan.",
+          "how": "Specific caravan rescue."
+        },
+        {
+          "id": "ach-party-dust",
+          "name": "Party Dust",
+          "gs": 15,
+          "req": "Rescue Boney Boogey from the Merc Caravan.",
+          "how": "Specific caravan rescue."
+        },
+        {
+          "id": "ach-you-re-hired",
+          "name": "You're Hired!",
+          "gs": 15,
+          "req": "Hire 10 mercenaries from merc guilds.",
+          "how": "Hire whenever a guild offers; cumulative.",
+          "counters": [
+            {
+              "label": "Mercenaries hired",
+              "target": 10,
+              "group": "mercs-hired"
+            }
+          ]
+        },
+        {
+          "id": "ach-all-your-loot-are-belong-to-us",
+          "name": "All Your Loot Are Belong To Us",
+          "gs": 5,
+          "req": "Collect 100 items from loot drops.",
+          "how": "Cumulative across runs.",
+          "counters": [
+            {
+              "label": "Loot items collected",
+              "target": 100,
+              "group": "loot"
+            }
+          ]
+        },
+        {
+          "id": "ach-i-am-become-death-destroyer-of-worlds",
+          "name": "I Am Become Death, Destroyer of Worlds",
+          "gs": 25,
+          "req": "Kill 1000 enemies.",
+          "how": "Cumulative across all modes and runs.",
+          "counters": [
+            {
+              "label": "Enemies killed",
+              "target": 1000,
+              "group": "kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-even-more-bones",
+          "name": "Even More Bones!",
+          "gs": 25,
+          "req": "Kill 300 Skellys",
+          "how": "Skeleton-heavy areas and the Dark Carnival help.",
+          "counters": [
+            {
+              "label": "Skellys killed",
+              "target": 300,
+              "group": "skellys"
+            }
+          ]
+        },
+        {
+          "id": "ach-beam-me-up-scotty",
+          "name": "Beam Me Up, Scotty",
+          "gs": 5,
+          "req": "Teleport 10 times.",
+          "how": "Use teleport effects/scrolls.",
+          "counters": [
+            {
+              "label": "Teleports",
+              "target": 10,
+              "group": "teleports"
+            }
+          ]
+        },
+        {
+          "id": "ach-now-you-re-thinking-with-portals",
+          "name": "Now you're thinking with portals!",
+          "gs": 5,
+          "req": "Use 10 Portal Scrolls.",
+          "how": "Buy and burn portal scrolls.",
+          "counters": [
+            {
+              "label": "Portal scrolls used",
+              "target": 10,
+              "group": "portals"
+            }
+          ]
+        },
+        {
+          "id": "ach-side-hustle",
+          "name": "Side Hustle",
+          "gs": 15,
+          "req": "Complete 30 Town Quests.",
+          "how": "Take town quests every run.",
+          "counters": [
+            {
+              "label": "Town quests completed",
+              "target": 30,
+              "group": "town-quests"
+            }
+          ]
+        },
+        {
+          "id": "ach-sushi-master",
+          "name": "Sushi Master",
+          "gs": 15,
+          "req": "Kill the Kraken.",
+          "how": "Sea encounter boss."
+        },
+        {
+          "id": "ach-you-re-so-lucky-you-re-a-star",
+          "name": "You're So Lucky, You're a Star!",
+          "gs": 5,
+          "req": "Defeat Lucky and seal Lucky's Vault.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-larger-than-life",
+          "name": "Larger Than Life",
+          "gs": 5,
+          "req": "Defeat Graveborne and seal the Mausoleum.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-quit-paying-games-with-my-heart",
+          "name": "Quit Paying Games With My Heart",
+          "gs": 5,
+          "req": "Defeat the Bandit King and seal the Bandit Stronghold.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-it-s-gonna-be-fray",
+          "name": "It's Gonna Be Fray",
+          "gs": 5,
+          "req": "Defeat Warden Fraybee and seal the Desecrated Church.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-hanging-tough",
+          "name": "Hanging Tough",
+          "gs": 5,
+          "req": "Defeat the Hangman and seal the Hangman's Gallows.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-blame-it-on-the-rain",
+          "name": "Blame It On The Rain",
+          "gs": 5,
+          "req": "Defeat the Disciple and seal the Temple of Darkness.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-you-re-toxic",
+          "name": "You're Toxic",
+          "gs": 5,
+          "req": "Defeat Bogdrinker and seal Shaman's Hollow.",
+          "how": "Dungeon seal boss."
+        },
+        {
+          "id": "ach-purchased",
+          "name": "Purchased!",
+          "gs": 5,
+          "req": "Make your first Lore Store purchase.",
+          "how": "Spend Lore between runs."
+        },
+        {
+          "id": "ach-shopaholic",
+          "name": "Shopaholic",
+          "gs": 15,
+          "req": "Make 20 Lore Store purchases.",
+          "how": "Unlock classes/items steadily.",
+          "counters": [
+            {
+              "label": "Lore purchases",
+              "target": 20,
+              "group": "lore"
+            }
+          ]
+        },
+        {
+          "id": "ach-fashionista",
+          "name": "Fashionista",
+          "gs": 50,
+          "req": "Make 50 Lore Store purchases.",
+          "how": "Long-term Lore grind across the whole completion.",
+          "counters": [
+            {
+              "label": "Lore purchases",
+              "target": 50,
+              "group": "lore"
+            }
+          ]
+        },
+        {
+          "id": "ach-gone",
+          "name": "Gone...",
+          "gs": 5,
+          "req": "Devote to 15 Stone Heroes.",
+          "how": "Devote at Stone Hero shrines you find.",
+          "counters": [
+            {
+              "label": "Stone Hero devotions",
+              "target": 15,
+              "group": "stone-heroes"
+            }
+          ]
+        },
+        {
+          "id": "ach-but-not-forgotten",
+          "name": "..But Not Forgotten",
+          "gs": 15,
+          "req": "Devote to 50 Stone Heroes.",
+          "how": "Keep devoting every run.",
+          "counters": [
+            {
+              "label": "Stone Hero devotions",
+              "target": 50,
+              "group": "stone-heroes"
+            }
+          ]
+        },
+        {
+          "id": "ach-sweeter-tooth",
+          "name": "Sweeter Tooth",
+          "gs": 5,
+          "req": "Use 20 candies.",
+          "how": "Eat candies rather than hoarding them.",
+          "counters": [
+            {
+              "label": "Candies used",
+              "target": 20,
+              "group": "candies"
+            }
+          ]
+        },
+        {
+          "id": "ach-up-in-smoke",
+          "name": "Up in Smoke",
+          "gs": 5,
+          "req": "Consume 50 herbs.",
+          "how": "Use herbs freely.",
+          "counters": [
+            {
+              "label": "Herbs consumed",
+              "target": 50,
+              "group": "herbs"
+            }
+          ]
+        },
+        {
+          "id": "ach-razzle-dazzle",
+          "name": "Razzle Dazzle",
+          "gs": 5,
+          "req": "Kill 20 enemies with firearms.",
+          "how": "Run a gunner in the party.",
+          "counters": [
+            {
+              "label": "Firearm kills",
+              "target": 20,
+              "group": "firearm-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-you-rang",
+          "name": "You Rang?",
+          "gs": 5,
+          "req": "Summon 10 enemies to fight alongside you.",
+          "how": "Summoning items/abilities.",
+          "counters": [
+            {
+              "label": "Summons",
+              "target": 10,
+              "group": "summons"
+            }
+          ]
+        },
+        {
+          "id": "ach-take-it-to-the-limit",
+          "name": "Take It To The Limit",
+          "gs": 5,
+          "req": "Max out a party member to level 9.",
+          "how": "Long chapter or XP-focused run."
+        },
+        {
+          "id": "ach-fully-loaded",
+          "name": "Fully Loaded",
+          "gs": 5,
+          "req": "Spend 20 loadout points in one adventure.",
+          "how": "Spend loadout points at adventure start."
+        },
+        {
+          "id": "ach-field-medic",
+          "name": "Field medic",
+          "gs": 5,
+          "req": "Revive a party member.",
+          "how": "Revive a downed ally."
+        },
+        {
+          "id": "ach-critical-fail",
+          "name": "Critical fail",
+          "gs": 5,
+          "req": "Break a weapon.",
+          "how": "Weapons break on critical failures; happens naturally."
+        },
+        {
+          "id": "ach-ship-riggity-riggity-wrecked",
+          "name": "Ship Riggity Riggity Wrecked",
+          "gs": 5,
+          "req": "Your party has been shipwrecked.",
+          "how": "Sail until a wreck event hits."
+        },
+        {
+          "id": "ach-still-a-pity",
+          "name": "...Still a pity!",
+          "gs": 5,
+          "req": "First party wipe.",
+          "how": "Lose a run; inevitable on Master attempts."
+        }
+      ]
+    },
+    {
+      "id": "a-mother-below",
+      "filter_label": "A Mother Below",
+      "title": "A Mother Below (free adventure)",
+      "subtitle": "9 achievements",
+      "intro": "Free adventure: Fahrul Warrior competition into the Everbloom Canopy. Two endings — replay for the other.",
+      "achievements": [
+        {
+          "id": "ach-brain-game",
+          "name": "Brain Game",
+          "gs": 15,
+          "req": "Complete a Mother Below on any difficulty.",
+          "how": "Finish the adventure."
+        },
+        {
+          "id": "ach-mushroom-master",
+          "name": "Mushroom Master",
+          "gs": 50,
+          "req": "Complete A Mother Below on Master Difficulty.",
+          "how": "Master replay."
+        },
+        {
+          "id": "ach-the-first-of-us",
+          "name": "The First Of Us",
+          "gs": 50,
+          "req": "Defeat Mycelia with Rhubarb's Cure to Restore the Lands.",
+          "how": "Cure ending; follow Rhubarb's route."
+        },
+        {
+          "id": "ach-what-we-had-to-do",
+          "name": "What We Had To Do",
+          "gs": 25,
+          "req": "Defeat Mycelia and Sacrifice Yourself.",
+          "how": "Sacrifice ending; replay for the other choice."
+        },
+        {
+          "id": "ach-all-phupped-up",
+          "name": "All Phupped Up",
+          "gs": 25,
+          "req": "Find All of Phup's Friends.",
+          "how": "Collectible sweep through the adventure."
+        },
+        {
+          "id": "ach-brain-mold-over-brawn",
+          "name": "Brain Mold Over Brawn",
+          "gs": 5,
+          "req": "Defeat Aidan \"The Fist\" Furey.",
+          "how": "Tournament boss."
+        },
+        {
+          "id": "ach-friend-to-foe",
+          "name": "Friend to Foe",
+          "gs": 5,
+          "req": "Kill 10 Parasitic Elites.",
+          "how": "Elite variants in the canopy.",
+          "counters": [
+            {
+              "label": "Parasitic Elites killed",
+              "target": 10,
+              "group": "parasitic-elites"
+            }
+          ]
+        },
+        {
+          "id": "ach-mycophobia",
+          "name": "Mycophobia",
+          "gs": 5,
+          "req": "Kill 25 Fungal Enemies.",
+          "how": "Cumulative in the adventure.",
+          "counters": [
+            {
+              "label": "Fungal enemies killed",
+              "target": 25,
+              "group": "fungal-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-fun-guy",
+          "name": "Fun Guy",
+          "gs": 5,
+          "req": "Hire Bardot for the First Time.",
+          "how": "Hire the fungal companion."
+        }
+      ]
+    },
+    {
+      "id": "dust-to-dust",
+      "filter_label": "Dust to Dust",
+      "title": "Dust to Dust Character Pack",
+      "subtitle": "9 achievements",
+      "intro": "Paid pack: Pugilist (unarmed combos) and Gravedigger (Soul Lantern). Play both classes.",
+      "achievements": [
+        {
+          "id": "ach-pop-pop-pop",
+          "name": "Pop Pop! Pop!",
+          "gs": 15,
+          "req": "Proc Pop! Pop! 10 times with the Pugilist.",
+          "how": "Unarmed Pugilist procs.",
+          "counters": [
+            {
+              "label": "Pop! Pop! procs",
+              "target": 10,
+              "group": "pop-pop"
+            }
+          ]
+        },
+        {
+          "id": "ach-i-think-i-can-beat",
+          "name": "I Think I Can Beat...",
+          "gs": 25,
+          "req": "Unleash a maxed out Punch Out!",
+          "how": "Build the Pugilist combo to max, then Punch Out."
+        },
+        {
+          "id": "ach-combo-no-5",
+          "name": "Combo No. 5",
+          "gs": 25,
+          "req": "Complete 5 Combos with the Pugilist.",
+          "how": "Keep combos alive between turns.",
+          "counters": [
+            {
+              "label": "Combos completed",
+              "target": 5,
+              "group": "combos"
+            }
+          ]
+        },
+        {
+          "id": "ach-last-respects",
+          "name": "Last Respects",
+          "gs": 25,
+          "req": "Bury 10 Dead Adventurers.",
+          "how": "Gravedigger burials also feed the Soul Lantern.",
+          "counters": [
+            {
+              "label": "Adventurers buried",
+              "target": 10,
+              "group": "buried"
+            }
+          ]
+        },
+        {
+          "id": "ach-unavoidable-eternity",
+          "name": "Unavoidable Eternity",
+          "gs": 25,
+          "req": "Achieve Gloom status with the Soul Lantern 5 times.",
+          "how": "Let the lantern run low on souls.",
+          "counters": [
+            {
+              "label": "Gloom status reached",
+              "target": 5,
+              "group": "gloom"
+            }
+          ]
+        },
+        {
+          "id": "ach-consuming-flame",
+          "name": "Consuming Flame",
+          "gs": 25,
+          "req": "Achieve Ardent status with the Soul Lantern 5 times.",
+          "how": "Fill the lantern with souls.",
+          "counters": [
+            {
+              "label": "Ardent status reached",
+              "target": 5,
+              "group": "ardent"
+            }
+          ]
+        },
+        {
+          "id": "ach-soul-reaver",
+          "name": "Soul Reaver",
+          "gs": 50,
+          "req": "Collect at least 666 Souls with the Soul Lantern.",
+          "how": "Long Gravedigger grind; bury everything.",
+          "counters": [
+            {
+              "label": "Souls collected",
+              "target": 666,
+              "group": "souls"
+            }
+          ]
+        },
+        {
+          "id": "ach-tuph-love",
+          "name": "Tuph Love",
+          "gs": 5,
+          "req": "Hire Bonnie for the First Time.",
+          "how": "Hire the fungal-magic companion."
+        },
+        {
+          "id": "ach-mind-control",
+          "name": "Mind Control",
+          "gs": 5,
+          "req": "Hire Pysilon for the First Time.",
+          "how": "Hire the Pugilist mercenary."
+        }
+      ]
+    },
+    {
+      "id": "child-of-chaos",
+      "filter_label": "Child of Chaos",
+      "title": "The Child of Chaos",
+      "subtitle": "9 achievements",
+      "intro": "Free adventure chapter with its own Master clear and collectibles.",
+      "achievements": [
+        {
+          "id": "ach-family-matters",
+          "name": "Family Matters",
+          "gs": 15,
+          "req": "Complete The Child of Chaos on any difficulty.",
+          "how": "Finish the adventure."
+        },
+        {
+          "id": "ach-master-of-legends",
+          "name": "Master of Legends",
+          "gs": 50,
+          "req": "Complete The Child of Chaos on Master Difficulty.",
+          "how": "Master replay."
+        },
+        {
+          "id": "ach-deprogrammer",
+          "name": "Deprogrammer",
+          "gs": 5,
+          "req": "Kill 50 Cultists.",
+          "how": "Cumulative in the adventure.",
+          "counters": [
+            {
+              "label": "Cultists killed",
+              "target": 50,
+              "group": "cultists"
+            }
+          ]
+        },
+        {
+          "id": "ach-let-s-build-a-giant-airship",
+          "name": "Let's Build a Giant Airship",
+          "gs": 5,
+          "req": "Fly the Airship once again.",
+          "how": "Story beat."
+        },
+        {
+          "id": "ach-amazing-er",
+          "name": "Amazing-er!",
+          "gs": 15,
+          "req": "Solve the King's Maze.",
+          "how": "Maze puzzle in the adventure."
+        },
+        {
+          "id": "ach-unifier",
+          "name": "Unifier",
+          "gs": 5,
+          "req": "Collect All 3 Orb Shards.",
+          "how": "Collectibles in one run.",
+          "counters": [
+            {
+              "label": "Orb shards",
+              "target": 3,
+              "group": "orb-shards"
+            }
+          ]
+        },
+        {
+          "id": "ach-seek-and-destroy",
+          "name": "Seek And Destroy",
+          "gs": 50,
+          "req": "Destroy All 6 Chaos Devices.",
+          "how": "All six devices in one run.",
+          "counters": [
+            {
+              "label": "Chaos devices destroyed",
+              "target": 6,
+              "group": "chaos-devices"
+            }
+          ]
+        },
+        {
+          "id": "ach-storm-chaser",
+          "name": "Storm Chaser",
+          "gs": 15,
+          "req": "Collect all 3 Goblets in a single run.",
+          "how": "Single-run collectibles.",
+          "counters": [
+            {
+              "label": "Goblets (single run)",
+              "target": 3,
+              "group": "goblets"
+            }
+          ]
+        },
+        {
+          "id": "ach-cult-hero",
+          "name": "Cult Hero",
+          "gs": 15,
+          "req": "Rescue Doug from the Secret Room.",
+          "how": "Find the secret room."
+        }
+      ]
+    },
+    {
+      "id": "tinkerers-of-fate",
+      "filter_label": "Tinkerers of Fate",
+      "title": "Tinkerers of Fate Character Pack",
+      "subtitle": "9 achievements",
+      "intro": "Toymaker dolls, Fortune Teller tarot, and the Grill Dog grind — long cumulative counters.",
+      "achievements": [
+        {
+          "id": "ach-devil-s-plaything",
+          "name": "Devil's Plaything",
+          "gs": 5,
+          "req": "Collect 1 Doll with the Toymaker.",
+          "how": "Start the doll collection.",
+          "counters": [
+            {
+              "label": "Dolls collected",
+              "target": 1,
+              "group": "dolls"
+            }
+          ]
+        },
+        {
+          "id": "ach-doll-collector",
+          "name": "Doll Collector",
+          "gs": 15,
+          "req": "Collect 10 Dolls with the Toymaker.",
+          "how": "Cumulative across runs.",
+          "counters": [
+            {
+              "label": "Dolls collected",
+              "target": 10,
+              "group": "dolls"
+            }
+          ]
+        },
+        {
+          "id": "ach-plangonologist",
+          "name": "Plangonologist",
+          "gs": 50,
+          "req": "Collect 25 Dolls with the Toymaker.",
+          "how": "Long grind; bring the Toymaker often.",
+          "counters": [
+            {
+              "label": "Dolls collected",
+              "target": 25,
+              "group": "dolls"
+            }
+          ]
+        },
+        {
+          "id": "ach-the-magician",
+          "name": "The Magician",
+          "gs": 5,
+          "req": "Collect 1 Tarot Card with the Fortune Teller.",
+          "how": "Start the tarot collection.",
+          "counters": [
+            {
+              "label": "Tarot cards",
+              "target": 1,
+              "group": "tarot"
+            }
+          ]
+        },
+        {
+          "id": "ach-justice",
+          "name": "Justice",
+          "gs": 15,
+          "req": "Collect 11 Tarot Cards with the Fortune Teller.",
+          "how": "Cumulative across runs.",
+          "counters": [
+            {
+              "label": "Tarot cards",
+              "target": 11,
+              "group": "tarot"
+            }
+          ]
+        },
+        {
+          "id": "ach-the-world",
+          "name": "The World",
+          "gs": 50,
+          "req": "Collect 21 Tarot Cards with the Fortune Teller.",
+          "how": "Full tarot set.",
+          "counters": [
+            {
+              "label": "Tarot cards",
+              "target": 21,
+              "group": "tarot"
+            }
+          ]
+        },
+        {
+          "id": "ach-camp-chestnut",
+          "name": "Camp Chestnut",
+          "gs": 50,
+          "req": "Use Grill Dog 77 times at Camps or Rest Phase.",
+          "how": "Use Grill Dog at every camp/rest.",
+          "counters": [
+            {
+              "label": "Grill Dog uses",
+              "target": 77,
+              "group": "grill-dog"
+            }
+          ]
+        },
+        {
+          "id": "ach-mmm-mmm-mmm-mmm",
+          "name": "Mmm Mmm Mmm Mmm",
+          "gs": 5,
+          "req": "Hire Peggy for the First Time.",
+          "how": "Hire the companion."
+        },
+        {
+          "id": "ach-you-can-t-do-that-in-fahrul",
+          "name": "You Can't Do That in Fahrul",
+          "gs": 5,
+          "req": "Hire Jelly Skelly for the First Time",
+          "how": "Hire the companion."
+        }
+      ]
+    },
+    {
+      "id": "a-new-age",
+      "filter_label": "A New Age",
+      "title": "A New Age",
+      "subtitle": "9 achievements",
+      "intro": "Adventure chapter with Void Rifts and town hunts.",
+      "achievements": [
+        {
+          "id": "ach-long-live-the-king",
+          "name": "Long Live The King",
+          "gs": 15,
+          "req": "Complete A New Age on any difficulty.",
+          "how": "Finish the adventure."
+        },
+        {
+          "id": "ach-king-master",
+          "name": "King Master",
+          "gs": 50,
+          "req": "Complete A New Age on Master Difficulty.",
+          "how": "Master replay."
+        },
+        {
+          "id": "ach-watch-me-now",
+          "name": "Watch Me Now",
+          "gs": 25,
+          "req": "Kill 15 Watchers in A New Age.",
+          "how": "Cumulative in the adventure.",
+          "counters": [
+            {
+              "label": "Watchers killed",
+              "target": 15,
+              "group": "watchers"
+            }
+          ]
+        },
+        {
+          "id": "ach-fractured-minds",
+          "name": "Fractured Minds",
+          "gs": 5,
+          "req": "Bring Closure to the Lost Memory.",
+          "how": "Story objective."
+        },
+        {
+          "id": "ach-fractured-mines",
+          "name": "Fractured Mines",
+          "gs": 10,
+          "req": "Bring an end to the consumption.",
+          "how": "Story objective."
+        },
+        {
+          "id": "ach-fractured-now-whole",
+          "name": "Fractured Now Whole",
+          "gs": 25,
+          "req": "Clear all Void Rifts.",
+          "how": "Clear every rift in the run."
+        },
+        {
+          "id": "ach-all-the-fools-horses",
+          "name": "All The Fools Horses",
+          "gs": 25,
+          "req": "Have a Royal Fool join your party.",
+          "how": "Recruit the Royal Fool."
+        },
+        {
+          "id": "ach-the-day-fahrul-stood-still",
+          "name": "The Day Fahrul Stood Still",
+          "gs": 15,
+          "req": "Survive the invasion.",
+          "how": "Story event."
+        },
+        {
+          "id": "ach-they-are-prey-we-are-predators",
+          "name": "They Are Prey, We... Are Predators.",
+          "gs": 15,
+          "req": "Finish All Town Hunt quests.",
+          "how": "Complete every town hunt quest."
+        }
+      ]
+    },
+    {
+      "id": "fallen-oaths",
+      "filter_label": "Fallen Oaths",
+      "title": "Fallen Oaths Character Pack",
+      "subtitle": "9 achievements",
+      "intro": "Voidwalker and Knight classes plus bounty marking.",
+      "achievements": [
+        {
+          "id": "ach-voidwalkin-on-sunshine",
+          "name": "Voidwalkin' on Sunshine",
+          "gs": 5,
+          "req": "Voidwalk for the First Time.",
+          "how": "Use the Voidwalker ability."
+        },
+        {
+          "id": "ach-critical-overload",
+          "name": "Critical Overload",
+          "gs": 50,
+          "req": "Fully charge the Voidwalkers resonator.",
+          "how": "Charge the resonator to full."
+        },
+        {
+          "id": "ach-charge-forth",
+          "name": "Charge Forth",
+          "gs": 50,
+          "req": "Complete 25 charge attacks.",
+          "how": "Cumulative charge attacks.",
+          "counters": [
+            {
+              "label": "Charge attacks",
+              "target": 25,
+              "group": "charge-attacks"
+            }
+          ]
+        },
+        {
+          "id": "ach-honor-thy-people",
+          "name": "Honor Thy People...",
+          "gs": 15,
+          "req": "Use a Knight's Oath skill once.",
+          "how": "Knight class skill.",
+          "counters": [
+            {
+              "label": "Knight's Oath uses",
+              "target": 1,
+              "group": "knights-oath"
+            }
+          ]
+        },
+        {
+          "id": "ach-defend-the-realm",
+          "name": "...Defend The Realm",
+          "gs": 50,
+          "req": "Use a Knight's Oath skill 5 times.",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Knight's Oath uses",
+              "target": 5,
+              "group": "knights-oath"
+            }
+          ]
+        },
+        {
+          "id": "ach-no-disintegrations",
+          "name": "No Disintegrations",
+          "gs": 5,
+          "req": "Mark a bounty 10 times.",
+          "how": "Bounty marking ability.",
+          "counters": [
+            {
+              "label": "Bounties marked",
+              "target": 10,
+              "group": "bounties"
+            }
+          ]
+        },
+        {
+          "id": "ach-my-kind-of-scum",
+          "name": "My Kind of Scum",
+          "gs": 15,
+          "req": "Mark a bounty 25 times.",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Bounties marked",
+              "target": 25,
+              "group": "bounties"
+            }
+          ]
+        },
+        {
+          "id": "ach-part-of-this-world",
+          "name": "Part of this World",
+          "gs": 5,
+          "req": "Hire Newton for the First Time.",
+          "how": "Hire the companion."
+        },
+        {
+          "id": "ach-private-eye",
+          "name": "Private Eye",
+          "gs": 5,
+          "req": "Hire Aileen for the First Time.",
+          "how": "Hire the companion."
+        }
+      ]
+    },
+    {
+      "id": "dungeon-crawl-gauntlet",
+      "filter_label": "Dungeon Crawl",
+      "title": "Dungeon Crawl: Gauntlet",
+      "subtitle": "9 achievements",
+      "intro": "Endless-style dungeon mode; Gauntlet and Master clears plus bee/bear counters.",
+      "achievements": [
+        {
+          "id": "ach-dungeon-duty",
+          "name": "Dungeon Duty",
+          "gs": 15,
+          "req": "Complete Dungeon Crawl on any difficulty.",
+          "how": "Finish a Dungeon Crawl run."
+        },
+        {
+          "id": "ach-dungeon-master",
+          "name": "Dungeon Master",
+          "gs": 50,
+          "req": "Complete Dungeon Crawl on Master Difficulty.",
+          "how": "Master clear."
+        },
+        {
+          "id": "ach-thrown-down",
+          "name": "Thrown Down",
+          "gs": 5,
+          "req": "Complete Dungeon Crawl on Gauntlet.",
+          "how": "Gauntlet mode clear."
+        },
+        {
+          "id": "ach-sticky-situation",
+          "name": "Sticky Situation",
+          "gs": 5,
+          "req": "Free the curious kitty from its sweet snare.",
+          "how": "Rescue event in the mode."
+        },
+        {
+          "id": "ach-bees-bees-they-re-everywhere",
+          "name": "Bees! BEES! They’re Everywhere!",
+          "gs": 15,
+          "req": "Kill 40 Bees.",
+          "how": "Cumulative bee kills.",
+          "counters": [
+            {
+              "label": "Bees killed",
+              "target": 40,
+              "group": "bees"
+            }
+          ]
+        },
+        {
+          "id": "ach-da-bears",
+          "name": "Da Bears",
+          "gs": 15,
+          "req": "Kill 10 Bears.",
+          "how": "Cumulative bear kills.",
+          "counters": [
+            {
+              "label": "Bears killed",
+              "target": 10,
+              "group": "bears"
+            }
+          ]
+        },
+        {
+          "id": "ach-reach-into-the-hive",
+          "name": "Reach Into The Hive",
+          "gs": 15,
+          "req": "Destroy 1 Beehive.",
+          "how": "Destroy a beehive.",
+          "counters": [
+            {
+              "label": "Beehives destroyed",
+              "target": 1,
+              "group": "beehives"
+            }
+          ]
+        },
+        {
+          "id": "ach-hive-mind",
+          "name": "Hive Mind",
+          "gs": 50,
+          "req": "Destroy 5 Beehives.",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Beehives destroyed",
+              "target": 5,
+              "group": "beehives"
+            }
+          ]
+        },
+        {
+          "id": "ach-fallen-no-more",
+          "name": "Fallen, No More...",
+          "gs": 5,
+          "req": "Hire Riza for the First Time.",
+          "how": "Hire the companion."
+        }
+      ]
+    },
+    {
+      "id": "into-the-wild",
+      "filter_label": "Into The Wild",
+      "title": "Into The Wild Character Pack",
+      "subtitle": "9 achievements",
+      "intro": "Angler fishing and honey crafting counters.",
+      "achievements": [
+        {
+          "id": "ach-give-a-fahrulian-a-fish",
+          "name": "Give a Fahrulian a Fish...",
+          "gs": 5,
+          "req": "Catch 1 fish with the Angler.",
+          "how": "First catch.",
+          "counters": [
+            {
+              "label": "Fish caught",
+              "target": 1,
+              "group": "fish"
+            }
+          ]
+        },
+        {
+          "id": "ach-plenty-of-fish-in-the-sea",
+          "name": "Plenty of Fish in the Sea",
+          "gs": 15,
+          "req": "Catch 10 fish with the Angler.",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Fish caught",
+              "target": 10,
+              "group": "fish"
+            }
+          ]
+        },
+        {
+          "id": "ach-like-shooting-fish-in-a-barrel",
+          "name": "Like Shooting Fish in a Barrel",
+          "gs": 50,
+          "req": "Catch 25 fish with the Angler.",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Fish caught",
+              "target": 25,
+              "group": "fish"
+            }
+          ]
+        },
+        {
+          "id": "ach-hook-hook-hook",
+          "name": "Hook, Hook, Hook",
+          "gs": 15,
+          "req": "Cast Hook in combat 10 times.",
+          "how": "Angler combat ability.",
+          "counters": [
+            {
+              "label": "Hook casts",
+              "target": 10,
+              "group": "hook"
+            }
+          ]
+        },
+        {
+          "id": "ach-let-s-bee-friends",
+          "name": "Let's Bee Friends",
+          "gs": 15,
+          "req": "Have Lil Honey cast pollinate 5 times.",
+          "how": "Companion ability.",
+          "counters": [
+            {
+              "label": "Pollinate casts",
+              "target": 5,
+              "group": "pollinate"
+            }
+          ]
+        },
+        {
+          "id": "ach-honey-crafter",
+          "name": "Honey Crafter",
+          "gs": 15,
+          "req": "Craft 1 Candy with Honey Taffy",
+          "how": "First honey candy.",
+          "counters": [
+            {
+              "label": "Honey candy crafted",
+              "target": 1,
+              "group": "honey-candy"
+            }
+          ]
+        },
+        {
+          "id": "ach-candy-crusher",
+          "name": "Candy Crusher",
+          "gs": 50,
+          "req": "Craft 10 Candy with Honey Taffy",
+          "how": "Cumulative.",
+          "counters": [
+            {
+              "label": "Honey candy crafted",
+              "target": 10,
+              "group": "honey-candy"
+            }
+          ]
+        },
+        {
+          "id": "ach-peak-of-fahrul",
+          "name": "Peak of Fahrul",
+          "gs": 5,
+          "req": "Hire Koola for the First Time.",
+          "how": "Hire the companion."
+        },
+        {
+          "id": "ach-cat-scratch-fever",
+          "name": "Cat Scratch Fever",
+          "gs": 5,
+          "req": "Hire Mr. Whiskers for the First Time.",
+          "how": "Hire the companion."
+        }
+      ]
+    }
+  ]
+}

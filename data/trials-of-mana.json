@@ -1,0 +1,421 @@
+{
+  "slug": "trials-of-mana",
+  "title": "Trials of Mana",
+  "tagline": "3D remake of Seiken Densetsu 3 — six heroes, three story routes, class changes light or dark.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/fb22fb2b63ebd0f8261cbfc4809cd152.jpg",
+    "credit": "Lunecho",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Three playthroughs minimum: each run covers three characters and one of three final bosses (Duran/Angela, Kevin/Charlotte, Hawkeye/Riesz routes), so rotate parties and protagonists. NG+ (after the post-game) carries levels, lucre, chain abilities, magic-pot and Li'l Cactus progress, making runs two and three fast. Only difficulty ask is Anise on Hard, and difficulty can be switched anytime. Watch the one per-run choice: pay full price for nitromyte.",
+  "scope_note": "Full Xbox list: all 44 achievements / 1,000G, no DLC. About 40–50 hours across three runs. Nothing is permanently missable thanks to NG+; Throw Money at It is one chance per run. Route notes paraphrased from the sources below.",
+  "total_count": 44,
+  "total_gs": 1000,
+  "storage_key": "trials-of-mana-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/TRIALS-of-MANA/achievements"
+    },
+    {
+      "label": "XCT.live — Trials of Mana",
+      "url": "https://xct.live/game/1910952414/trials-of-mana"
+    },
+    {
+      "label": "PlatGet — Trophy Guide",
+      "url": "https://platget.com/guides/trials-of-mana-trophy-guide/"
+    },
+    {
+      "label": "RPG Site — Post-game guide",
+      "url": "https://www.rpgsite.net/feature/9710-trials-of-mana-post-game-black-rabite-location-anise-rewards-and-new-game-plus-explained"
+    }
+  ],
+  "sections": [
+    {
+      "id": "first-run",
+      "filter_label": "First run",
+      "title": "First run — story & firsts",
+      "subtitle": "17 achievements",
+      "intro": "Chapters, travel firsts, and the nitromyte choice. Any party, any difficulty.",
+      "achievements": [
+        {
+          "id": "ach-fateful-stirrings",
+          "name": "Fateful Stirrings",
+          "gs": 15,
+          "req": "Complete Chapter 1.",
+          "how": "Story progress; unmissable on any route."
+        },
+        {
+          "id": "ach-adventurous-exploration",
+          "name": "Adventurous Exploration",
+          "gs": 15,
+          "req": "Complete Chapter 2.",
+          "how": "Story progress; unmissable."
+        },
+        {
+          "id": "ach-elemental-wrangler",
+          "name": "Elemental Wrangler",
+          "gs": 15,
+          "req": "Complete Chapter 3.",
+          "how": "Story progress; unmissable."
+        },
+        {
+          "id": "ach-wicked-schemes",
+          "name": "Wicked Schemes",
+          "gs": 15,
+          "req": "Complete Chapter 4.",
+          "how": "Story progress; unmissable."
+        },
+        {
+          "id": "ach-benevodons-return",
+          "name": "Benevodons' Return",
+          "gs": 15,
+          "req": "Complete Chapter 5.",
+          "how": "Story progress; unmissable."
+        },
+        {
+          "id": "ach-adventure-s-end",
+          "name": "Adventure's End",
+          "gs": 30,
+          "req": "Complete Chapter 6.",
+          "how": "Finish the main story with your chosen protagonist; unlocks the post-game episode."
+        },
+        {
+          "id": "ach-heroes-of-mana",
+          "name": "Heroes of Mana",
+          "gs": 60,
+          "req": "Stop the end of the world.",
+          "how": "Beat the final boss of your protagonist's route."
+        },
+        {
+          "id": "ach-throw-money-at-it",
+          "name": "Throw Money at It",
+          "gs": 15,
+          "req": "Purchase nitromyte for the listed price.",
+          "how": "In the Dwarf Tunnel, pay Watts' full 5,000 lucre asking price instead of haggling. One chance per run — if you haggle, redo it on NG+."
+        },
+        {
+          "id": "ach-inventive-invention",
+          "name": "Inventive Invention",
+          "gs": 15,
+          "req": "First cannon ride.",
+          "how": "Story travel; unmissable."
+        },
+        {
+          "id": "ach-ruler-of-the-seas",
+          "name": "Ruler of the Seas",
+          "gs": 15,
+          "req": "First ride on Vuscav.",
+          "how": "Story travel; unmissable."
+        },
+        {
+          "id": "ach-winged-defender",
+          "name": "Winged Defender",
+          "gs": 15,
+          "req": "First ride on Flammie.",
+          "how": "Story travel; unmissable."
+        },
+        {
+          "id": "ach-power-awakened",
+          "name": "Power Awakened",
+          "gs": 15,
+          "req": "First time learning an ability.",
+          "how": "Spend training points on any ability."
+        },
+        {
+          "id": "ach-bonds-of-allies",
+          "name": "Bonds of Allies",
+          "gs": 15,
+          "req": "First time learning a companion's chain ability.",
+          "how": "Chain abilities come from your party members as you progress."
+        },
+        {
+          "id": "ach-power-of-bonds",
+          "name": "Power of Bonds",
+          "gs": 15,
+          "req": "First time learning a chain ability from an unexpected acquaintance.",
+          "how": "Chain abilities also come from NPCs you meet along the way."
+        },
+        {
+          "id": "ach-power-hungry",
+          "name": "Power Hungry",
+          "gs": 15,
+          "req": "First class switch.",
+          "how": "Class-change at a Mana Stone once a character hits level 18."
+        },
+        {
+          "id": "ach-gardener",
+          "name": "Gardener",
+          "gs": 15,
+          "req": "First time planting a seed.",
+          "how": "Plant any item seed in the magic pot at an inn."
+        },
+        {
+          "id": "ach-cactus-colleague",
+          "name": "Cactus Colleague",
+          "gs": 15,
+          "req": "First encounter with Li'l Cactus.",
+          "how": "He hides in most areas; talk to him whenever you spot him."
+        }
+      ]
+    },
+    {
+      "id": "collectibles",
+      "filter_label": "Collectibles",
+      "title": "Collectibles & grinds",
+      "subtitle": "8 achievements",
+      "intro": "Chests, lucre, Li'l Cactus, magic pot, abilities — all carry into NG+.",
+      "achievements": [
+        {
+          "id": "ach-treasure-seeker",
+          "name": "Treasure Seeker",
+          "gs": 15,
+          "req": "Open 100 treasure boxes.",
+          "how": "Open every chest you pass; progress carries across NG+ runs.",
+          "counters": [
+            {
+              "label": "Treasure boxes opened",
+              "target": 100,
+              "group": "treasure-boxes"
+            }
+          ]
+        },
+        {
+          "id": "ach-treasure-hunter",
+          "name": "Treasure Hunter",
+          "gs": 30,
+          "req": "Open 200 treasure boxes.",
+          "how": "Keep looting on later runs; the count is cumulative.",
+          "counters": [
+            {
+              "label": "Treasure boxes opened",
+              "target": 200,
+              "group": "treasure-boxes"
+            }
+          ]
+        },
+        {
+          "id": "ach-saver",
+          "name": "Saver",
+          "gs": 15,
+          "req": "Accumulate at least 100,000 lucre.",
+          "how": "Hold 100k at once; NG+ carries lucre over, so it comes naturally.",
+          "counters": [
+            {
+              "label": "Lucre held",
+              "target": 100000,
+              "group": "lucre"
+            }
+          ]
+        },
+        {
+          "id": "ach-wealthy",
+          "name": "Wealthy",
+          "gs": 30,
+          "req": "Accumulate at least 500,000 lucre.",
+          "how": "Hoard through NG+ runs (300% EXP/lucre bonuses help) and sell spare gear.",
+          "counters": [
+            {
+              "label": "Lucre held",
+              "target": 500000,
+              "group": "lucre"
+            }
+          ]
+        },
+        {
+          "id": "ach-cactus-companion",
+          "name": "Cactus Companion",
+          "gs": 30,
+          "req": "Find Li'l Cactus in all possible areas.",
+          "how": "50 hiding spots total; progress carries into NG+, so sweep missed areas on later runs.",
+          "counters": [
+            {
+              "label": "Li'l Cactus found",
+              "target": 50,
+              "group": "lil-cactus"
+            }
+          ]
+        },
+        {
+          "id": "ach-horticulturist",
+          "name": "Horticulturist",
+          "gs": 30,
+          "req": "Max out magic pot level.",
+          "how": "Plant seeds constantly to raise the pot to level 5; progress carries into NG+."
+        },
+        {
+          "id": "ach-robust-power",
+          "name": "Robust Power",
+          "gs": 15,
+          "req": "Learn 20 abilities as any character.",
+          "how": "Spend training points broadly on one character.",
+          "counters": [
+            {
+              "label": "Abilities learned (one character)",
+              "target": 20,
+              "group": "abilities"
+            }
+          ]
+        },
+        {
+          "id": "ach-extreme-power",
+          "name": "Extreme Power",
+          "gs": 30,
+          "req": "Learn all abilities as any character.",
+          "how": "Needs a high-level character with every training node bought; easiest on an NG+ run with boosted EXP."
+        }
+      ]
+    },
+    {
+      "id": "post-game",
+      "filter_label": "Post-game",
+      "title": "Post-game — bosses & fourth classes",
+      "subtitle": "11 achievements",
+      "intro": "Anise's Stockade, Black Rabite, and each hero's master class.",
+      "achievements": [
+        {
+          "id": "ach-glorious-one",
+          "name": "Glorious One",
+          "gs": 15,
+          "req": "Defeat Mondoragon.",
+          "how": "Final boss of the Duran/Angela route."
+        },
+        {
+          "id": "ach-immortal-one",
+          "name": "Immortal One",
+          "gs": 15,
+          "req": "Defeat Dark Lich.",
+          "how": "Final boss of the Kevin/Charlotte route."
+        },
+        {
+          "id": "ach-overcoming-reality",
+          "name": "Overcoming Reality",
+          "gs": 15,
+          "req": "Defeat Archdemon.",
+          "how": "Final boss of the Hawkeye/Riesz route."
+        },
+        {
+          "id": "ach-rabite-trapper",
+          "name": "Rabite Trapper",
+          "gs": 15,
+          "req": "Defeat Black Rabite.",
+          "how": "Superboss: after the final dungeon, use the Rabite statue at its entrance (Crystal Desert / Jungle of Illusions / Cave of Darkness by route). Best after unlocking class 4."
+        },
+        {
+          "id": "ach-chosen-one",
+          "name": "Chosen One",
+          "gs": 100,
+          "req": "Defeat Anise on hard.",
+          "how": "Post-game boss in Anise's Stockade. Difficulty can be switched anytime — play on anything, set Hard just for this fight."
+        },
+        {
+          "id": "ach-ultimate-swordsman",
+          "name": "Ultimate Swordsman",
+          "gs": 15,
+          "req": "Become a master swordsman.",
+          "how": "Reach Duran's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        },
+        {
+          "id": "ach-ultimate-magician",
+          "name": "Ultimate Magician",
+          "gs": 15,
+          "req": "Become a master magician.",
+          "how": "Reach Angela's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        },
+        {
+          "id": "ach-ultimate-fighter",
+          "name": "Ultimate Fighter",
+          "gs": 15,
+          "req": "Become a master fighter.",
+          "how": "Reach Kevin's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        },
+        {
+          "id": "ach-ultimate-cleric",
+          "name": "Ultimate Cleric",
+          "gs": 15,
+          "req": "Become a master cleric.",
+          "how": "Reach Charlotte's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        },
+        {
+          "id": "ach-ultimate-thief",
+          "name": "Ultimate Thief",
+          "gs": 15,
+          "req": "Become a master thief.",
+          "how": "Reach Hawkeye's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        },
+        {
+          "id": "ach-ultimate-guard",
+          "name": "Ultimate Guard",
+          "gs": 15,
+          "req": "Become a master guard.",
+          "how": "Reach Riesz's fourth class in the post-game (class item from Anise's Stockade route). Spread across your three runs."
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "filter_label": "All routes",
+      "title": "All routes — NG+ runs two & three",
+      "subtitle": "8 achievements",
+      "intro": "Rotate parties so all six stories and all three final bosses get covered.",
+      "achievements": [
+        {
+          "id": "ach-valsenan-swordsman",
+          "name": "Valsenan Swordsman",
+          "gs": 30,
+          "req": "Complete Duran's story.",
+          "how": "Finish a run with Duran in the party."
+        },
+        {
+          "id": "ach-altenish-magician",
+          "name": "Altenish Magician",
+          "gs": 30,
+          "req": "Complete Angela's story.",
+          "how": "Finish a run with Angela in the party."
+        },
+        {
+          "id": "ach-ferolian-fighter",
+          "name": "Ferolian Fighter",
+          "gs": 30,
+          "req": "Complete Kevin's story.",
+          "how": "Finish a run with Kevin in the party."
+        },
+        {
+          "id": "ach-wendellan-cleric",
+          "name": "Wendellan Cleric",
+          "gs": 30,
+          "req": "Complete Charlotte's story.",
+          "how": "Finish a run with Charlotte in the party."
+        },
+        {
+          "id": "ach-nevarlan-thief",
+          "name": "Nevarlan Thief",
+          "gs": 30,
+          "req": "Complete Hawkeye's story.",
+          "how": "Finish a run with Hawkeye in the party."
+        },
+        {
+          "id": "ach-laurentian-guard",
+          "name": "Laurentian Guard",
+          "gs": 30,
+          "req": "Complete Riesz's story.",
+          "how": "Finish a run with Riesz in the party."
+        },
+        {
+          "id": "ach-mana-sword-s-chosen",
+          "name": "Mana Sword's Chosen",
+          "gs": 60,
+          "req": "Play through with all six characters.",
+          "how": "Three runs with three different parties cover all six; NG+ keeps levels, lucre, chain abilities, pot and cactus progress."
+        },
+        {
+          "id": "ach-trials-of-mana",
+          "name": "Trials of Mana",
+          "gs": 0,
+          "req": "Obtain all achievements.",
+          "how": "The completion pop — everything else first."
+        }
+      ]
+    }
+  ]
+}

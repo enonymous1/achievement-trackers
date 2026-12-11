@@ -1,0 +1,795 @@
+{
+  "slug": "house-flipper",
+  "title": "House Flipper",
+  "tagline": "Clean, renovate, flip — then gardens, mansions, pets, a farm and restaurants.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/636e471e7cdb12a636157397f2ec5189.jpg",
+    "credit": "FacundoRf9",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Base game first: jobs to 100% for Perfectionist, sell every house once for Game over (installed DLC houses can extend that list), and keep cheap buy-and-resell flips running toward 50 sales and €1M. Buyer achievements need specific auction winners, so tailor a flip to each named buyer. Then work the DLCs in order — Garden, Luxury, Pets, Farm, Dine Out — starting Dine Out rentals early so rent income accrues in the background.",
+  "scope_note": "Full Xbox list: 81 achievements / 2,345G — base game 23 / 1,000G plus 8 DLC packs / 1,345G: Garden (11 / 270G) and the Garden Title Update (1 / 15G), Luxury (9 / 210G), the Luxury Title Update (2 / 40G) and Luxury 2.0 (1 / 15G), Pets (12 / 215G), Farm (12 / 290G) and Dine Out (10 / 290G). The HGTV and Apocalypse DLC achievements are not part of the Xbox list. TrueAchievements estimates ~15–20 hours for the base game; the full DLC list runs longer. Route notes paraphrased from the sources below.",
+  "total_count": 81,
+  "total_gs": 2345,
+  "storage_key": "house-flipper-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/House-Flipper/achievements"
+    },
+    {
+      "label": "TrueAchievements — DLC",
+      "url": "https://www.trueachievements.com/game/House-Flipper/dlc"
+    },
+    {
+      "label": "XCT.live — House Flipper achievements",
+      "url": "https://xct.live/game/1711563707/house-flipper"
+    },
+    {
+      "label": "WiseGuyGaming — Complete Achievements Guide",
+      "url": "https://wiseguygaming.com/house-flipper-complete-achievements-guide/"
+    },
+    {
+      "label": "Steam guide — 100% Achievement Guide",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1429451886"
+    }
+  ],
+  "sections": [
+    {
+      "id": "base-jobs-and-flipping",
+      "filter_label": "Base game",
+      "title": "Base game — jobs & flipping",
+      "subtitle": "13 achievements · 650G",
+      "intro": "Email jobs first, then buy, renovate and sell. The sale and money counters run underneath everything else.",
+      "achievements": [
+        {
+          "id": "ach-first-money",
+          "name": "First money",
+          "gs": 5,
+          "req": "Complete first job!",
+          "how": "Finish your first email job — any completion percentage counts."
+        },
+        {
+          "id": "ach-perfectionist",
+          "name": "Perfectionist",
+          "gs": 25,
+          "req": "Complete every job all the way.",
+          "how": "Get every base-game job to 100%. Jobs are replayable, so mop up missed tasks later; don't leave the sub-minute attempt as a job's final state."
+        },
+        {
+          "id": "ach-do-it-asap",
+          "name": "Do it ASAP",
+          "gs": 100,
+          "req": "Complete a job in less than 1 minute.",
+          "how": "Replay a tiny job (the radiator or garage-cleaning jobs are the usual picks) with speed perks and just hit the finish threshold — 100% is not required. Re-run it properly afterwards for Perfectionist."
+        },
+        {
+          "id": "ach-strongman",
+          "name": "Strongman",
+          "gs": 10,
+          "req": "“Do you even lift?”",
+          "how": "Pick up and move a car/vehicle. Doable during jobs or while renovating a house with a garage."
+        },
+        {
+          "id": "ach-youre-doing-it-wrong",
+          "name": "You're doing it wrong",
+          "gs": 50,
+          "req": "Kill a cockroach with a hammer.",
+          "how": "Find a cockroach in a dirty house and whack it with the hammer instead of cleaning it up normally."
+        },
+        {
+          "id": "ach-car-mechanic",
+          "name": "Car mechanic",
+          "gs": 50,
+          "req": "You'll need a car mechanic.",
+          "how": "Hit a car in a garage with your hammer."
+        },
+        {
+          "id": "ach-knock-knock",
+          "name": "Knock, knock",
+          "gs": 50,
+          "req": "I am the one who knocks",
+          "how": "Buy the Huckster's House and knock on its front door with the hammer a few times."
+        },
+        {
+          "id": "ach-junior-estate-agent",
+          "name": "Junior estate agent",
+          "gs": 10,
+          "req": "Sell 10 houses.",
+          "how": "Buy and resell houses — renovation is not required for the sale counters, so cheap flips count.",
+          "counters": [
+            {
+              "label": "Houses sold",
+              "target": 10,
+              "group": "houses-sold"
+            }
+          ]
+        },
+        {
+          "id": "ach-estate-agent",
+          "name": "Estate agent",
+          "gs": 25,
+          "req": "Sell 20 houses.",
+          "how": "Same grind as Junior estate agent; keep flipping cheap houses between jobs.",
+          "counters": [
+            {
+              "label": "Houses sold",
+              "target": 20,
+              "group": "houses-sold"
+            }
+          ]
+        },
+        {
+          "id": "ach-real-estate-agent",
+          "name": "Real estate agent",
+          "gs": 150,
+          "req": "Sell 50 houses.",
+          "how": "The long base-game grind. Unrenovated buy-and-resell flips count, and Game over's sell-every-house run feeds this counter.",
+          "counters": [
+            {
+              "label": "Houses sold",
+              "target": 50,
+              "group": "houses-sold"
+            }
+          ]
+        },
+        {
+          "id": "ach-millionaire",
+          "name": "Millionaire",
+          "gs": 25,
+          "req": "Earn your first million euro.",
+          "how": "Cumulative earnings. Set the currency to euro and keep flipping; high-value houses and negotiated sales speed it up.",
+          "counters": [
+            {
+              "label": "Euro earned",
+              "target": 1000000,
+              "group": "euro-earned"
+            }
+          ]
+        },
+        {
+          "id": "ach-negotiator",
+          "name": "Negotiator",
+          "gs": 100,
+          "req": "Successfully negotiate a sale earning no less than 50,000 Euro.",
+          "how": "In the sale negotiation, push the price at least €50,000 over the offer and close. Use euro currency; a desirable, well-renovated house gives you the headroom."
+        },
+        {
+          "id": "ach-game-over",
+          "name": "Game over",
+          "gs": 50,
+          "req": "Finish the game.",
+          "how": "Sell every purchasable base-game house at least once — move your office so the starting office can be sold too. Note: installed DLC houses can extend the list, so this is cleanest before adding DLC."
+        }
+      ]
+    },
+    {
+      "id": "base-buyers",
+      "filter_label": "Base buyers",
+      "title": "Base game — the buyers",
+      "subtitle": "10 achievements · 350G",
+      "intro": "Hidden achievements for selling to specific named buyers. Renovate to each buyer's tastes so they win the auction.",
+      "achievements": [
+        {
+          "id": "ach-alpha-male",
+          "name": "Alpha Male",
+          "gs": 10,
+          "req": "\"What happens in the cave stays in the cave.\"",
+          "how": "Sell a house to Rafael Erko — tailor the renovation to his tastes so he wins the auction."
+        },
+        {
+          "id": "ach-worth-every-penny",
+          "name": "Worth every penny",
+          "gs": 10,
+          "req": "\"Mind over matter. Money over all.\"",
+          "how": "Sell a house to Dolan Trusk."
+        },
+        {
+          "id": "ach-pro-creative",
+          "name": "Pro-creative",
+          "gs": 10,
+          "req": "When you're in love, you can't get sleep... because of your kids screaming around the clock!",
+          "how": "Sell a house to the Smoth family."
+        },
+        {
+          "id": "ach-just-enough",
+          "name": "Just enough",
+          "gs": 10,
+          "req": "“Age is just a number. Live life fully, no matter how old you are.”",
+          "how": "Sell a house to the Jantart family."
+        },
+        {
+          "id": "ach-family-man",
+          "name": "Family man",
+          "gs": 10,
+          "req": "“Family isn't just an important thing, it's everything.”",
+          "how": "Sell a house to the Jonson family."
+        },
+        {
+          "id": "ach-artistic-soul",
+          "name": "Artistic soul",
+          "gs": 25,
+          "req": "Every child is an artist. The challenge lies in remaining an artist as an adult.",
+          "how": "Sell a house to Veronica Liptson."
+        },
+        {
+          "id": "ach-mr-mystery",
+          "name": "Mr. Mystery",
+          "gs": 25,
+          "req": "“Let's get this party started!”",
+          "how": "Sell a house to Jimmy Traitor."
+        },
+        {
+          "id": "ach-im-a-belieber",
+          "name": "I'm a Belieber",
+          "gs": 50,
+          "req": "Fashion is my armor against the realities of everyday life.",
+          "how": "Sell a house to Gorgio Shanua."
+        },
+        {
+          "id": "ach-geek",
+          "name": "Geek",
+          "gs": 100,
+          "req": "“I'm not a genius, but I am smarter than you are.”",
+          "how": "Sell a house to Chang Choi — lean into his tech/gaming preferences so he outbids the rest."
+        },
+        {
+          "id": "ach-wall-street-shark",
+          "name": "Wall Street Shark",
+          "gs": 100,
+          "req": "“It's business. Leave your feelings at the door.”",
+          "how": "Sell a house to Jack Tarinton."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "filter_label": "Garden",
+      "title": "Garden DLC (+ Title Update)",
+      "subtitle": "12 achievements · 285G",
+      "intro": "Garden jobs, the garden contest's three 5-star categories, and a few silly ones. Beginner gardener is the separate Garden Title Update achievement.",
+      "achievements": [
+        {
+          "id": "ach-beginner-gardener",
+          "name": "Beginner gardener",
+          "gs": 15,
+          "req": "It's time to broaden my qualifications!",
+          "how": "Complete your first gardening job (Garden Title Update). Even the demo garden job in your email can pop this."
+        },
+        {
+          "id": "ach-competitor",
+          "name": "Competitor",
+          "gs": 20,
+          "req": "LOOK AT MY GARDEN, MY GARDEN IS AMAZING!",
+          "how": "Submit a garden to the contest from the sell-house screen."
+        },
+        {
+          "id": "ach-according-to-the-rules",
+          "name": "According to the rules",
+          "gs": 15,
+          "req": "Blue flower, red thorns…",
+          "how": "Earn 5 stars for plant selection in a garden contest entry."
+        },
+        {
+          "id": "ach-fully-equipped",
+          "name": "Fully equipped",
+          "gs": 30,
+          "req": "Haven't you forgotten about a place for a few flowers between this sofa and the carousel?",
+          "how": "Earn 5 stars for equipment in a garden contest entry — pack in varied garden furniture and features."
+        },
+        {
+          "id": "ach-perfect-layout",
+          "name": "Perfect Layout",
+          "gs": 50,
+          "req": "Feel Shi? Fence Shi? Well, I tried.",
+          "how": "Earn 5 stars for layout in a garden contest entry. One well-planned contest garden can chase all three 5-star categories."
+        },
+        {
+          "id": "ach-call-me-edward",
+          "name": "Call me Edward",
+          "gs": 15,
+          "req": "You can't hide from my mower!",
+          "how": "Use the Garden DLC's new tools, mower included, while working a garden."
+        },
+        {
+          "id": "ach-gardener",
+          "name": "Gardener",
+          "gs": 50,
+          "req": "I feel this gardener aura inside of me…",
+          "how": "Max out the Garden DLC skill tree."
+        },
+        {
+          "id": "ach-give-it-some-fresh-air",
+          "name": "Give it some fresh air",
+          "gs": 15,
+          "req": "Don't forget to take it out of the rain!",
+          "how": "Take your laptop outside into a garden and use it there."
+        },
+        {
+          "id": "ach-lets-go-swimming",
+          "name": "Let's go swimming",
+          "gs": 15,
+          "req": "Bath time?",
+          "how": "Stand in a pond and fill it with water; empty and refill until you've filled a pond 15 times.",
+          "counters": [
+            {
+              "label": "Pond fills",
+              "target": 15,
+              "group": "pond-fills"
+            }
+          ]
+        },
+        {
+          "id": "ach-vegan",
+          "name": "Vegan",
+          "gs": 15,
+          "req": "Tell the meatatarians my last word is… Carrot…",
+          "how": "Plant more than 50 carrots.",
+          "counters": [
+            {
+              "label": "Carrots planted",
+              "target": 50,
+              "group": "carrots"
+            }
+          ]
+        },
+        {
+          "id": "ach-whack-a-mole",
+          "name": "Whack-A-Mole",
+          "gs": 30,
+          "req": "Your time has come, Mr. Mole…",
+          "how": "Remove every molehill on one Garden DLC property/job."
+        },
+        {
+          "id": "ach-don-quixote",
+          "name": "Don Quixote",
+          "gs": 15,
+          "req": "Is this hammer even real?",
+          "how": "Place the Wooden Pedro windmill, then hit it with your hammer."
+        }
+      ]
+    },
+    {
+      "id": "luxury",
+      "filter_label": "Luxury",
+      "title": "Luxury DLC (+ Title Update & 2.0)",
+      "subtitle": "12 achievements · 265G",
+      "intro": "Moonrise Bay jobs with client choices. Step up your game and The choice is yours are the Luxury Title Update; This belongs in a museum is Luxury 2.0.",
+      "achievements": [
+        {
+          "id": "ach-the-choice-is-yours",
+          "name": "The choice is yours",
+          "gs": 15,
+          "req": "Will you follow your client's dream?",
+          "how": "Make your first client-choice decision in a Moonrise Bay job (Luxury Title Update)."
+        },
+        {
+          "id": "ach-step-up-your-game",
+          "name": "Step up your game",
+          "gs": 25,
+          "req": "Did someone call a stair specialist?",
+          "how": "Renovate/replace a staircase during a job (Luxury Title Update)."
+        },
+        {
+          "id": "ach-i-am-rich",
+          "name": "I am rich",
+          "gs": 25,
+          "req": "Purchase one of the houses from Luxury DLC",
+          "how": "Buy any Moonrise Bay house."
+        },
+        {
+          "id": "ach-the-wi-fi-password-anyone",
+          "name": "The Wi-Fi password, anyone?",
+          "gs": 20,
+          "req": "The next step is to hire a butler",
+          "how": "Move your office into one of the Luxury DLC houses."
+        },
+        {
+          "id": "ach-i-fixed-it",
+          "name": "I fixed it!",
+          "gs": 15,
+          "req": "All it takes is a good smack with a hammer",
+          "how": "Hit the yacht's steering wheel with your hammer during the relevant Moonrise Bay job."
+        },
+        {
+          "id": "ach-the-furnisher",
+          "name": "The furnisher",
+          "gs": 30,
+          "req": "One man’s trash is another man’s treasure",
+          "how": "Restore/refurbish 5 pieces of old furniture during Luxury jobs — later jobs have plenty.",
+          "counters": [
+            {
+              "label": "Furniture restored",
+              "target": 5,
+              "group": "furniture-restored"
+            }
+          ]
+        },
+        {
+          "id": "ach-i-hope-theres-no-cellar",
+          "name": "I hope there's no cellar",
+          "gs": 20,
+          "req": "Now, who’s in for a pool party?",
+          "how": "Place an indoor swimming pool inside a room."
+        },
+        {
+          "id": "ach-luxury-is-always-in-style",
+          "name": "Luxury is always in style",
+          "gs": 50,
+          "req": "Finish all jobs in Moonrise Bay",
+          "how": "Complete every Luxury DLC job."
+        },
+        {
+          "id": "ach-panorama",
+          "name": "Panorama",
+          "gs": 15,
+          "req": "Take a picture of the city from the Cliff House",
+          "how": "Use the photo spot at the Cliff House (by the pool) to photograph the city."
+        },
+        {
+          "id": "ach-windows-update",
+          "name": "Windows update",
+          "gs": 20,
+          "req": "Replace 10 windows",
+          "how": "Replace 10 windows in total — Luxury jobs and your own flips both feed it.",
+          "counters": [
+            {
+              "label": "Windows replaced",
+              "target": 10,
+              "group": "windows"
+            }
+          ]
+        },
+        {
+          "id": "ach-you-are-too-creative",
+          "name": "You are too creative!",
+          "gs": 15,
+          "req": "If we allowed you to do this, the game would crash",
+          "how": "During a job, try to sell one of the floating client-choice bubbles."
+        },
+        {
+          "id": "ach-this-belongs-in-a-museum",
+          "name": "This belongs in a museum",
+          "gs": 15,
+          "req": "Careful now, it’s obviously a family heirloom!",
+          "how": "Luxury 2.0: in the Family Values job, find the secret room behind the waterfall and interact with the peacock statue."
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "filter_label": "Pets",
+      "title": "Pets DLC",
+      "subtitle": "12 achievements · 215G",
+      "intro": "Cozy Village jobs plus adopting and caring for pets. They grow up so fast... is the only real wait.",
+      "achievements": [
+        {
+          "id": "ach-whats-in-the-box",
+          "name": "What's in the box?",
+          "gs": 20,
+          "req": "Tons of cuteness to say the least!",
+          "how": "Open the box in the first Pets job, then finish the job."
+        },
+        {
+          "id": "ach-a-journey-full-of-fluffiness",
+          "name": "A journey full of fluffiness",
+          "gs": 50,
+          "req": "Morgan is proud of you.",
+          "how": "Complete all Pets DLC jobs."
+        },
+        {
+          "id": "ach-welcome-to-cozy-village",
+          "name": "Welcome to Cozy Village",
+          "gs": 10,
+          "req": "Hope you enjoy the countryside.",
+          "how": "Move your office to a house in Cozy Village."
+        },
+        {
+          "id": "ach-caretaker",
+          "name": "Caretaker",
+          "gs": 20,
+          "req": "Feels like the beggining of something special.",
+          "how": "Adopt a pet at Morgan's Pet House."
+        },
+        {
+          "id": "ach-fresh-clean-and-dry",
+          "name": "Fresh, clean, and dry.",
+          "gs": 15,
+          "req": "Now your pup can get all dirty again.",
+          "how": "Bathe your pet once it's dirty."
+        },
+        {
+          "id": "ach-its-playtime",
+          "name": "It's playtime!",
+          "gs": 10,
+          "req": "The best part of the day.",
+          "how": "Play with your pet from its interaction menu."
+        },
+        {
+          "id": "ach-tap-tap-tap",
+          "name": "Tap-tap-tap...",
+          "gs": 5,
+          "req": "Can you hear those little paws behind?",
+          "how": "Ask your pet to follow you from its interaction menu."
+        },
+        {
+          "id": "ach-versatile-caretaker",
+          "name": "Versatile caretaker",
+          "gs": 10,
+          "req": "You're not gonna stop here, are you?",
+          "how": "Adopt three different animal types from Morgan's Pet House.",
+          "counters": [
+            {
+              "label": "Animal types adopted",
+              "target": 3,
+              "group": "animal-types"
+            }
+          ]
+        },
+        {
+          "id": "ach-the-floor-is-your-canvas",
+          "name": "The floor is your canvas",
+          "gs": 20,
+          "req": "Now, that's not a happy little accident.",
+          "how": "Mop up a pet's mess indoors."
+        },
+        {
+          "id": "ach-teamwork",
+          "name": "Teamwork",
+          "gs": 5,
+          "req": "A helping paw is never a bad thing, eh?",
+          "how": "Bring your pet along to one of your jobs."
+        },
+        {
+          "id": "ach-they-grow-up-so-fast",
+          "name": "They grow up so fast...",
+          "gs": 30,
+          "req": "It feels like we've met yesterday!",
+          "how": "Keep a young pet until it grows into an adult — this one is mostly waiting."
+        },
+        {
+          "id": "ach-picture-perfect",
+          "name": "Picture perfect",
+          "gs": 20,
+          "req": "It's hard to get a good photo when they move around so quickly.",
+          "how": "Take a photo of your pet."
+        }
+      ]
+    },
+    {
+      "id": "farm",
+      "filter_label": "Farm",
+      "title": "Farm DLC",
+      "subtitle": "12 achievements · 290G",
+      "intro": "Farm jobs, animals, crops and the drone. Captain Hook and Don't hold your horses are the fiddly ones.",
+      "achievements": [
+        {
+          "id": "ach-old-mcdonald",
+          "name": "Old McDonald",
+          "gs": 15,
+          "req": "Is there an animal you haven't got?",
+          "how": "Own at least one of every farm animal type."
+        },
+        {
+          "id": "ach-drone-master",
+          "name": "Drone master",
+          "gs": 15,
+          "req": "Making photos, watering, spraying… Everything on the fly!",
+          "how": "Unlock all the drone/High Tech Farmer skill perks."
+        },
+        {
+          "id": "ach-the-bigger-the-better",
+          "name": "The bigger the better",
+          "gs": 10,
+          "req": "House extensions are just too much fun!",
+          "how": "Build a new building/extension with the architecture tool."
+        },
+        {
+          "id": "ach-music-to-my-ears",
+          "name": "Music to my ears",
+          "gs": 5,
+          "req": "Your house, your rules, your radio.",
+          "how": "Buy a radio and turn it on, at home or on a job."
+        },
+        {
+          "id": "ach-captain-hook",
+          "name": "Captain Hook",
+          "gs": 50,
+          "req": "Hope you're not afraid of heights!",
+          "how": "Use the grappling hook and let go mid-swing, before you land."
+        },
+        {
+          "id": "ach-dont-hold-your-horses",
+          "name": "Don't hold your horses",
+          "gs": 50,
+          "req": "Ride like the wind!",
+          "how": "Ride a horse and jump it over an obstacle."
+        },
+        {
+          "id": "ach-hardworking-farmer",
+          "name": "Hardworking farmer",
+          "gs": 25,
+          "req": "Your efforts have yielded a harvest.",
+          "how": "Plant and harvest at least one of every crop type."
+        },
+        {
+          "id": "ach-theyre-all-in-one-basket",
+          "name": "They're all in one basket",
+          "gs": 25,
+          "req": "Still looking for a golden egg?",
+          "how": "Have 20 eggs stored in your pantry at once (check via the tablet).",
+          "counters": [
+            {
+              "label": "Eggs in pantry",
+              "target": 20,
+              "group": "eggs"
+            }
+          ]
+        },
+        {
+          "id": "ach-just-dont-get-lost",
+          "name": "Just don't get lost!",
+          "gs": 20,
+          "req": "Fancy an afternoon snack with a Minotaur?",
+          "how": "Solve the corn maze in the Grandpa's Surprise job — the drone view helps."
+        },
+        {
+          "id": "ach-a-long-day-in-the-countryside",
+          "name": "A long day in the countryside",
+          "gs": 40,
+          "req": "Hard work pays off!",
+          "how": "Complete all Farm DLC jobs."
+        },
+        {
+          "id": "ach-talented-roofer",
+          "name": "Talented roofer",
+          "gs": 20,
+          "req": "Show your true colors!",
+          "how": "Change or renovate a house's roof."
+        },
+        {
+          "id": "ach-free-spirit",
+          "name": "Free spirit",
+          "gs": 15,
+          "req": "Finally, nothing to limit your imagination!",
+          "how": "Move your office onto one of the Farm DLC's empty plots of land."
+        }
+      ]
+    },
+    {
+      "id": "dine-out",
+      "filter_label": "Dine Out",
+      "title": "Dine Out DLC",
+      "subtitle": "10 achievements · 290G",
+      "intro": "Restaurant jobs, universal-cooker recipes and the rental system. Start renting properties early — €50,000 of rent is the slow burn.",
+      "achievements": [
+        {
+          "id": "ach-appetite-comes-with-eating",
+          "name": "Appetite comes with eating",
+          "gs": 15,
+          "req": "That was just the appetizer!",
+          "how": "Complete your first Dine Out job.",
+          "counters": [
+            {
+              "label": "Dine Out jobs done",
+              "target": 1,
+              "group": "dine-jobs"
+            }
+          ]
+        },
+        {
+          "id": "ach-the-way-to-ones-heart",
+          "name": "The way to one's heart…",
+          "gs": 10,
+          "req": "… is through the stomach. Would you like some more?",
+          "how": "Complete five Dine Out jobs.",
+          "counters": [
+            {
+              "label": "Dine Out jobs done",
+              "target": 5,
+              "group": "dine-jobs"
+            }
+          ]
+        },
+        {
+          "id": "ach-the-cherry-on-top",
+          "name": "The cherry on top",
+          "gs": 50,
+          "req": "Everyone has the restaurant of their dreams.",
+          "how": "Complete all 10 Dine Out jobs.",
+          "counters": [
+            {
+              "label": "Dine Out jobs done",
+              "target": 10,
+              "group": "dine-jobs"
+            }
+          ]
+        },
+        {
+          "id": "ach-5-flipper-stars",
+          "name": "5 Flipper stars",
+          "gs": 25,
+          "req": "The art of cooking holds no secrets for me.",
+          "how": "Make five recipes with the universal cooker.",
+          "counters": [
+            {
+              "label": "Recipes made",
+              "target": 5,
+              "group": "recipes-made"
+            }
+          ]
+        },
+        {
+          "id": "ach-flavours-hunter",
+          "name": "Flavours Hunter",
+          "gs": 50,
+          "req": "Secret dishes, secret flavors.",
+          "how": "Unlock all 31 universal-cooker recipes — some come from jobs, the rest from the skill tree.",
+          "counters": [
+            {
+              "label": "Recipes unlocked",
+              "target": 31,
+              "group": "recipes-unlocked"
+            }
+          ]
+        },
+        {
+          "id": "ach-table-deck-yourself",
+          "name": "Table, Deck Yourself!",
+          "gs": 25,
+          "req": "It is nice to dine at a well-laid table.",
+          "how": "Create 10 dining-table layouts.",
+          "counters": [
+            {
+              "label": "Table layouts created",
+              "target": 10,
+              "group": "table-layouts"
+            }
+          ]
+        },
+        {
+          "id": "ach-dont-judge-a-restaurant-by-its-sign",
+          "name": "Don't judge a restaurant by its sign",
+          "gs": 10,
+          "req": "A great lure for customers.",
+          "how": "Edit/create a custom restaurant sign."
+        },
+        {
+          "id": "ach-land-in-hot-water",
+          "name": "Land in hot water",
+          "gs": 15,
+          "req": "Keep your eyes down – there's no floor!",
+          "how": "During the Cloud-High Surprise job, drop through the hole to the floor below."
+        },
+        {
+          "id": "ach-property-manager",
+          "name": "Property manager",
+          "gs": 40,
+          "req": "Hopefully, no tenant issues.",
+          "how": "Rent out five different properties from your laptop's browser.",
+          "counters": [
+            {
+              "label": "Properties rented out",
+              "target": 5,
+              "group": "properties-rented"
+            }
+          ]
+        },
+        {
+          "id": "ach-why-live-on-bread-and-water",
+          "name": "Why live on bread and water?",
+          "gs": 50,
+          "req": "Who'll guess the secret ingredient of my income?",
+          "how": "Earn €50,000 total from rent — set up rentals early and let them tick over while you do everything else.",
+          "counters": [
+            {
+              "label": "Rent earned (€)",
+              "target": 50000,
+              "group": "rent-earned"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

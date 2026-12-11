@@ -1,0 +1,405 @@
+{
+  "order_note": "One careful playthrough plus a New Game+ visit does it — but plan the map first. Follow a proven artifact-placement order so every land gets the mana levels its events need (a few events need 3 of an element in a specific town/desert), and check quest order before triggering later events: several events fail or vanish if you enter the wrong place or finish a later quest first (e.g. don't re-enter Gato Grottoes after Flame of Hope before Gaia's Wisdom, don't enter Geo's café before Gilbert's early events, don't finish Catchin' Lilipeas before Where's Putty?/Li'l Cactus/Diddle Had It, and never talk to Peewee Birdie 10 times). Talk to Li'l Cactus at Home after EVERY event so he writes it in his diary — especially the orchard/corral/workshop unlock events, whose diary entries can't be re-earned in NG+ because the facilities stay unlocked. Grab the equipment encyclopedia from Mark in Domina's item shop right at the start, fight (don't skip) new monsters for encyclopedia entries, and revisit the Bone Fortress for Deathbringer II before finishing the Dragon arc. Do all 67 events before the final Legend of Mana event ends the game, then use NG+ only to switch on No Future mode.",
+  "scope_note": "Full Xbox list: all 29 achievements / 1,000G, no DLC (the PlayStation platinum has no Xbox equivalent). About 35–40 hours. Missable flags mean permanently missable within a playthrough if events are failed/skipped or the game is finished first; NG+ keeps levels, items and encyclopedia progress, so a missed run is recoverable but long. Route notes paraphrased from the sources below.",
+  "sections": [
+    {
+      "achievements": [
+        {
+          "gs": 20,
+          "how": "Unmissable opening: pick a spot for the Mailbox artifact and Home appears. Think before placing later artifacts, though — land position sets mana levels and shop/quest availability, so follow a placement plan from here on.",
+          "id": "ach-a-world-is-born",
+          "name": "A World is Born",
+          "req": "Placed the \"Mailbox\" artifact on the world map."
+        },
+        {
+          "gs": 20,
+          "how": "After your first event, go Home and talk to Li'l Cactus so he records it, then read the diary in his pot. Repeat after every single event — this habit is the whole Invasion of Privacy achievement.",
+          "id": "ach-dear-diary",
+          "name": "Dear Diary",
+          "req": "Read the first entry in Li'l Cactus's diary."
+        },
+        {
+          "counters": [
+            {
+              "group": "level",
+              "label": "Level",
+              "target": 10
+            }
+          ],
+          "gs": 20,
+          "how": "Comes naturally in the early lands if you fight encounters instead of using the remaster's encounter-off toggle. Keep encounters on early: you also need monster encyclopedia entries and ability/ST battle counters.",
+          "id": "ach-count-to-ten",
+          "name": "Count to Ten",
+          "req": "Reached level 10."
+        }
+      ],
+      "filter_label": "First steps",
+      "id": "first-steps",
+      "intro": "Place Home, start the diary habit, and don't skip fights — encyclopedia entries and ability counters accumulate from battle one.",
+      "subtitle": "3 achievements",
+      "title": "First steps — build the world"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 20,
+          "how": "Do the Monster Corral event early (Duelle, on Domina's outskirts, after an early event): bait a monster egg, wait for it to eat and sleep, catch it, then let days pass on the world map until it hatches at Home.",
+          "id": "ach-its-a-shellout",
+          "name": "It's a Shellout!",
+          "req": "Hatched a pet from a monster egg for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "After meeting Gaeus, clear the field southwest of Home and talk to Trent to open the orchard (The Mana Orchards). Give him seeds, leave and let days pass, then harvest and box the produce.",
+          "id": "ach-a-fruit-of-ones-labor",
+          "name": "A Fruit of One's Labor",
+          "req": "Raised an item of produce in an orchard for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "Unlock the smithy via Watts' hammer events in the Ulkan Mines (Path of the Blacksmith), hear Watts out in the Home workshop shed, then forge any weapon from a cheap material.",
+          "id": "ach-one-million-strikes",
+          "name": "One Million Strikes!",
+          "req": "Made a weapon for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "Same smithy, same visit: forge any armor piece right after your first weapon.",
+          "id": "ach-armor-amore",
+          "name": "Armor Amore",
+          "req": "Made a piece of armor for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "Unlock instrument-making (Enchanted Instruments 101, via the Geo academy student / A Wish Upon a Star chain), then play an instrument where a spirit appears, tune the song until it approaches, stop, and talk to it for an elemental coin.",
+          "id": "ach-braving-the-elements",
+          "name": "Braving the Elements",
+          "req": "Caught an Elemental Spirit for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "In the Home workshop, combine a primary material with an elemental coin to craft any instrument (flute/harp/marimba/drum).",
+          "id": "ach-universal-language",
+          "name": "Universal Language",
+          "req": "Made an instrument for the first time."
+        },
+        {
+          "gs": 20,
+          "how": "Finish Professor Bomb's Lab in the Junkyard, then visit the Home workshop, read his golem notes and pass his questions to unlock golem-making; build one from any materials.",
+          "id": "ach-mechanical-amigo",
+          "name": "Mechanical Amigo",
+          "req": "Created a golem for the first time."
+        }
+      ],
+      "filter_label": "Home facilities",
+      "id": "home-facilities",
+      "intro": "Unlock each Home facility as its event becomes available, and talk to Li'l Cactus after each unlock — those diary entries cannot be re-earned in NG+.",
+      "subtitle": "7 achievements",
+      "title": "Home facilities — pets, orchard & workshops"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 20,
+          "how": "Complete Niccolo's whole chain (his Business Unusual errands and later events) before the ending. Start with him in Domina's marketplace early; his events also hand out key artifacts.",
+          "id": "ach-merchant-without-scruples",
+          "missable": true,
+          "name": "Merchant Without Scruples",
+          "req": "Witnessed the conclusion of events involving Niccolo."
+        },
+        {
+          "gs": 40,
+          "how": "Beat the twins in The Little Sorcerers near Home early, then follow their chain to its end. Don't finish Cosmo before the Li'l Cactus event in their chain, or that event (and its diary entry) is lost.",
+          "id": "ach-plucky-sorcerers",
+          "missable": true,
+          "name": "Plucky Sorcerers",
+          "req": "Witnessed the conclusion of events involving Bud and Lisa."
+        },
+        {
+          "gs": 40,
+          "how": "Finish the Faerie arc (Daena/Escad/Matilda/Irwin, ending at Heaven's Gate). Mind its fail-states: start Gaia's Wisdom before re-entering Gato Grottoes after Flame of Hope, and don't bring Daena back to Gato mid-event.",
+          "id": "ach-when-friendships-fall-apart",
+          "missable": true,
+          "name": "When Friendships Fall Apart",
+          "req": "Witnessed the conclusion of events involving the Faerie world."
+        },
+        {
+          "gs": 40,
+          "how": "Finish the Dragon arc (Larc & Sierra vs. the dragon emperors, ending with Drakonis). Before wrapping it up, revisit the Bone Fortress boss spot and kill Deathbringer II for the encyclopedia — it disappears after this arc.",
+          "id": "ach-contract-killers",
+          "missable": true,
+          "name": "Contract Killers",
+          "req": "Witnessed the conclusion of events involving the Emperor of Dragons."
+        },
+        {
+          "gs": 40,
+          "how": "Finish the Jumi arc (Elazul & Pearl, ending with the Teardrop Crystal in the Bejeweled City). Its events are spread across many lands, so keep the event checklist current as artifacts unlock new areas.",
+          "id": "ach-it-all-ended-in-tears",
+          "missable": true,
+          "name": "It All Ended in Tears",
+          "req": "Witnessed the conclusion of events involving the jewel thief."
+        }
+      ],
+      "filter_label": "Story arcs",
+      "id": "story-arcs",
+      "intro": "Three main arcs (Faerie, Dragon, Jumi) plus the Niccolo and Bud & Lisa chains. All are missable in a playthrough if you finish the game first or fail prerequisite events — work them alongside the 67-event checklist, not after it.",
+      "subtitle": "5 achievements",
+      "title": "Story arcs — see every storyline through"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "diary",
+              "label": "Diary entries read",
+              "target": 67
+            }
+          ],
+          "gs": 40,
+          "how": "Talk to Li'l Cactus after each of the 67 events (plus facility unlocks) so he writes it up, then read every entry. Entries for the orchard/corral/workshop unlocks can't be re-earned in NG+, and he's unavailable during the Li'l Cactus event — clear pending areas before starting it.",
+          "id": "ach-invasion-of-privacy",
+          "missable": true,
+          "name": "Invasion of Privacy",
+          "req": "Read every entry in Li'l Cactus's diary."
+        },
+        {
+          "counters": [
+            {
+              "group": "events",
+              "label": "Events completed",
+              "target": 67
+            }
+          ],
+          "gs": 60,
+          "how": "Complete all 67 events before the final Legend of Mana event, then finish the game. Watch the known fail-states (Gilbert, Peewee Birdie, Pokiehl, Catchin' Lilipeas ordering, mana-level-gated events like Seeing Double/Peewee Birdie/Wimpy Thugling) and keep a save before risky events.",
+          "id": "ach-fingers-in-every-pie",
+          "missable": true,
+          "name": "Fingers in Every Pie",
+          "req": "Saw the game's ending after completing 67 events."
+        },
+        {
+          "gs": 20,
+          "how": "Place the Sword of Mana, clear the Tree of Mana and beat the final boss. On a 67-event run this pops together with Fingers in Every Pie. Save the clear file — loading it starts NG+ for No Hope for the Future.",
+          "id": "ach-death-and-rebirth",
+          "name": "Death and Rebirth",
+          "req": "Witnessed the ending for the first time."
+        }
+      ],
+      "filter_label": "Events & ending",
+      "id": "events-diary-ending",
+      "intro": "The heart of the completion: every event done, every diary entry read, and only then the final event. Finishing one major arc triggers Cage of Dreams and the Sword of Mana artifact — placing it opens the endgame, so clear everything else first.",
+      "subtitle": "3 achievements",
+      "title": "All 67 events, the full diary & the ending"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "abilities",
+              "label": "Abilities learned",
+              "target": 26
+            }
+          ],
+          "gs": 40,
+          "how": "8 starting abilities + 18 derived ones, learned by winning battles with prerequisite abilities equipped (equipping the same ability in both slots counts double). Rotate pairs as new abilities unlock; the counters are cumulative and shared across weapons.",
+          "id": "ach-abundance-of-ability",
+          "name": "Abundance of Ability",
+          "req": "Learned every Ability."
+        },
+        {
+          "counters": [
+            {
+              "group": "weapon-types",
+              "label": "Weapon types mastered",
+              "target": 11
+            }
+          ],
+          "gs": 60,
+          "how": "STs unlock per weapon type from cumulative battles with that weapon (50–100 depending on type; Knife/Sword/Spear/Glove/Flail need 100) plus cumulative ability-use thresholds shared across weapons. Cycle all 11 weapon types and keep rotating abilities — grinding weak enemies with encounters on is fine.",
+          "id": "ach-master-at-arms",
+          "name": "Master-at-Arms",
+          "req": "Learned every Special Technique."
+        },
+        {
+          "counters": [
+            {
+              "group": "produce",
+              "label": "Produce types raised",
+              "target": 37
+            }
+          ],
+          "gs": 60,
+          "how": "Grow all 37 produce types yourself at Trent's orchard — bought/quest produce doesn't count, so even Bellgrapes must be grown. Feed seed pairs (Spiny Seed mixes yield the rare types); harvest 60 produce total to earn the Golden Seed artifact and a second orchard tree to speed this up.",
+          "id": "ach-ardent-agriculturalist",
+          "name": "Ardent Agriculturalist",
+          "req": "Raised every type of produce."
+        },
+        {
+          "counters": [
+            {
+              "group": "crabs",
+              "label": "Crabs stepped on (best run)",
+              "target": 32
+            }
+          ],
+          "gs": 60,
+          "how": "At Madora Beach, stomp the pink crabs across four screens (7 + 8 + 8 + 9 = 32, so effectively a perfect run; blue battle crabs don't count). Repeatable on any visit and save-scummable with the remaster's anywhere-save — also stomp 20+ to unlock Buried Treasure.",
+          "id": "ach-crustacean-crusher",
+          "name": "Crustacean Crusher",
+          "req": "Stepped on 32 or more crabs in the crab bashing mini game."
+        },
+        {
+          "counters": [
+            {
+              "group": "encyclopedia-characters",
+              "label": "Character entries",
+              "target": 79
+            },
+            {
+              "group": "encyclopedia-monsters",
+              "label": "Monster entries",
+              "target": 104
+            },
+            {
+              "group": "encyclopedia-artifacts",
+              "label": "Artifact entries",
+              "target": 26
+            }
+          ],
+          "gs": 60,
+          "how": "Fill every encyclopedia book (characters, monsters, artifacts, items, produce, equipment). Get the equipment book from Mark in Domina's item shop immediately — he only offers it at the start (entries still record without it, and NG+ is a fallback). Fight every new monster, talk to everyone (incl. Louie in the Junkyard), and kill Deathbringer II in the Bone Fortress before finishing the Dragon arc — that entry is permanently missable in a playthrough.",
+          "id": "ach-thirst-for-knowledge",
+          "missable": true,
+          "name": "Thirst for Knowledge",
+          "req": "Completed every entry in the encyclopedia."
+        }
+      ],
+      "filter_label": "Completion grinds",
+      "id": "completion-grinds",
+      "intro": "The long tail. Rotate abilities and weapon types in ordinary fights all game so these finish with light dedicated grinding instead of hours of it.",
+      "subtitle": "5 achievements",
+      "title": "Completion grinds — abilities, produce, crabs & encyclopedia"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "level",
+              "label": "Level",
+              "target": 30
+            }
+          ],
+          "gs": 20,
+          "how": "Natural by mid-game if encounters stay on. Pick up experience crystals enemies drop — uncollected crystals are lost EXP.",
+          "id": "ach-purty-thirty",
+          "name": "Purty Thirty",
+          "req": "Reached level 30."
+        },
+        {
+          "counters": [
+            {
+              "group": "level",
+              "label": "Level",
+              "target": 50
+            }
+          ],
+          "gs": 40,
+          "how": "Roughly where a full 67-event run lands; a short grind in late lands tops it off.",
+          "id": "ach-nifty-fifty",
+          "name": "Nifty Fifty",
+          "req": "Reached level 50."
+        },
+        {
+          "counters": [
+            {
+              "group": "level",
+              "label": "Level",
+              "target": 99
+            }
+          ],
+          "gs": 60,
+          "how": "The level grind: repeat the respawning Golem in the Bejeweled City (Jumi finale area, ~850 EXP a kill) solo, ideally with EXP-boosting tempered sandals (Loquat-Shoes/Pear o'Heels) or an Imp pet's synchro effect. ~191,000 total EXP; do it before the final event or in NG+.",
+          "id": "ach-on-cloud-nine-nine",
+          "name": "On Cloud Nine-Nine",
+          "req": "Reached level 99."
+        },
+        {
+          "counters": [
+            {
+              "group": "lucre",
+              "label": "Lucre held",
+              "target": 10000
+            }
+          ],
+          "gs": 20,
+          "how": "Sell spare weapons/materials and stop spending for a while; quest rewards alone get you close. Must be held at once, not earned cumulatively.",
+          "id": "ach-moneybags",
+          "name": "Moneybags",
+          "req": "Held over 10,000 lucre at one time."
+        },
+        {
+          "counters": [
+            {
+              "group": "lucre",
+              "label": "Lucre held",
+              "target": 100000
+            }
+          ],
+          "gs": 40,
+          "how": "Sell forged/tempered gear and farmed materials in bulk late-game; avoid big purchases until it pops. Pairs naturally with the level-99 and ST grinds' loot.",
+          "id": "ach-the-envy-of-niccolo",
+          "name": "The Envy of Niccolo",
+          "req": "Held over 100,000 lucre at one time."
+        },
+        {
+          "gs": 40,
+          "how": "After the ending, load the clear save to start NG+, place the Mailbox, then open the Forbidden Tome among the encyclopedias in your Home study and answer No three times. Pops immediately — no need to actually play on No Future (all enemies level 99); switch back via the Tome if you still have cleanup.",
+          "id": "ach-no-hope-for-the-future",
+          "name": "No Hope for the Future",
+          "req": "Played the game on \"No Future\" mode."
+        }
+      ],
+      "filter_label": "Levels, lucre & NG+",
+      "id": "levels-lucre-ngplus",
+      "intro": "Finish the numbers, then load the clear save once for the difficulty toggle. Nothing here needs a second full playthrough.",
+      "subtitle": "6 achievements",
+      "title": "Levels, lucre & New Game+"
+    }
+  ],
+  "slug": "legend-of-mana",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Legend-of-Mana/achievements?secrets=1"
+    },
+    {
+      "label": "TrueAchievements — Thirst for Knowledge guide (missable encyclopedia entry)",
+      "url": "https://www.trueachievements.com/a449731/thirst-for-knowledge-achievement"
+    },
+    {
+      "label": "GamePretty — Event guide (prerequisites & fail-states)",
+      "url": "https://gamepretty.com/legend-of-mana-event-guide-prerequisites-fail-states/"
+    },
+    {
+      "label": "Steam guide — Basic Missables List",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2532942161"
+    },
+    {
+      "label": "Seikens — Crab Bashing Guide",
+      "url": "https://www.seikens.com/legend-of-mana/summer-lovin-crab-bashing-guide/"
+    }
+  ],
+  "storage_key": "legend-of-mana-tracker-v1",
+  "tagline": "Place artifacts, grow Fa'Diel land by land, and chase the Mana Tree through three intertwining story arcs.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/d47e3dc6168299efd798f255e6fa3e0d.jpg",
+    "credit": "Fushigi Takeshi",
+    "source": "SteamGridDB"
+  },
+  "title": "Legend of Mana",
+  "total_count": 29,
+  "total_gs": 1000
+}

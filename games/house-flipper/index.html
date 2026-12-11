@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Flipper — Achievement Tracker</title>
+<meta name="description" content="Achievement-first tracker for House Flipper: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:title" content="House Flipper — Achievement Tracker">
+<meta property="og:description" content="Achievement-first tracker for House Flipper: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
+  (function () {
+    var mode = "auto";
+    try {
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
+      }
+    } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../assets/vendor/adminlte.min.css">
+<link rel="stylesheet" href="../../assets/css/sidebar.css">
+<link rel="stylesheet" href="../../assets/css/tracker-cards.css">
+<style>
+  /* Page rules only: the card language itself lives in
+     assets/css/tracker-cards.css, shared with the How page demos. */
+  /* v2's contained column, not AdminLTE's full-width fluid layout. */
+  .app-main .container-fluid{max-width:1100px;margin-left:auto;margin-right:auto}
+  /* The top bar is frozen, and it carries the compact progress:
+     the text was already in the navbar, and the thin bar along
+     its bottom edge mirrors the card's bar. The big progress
+     card below is not pinned — it scrolls away with the rest of
+     the page. Search, filters and the Order/Scope text live in
+     the card below it and scroll away too. */
+  .app-header{position:sticky;top:0;z-index:1030}
+  .nav-progress{position:absolute;left:0;right:0;bottom:0;height:3px}
+  #overallBarNav{height:100%;width:0%;background:linear-gradient(90deg,var(--at-green),#a8e07a)}
+  .progress-card{margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* AdminLTE's layout-fixed sets .app-main to overflow:auto (via
+     .sidebar-expand-lg.layout-fixed .app-main), which would make
+     it its own scroll container. Keep visible overflow at the
+     same specificity, so the page keeps scrolling on the
+     viewport — the behaviour the frozen header and the rest of
+     the page rely on. (Added for the old sticky progress card;
+     the card is gone, but the scrolling behaviour stays.) */
+  .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  /* Bootstrap's joined accordion zeroes border-top on every item
+     after the first; these are separate cards, so restore it. */
+  .guide-accordion .guide-section{border-top:1px solid var(--bs-border-color)}
+  /* Strict header grid, matching the hub: title column, right-
+     aligned meta column, fixed 1rem chevron column. */
+  .guide-section-button{display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;align-items:center;column-gap:.75rem;padding:.75rem;text-align:left;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button::after{width:1rem;height:1rem;background-size:1rem;margin:0;justify-self:end}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
+  /* Card inset matches the header padding on every side —
+     including the top, so the first card row does not sit flush
+     against the accordion header and lose its top border. */
+  .section-body{padding:.75rem}
+  @media (max-width:575.98px){.guide-section-button{grid-template-columns:minmax(0,1fr) 1rem}.guide-section-meta{grid-column:1;text-align:left}.guide-section-button::after{grid-row:1;grid-column:2}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
+  /* Overall progress bar: v2's rounded gradient pill, not the flat
+     Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
+  #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
+  .progress:has(#overallBar){height:14px;border-radius:99px;overflow:hidden}
+  /* Phase filters are separate pills (v2), not a joined button group;
+     the active pill is solid green with dark text, as in v2. */
+  /* Phase pills read as normal text (v2), not Bootstrap's dark-green
+     outline-success text, which is near-illegible on a dark card. */
+  .filter{--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--at-green);--bs-btn-active-color:var(--bs-body-color)}
+  .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
+  [data-bs-theme="dark"] .filter.active{color:#12140f !important}
+  .hidden{display:none !important}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
+</style>
+</head>
+<body class="layout-fixed sidebar-expand-lg">
+<script>
+  /* Restore the sidebar's collapsed/open state before AdminLTE's
+     own init runs, so the drawer does not flash open on every page.
+     The observer in assets/js/sidebar-state.js saves each change. */
+  (function(){try{var s=localStorage.getItem('at-sidebar');if(s==='collapsed')document.body.classList.add('sidebar-collapse');if(s==='open')document.body.classList.add('sidebar-open');}catch(e){}})();
+</script>
+<div class="app-wrapper">
+  <nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 81 · 0G</span></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
+  </nav>
+  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+      <a href="../../" class="brand-link"><span class="brand-text fw-light">🏆 Achievement Trackers</span></a>
+    </div>
+    <div class="sidebar-wrapper">
+      <nav class="mt-2">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+              <li class="nav-item"><a href="../../" class="nav-link"><i class="nav-icon bi bi-house"></i><p>Home</p></a></li>
+              <li class="nav-header">Games</li>
+              <li class="nav-header">#</li>
+              <li class="nav-item"><a href="../../games/1000xresist/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>1000xRESIST</p></a></li>
+              <li class="nav-header">A</li>
+              <li class="nav-item"><a href="../../games/a-game-about-digging-a-hole/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>A Game About Digging A Hole</p></a></li>
+              <li class="nav-header">B</li>
+              <li class="nav-item"><a href="../../games/barbie-horse-trails/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Barbie Horse Trails</p></a></li>
+              <li class="nav-item"><a href="../../games/brews-and-bastards/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Brews &amp; Bastards</p></a></li>
+              <li class="nav-header">C</li>
+              <li class="nav-item"><a href="../../games/clone-drone-in-the-danger-zone/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Clone Drone in the Danger Zone</p></a></li>
+              <li class="nav-header">D</li>
+              <li class="nav-item"><a href="../../games/dragon-ball-xenoverse-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Dragon Ball Xenoverse 2</p></a></li>
+              <li class="nav-header">F</li>
+              <li class="nav-item"><a href="../../games/final-fantasy-pixel-remaster/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY Pixel Remaster</p></a></li>
+              <li class="nav-item"><a href="../../games/final-fantasy-vii-remake-intergrade/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY VII REMAKE INTERGRADE</p></a></li>
+              <li class="nav-item"><a href="../../games/firefighting-simulator-the-squad/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Firefighting Simulator: The Squad</p></a></li>
+              <li class="nav-item"><a href="../../games/for-the-king-ii/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>For The King II</p></a></li>
+              <li class="nav-header">G</li>
+              <li class="nav-item"><a href="../../games/gabbys-dollhouse-ready-to-party/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Gabby&#x27;s Dollhouse: Ready to Party</p></a></li>
+              <li class="nav-item"><a href="../../games/generation-zero/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Generation Zero</p></a></li>
+              <li class="nav-item"><a href="../../games/genshin-impact/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Genshin Impact</p></a></li>
+              <li class="nav-item"><a href="../../games/goldeneye-007/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>GoldenEye 007</p></a></li>
+              <li class="nav-item"><a href="../../games/great-god-grove/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Great God Grove</p></a></li>
+              <li class="nav-header">H</li>
+              <li class="nav-item"><a href="../../games/house-flipper/" class="nav-link active"><i class="nav-icon bi bi-controller"></i><p>House Flipper</p></a></li>
+              <li class="nav-header">L</li>
+              <li class="nav-item"><a href="../../games/legend-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Legend of Mana</p></a></li>
+              <li class="nav-item"><a href="../../games/lost-records-bloom-and-rage/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Lost Records: Bloom &amp; Rage</p></a></li>
+              <li class="nav-header">M</li>
+              <li class="nav-item"><a href="../../games/minecraft-dungeons/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Minecraft Dungeons</p></a></li>
+              <li class="nav-item"><a href="../../games/monster-sanctuary/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Monster Sanctuary</p></a></li>
+              <li class="nav-item"><a href="../../games/moonlighter/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Moonlighter</p></a></li>
+              <li class="nav-header">N</li>
+              <li class="nav-item"><a href="../../games/nickelodeon-all-star-brawl-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Nickelodeon All-Star Brawl 2</p></a></li>
+              <li class="nav-header">P</li>
+              <li class="nav-item"><a href="../../games/pigeon-simulator/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Pigeon Simulator</p></a></li>
+              <li class="nav-item"><a href="../../games/police-simulator-patrol-officers/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Police Simulator: Patrol Officers</p></a></li>
+              <li class="nav-header">R</li>
+              <li class="nav-item"><a href="../../games/relic-hunters-legend/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Relic Hunters Legend</p></a></li>
+              <li class="nav-header">S</li>
+              <li class="nav-item"><a href="../../games/symphonia/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Symphonia 𝄞</p></a></li>
+              <li class="nav-header">T</li>
+              <li class="nav-item"><a href="../../games/total-chaos/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Total Chaos</p></a></li>
+              <li class="nav-item"><a href="../../games/trials-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Trials of Mana</p></a></li>
+              <li class="nav-header">V</li>
+              <li class="nav-item"><a href="../../games/visions-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Visions of Mana</p></a></li>
+              <li class="nav-header">W</li>
+              <li class="nav-item"><a href="../../games/winter-burrow/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Winter Burrow</p></a></li>
+              <li class="nav-item"><a href="../../games/wreckfest/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Wreckfest</p></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+          <li class="nav-item"><a href="../../how-it-works/" class="nav-link"><i class="nav-icon bi bi-question-circle"></i><p>How it works</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-12">
+            <h3 class="mb-0">House Flipper <small class="text-secondary">— Achievement Tracker</small></h3>
+            <p class="text-secondary mb-0">Clean, renovate, flip — then gardens, mansions, pets, a farm and restaurants.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-content">
+      <div class="container-fluid">
+
+        <div class="card progress-card">
+          <div class="card-header d-flex justify-content-between flex-wrap gap-2">
+            <h3 class="card-title">Gamerscore progress</h3>
+            <span id="overallText">0 / 81 achievements · 0 / 2345G</span>
+          </div>
+          <div class="card-body">
+            <div class="progress" role="progressbar" aria-label="Gamerscore progress">
+              <div class="progress-bar bg-success" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="controls d-flex flex-wrap gap-2 align-items-center">
+              <input type="search" id="search" class="form-control flex-grow-1" style="min-width:220px" placeholder="Search achievements, missions, gear…" aria-label="Search tracker">
+              <label class="form-check-label"><input type="checkbox" id="incompleteOnly" class="form-check-input me-1"> Incomplete only</label>
+              <button type="button" id="exportBtn" class="btn btn-outline-secondary btn-sm">Export progress</button>
+              <label class="btn btn-outline-secondary btn-sm mb-0" for="importFile">Import progress</label>
+              <input type="file" id="importFile" accept=".json,application/json" class="d-none">
+              <button type="button" id="resetBtn" class="btn btn-outline-danger btn-sm">Reset all</button>
+              <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
+            </div>
+            <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="base-jobs-and-flipping" aria-pressed="false">Base game</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="base-buyers" aria-pressed="false">Base buyers</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="garden" aria-pressed="false">Garden</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="luxury" aria-pressed="false">Luxury</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="pets" aria-pressed="false">Pets</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="farm" aria-pressed="false">Farm</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="dine-out" aria-pressed="false">Dine Out</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
+            </div>
+            <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Base game first: jobs to 100% for Perfectionist, sell every house once for Game over (installed DLC houses can extend that list), and keep cheap buy-and-resell flips running toward 50 sales and €1M. Buyer achievements need specific auction winners, so tailor a flip to each named buyer. Then work the DLCs in order — Garden, Luxury, Pets, Farm, Dine Out — starting Dine Out rentals early so rent income accrues in the background.</p>
+            <p class="text-secondary mb-0"><strong>Scope:</strong> Full Xbox list: 81 achievements / 2,345G — base game 23 / 1,000G plus 8 DLC packs / 1,345G: Garden (11 / 270G) and the Garden Title Update (1 / 15G), Luxury (9 / 210G), the Luxury Title Update (2 / 40G) and Luxury 2.0 (1 / 15G), Pets (12 / 215G), Farm (12 / 290G) and Dine Out (10 / 290G). The HGTV and Apocalypse DLC achievements are not part of the Xbox list. TrueAchievements estimates ~15–20 hours for the base game; the full DLC list runs longer. Route notes paraphrased from the sources below.</p>
+          </div>
+        </div>
+
+
+
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-base-jobs-and-flipping" data-cat="base-jobs-and-flipping">
+<h2 class="accordion-header" id="heading-base-jobs-and-flipping">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-base-jobs-and-flipping" aria-expanded="true" aria-controls="collapse-base-jobs-and-flipping"><span class="guide-section-title">Base game — jobs &amp; flipping</span><span class="guide-section-meta">13 achievements · 650G · <span class="sec-progress" data-section="base-jobs-and-flipping"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-base-jobs-and-flipping" class="accordion-collapse collapse show" aria-labelledby="heading-base-jobs-and-flipping">
+<div class="accordion-body section-body">
+<p class="text-secondary">Email jobs first, then buy, renovate and sell. The sale and money counters run underneath everything else.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="First money Complete first job! Finish your first email job — any completion percentage counts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-first-money" data-gs="5" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">First money</span><span class="gs badge text-bg-warning ms-auto">5G</span></button><button type="button" class="note-btn" data-note-key="ach-first-money" title="Notes for First money" aria-label="Notes for First money"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete first job!</p><p class="how">Finish your first email job — any completion percentage counts.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Perfectionist Complete every job all the way. Get every base-game job to 100%. Jobs are replayable, so mop up missed tasks later; don&#x27;t leave the sub-minute attempt as a job&#x27;s final state."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfectionist" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Perfectionist</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-perfectionist" title="Notes for Perfectionist" aria-label="Notes for Perfectionist"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete every job all the way.</p><p class="how">Get every base-game job to 100%. Jobs are replayable, so mop up missed tasks later; don&#x27;t leave the sub-minute attempt as a job&#x27;s final state.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Do it ASAP Complete a job in less than 1 minute. Replay a tiny job (the radiator or garage-cleaning jobs are the usual picks) with speed perks and just hit the finish threshold — 100% is not required. Re-run it properly afterwards for Perfectionist."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-do-it-asap" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Do it ASAP</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-do-it-asap" title="Notes for Do it ASAP" aria-label="Notes for Do it ASAP"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete a job in less than 1 minute.</p><p class="how">Replay a tiny job (the radiator or garage-cleaning jobs are the usual picks) with speed perks and just hit the finish threshold — 100% is not required. Re-run it properly afterwards for Perfectionist.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Strongman “Do you even lift?” Pick up and move a car/vehicle. Doable during jobs or while renovating a house with a garage."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-strongman" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Strongman</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-strongman" title="Notes for Strongman" aria-label="Notes for Strongman"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“Do you even lift?”</p><p class="how">Pick up and move a car/vehicle. Doable during jobs or while renovating a house with a garage.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="You&#x27;re doing it wrong Kill a cockroach with a hammer. Find a cockroach in a dirty house and whack it with the hammer instead of cleaning it up normally."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-youre-doing-it-wrong" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">You&#x27;re doing it wrong</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-youre-doing-it-wrong" title="Notes for You&#x27;re doing it wrong" aria-label="Notes for You&#x27;re doing it wrong"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Kill a cockroach with a hammer.</p><p class="how">Find a cockroach in a dirty house and whack it with the hammer instead of cleaning it up normally.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Car mechanic You&#x27;ll need a car mechanic. Hit a car in a garage with your hammer."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-car-mechanic" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Car mechanic</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-car-mechanic" title="Notes for Car mechanic" aria-label="Notes for Car mechanic"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">You&#x27;ll need a car mechanic.</p><p class="how">Hit a car in a garage with your hammer.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Knock, knock I am the one who knocks Buy the Huckster&#x27;s House and knock on its front door with the hammer a few times."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-knock-knock" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Knock, knock</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-knock-knock" title="Notes for Knock, knock" aria-label="Notes for Knock, knock"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">I am the one who knocks</p><p class="how">Buy the Huckster&#x27;s House and knock on its front door with the hammer a few times.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Junior estate agent Sell 10 houses. Buy and resell houses — renovation is not required for the sale counters, so cheap flips count."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-junior-estate-agent" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Junior estate agent</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-junior-estate-agent" title="Notes for Junior estate agent" aria-label="Notes for Junior estate agent"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="houses-sold" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Sell 10 houses.</p><p class="how">Buy and resell houses — renovation is not required for the sale counters, so cheap flips count.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease houses-sold counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="houses-sold" data-target="10" min="0" value="0" aria-label="houses-sold counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase houses-sold counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Estate agent Sell 20 houses. Same grind as Junior estate agent; keep flipping cheap houses between jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-estate-agent" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Estate agent</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-estate-agent" title="Notes for Estate agent" aria-label="Notes for Estate agent"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="houses-sold" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Sell 20 houses.</p><p class="how">Same grind as Junior estate agent; keep flipping cheap houses between jobs.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease houses-sold counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="houses-sold" data-target="20" min="0" value="0" aria-label="houses-sold counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase houses-sold counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Real estate agent Sell 50 houses. The long base-game grind. Unrenovated buy-and-resell flips count, and Game over&#x27;s sell-every-house run feeds this counter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-real-estate-agent" data-gs="150" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Real estate agent</span><span class="gs badge text-bg-warning ms-auto">150G</span></button><button type="button" class="note-btn" data-note-key="ach-real-estate-agent" title="Notes for Real estate agent" aria-label="Notes for Real estate agent"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="houses-sold" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Sell 50 houses.</p><p class="how">The long base-game grind. Unrenovated buy-and-resell flips count, and Game over&#x27;s sell-every-house run feeds this counter.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease houses-sold counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="houses-sold" data-target="50" min="0" value="0" aria-label="houses-sold counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase houses-sold counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Millionaire Earn your first million euro. Cumulative earnings. Set the currency to euro and keep flipping; high-value houses and negotiated sales speed it up."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-millionaire" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Millionaire</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-millionaire" title="Notes for Millionaire" aria-label="Notes for Millionaire"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="euro-earned" data-target="1000000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn your first million euro.</p><p class="how">Cumulative earnings. Set the currency to euro and keep flipping; high-value houses and negotiated sales speed it up.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease euro-earned counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="euro-earned" data-target="1000000" min="0" value="0" aria-label="euro-earned counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase euro-earned counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Negotiator Successfully negotiate a sale earning no less than 50,000 Euro. In the sale negotiation, push the price at least €50,000 over the offer and close. Use euro currency; a desirable, well-renovated house gives you the headroom."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-negotiator" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Negotiator</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-negotiator" title="Notes for Negotiator" aria-label="Notes for Negotiator"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Successfully negotiate a sale earning no less than 50,000 Euro.</p><p class="how">In the sale negotiation, push the price at least €50,000 over the offer and close. Use euro currency; a desirable, well-renovated house gives you the headroom.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Game over Finish the game. Sell every purchasable base-game house at least once — move your office so the starting office can be sold too. Note: installed DLC houses can extend the list, so this is cleanest before adding DLC."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-game-over" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Game over</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-game-over" title="Notes for Game over" aria-label="Notes for Game over"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finish the game.</p><p class="how">Sell every purchasable base-game house at least once — move your office so the starting office can be sold too. Note: installed DLC houses can extend the list, so this is cleanest before adding DLC.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-base-buyers" data-cat="base-buyers">
+<h2 class="accordion-header" id="heading-base-buyers">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-base-buyers" aria-expanded="false" aria-controls="collapse-base-buyers"><span class="guide-section-title">Base game — the buyers</span><span class="guide-section-meta">10 achievements · 350G · <span class="sec-progress" data-section="base-buyers"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-base-buyers" class="accordion-collapse collapse" aria-labelledby="heading-base-buyers">
+<div class="accordion-body section-body">
+<p class="text-secondary">Hidden achievements for selling to specific named buyers. Renovate to each buyer&#x27;s tastes so they win the auction.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Alpha Male &quot;What happens in the cave stays in the cave.&quot; Sell a house to Rafael Erko — tailor the renovation to his tastes so he wins the auction."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-alpha-male" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Alpha Male</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-alpha-male" title="Notes for Alpha Male" aria-label="Notes for Alpha Male"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">&quot;What happens in the cave stays in the cave.&quot;</p><p class="how">Sell a house to Rafael Erko — tailor the renovation to his tastes so he wins the auction.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Worth every penny &quot;Mind over matter. Money over all.&quot; Sell a house to Dolan Trusk."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-worth-every-penny" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Worth every penny</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-worth-every-penny" title="Notes for Worth every penny" aria-label="Notes for Worth every penny"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">&quot;Mind over matter. Money over all.&quot;</p><p class="how">Sell a house to Dolan Trusk.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Pro-creative When you&#x27;re in love, you can&#x27;t get sleep... because of your kids screaming around the clock! Sell a house to the Smoth family."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pro-creative" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Pro-creative</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-pro-creative" title="Notes for Pro-creative" aria-label="Notes for Pro-creative"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">When you&#x27;re in love, you can&#x27;t get sleep... because of your kids screaming around the clock!</p><p class="how">Sell a house to the Smoth family.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Just enough “Age is just a number. Live life fully, no matter how old you are.” Sell a house to the Jantart family."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-just-enough" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Just enough</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-just-enough" title="Notes for Just enough" aria-label="Notes for Just enough"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“Age is just a number. Live life fully, no matter how old you are.”</p><p class="how">Sell a house to the Jantart family.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Family man “Family isn&#x27;t just an important thing, it&#x27;s everything.” Sell a house to the Jonson family."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-family-man" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Family man</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-family-man" title="Notes for Family man" aria-label="Notes for Family man"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“Family isn&#x27;t just an important thing, it&#x27;s everything.”</p><p class="how">Sell a house to the Jonson family.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Artistic soul Every child is an artist. The challenge lies in remaining an artist as an adult. Sell a house to Veronica Liptson."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-artistic-soul" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Artistic soul</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-artistic-soul" title="Notes for Artistic soul" aria-label="Notes for Artistic soul"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Every child is an artist. The challenge lies in remaining an artist as an adult.</p><p class="how">Sell a house to Veronica Liptson.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Mr. Mystery “Let&#x27;s get this party started!” Sell a house to Jimmy Traitor."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mr-mystery" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Mr. Mystery</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-mr-mystery" title="Notes for Mr. Mystery" aria-label="Notes for Mr. Mystery"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“Let&#x27;s get this party started!”</p><p class="how">Sell a house to Jimmy Traitor.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="I&#x27;m a Belieber Fashion is my armor against the realities of everyday life. Sell a house to Gorgio Shanua."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-im-a-belieber" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">I&#x27;m a Belieber</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-im-a-belieber" title="Notes for I&#x27;m a Belieber" aria-label="Notes for I&#x27;m a Belieber"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fashion is my armor against the realities of everyday life.</p><p class="how">Sell a house to Gorgio Shanua.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Geek “I&#x27;m not a genius, but I am smarter than you are.” Sell a house to Chang Choi — lean into his tech/gaming preferences so he outbids the rest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-geek" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Geek</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-geek" title="Notes for Geek" aria-label="Notes for Geek"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“I&#x27;m not a genius, but I am smarter than you are.”</p><p class="how">Sell a house to Chang Choi — lean into his tech/gaming preferences so he outbids the rest.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Wall Street Shark “It&#x27;s business. Leave your feelings at the door.” Sell a house to Jack Tarinton."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wall-street-shark" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Wall Street Shark</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-wall-street-shark" title="Notes for Wall Street Shark" aria-label="Notes for Wall Street Shark"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">“It&#x27;s business. Leave your feelings at the door.”</p><p class="how">Sell a house to Jack Tarinton.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-garden" data-cat="garden">
+<h2 class="accordion-header" id="heading-garden">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-garden" aria-expanded="false" aria-controls="collapse-garden"><span class="guide-section-title">Garden DLC (+ Title Update)</span><span class="guide-section-meta">12 achievements · 285G · <span class="sec-progress" data-section="garden"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-garden" class="accordion-collapse collapse" aria-labelledby="heading-garden">
+<div class="accordion-body section-body">
+<p class="text-secondary">Garden jobs, the garden contest&#x27;s three 5-star categories, and a few silly ones. Beginner gardener is the separate Garden Title Update achievement.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Beginner gardener It&#x27;s time to broaden my qualifications! Complete your first gardening job (Garden Title Update). Even the demo garden job in your email can pop this."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-beginner-gardener" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Beginner gardener</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-beginner-gardener" title="Notes for Beginner gardener" aria-label="Notes for Beginner gardener"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">It&#x27;s time to broaden my qualifications!</p><p class="how">Complete your first gardening job (Garden Title Update). Even the demo garden job in your email can pop this.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Competitor LOOK AT MY GARDEN, MY GARDEN IS AMAZING! Submit a garden to the contest from the sell-house screen."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-competitor" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Competitor</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-competitor" title="Notes for Competitor" aria-label="Notes for Competitor"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">LOOK AT MY GARDEN, MY GARDEN IS AMAZING!</p><p class="how">Submit a garden to the contest from the sell-house screen.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="According to the rules Blue flower, red thorns… Earn 5 stars for plant selection in a garden contest entry."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-according-to-the-rules" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">According to the rules</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-according-to-the-rules" title="Notes for According to the rules" aria-label="Notes for According to the rules"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Blue flower, red thorns…</p><p class="how">Earn 5 stars for plant selection in a garden contest entry.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Fully equipped Haven&#x27;t you forgotten about a place for a few flowers between this sofa and the carousel? Earn 5 stars for equipment in a garden contest entry — pack in varied garden furniture and features."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fully-equipped" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Fully equipped</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-fully-equipped" title="Notes for Fully equipped" aria-label="Notes for Fully equipped"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Haven&#x27;t you forgotten about a place for a few flowers between this sofa and the carousel?</p><p class="how">Earn 5 stars for equipment in a garden contest entry — pack in varied garden furniture and features.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Perfect Layout Feel Shi? Fence Shi? Well, I tried. Earn 5 stars for layout in a garden contest entry. One well-planned contest garden can chase all three 5-star categories."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfect-layout" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Perfect Layout</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-perfect-layout" title="Notes for Perfect Layout" aria-label="Notes for Perfect Layout"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Feel Shi? Fence Shi? Well, I tried.</p><p class="how">Earn 5 stars for layout in a garden contest entry. One well-planned contest garden can chase all three 5-star categories.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Call me Edward You can&#x27;t hide from my mower! Use the Garden DLC&#x27;s new tools, mower included, while working a garden."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-call-me-edward" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Call me Edward</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-call-me-edward" title="Notes for Call me Edward" aria-label="Notes for Call me Edward"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">You can&#x27;t hide from my mower!</p><p class="how">Use the Garden DLC&#x27;s new tools, mower included, while working a garden.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Gardener I feel this gardener aura inside of me… Max out the Garden DLC skill tree."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gardener" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Gardener</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-gardener" title="Notes for Gardener" aria-label="Notes for Gardener"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">I feel this gardener aura inside of me…</p><p class="how">Max out the Garden DLC skill tree.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Give it some fresh air Don&#x27;t forget to take it out of the rain! Take your laptop outside into a garden and use it there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-give-it-some-fresh-air" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Give it some fresh air</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-give-it-some-fresh-air" title="Notes for Give it some fresh air" aria-label="Notes for Give it some fresh air"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Don&#x27;t forget to take it out of the rain!</p><p class="how">Take your laptop outside into a garden and use it there.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Let&#x27;s go swimming Bath time? Stand in a pond and fill it with water; empty and refill until you&#x27;ve filled a pond 15 times."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-lets-go-swimming" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Let&#x27;s go swimming</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-lets-go-swimming" title="Notes for Let&#x27;s go swimming" aria-label="Notes for Let&#x27;s go swimming"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="pond-fills" data-target="15"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Bath time?</p><p class="how">Stand in a pond and fill it with water; empty and refill until you&#x27;ve filled a pond 15 times.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease pond-fills counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="pond-fills" data-target="15" min="0" value="0" aria-label="pond-fills counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase pond-fills counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Vegan Tell the meatatarians my last word is… Carrot… Plant more than 50 carrots."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vegan" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">Vegan</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-vegan" title="Notes for Vegan" aria-label="Notes for Vegan"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="carrots" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Tell the meatatarians my last word is… Carrot…</p><p class="how">Plant more than 50 carrots.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease carrots counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="carrots" data-target="50" min="0" value="0" aria-label="carrots counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase carrots counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Whack-A-Mole Your time has come, Mr. Mole… Remove every molehill on one Garden DLC property/job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-whack-a-mole" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Whack-A-Mole</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-whack-a-mole" title="Notes for Whack-A-Mole" aria-label="Notes for Whack-A-Mole"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Your time has come, Mr. Mole…</p><p class="how">Remove every molehill on one Garden DLC property/job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Don Quixote Is this hammer even real? Place the Wooden Pedro windmill, then hit it with your hammer."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-don-quixote" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Don Quixote</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-don-quixote" title="Notes for Don Quixote" aria-label="Notes for Don Quixote"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Is this hammer even real?</p><p class="how">Place the Wooden Pedro windmill, then hit it with your hammer.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-luxury" data-cat="luxury">
+<h2 class="accordion-header" id="heading-luxury">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-luxury" aria-expanded="false" aria-controls="collapse-luxury"><span class="guide-section-title">Luxury DLC (+ Title Update &amp; 2.0)</span><span class="guide-section-meta">12 achievements · 265G · <span class="sec-progress" data-section="luxury"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-luxury" class="accordion-collapse collapse" aria-labelledby="heading-luxury">
+<div class="accordion-body section-body">
+<p class="text-secondary">Moonrise Bay jobs with client choices. Step up your game and The choice is yours are the Luxury Title Update; This belongs in a museum is Luxury 2.0.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="The choice is yours Will you follow your client&#x27;s dream? Make your first client-choice decision in a Moonrise Bay job (Luxury Title Update)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-choice-is-yours" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">The choice is yours</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-the-choice-is-yours" title="Notes for The choice is yours" aria-label="Notes for The choice is yours"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Will you follow your client&#x27;s dream?</p><p class="how">Make your first client-choice decision in a Moonrise Bay job (Luxury Title Update).</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Step up your game Did someone call a stair specialist? Renovate/replace a staircase during a job (Luxury Title Update)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-step-up-your-game" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">Step up your game</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-step-up-your-game" title="Notes for Step up your game" aria-label="Notes for Step up your game"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Did someone call a stair specialist?</p><p class="how">Renovate/replace a staircase during a job (Luxury Title Update).</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="I am rich Purchase one of the houses from Luxury DLC Buy any Moonrise Bay house."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-i-am-rich" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#38</span><span class="ach-name">I am rich</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-i-am-rich" title="Notes for I am rich" aria-label="Notes for I am rich"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Purchase one of the houses from Luxury DLC</p><p class="how">Buy any Moonrise Bay house.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Wi-Fi password, anyone? The next step is to hire a butler Move your office into one of the Luxury DLC houses."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-wi-fi-password-anyone" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#39</span><span class="ach-name">The Wi-Fi password, anyone?</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-the-wi-fi-password-anyone" title="Notes for The Wi-Fi password, anyone?" aria-label="Notes for The Wi-Fi password, anyone?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">The next step is to hire a butler</p><p class="how">Move your office into one of the Luxury DLC houses.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="I fixed it! All it takes is a good smack with a hammer Hit the yacht&#x27;s steering wheel with your hammer during the relevant Moonrise Bay job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-i-fixed-it" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#40</span><span class="ach-name">I fixed it!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-i-fixed-it" title="Notes for I fixed it!" aria-label="Notes for I fixed it!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">All it takes is a good smack with a hammer</p><p class="how">Hit the yacht&#x27;s steering wheel with your hammer during the relevant Moonrise Bay job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The furnisher One man’s trash is another man’s treasure Restore/refurbish 5 pieces of old furniture during Luxury jobs — later jobs have plenty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-furnisher" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">The furnisher</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-the-furnisher" title="Notes for The furnisher" aria-label="Notes for The furnisher"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="furniture-restored" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">One man’s trash is another man’s treasure</p><p class="how">Restore/refurbish 5 pieces of old furniture during Luxury jobs — later jobs have plenty.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease furniture-restored counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="furniture-restored" data-target="5" min="0" value="0" aria-label="furniture-restored counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase furniture-restored counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="I hope there&#x27;s no cellar Now, who’s in for a pool party? Place an indoor swimming pool inside a room."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-i-hope-theres-no-cellar" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">I hope there&#x27;s no cellar</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-i-hope-theres-no-cellar" title="Notes for I hope there&#x27;s no cellar" aria-label="Notes for I hope there&#x27;s no cellar"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Now, who’s in for a pool party?</p><p class="how">Place an indoor swimming pool inside a room.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Luxury is always in style Finish all jobs in Moonrise Bay Complete every Luxury DLC job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-luxury-is-always-in-style" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">Luxury is always in style</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-luxury-is-always-in-style" title="Notes for Luxury is always in style" aria-label="Notes for Luxury is always in style"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finish all jobs in Moonrise Bay</p><p class="how">Complete every Luxury DLC job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Panorama Take a picture of the city from the Cliff House Use the photo spot at the Cliff House (by the pool) to photograph the city."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-panorama" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Panorama</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-panorama" title="Notes for Panorama" aria-label="Notes for Panorama"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Take a picture of the city from the Cliff House</p><p class="how">Use the photo spot at the Cliff House (by the pool) to photograph the city.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Windows update Replace 10 windows Replace 10 windows in total — Luxury jobs and your own flips both feed it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-windows-update" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Windows update</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-windows-update" title="Notes for Windows update" aria-label="Notes for Windows update"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="windows" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Replace 10 windows</p><p class="how">Replace 10 windows in total — Luxury jobs and your own flips both feed it.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease windows counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="windows" data-target="10" min="0" value="0" aria-label="windows counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase windows counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="You are too creative! If we allowed you to do this, the game would crash During a job, try to sell one of the floating client-choice bubbles."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-you-are-too-creative" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#46</span><span class="ach-name">You are too creative!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-you-are-too-creative" title="Notes for You are too creative!" aria-label="Notes for You are too creative!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">If we allowed you to do this, the game would crash</p><p class="how">During a job, try to sell one of the floating client-choice bubbles.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="This belongs in a museum Careful now, it’s obviously a family heirloom! Luxury 2.0: in the Family Values job, find the secret room behind the waterfall and interact with the peacock statue."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-this-belongs-in-a-museum" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#47</span><span class="ach-name">This belongs in a museum</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-this-belongs-in-a-museum" title="Notes for This belongs in a museum" aria-label="Notes for This belongs in a museum"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Careful now, it’s obviously a family heirloom!</p><p class="how">Luxury 2.0: in the Family Values job, find the secret room behind the waterfall and interact with the peacock statue.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-pets" data-cat="pets">
+<h2 class="accordion-header" id="heading-pets">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-pets" aria-expanded="false" aria-controls="collapse-pets"><span class="guide-section-title">Pets DLC</span><span class="guide-section-meta">12 achievements · 215G · <span class="sec-progress" data-section="pets"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-pets" class="accordion-collapse collapse" aria-labelledby="heading-pets">
+<div class="accordion-body section-body">
+<p class="text-secondary">Cozy Village jobs plus adopting and caring for pets. They grow up so fast... is the only real wait.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="What&#x27;s in the box? Tons of cuteness to say the least! Open the box in the first Pets job, then finish the job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-whats-in-the-box" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#48</span><span class="ach-name">What&#x27;s in the box?</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-whats-in-the-box" title="Notes for What&#x27;s in the box?" aria-label="Notes for What&#x27;s in the box?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Tons of cuteness to say the least!</p><p class="how">Open the box in the first Pets job, then finish the job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="A journey full of fluffiness Morgan is proud of you. Complete all Pets DLC jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-a-journey-full-of-fluffiness" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#49</span><span class="ach-name">A journey full of fluffiness</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-a-journey-full-of-fluffiness" title="Notes for A journey full of fluffiness" aria-label="Notes for A journey full of fluffiness"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Morgan is proud of you.</p><p class="how">Complete all Pets DLC jobs.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Welcome to Cozy Village Hope you enjoy the countryside. Move your office to a house in Cozy Village."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-to-cozy-village" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#50</span><span class="ach-name">Welcome to Cozy Village</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-to-cozy-village" title="Notes for Welcome to Cozy Village" aria-label="Notes for Welcome to Cozy Village"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Hope you enjoy the countryside.</p><p class="how">Move your office to a house in Cozy Village.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Caretaker Feels like the beggining of something special. Adopt a pet at Morgan&#x27;s Pet House."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-caretaker" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#51</span><span class="ach-name">Caretaker</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-caretaker" title="Notes for Caretaker" aria-label="Notes for Caretaker"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Feels like the beggining of something special.</p><p class="how">Adopt a pet at Morgan&#x27;s Pet House.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Fresh, clean, and dry. Now your pup can get all dirty again. Bathe your pet once it&#x27;s dirty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fresh-clean-and-dry" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#52</span><span class="ach-name">Fresh, clean, and dry.</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-fresh-clean-and-dry" title="Notes for Fresh, clean, and dry." aria-label="Notes for Fresh, clean, and dry."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Now your pup can get all dirty again.</p><p class="how">Bathe your pet once it&#x27;s dirty.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="It&#x27;s playtime! The best part of the day. Play with your pet from its interaction menu."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-its-playtime" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#53</span><span class="ach-name">It&#x27;s playtime!</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-its-playtime" title="Notes for It&#x27;s playtime!" aria-label="Notes for It&#x27;s playtime!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">The best part of the day.</p><p class="how">Play with your pet from its interaction menu.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Tap-tap-tap... Can you hear those little paws behind? Ask your pet to follow you from its interaction menu."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tap-tap-tap" data-gs="5" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#54</span><span class="ach-name">Tap-tap-tap...</span><span class="gs badge text-bg-warning ms-auto">5G</span></button><button type="button" class="note-btn" data-note-key="ach-tap-tap-tap" title="Notes for Tap-tap-tap..." aria-label="Notes for Tap-tap-tap..."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Can you hear those little paws behind?</p><p class="how">Ask your pet to follow you from its interaction menu.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Versatile caretaker You&#x27;re not gonna stop here, are you? Adopt three different animal types from Morgan&#x27;s Pet House."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-versatile-caretaker" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#55</span><span class="ach-name">Versatile caretaker</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-versatile-caretaker" title="Notes for Versatile caretaker" aria-label="Notes for Versatile caretaker"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="animal-types" data-target="3"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">You&#x27;re not gonna stop here, are you?</p><p class="how">Adopt three different animal types from Morgan&#x27;s Pet House.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease animal-types counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="animal-types" data-target="3" min="0" value="0" aria-label="animal-types counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase animal-types counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The floor is your canvas Now, that&#x27;s not a happy little accident. Mop up a pet&#x27;s mess indoors."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-floor-is-your-canvas" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#56</span><span class="ach-name">The floor is your canvas</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-the-floor-is-your-canvas" title="Notes for The floor is your canvas" aria-label="Notes for The floor is your canvas"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Now, that&#x27;s not a happy little accident.</p><p class="how">Mop up a pet&#x27;s mess indoors.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Teamwork A helping paw is never a bad thing, eh? Bring your pet along to one of your jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-teamwork" data-gs="5" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#57</span><span class="ach-name">Teamwork</span><span class="gs badge text-bg-warning ms-auto">5G</span></button><button type="button" class="note-btn" data-note-key="ach-teamwork" title="Notes for Teamwork" aria-label="Notes for Teamwork"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">A helping paw is never a bad thing, eh?</p><p class="how">Bring your pet along to one of your jobs.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="They grow up so fast... It feels like we&#x27;ve met yesterday! Keep a young pet until it grows into an adult — this one is mostly waiting."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-they-grow-up-so-fast" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#58</span><span class="ach-name">They grow up so fast...</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-they-grow-up-so-fast" title="Notes for They grow up so fast..." aria-label="Notes for They grow up so fast..."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">It feels like we&#x27;ve met yesterday!</p><p class="how">Keep a young pet until it grows into an adult — this one is mostly waiting.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Picture perfect It&#x27;s hard to get a good photo when they move around so quickly. Take a photo of your pet."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-picture-perfect" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#59</span><span class="ach-name">Picture perfect</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-picture-perfect" title="Notes for Picture perfect" aria-label="Notes for Picture perfect"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">It&#x27;s hard to get a good photo when they move around so quickly.</p><p class="how">Take a photo of your pet.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-farm" data-cat="farm">
+<h2 class="accordion-header" id="heading-farm">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-farm" aria-expanded="false" aria-controls="collapse-farm"><span class="guide-section-title">Farm DLC</span><span class="guide-section-meta">12 achievements · 290G · <span class="sec-progress" data-section="farm"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-farm" class="accordion-collapse collapse" aria-labelledby="heading-farm">
+<div class="accordion-body section-body">
+<p class="text-secondary">Farm jobs, animals, crops and the drone. Captain Hook and Don&#x27;t hold your horses are the fiddly ones.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Old McDonald Is there an animal you haven&#x27;t got? Own at least one of every farm animal type."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-old-mcdonald" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#60</span><span class="ach-name">Old McDonald</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-old-mcdonald" title="Notes for Old McDonald" aria-label="Notes for Old McDonald"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Is there an animal you haven&#x27;t got?</p><p class="how">Own at least one of every farm animal type.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Drone master Making photos, watering, spraying… Everything on the fly! Unlock all the drone/High Tech Farmer skill perks."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-drone-master" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#61</span><span class="ach-name">Drone master</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-drone-master" title="Notes for Drone master" aria-label="Notes for Drone master"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Making photos, watering, spraying… Everything on the fly!</p><p class="how">Unlock all the drone/High Tech Farmer skill perks.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The bigger the better House extensions are just too much fun! Build a new building/extension with the architecture tool."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-bigger-the-better" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#62</span><span class="ach-name">The bigger the better</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-bigger-the-better" title="Notes for The bigger the better" aria-label="Notes for The bigger the better"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">House extensions are just too much fun!</p><p class="how">Build a new building/extension with the architecture tool.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Music to my ears Your house, your rules, your radio. Buy a radio and turn it on, at home or on a job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-music-to-my-ears" data-gs="5" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#63</span><span class="ach-name">Music to my ears</span><span class="gs badge text-bg-warning ms-auto">5G</span></button><button type="button" class="note-btn" data-note-key="ach-music-to-my-ears" title="Notes for Music to my ears" aria-label="Notes for Music to my ears"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Your house, your rules, your radio.</p><p class="how">Buy a radio and turn it on, at home or on a job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Captain Hook Hope you&#x27;re not afraid of heights! Use the grappling hook and let go mid-swing, before you land."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-captain-hook" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#64</span><span class="ach-name">Captain Hook</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-captain-hook" title="Notes for Captain Hook" aria-label="Notes for Captain Hook"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Hope you&#x27;re not afraid of heights!</p><p class="how">Use the grappling hook and let go mid-swing, before you land.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t hold your horses Ride like the wind! Ride a horse and jump it over an obstacle."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dont-hold-your-horses" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#65</span><span class="ach-name">Don&#x27;t hold your horses</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-dont-hold-your-horses" title="Notes for Don&#x27;t hold your horses" aria-label="Notes for Don&#x27;t hold your horses"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Ride like the wind!</p><p class="how">Ride a horse and jump it over an obstacle.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Hardworking farmer Your efforts have yielded a harvest. Plant and harvest at least one of every crop type."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-hardworking-farmer" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#66</span><span class="ach-name">Hardworking farmer</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-hardworking-farmer" title="Notes for Hardworking farmer" aria-label="Notes for Hardworking farmer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Your efforts have yielded a harvest.</p><p class="how">Plant and harvest at least one of every crop type.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="They&#x27;re all in one basket Still looking for a golden egg? Have 20 eggs stored in your pantry at once (check via the tablet)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-theyre-all-in-one-basket" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#67</span><span class="ach-name">They&#x27;re all in one basket</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-theyre-all-in-one-basket" title="Notes for They&#x27;re all in one basket" aria-label="Notes for They&#x27;re all in one basket"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="eggs" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Still looking for a golden egg?</p><p class="how">Have 20 eggs stored in your pantry at once (check via the tablet).</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease eggs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="eggs" data-target="20" min="0" value="0" aria-label="eggs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase eggs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Just don&#x27;t get lost! Fancy an afternoon snack with a Minotaur? Solve the corn maze in the Grandpa&#x27;s Surprise job — the drone view helps."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-just-dont-get-lost" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#68</span><span class="ach-name">Just don&#x27;t get lost!</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-just-dont-get-lost" title="Notes for Just don&#x27;t get lost!" aria-label="Notes for Just don&#x27;t get lost!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fancy an afternoon snack with a Minotaur?</p><p class="how">Solve the corn maze in the Grandpa&#x27;s Surprise job — the drone view helps.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="A long day in the countryside Hard work pays off! Complete all Farm DLC jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-a-long-day-in-the-countryside" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#69</span><span class="ach-name">A long day in the countryside</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-a-long-day-in-the-countryside" title="Notes for A long day in the countryside" aria-label="Notes for A long day in the countryside"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Hard work pays off!</p><p class="how">Complete all Farm DLC jobs.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Talented roofer Show your true colors! Change or renovate a house&#x27;s roof."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-talented-roofer" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#70</span><span class="ach-name">Talented roofer</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-talented-roofer" title="Notes for Talented roofer" aria-label="Notes for Talented roofer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Show your true colors!</p><p class="how">Change or renovate a house&#x27;s roof.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Free spirit Finally, nothing to limit your imagination! Move your office onto one of the Farm DLC&#x27;s empty plots of land."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-free-spirit" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#71</span><span class="ach-name">Free spirit</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-free-spirit" title="Notes for Free spirit" aria-label="Notes for Free spirit"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finally, nothing to limit your imagination!</p><p class="how">Move your office onto one of the Farm DLC&#x27;s empty plots of land.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-dine-out" data-cat="dine-out">
+<h2 class="accordion-header" id="heading-dine-out">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-dine-out" aria-expanded="false" aria-controls="collapse-dine-out"><span class="guide-section-title">Dine Out DLC</span><span class="guide-section-meta">10 achievements · 290G · <span class="sec-progress" data-section="dine-out"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-dine-out" class="accordion-collapse collapse" aria-labelledby="heading-dine-out">
+<div class="accordion-body section-body">
+<p class="text-secondary">Restaurant jobs, universal-cooker recipes and the rental system. Start renting properties early — €50,000 of rent is the slow burn.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Appetite comes with eating That was just the appetizer! Complete your first Dine Out job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-appetite-comes-with-eating" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#72</span><span class="ach-name">Appetite comes with eating</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-appetite-comes-with-eating" title="Notes for Appetite comes with eating" aria-label="Notes for Appetite comes with eating"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dine-jobs" data-target="1"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">That was just the appetizer!</p><p class="how">Complete your first Dine Out job.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dine-jobs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dine-jobs" data-target="1" min="0" value="0" aria-label="dine-jobs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dine-jobs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The way to one&#x27;s heart… … is through the stomach. Would you like some more? Complete five Dine Out jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-way-to-ones-heart" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#73</span><span class="ach-name">The way to one&#x27;s heart…</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-way-to-ones-heart" title="Notes for The way to one&#x27;s heart…" aria-label="Notes for The way to one&#x27;s heart…"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dine-jobs" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">… is through the stomach. Would you like some more?</p><p class="how">Complete five Dine Out jobs.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dine-jobs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dine-jobs" data-target="5" min="0" value="0" aria-label="dine-jobs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dine-jobs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The cherry on top Everyone has the restaurant of their dreams. Complete all 10 Dine Out jobs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-cherry-on-top" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#74</span><span class="ach-name">The cherry on top</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-the-cherry-on-top" title="Notes for The cherry on top" aria-label="Notes for The cherry on top"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dine-jobs" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Everyone has the restaurant of their dreams.</p><p class="how">Complete all 10 Dine Out jobs.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dine-jobs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dine-jobs" data-target="10" min="0" value="0" aria-label="dine-jobs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dine-jobs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="5 Flipper stars The art of cooking holds no secrets for me. Make five recipes with the universal cooker."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-5-flipper-stars" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#75</span><span class="ach-name">5 Flipper stars</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-5-flipper-stars" title="Notes for 5 Flipper stars" aria-label="Notes for 5 Flipper stars"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="recipes-made" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">The art of cooking holds no secrets for me.</p><p class="how">Make five recipes with the universal cooker.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease recipes-made counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="recipes-made" data-target="5" min="0" value="0" aria-label="recipes-made counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase recipes-made counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Flavours Hunter Secret dishes, secret flavors. Unlock all 31 universal-cooker recipes — some come from jobs, the rest from the skill tree."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-flavours-hunter" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#76</span><span class="ach-name">Flavours Hunter</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-flavours-hunter" title="Notes for Flavours Hunter" aria-label="Notes for Flavours Hunter"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="recipes-unlocked" data-target="31"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Secret dishes, secret flavors.</p><p class="how">Unlock all 31 universal-cooker recipes — some come from jobs, the rest from the skill tree.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease recipes-unlocked counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="recipes-unlocked" data-target="31" min="0" value="0" aria-label="recipes-unlocked counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase recipes-unlocked counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Table, Deck Yourself! It is nice to dine at a well-laid table. Create 10 dining-table layouts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-table-deck-yourself" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#77</span><span class="ach-name">Table, Deck Yourself!</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-table-deck-yourself" title="Notes for Table, Deck Yourself!" aria-label="Notes for Table, Deck Yourself!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="table-layouts" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">It is nice to dine at a well-laid table.</p><p class="how">Create 10 dining-table layouts.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease table-layouts counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="table-layouts" data-target="10" min="0" value="0" aria-label="table-layouts counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase table-layouts counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t judge a restaurant by its sign A great lure for customers. Edit/create a custom restaurant sign."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dont-judge-a-restaurant-by-its-sign" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#78</span><span class="ach-name">Don&#x27;t judge a restaurant by its sign</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-dont-judge-a-restaurant-by-its-sign" title="Notes for Don&#x27;t judge a restaurant by its sign" aria-label="Notes for Don&#x27;t judge a restaurant by its sign"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">A great lure for customers.</p><p class="how">Edit/create a custom restaurant sign.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Land in hot water Keep your eyes down – there&#x27;s no floor! During the Cloud-High Surprise job, drop through the hole to the floor below."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-land-in-hot-water" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#79</span><span class="ach-name">Land in hot water</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-land-in-hot-water" title="Notes for Land in hot water" aria-label="Notes for Land in hot water"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Keep your eyes down – there&#x27;s no floor!</p><p class="how">During the Cloud-High Surprise job, drop through the hole to the floor below.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Property manager Hopefully, no tenant issues. Rent out five different properties from your laptop&#x27;s browser."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-property-manager" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#80</span><span class="ach-name">Property manager</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-property-manager" title="Notes for Property manager" aria-label="Notes for Property manager"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="properties-rented" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Hopefully, no tenant issues.</p><p class="how">Rent out five different properties from your laptop&#x27;s browser.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease properties-rented counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="properties-rented" data-target="5" min="0" value="0" aria-label="properties-rented counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase properties-rented counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Why live on bread and water? Who&#x27;ll guess the secret ingredient of my income? Earn €50,000 total from rent — set up rentals early and let them tick over while you do everything else."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-why-live-on-bread-and-water" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#81</span><span class="ach-name">Why live on bread and water?</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-why-live-on-bread-and-water" title="Notes for Why live on bread and water?" aria-label="Notes for Why live on bread and water?"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="rent-earned" data-target="50000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Who&#x27;ll guess the secret ingredient of my income?</p><p class="how">Earn €50,000 total from rent — set up rentals early and let them tick over while you do everything else.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease rent-earned counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="rent-earned" data-target="50000" min="0" value="0" aria-label="rent-earned counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase rent-earned counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></div></section>
+</div>
+
+        <div class="card">
+          <div class="card-body text-secondary">
+            <p class="mb-1"><strong>Sources:</strong> achievement names, requirements and Gamerscore from the achievement list linked below; route notes are short paraphrases of the linked walkthrough — the full guide text is not reproduced here. <a href="https://www.trueachievements.com/game/House-Flipper/achievements">TrueAchievements — Achievements</a> · <a href="https://www.trueachievements.com/game/House-Flipper/dlc">TrueAchievements — DLC</a> · <a href="https://xct.live/game/1711563707/house-flipper">XCT.live — House Flipper achievements</a> · <a href="https://wiseguygaming.com/house-flipper-complete-achievements-guide/">WiseGuyGaming — Complete Achievements Guide</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1429451886">Steam guide — 100% Achievement Guide</a></p>
+            <p class="mb-0">Unofficial fan tracker, not affiliated with the achievement site, the walkthrough author, or the game's publisher. Shell: AdminLTE 4.10.0 + Bootstrap 5.3.8 + Bootstrap Icons 1.11.3, vendored under <code>assets/vendor/</code> (see <code>THIRD_PARTY_NOTICES.md</code>).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <strong>Achievement Trackers</strong> — <a href="../../">back to all games</a>
+  </footer>
+</div>
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/adminlte.min.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
+<script src="../../assets/js/sidebar-state.js"></script>
+<dialog id="media-modal" aria-label="Image viewer">
+  <div class="media-modal-inner">
+    <button type="button" class="media-modal-close" aria-label="Close image viewer">×</button>
+    <img id="media-modal-img" alt="">
+    <p id="media-modal-caption" class="media-modal-caption"></p>
+    <div id="media-modal-nav" class="media-modal-nav" style="display:none">
+      <button type="button" class="media-modal-prev btn btn-outline-light btn-sm">← Previous</button>
+      <span id="media-modal-count" class="media-modal-count"></span>
+      <button type="button" class="media-modal-next btn btn-outline-light btn-sm">Next →</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="notes-modal" aria-label="Notes">
+  <div class="notes-modal-inner">
+    <div class="d-flex justify-content-between align-items-center gap-3">
+      <h3 id="notes-modal-title" class="mb-0 fs-5">Notes</h3>
+      <button type="button" class="notes-modal-close" aria-label="Close notes">×</button>
+    </div>
+    <textarea id="notes-modal-text" class="form-control mt-2" rows="5" placeholder="Anything you want to remember for this one…"></textarea>
+    <p class="text-secondary mt-2 mb-0">Saved in this browser only, alongside your progress.</p>
+  </div>
+</dialog>
+<script>
+/* Tracker progress. The hub never writes progress, only reads it;
+   this script is the single writer for a game page. */
+(function(){
+  var KEY='house-flipper-tracker-v1';
+  var OLD='';
+  var MIGRATION={};
+  var TOTAL_GS=2345;
+  /* Tasks are now header toggle buttons, not checkboxes: the pressed
+     state lives in aria-pressed, and the id / data-gs contract with
+     save, export and the step auto-tick code is unchanged. */
+  var tasks=[].slice.call(document.querySelectorAll('button.task'));
+  var steps=[].slice.call(document.querySelectorAll('input.step'));
+  var counts=[].slice.call(document.querySelectorAll('input.count'));
+  var notesModal=document.getElementById('notes-modal');
+  var notesModalTitle=document.getElementById('notes-modal-title');
+  var notesModalText=document.getElementById('notes-modal-text');
+  /* Notes are one object, not one string: the game-wide note
+     lives under 'game', each achievement's under its card id.
+     Old saves and exports stored a single string — that was
+     the game-wide note, so it migrates to the 'game' key. */
+  var notesData={};
+  var notesKey=null;
+  var search=document.getElementById('search');
+  var incompleteOnly=document.getElementById('incompleteOnly');
+  var overallText=document.getElementById('overallText');
+  var overallTextNav=document.getElementById('overallTextNav');
+  var overallBar=document.getElementById('overallBar');
+  var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
+
+  /* Save dedupes shared counters: several achievements render an input
+     for the same group, but localStorage stores one value per group. */
+  function save(){
+    var data={checked:{},steps:{},counters:{},notes:notesData};
+    tasks.forEach(function(t){ if(t.getAttribute('aria-pressed')==='true') data.checked[t.id]=true; });
+    steps.forEach(function(s){ if(s.checked) data.steps[s.id]=true; });
+    var seen={};
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(!seen[g]){ data.counters[g]=c.value; seen[g]=true; } });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function applyData(data){
+    tasks.forEach(function(t){ t.setAttribute('aria-pressed', (data.checked&&data.checked[t.id]) ? 'true' : 'false'); });
+    steps.forEach(function(s){ s.checked=!!(data.steps&&data.steps[s.id]); });
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(data.counters&&data.counters[g]!==undefined) c.value=data.counters[g]; });
+    var n=data.notes;
+    if(typeof n==='string'){ notesData=n?{game:n}:{}; }
+    else if(n&&typeof n==='object'){ notesData=n; }
+    else { notesData={}; }
+    refreshNoteIcons();
+  }
+  /* Migration runs ONLY when no new-format progress exists. If a player
+     already has new progress, legacy data must not overwrite it; the
+     old key is left alone rather than deleted. */
+  function migrateLegacy(){
+    var raw; try{ raw=localStorage.getItem(OLD); }catch(e){ return; }
+    if(!raw||!MIGRATION) return;
+    try{
+      var d=JSON.parse(raw), checked=d.checked||{}, cnts=d.counts||{};
+      var out={checked:{},steps:{},counters:{},notes:{}};
+      Object.keys(MIGRATION.checked_map||{}).forEach(function(k){ if(checked[k]) MIGRATION.checked_map[k].forEach(function(a){ out.checked[a]=true; }); });
+      Object.keys(MIGRATION.step_map||{}).forEach(function(k){ if(checked[k]) out.steps[MIGRATION.step_map[k]]=true; });
+      Object.keys(MIGRATION.counter_map||{}).forEach(function(k){ if(cnts[k]) out.counters[MIGRATION.counter_map[k]]=cnts[k]; });
+      if(Object.keys(out.checked).length||Object.keys(out.steps).length||Object.keys(out.counters).length){
+        try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){}
+        applyData(out);
+      }
+    }catch(e){}
+  }
+  function load(){
+    var raw; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw){ migrateLegacy(); return; }
+    try{ applyData(JSON.parse(raw)); }catch(e){}
+  }
+  function syncCounters(source){
+    if(!source) return;
+    var g=source.getAttribute('data-counter');
+    counts.forEach(function(c){ if(c.getAttribute('data-counter')===g) c.value=source.value; });
+  }
+  function updateProgress(){
+    var done=tasks.filter(function(t){return t.getAttribute('aria-pressed')==='true';});
+    var gs=done.reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+    var text=done.length+' / '+tasks.length+' achievements · '+gs.toLocaleString('en-US')+' / '+TOTAL_GS.toLocaleString('en-US')+'G';
+    overallText.textContent=text;
+    if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
+    overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    sections.forEach(function(sec){
+      var box=sec.querySelectorAll('button.task');
+      if(!box.length) return;
+      var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
+      var d=[].slice.call(box).filter(pressed).length;
+      var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+      var el=sec.querySelector('.sec-progress');
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
+    });
+    counts.forEach(function(c){
+      var target=parseInt(c.getAttribute('data-target'),10)||0;
+      var val=parseInt(c.value,10)||0;
+      var pct=target?Math.min(100,Math.round(val/target*100)):0;
+      var wrap=c.closest('.counter');
+      var txt=wrap?wrap.querySelector('.count-text'):null;
+      if(txt) txt.textContent=' '+val.toLocaleString('en-US')+' / '+target.toLocaleString('en-US')+' ('+pct+'%)';
+      /* Bars live under the card header, not next to the input, and
+         are matched by group AND target: a shared group can feed
+         several thresholds, and each bar must show its own target. */
+      var g=c.getAttribute('data-counter');
+      document.querySelectorAll('.counter-bar[data-counter="'+g+'"][data-target="'+target+'"]').forEach(function(barEl){
+        var bar=barEl.querySelector('.progress-bar');
+        if(bar) bar.style.width=pct+'%';
+      });
+    });
+    /* Step progress bars under the headers of multi-step
+       achievements: the bar shows how many of that achievement's
+       sub-steps are ticked. Step cards have no parent, so they
+       carry no bar — this is only for achievement cards. */
+    document.querySelectorAll('.step-bar').forEach(function(barEl){
+      var parent=barEl.getAttribute('data-step-parent');
+      var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+parent+'"]'));
+      var done=sibs.filter(function(s){return s.checked;}).length;
+      var pct=sibs.length?Math.round(done/sibs.length*100):0;
+      var bar=barEl.querySelector('.progress-bar');
+      if(bar) bar.style.width=pct+'%';
+    });
+  }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
+  /* applyFilters hides whole sections, not just cards: a section with
+     no visible cards after filtering must not leave an empty heading
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
+  function applyFilters(){
+    var q=(search.value||'').toLowerCase().trim();
+    var active=document.querySelector('.filter.active');
+    var cat=active?active.getAttribute('data-filter'):'all';
+    var inc=incompleteOnly.checked;
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
+      var secCat=sec.getAttribute('data-cat');
+      var catMatch=(cat==='all'||cat===secCat);
+      var visibleItems=0;
+      sec.querySelectorAll('.item').forEach(function(item){
+        var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+        var qMatch=!q||name.indexOf(q)>-1;
+        var task=item.querySelector('button.task');
+        var incMatch=!inc||!task||task.getAttribute('aria-pressed')!=='true';
+        var show=catMatch&&qMatch&&incMatch;
+        item.classList.toggle('hidden',!show);
+        if(show) visibleItems++;
+      });
+      var hasItems=sec.querySelectorAll('.item').length>0;
+      sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
+    });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
+    fitHeaders();
+  }
+  /* Header normalisation: long names shrink toward a floor
+     (1.05rem to 0.85rem) before they are allowed to wrap, and
+     headers in the same visible row are then equalised to the
+     row's tallest, so card bodies start on one line instead of
+     staggering. Runs after every filter pass (which is also
+     every search, reset and import path), on resize, when a
+     section opens or closes, and once fonts arrive. */
+  function fitHeaders(){
+    document.querySelectorAll('.ach-head').forEach(function(h){ h.style.minHeight = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){ n.style.fontSize = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){
+      var floors = ['0.95rem', '0.85rem'];
+      for(var i = 0; i < floors.length; i++){
+        var line = parseFloat(getComputedStyle(n).lineHeight);
+        if(n.offsetHeight <= line + 1) break;
+        n.style.fontSize = floors[i];
+      }
+    });
+    var rows = {};
+    document.querySelectorAll('.item').forEach(function(item){
+      if(item.classList.contains('hidden') || !item.offsetParent) return;
+      var head = item.querySelector('.ach-head');
+      if(!head) return;
+      var sec = item.closest('.guide-section');
+      var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
+      (rows[key] = rows[key] || []).push(head);
+    });
+    Object.keys(rows).forEach(function(key){
+      var max = 0;
+      rows[key].forEach(function(h){ max = Math.max(max, h.offsetHeight); });
+      rows[key].forEach(function(h){ h.style.minHeight = max + 'px'; });
+    });
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function(){
+    if(fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHeaders, 150);
+  });
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
+    });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
+  });
+  /* Header toggle: clicking anywhere in the header flips aria-pressed.
+     Steps still use the change handler below; a button does not fire
+     change, so this click handler is the task toggle. */
+  /* Ticking an achievement fills its sub-requirements, unticking
+     clears them: every step is checked/unchecked, and each
+     counter is raised to at least its target on tick, or dropped
+     on untick to the highest target still needed by a ticked
+     sibling sharing the counter group (or 0). Ticking never
+     lowers a counter that already sits above the target, and
+     unticking never raises one — the shared value only ever
+     reflects what ticked achievements still need, or the higher
+     count already entered by hand. Programmatic fills never
+     fire the max gate: the target is allowed by definition. */
+  function syncSubRequirements(task, pressed){
+    var id=task.getAttribute('id');
+    document.querySelectorAll('.step[data-parent="'+id+'"]').forEach(function(s){ s.checked=pressed; });
+    var card=task.closest('article');
+    if(!card) return;
+    card.querySelectorAll('input.count').forEach(function(input){
+      var g=input.getAttribute('data-counter');
+      var target=parseInt(input.getAttribute('data-target'),10)||0;
+      var val=parseInt(input.value,10)||0;
+      if(pressed){
+        if(val<target){ input.value=target; syncCounters(input); }
+      }else{
+        var keep=0;
+        document.querySelectorAll('input.count[data-counter="'+g+'"]').forEach(function(other){
+          if(other===input) return;
+          var otherCard=other.closest('article');
+          var otherTask=otherCard?otherCard.querySelector('button.task'):null;
+          if(otherTask&&otherTask.getAttribute('aria-pressed')==='true'){
+            keep=Math.max(keep,parseInt(other.getAttribute('data-target'),10)||0);
+          }
+        });
+        if(val>keep){ input.value=keep; syncCounters(input); }
+      }
+    });
+  }
+  tasks.forEach(function(t){
+    t.addEventListener('click',function(){
+      var pressed=t.getAttribute('aria-pressed')!=='true';
+      t.setAttribute('aria-pressed', pressed?'true':'false');
+      syncSubRequirements(t, pressed);
+      save(); updateProgress(); applyFilters();
+    });
+  });
+  /* Counter maximum: a counter stops at its own card's target.
+     Pushing past it pops a yes/no gate ("Max reached — no need
+     to add more. Add anyway?"). Yes lets that card keep counting
+     for this visit — the shared value feeds sibling achievements
+     with higher targets — and No leaves the value where it was.
+     The override lives in memory only; it never reaches the
+     saved progress, so the gate asks again after a reload. */
+  var overMax={};
+  function counterTarget(input){
+    return parseInt(input.getAttribute('data-target'),10)||0;
+  }
+  function counterKey(input){
+    return (input.getAttribute('data-counter')||'')+':'+counterTarget(input);
+  }
+  function counterName(input){
+    var card=input.closest('article');
+    var n=card?card.querySelector('.ach-name'):null;
+    return n?n.textContent.trim():'this achievement';
+  }
+  function allowOverMax(input,next){
+    var target=counterTarget(input);
+    if(next<=target) return true;
+    if(overMax[counterKey(input)]) return true;
+    if(confirm('Max reached — '+counterName(input)+' needs '+target+'. No need to add more. Add anyway?')){
+      overMax[counterKey(input)]=true;
+      return true;
+    }
+    return false;
+  }
+  /* Counter steppers: -/+ buttons beside the input, clamped at 0
+     below and at the card's target above (via the gate above).
+     A programmatic value change fires no input event, so sync, save
+     and progress are called explicitly here. */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('.counter-btn') : null;
+    if(!btn) return;
+    var wrap=btn.closest('.counter');
+    var input=wrap?wrap.querySelector('input.count'):null;
+    if(!input) return;
+    var val=parseInt(input.value,10)||0;
+    var next=Math.max(0, val + (parseInt(btn.getAttribute('data-step'),10)||0));
+    if(next>val && !allowOverMax(input,next)) return;
+    input.value=next;
+    syncCounters(input); save(); updateProgress();
+  });
+  /* Typed values are gated on change (blur/Enter), not on input:
+     prompting mid-keystroke would fire while the number is still
+     being typed. Declining reverts to the value the field had
+     when it was focused, not to the target — the count may
+     already sit above it from a sibling card. */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('count')) t._prev=t.value;
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.classList.contains('step')&&t.getAttribute('data-parent')){
+      var parent=document.getElementById(t.getAttribute('data-parent'));
+      if(parent){
+        var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+t.getAttribute('data-parent')+'"]'));
+        if(sibs.length&&sibs.every(function(s){return s.checked;})) parent.setAttribute('aria-pressed','true');
+      }
+    }
+    if(t.classList.contains('count')){
+      var v=parseInt(t.value,10)||0;
+      var prev=parseInt(t._prev,10);
+      if(isNaN(prev)) prev=counterTarget(t);
+      if(v>counterTarget(t) && v>prev && !allowOverMax(t,v)){ t.value=prev; syncCounters(t); }
+    }
+    save(); updateProgress(); applyFilters();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target===search){ applyFilters(); return; }
+    if(e.target===incompleteOnly){ applyFilters(); return; }
+    if(e.target.classList.contains('count')) syncCounters(e.target);
+    save(); updateProgress();
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Reset all achievements, steps, counters and notes?')) return;
+    tasks.forEach(function(t){t.setAttribute('aria-pressed','false');});
+    steps.forEach(function(s){s.checked=false;});
+    counts.forEach(function(c){c.value=0;});
+    notesData={}; refreshNoteIcons();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateProgress(); applyFilters();
+  });
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    save();
+    var raw; try{ raw=localStorage.getItem(KEY)||'{}'; }catch(e){ raw='{}'; }
+    var blob=new Blob([raw],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='house-flipper-progress.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  document.getElementById('importFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=JSON.parse(r.result);
+        try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(err){}
+        applyData(data); updateProgress(); applyFilters();
+      }catch(err){ alert('That file did not look like a tracker export.'); }
+    };
+    r.readAsText(f);
+  });
+  /* Shared import preview/apply machinery, used by the Xbox sync
+     card. Only one import preview is live at a time, and Confirm
+     applies whichever is pending. Sync is additive only — it ticks
+     newly unlocked achievements and their sub-steps, and never
+     unticks, never touches notes or counters. */
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function achName(achId){ var b=document.getElementById(achId); var n=b?b.querySelector('.ach-name'):null; return n?n.textContent.trim():achId; }
+  function achHasCounter(achId){ var b=document.getElementById(achId); var it=b?b.closest('.item'):null; return !!(it&&it.querySelector('input.count')); }
+  /* planFor splits a candidate set into what is new, what is
+     already ticked, and the sub-steps/counters that go with the new
+     ones. matchedIds is the wider matched set (for the "left as
+     they are" count); appliedIds is the subset the preview will
+     actually tick. */
+  function planFor(appliedIds, matchedIds){
+    var isPressed=function(achId){ var b=document.getElementById(achId); return b&&b.getAttribute('aria-pressed')==='true'; };
+    var newAch=[], already=0;
+    appliedIds.forEach(function(achId){ if(isPressed(achId)) already++; else newAch.push(achId); });
+    var stepIds=[], stepNames=[];
+    newAch.forEach(function(achId){
+      [].slice.call(document.querySelectorAll('.step[data-parent="'+achId+'"]')).forEach(function(s){
+        if(!s.checked){ stepIds.push(s.id); stepNames.push((s.parentNode?s.parentNode.textContent:'').trim()); }
+      });
+    });
+    var counterNames=[];
+    newAch.forEach(function(achId){ if(achHasCounter(achId)) counterNames.push(achName(achId)); });
+    var matchedSet={};
+    matchedIds.forEach(function(id){ matchedSet[id]=true; });
+    var lockedCount=tasks.filter(function(t){ return !matchedSet[t.id]; }).length;
+    return {newAch:newAch, already:already, stepIds:stepIds, stepNames:stepNames, counterNames:counterNames, lockedCount:lockedCount};
+  }
+  var importPending=null;
+  function hideImportPreviews(){
+    document.querySelectorAll('.import-preview').forEach(function(el){ el.classList.add('hidden'); });
+    importPending=null;
+  }
+  /* opts: bodyEl, previewEl, confirmBtn, plan (from planFor),
+     warnings (strings), dates (achId -> date string), statsHtml
+     (an already rendered stats paragraph, or ''). */
+  function showImportPreview(opts){
+    hideImportPreviews();
+    var plan=opts.plan, html='';
+    (opts.warnings||[]).forEach(function(w){ html+='<p class="text-warning mb-2">'+escHtml(w)+'</p>'; });
+    if(plan.newAch.length){
+      html+='<p><strong>'+plan.newAch.length+' new achievement'+(plan.newAch.length===1?'':'s')+' will be ticked:</strong></p><ul>';
+      plan.newAch.forEach(function(achId){
+        html+='<li>'+escHtml(achName(achId));
+        if(opts.dates&&opts.dates[achId]) html+=' <span class="text-secondary">— unlocked '+escHtml(opts.dates[achId])+'</span>';
+        html+='</li>';
+      });
+      html+='</ul>';
+    } else {
+      html+='<p>Nothing new — every matched achievement is already ticked here.</p>';
+    }
+    if(plan.stepNames.length){
+      html+='<p><strong>'+plan.stepNames.length+' sub-step'+(plan.stepNames.length===1?'':'s')+' will also be ticked</strong> (they are the route to the achievements above):</p><ul>';
+      plan.stepNames.forEach(function(n){ html+='<li>'+escHtml(n)+'</li>'; });
+      html+='</ul>';
+    }
+    if(plan.counterNames.length){
+      html+='<p class="text-secondary">Counters stay manual: the source does not report raw counts, so the counters for '+plan.counterNames.map(escHtml).join(', ')+' are left as they are.</p>';
+    }
+    if(opts.statsHtml) html+=opts.statsHtml;
+    opts.bodyEl.innerHTML=html;
+    opts.previewEl.classList.remove('hidden');
+    opts.confirmBtn.style.display=plan.newAch.length?'':'none';
+    importPending={achIds:plan.newAch, stepIds:plan.stepIds};
+  }
+  /* Applies the pending import through the normal save path and
+     returns how many achievements were ticked (0 if none pending). */
+  function applyImportPending(){
+    if(!importPending) return 0;
+    var n=importPending.achIds.length;
+    importPending.achIds.forEach(function(achId){
+      var b=document.getElementById(achId);
+      if(b) b.setAttribute('aria-pressed','true');
+    });
+    importPending.stepIds.forEach(function(stepId){
+      var s=document.getElementById(stepId);
+      if(s) s.checked=true;
+    });
+    importPending=null;
+    save(); updateProgress(); applyFilters();
+    return n;
+  }
+  /* Xbox sync via OpenXBL (user-supplied key). The sync card is only
+     rendered for games whose JSON carries xbox_title_id and an
+     xbox_id per achievement; without the card this block is a no-op.
+     Sync is additive and previewed: it ticks newly unlocked
+     achievements (and their sub-steps) and never unticks, never
+     touches notes or counters. The key and gamertag live under the
+     separate 'at-xbox' localStorage key, so Export/Import — which
+     only read and write the progress key above — can never leak
+     them. Response shapes are handled tolerantly (see the extract
+     helpers): OpenXBL's published spec documents endpoints but no
+     response schema, so the first live response may still refine
+     these, and anything unrecognised fails loudly instead of
+     guessing a tick. */
+  var syncCard=document.getElementById('xbox-sync');
+  if(syncCard){
+    var XBOX_API='https://api.xbl.io/api/v2';
+    var XBOX_META_KEY='at-xbox';
+    var syncMap={};
+    try{ syncMap=JSON.parse(syncCard.getAttribute('data-xbox-map')||'{}'); }catch(e){ syncMap={}; }
+    var syncTitleId=syncCard.getAttribute('data-xbox-title-id')||'';
+    var gtInput=document.getElementById('xbox-gamertag');
+    var keyInput=document.getElementById('xbox-key');
+    var syncBtn=document.getElementById('xbox-sync-btn');
+    var clearKeyBtn=document.getElementById('xbox-clear-key');
+    var statusEl=document.getElementById('xbox-status');
+    var previewEl=document.getElementById('xbox-preview');
+    var previewBody=document.getElementById('xbox-preview-body');
+    var confirmBtn=document.getElementById('xbox-confirm');
+    var cancelBtn=document.getElementById('xbox-cancel');
+    var pasteInput=document.getElementById('xbox-paste');
+    var pasteBtn=document.getElementById('xbox-paste-btn');
+    function metaLoad(){ try{ return JSON.parse(localStorage.getItem(XBOX_META_KEY)||'{}'); }catch(e){ return {}; } }
+    function metaSave(m){ try{ localStorage.setItem(XBOX_META_KEY,JSON.stringify(m)); }catch(e){} }
+    var xboxMeta=metaLoad();
+    if(xboxMeta.gamertag) gtInput.value=xboxMeta.gamertag;
+    if(xboxMeta.key) keyInput.value=xboxMeta.key;
+    function setStatus(msg){ statusEl.textContent=msg; }
+    function persistInputs(){
+      var m=metaLoad();
+      var gt=gtInput.value.trim();
+      if(m.gamertag!==gt) m.xuid='';
+      m.gamertag=gt; m.key=keyInput.value.trim(); metaSave(m); xboxMeta=m;
+    }
+    gtInput.addEventListener('change',persistInputs);
+    keyInput.addEventListener('change',persistInputs);
+    function xboxFetch(path,key){
+      return fetch(XBOX_API+path,{headers:{'X-Authorization':key,'Accept':'application/json'}}).then(function(r){
+        if(!r.ok){ var err=new Error('HTTP '+r.status); err.status=r.status; throw err; }
+        return r.json();
+      });
+    }
+    /* Shape tolerance: the gamertag endpoint documents a flat
+       {xuid, gamertag, gamerscore} body, while profile endpoints
+       return profileUsers[0].id. Accept both, plus a bare array. */
+    function extractXuid(data){
+      if(!data) return null;
+      if(typeof data==='string') return data;
+      if(data.xuid) return String(data.xuid);
+      if(data.profileUsers&&data.profileUsers[0]&&data.profileUsers[0].id) return String(data.profileUsers[0].id);
+      if(Array.isArray(data)&&data[0]) return extractXuid(data[0]);
+      return null;
+    }
+    function extractAchievements(data){
+      if(!data) return null;
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data.achievements)) return data.achievements;
+      return null;
+    }
+    function isUnlocked(a){
+      return a.progressState==='Achieved'||!!(a.progression&&a.progression.timeUnlocked);
+    }
+    function fetchTitlePages(xuid,key){
+      var entries=[], token='', prevToken=null, pages=0;
+      function next(){
+        if(pages>=5) return Promise.reject(new Error('too many pages'));
+        pages++;
+        var url='/achievements/player/'+encodeURIComponent(xuid)+'/title/'+encodeURIComponent(syncTitleId);
+        if(token) url+='?continuationToken='+encodeURIComponent(token);
+        return xboxFetch(url,key).then(function(data){
+          var list=extractAchievements(data);
+          if(!list) throw new Error('unexpected response shape');
+          entries=entries.concat(list);
+          var t=(data.pagingInfo&&data.pagingInfo.continuationToken)||data.continuationToken||'';
+          if(!t) return entries;
+          if(t===prevToken) throw new Error('pagination loop');
+          prevToken=token; token=t; return next();
+        });
+      }
+      return next();
+    }
+    function buildPreview(entries,warnings){
+      var unlocked=[], skipped=0, seenIds={};
+      entries.forEach(function(a){
+        var id=(a&&a.id!==undefined)?String(a.id):null;
+        if(id===null){ skipped++; return; }
+        if(seenIds[id]) return; seenIds[id]=true;
+        if(isUnlocked(a)) unlocked.push(id);
+      });
+      var mapped=[], unmapped=0;
+      unlocked.forEach(function(id){
+        if(syncMap[id]) mapped.push(syncMap[id]); else unmapped++;
+      });
+      var plan=planFor(mapped,mapped);
+      showImportPreview({
+        bodyEl:previewBody, previewEl:previewEl, confirmBtn:confirmBtn,
+        warnings:warnings, plan:plan,
+        statsHtml:'<p class="text-secondary mb-0">Already ticked: '+plan.already+' · Xbox achievements not in this tracker: '+unmapped+' · Tracker achievements Xbox does not report unlocked (left exactly as they are, including manual ticks from other platforms): '+plan.lockedCount+(skipped?' · Entries without an id, ignored: '+skipped:'')+'.</p>'
+      });
+      setStatus('Preview ready — nothing has changed yet. Confirm to apply, or Cancel.');
+    }
+    function syncError(e){
+      hideImportPreviews();
+      if(e&&e.status===401) setStatus('That key was rejected — check it at xbl.io, or create a new one.');
+      else if(e&&e.status===429) setStatus('OpenXBL rate limit — wait a while and try again.');
+      else if(e&&e.status===403) setStatus('Xbox returned no data for this title — check your Xbox privacy settings (achievement history) or that you have played this game on Xbox.');
+      else if(e&&e.status===404) setStatus('No Xbox profile or title data found — check the gamertag spelling and that you have played this game on Xbox.');
+      else if(e&&e.message==='gamertag not found') setStatus('No Xbox profile found for that gamertag — check the spelling.');
+      else if(e&&e.message==='too many pages') setStatus('OpenXBL paginated this title beyond what this page follows — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='pagination loop') setStatus('OpenXBL returned the same page twice — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='unexpected response shape') setStatus('OpenXBL returned a response this page does not recognise — sync stopped, nothing changed.');
+      else if(e instanceof TypeError) setStatus('The browser could not reach OpenXBL — check your connection, or use the paste-JSON option below.');
+      else setStatus('Sync failed — nothing changed. ('+(e&&e.message?e.message:'unknown error')+')');
+    }
+    syncBtn.addEventListener('click',function(){
+      var key=keyInput.value.trim(), gt=gtInput.value.trim();
+      if(!gt){ setStatus('Enter a gamertag first.'); return; }
+      if(!key){ setStatus('Paste your OpenXBL API key first.'); return; }
+      persistInputs();
+      hideImportPreviews();
+      setStatus('Fetching…');
+      syncBtn.disabled=true;
+      var warnings=[];
+      var xuidPromise;
+      if(xboxMeta.xuid&&xboxMeta.gamertag===gt){
+        xuidPromise=Promise.resolve(xboxMeta.xuid);
+      } else {
+        xuidPromise=xboxFetch('/player/gamertag/'+encodeURIComponent(gt),key).then(function(prof){
+          var xuid=extractXuid(prof);
+          if(!xuid) throw new Error('gamertag not found');
+          return xboxFetch('/account',key).then(function(acct){
+            var acctXuid=extractXuid(acct);
+            if(acctXuid&&acctXuid!==xuid) warnings.push('This key belongs to a different gamertag — sync may return public-only data.');
+            xboxMeta.xuid=xuid; metaSave(xboxMeta);
+            return xuid;
+          });
+        });
+      }
+      xuidPromise.then(function(xuid){
+        return fetchTitlePages(xuid,key);
+      }).then(function(entries){
+        buildPreview(entries,warnings);
+      }).catch(syncError).then(function(){ syncBtn.disabled=false; });
+    });
+    pasteBtn.addEventListener('click',function(){
+      var text=pasteInput.value.trim();
+      if(!text){ setStatus('Paste an OpenXBL JSON response first.'); return; }
+      hideImportPreviews();
+      try{
+        var entries=extractAchievements(JSON.parse(text));
+        if(!entries) throw new Error('shape');
+        buildPreview(entries,['Pasted JSON — no gamertag or key was used.']);
+      }catch(e){
+        hideImportPreviews();
+        setStatus('That text did not look like an OpenXBL achievements response.');
+      }
+    });
+    confirmBtn.addEventListener('click',function(){
+      var n=applyImportPending();
+      hideImportPreviews();
+      var m=metaLoad(); m.lastSyncAt=new Date().toISOString(); metaSave(m); xboxMeta=m;
+      setStatus('Synced '+n+' new achievement'+(n===1?'':'s')+' from Xbox at '+new Date().toLocaleString()+'.');
+    });
+    cancelBtn.addEventListener('click',function(){
+      hideImportPreviews();
+      setStatus('Sync cancelled — nothing changed.');
+    });
+    clearKeyBtn.addEventListener('click',function(){
+      keyInput.value='';
+      var m=metaLoad(); m.key=''; metaSave(m); xboxMeta=m;
+      setStatus('Key cleared from this browser.');
+    });
+  }
+  /* Guide images that fail to load (moved, or the host blocks
+     loading them here) are swapped for a placeholder that says
+     why, instead of a broken-image icon. Images already broken
+     when this runs are swapped immediately. */
+  document.querySelectorAll('.ach-media img').forEach(function(img){
+    function swap(){
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var cred = fig ? fig.querySelector('.media-credit') : null;
+      var capText = cap ? cap.textContent : '';
+      var credText = cred ? cred.textContent : '';
+      var extra = capText + (capText && credText ? ' ' : '') + credText;
+      var d = document.createElement('div');
+      d.className = 'ach-media-fallback';
+      d.textContent = 'Guide image unavailable — it may have moved, or the host may block loading it here. The walkthrough linked in the sources below has the original.'
+        + (extra ? ' (' + extra + ')' : '');
+      img.replaceWith(d);
+    }
+    if(img.complete && img.naturalWidth === 0) swap();
+    else img.addEventListener('error', swap);
+  });
+  /* Walkthrough shots open their full-size version in an
+     on-page viewer instead of a new tab. The link's href is
+     kept, so without scripts (or on a browser too old for
+     <dialog>) the click still opens the image in a new tab,
+     per target=_blank. Escape and tapping outside close it;
+     the close event clears the image so it stops loading.
+     The viewer caption carries the image credit, since the
+     card itself now shows it only on hover. For slideshow
+     shots the viewer also gains Previous/Next: they drive
+     the card's own slideshow buttons, so the card and the
+     viewer never disagree about which slide is current, and
+     arrow keys work too. */
+  var modal = document.getElementById('media-modal');
+  var modalImg = document.getElementById('media-modal-img');
+  var modalCap = document.getElementById('media-modal-caption');
+  var modalNav = document.getElementById('media-modal-nav');
+  var modalCount = document.getElementById('media-modal-count');
+  var modalPrev = modal ? modal.querySelector('.media-modal-prev') : null;
+  var modalNext = modal ? modal.querySelector('.media-modal-next') : null;
+  var modalShow = null;
+  function modalCaption(fig){
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    var cred = fig ? fig.querySelector('.media-credit') : null;
+    var capText = cap ? cap.textContent : '';
+    var credText = cred ? cred.textContent : '';
+    return (capText + (capText && credText ? ' ' : '') + credText).trim();
+  }
+  function modalFromLink(a){
+    var img = a.querySelector('img');
+    var fig = a.closest('figure');
+    modalImg.src = a.getAttribute('href');
+    modalImg.alt = img ? img.alt : '';
+    var text = modalCaption(fig);
+    modalCap.textContent = text;
+    modalCap.style.display = text ? '' : 'none';
+  }
+  function modalSync(){
+    if(!modalShow) return;
+    var ss = modalShow.ss;
+    var active = ss.querySelector('.slideshow-slide.active');
+    var link = active ? active.querySelector('a') : null;
+    if(link) modalFromLink(link);
+    var idx = modalShow.links.indexOf(link);
+    modalCount.textContent = (idx + 1) + ' of ' + modalShow.links.length;
+    modalPrev.disabled = ss.querySelector('.slideshow-prev').disabled;
+    modalNext.disabled = ss.querySelector('.slideshow-next').disabled;
+  }
+  function modalStep(dir){
+    if(!modalShow) return;
+    var btn = modalShow.ss.querySelector(dir < 0 ? '.slideshow-prev' : '.slideshow-next');
+    if(btn) btn.click();
+    modalSync();
+  }
+  if(modal){
+    modal.addEventListener('close', function(){
+      modalImg.removeAttribute('src'); modalShow = null;
+      modal.classList.remove('media-modal-slideshow');
+    });
+    modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
+    var modalClose = modal.querySelector('.media-modal-close');
+    if(modalClose) modalClose.addEventListener('click', function(){ modal.close(); });
+    if(modalPrev) modalPrev.addEventListener('click', function(){ modalStep(-1); });
+    if(modalNext) modalNext.addEventListener('click', function(){ modalStep(1); });
+    modal.addEventListener('keydown', function(e){
+      if(!modalShow) return;
+      if(e.key === 'ArrowLeft') modalStep(-1);
+      else if(e.key === 'ArrowRight') modalStep(1);
+    });
+    /* Tapping the left or right side of a slideshow image steps
+       it too: the buttons underneath stay the discoverable
+       control, this is the faster path for repeat viewing. */
+    modalImg.addEventListener('click', function(e){
+      if(!modalShow) return;
+      var r = modalImg.getBoundingClientRect();
+      if(!r.width) return;
+      modalStep(e.clientX - r.left < r.width / 2 ? -1 : 1);
+    });
+    document.querySelectorAll('.ach-media a, .slideshow a').forEach(function(a){
+      a.addEventListener('click', function(e){
+        if(!modal.showModal) return;
+        e.preventDefault();
+        var ss = a.closest('.slideshow');
+        if(ss){
+          modalShow = {ss: ss, links: [].slice.call(ss.querySelectorAll('a'))};
+          modalNav.style.display = '';
+          modal.classList.add('media-modal-slideshow');
+          modalSync();
+        } else {
+          modalShow = null;
+          modalNav.style.display = 'none';
+          modal.classList.remove('media-modal-slideshow');
+          modalFromLink(a);
+        }
+        modal.showModal();
+      });
+    });
+  }
+  /* Notes live behind the note icons: one icon per card, one on
+     the filter card for game-wide notes. The popup saves as you
+     type, so closing it (button, Escape, outside tap) loses
+     nothing; the icon swaps to a check when its note is set. */
+  function refreshNoteIcons(){
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      var key=b.getAttribute('data-note-key');
+      var has=!!(notesData[key]||'').trim();
+      var icon=b.querySelector('i');
+      if(icon){
+        icon.classList.toggle('bi-journal-check', has);
+        icon.classList.toggle('bi-journal-text', !has);
+      }
+      b.classList.toggle('has-note', has);
+    });
+  }
+  function openNotes(key, title){
+    notesKey=key;
+    notesModalTitle.textContent=title;
+    notesModalText.value=notesData[key]||'';
+    if(notesModal.showModal) notesModal.showModal();
+  }
+  if(notesModal){
+    notesModalText.addEventListener('input', function(){
+      if(notesKey===null) return;
+      var v=notesModalText.value;
+      if(v) notesData[notesKey]=v; else delete notesData[notesKey];
+      save(); refreshNoteIcons();
+    });
+    var notesModalClose=notesModal.querySelector('.notes-modal-close');
+    if(notesModalClose) notesModalClose.addEventListener('click', function(){ notesModal.close(); });
+    notesModal.addEventListener('click', function(e){ if(e.target===notesModal) notesModal.close(); });
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var art=b.closest('article');
+        var title=art ? 'Notes: '+art.querySelector('.ach-name').textContent : 'Game notes';
+        openNotes(b.getAttribute('data-note-key'), title);
+      });
+    });
+  }
+  /* Slideshow cards: Previous/Next walk through the guide
+     slides; only one slide shows at a time, and the ends
+     disable their button. Hidden slides are also pulled out
+     of tab order, since they are visibility-hidden, not gone. */
+  document.querySelectorAll('.slideshow').forEach(function(ss){
+    var slides = ss.querySelectorAll('.slideshow-slide');
+    var prev = ss.querySelector('.slideshow-prev');
+    var next = ss.querySelector('.slideshow-next');
+    var count = ss.querySelector('.slideshow-count');
+    var cur = 0;
+    function show(i){
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function(s, j){
+        var on = j === cur;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach(function(a){
+          if(on){ a.removeAttribute('tabindex'); } else { a.setAttribute('tabindex', '-1'); }
+        });
+      });
+      count.textContent = (cur + 1) + ' of ' + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener('click', function(){ show(cur - 1); });
+    next.addEventListener('click', function(){ show(cur + 1); });
+    show(0);
+  });
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
+})();
+</script>
+</body>
+</html>

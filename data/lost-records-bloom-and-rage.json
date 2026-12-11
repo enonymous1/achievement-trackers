@@ -1,0 +1,461 @@
+{
+  "slug": "lost-records-bloom-and-rage",
+  "title": "Lost Records: Bloom & Rage",
+  "tagline": "Swann, summer 1995 and 2022 — camcorder memoirs, four friends, and the abyss.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/c03d1938acead6d505567a38bbc70fe6.jpg",
+    "credit": "The Duality System",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Play both tapes choosing heart dialogue options to keep Autumn, Nora and Kat close — three Tape 2 achievements need strong bonds (New Friend by end of Tape 1, BFFs in Tape 2). Film everything with the camcorder for the 22 Collectible Memoirs. Missed scenes/collectibles are recoverable: Collectible Mode replays don't touch story progress, but Story Mode replay re-locks later scenes, so clean up after finishing each tape.",
+  "scope_note": "Full Xbox list: all 49 achievements / 1,740G — Tape 1: Bloom base game 30 / 1,000G plus Tape 2: Rage 19 / 740G. Roughly 8–10 hours for Tape 1; guides put the full completion around 16 hours. Nothing is permanently missable thanks to scene replay, but the three bond achievements can force a partial Story Mode replay if relationships end low. Route notes paraphrased from the sources below.",
+  "total_count": 49,
+  "total_gs": 1740,
+  "storage_key": "lost-records-bloom-and-rage-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Lost-Records-Bloom-and-Rage/achievements"
+    },
+    {
+      "label": "Steam guide — 100% Achievements",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3429702308"
+    },
+    {
+      "label": "KeenGamer — Tape 1 & 2 100% guide",
+      "url": "https://www.keengamer.com/articles/guides/lost-records-bloom-rage-tape-1-2-100-achievements-guide/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tape-1-story",
+      "filter_label": "Tape 1 story",
+      "title": "Tape 1: Bloom — story",
+      "subtitle": "4 achievements",
+      "intro": "Unmissable scene completions.",
+      "achievements": [
+        {
+          "id": "ach-new-beginnings",
+          "name": "New Beginnings",
+          "gs": 30,
+          "req": "[Tape 1] Completed \"Autumn Lockheart, 1995\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-the-abyss",
+          "name": "The Abyss",
+          "gs": 30,
+          "req": "[Tape 1] Completed \"The Abyss\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-the-last-note",
+          "name": "The Last Note",
+          "gs": 30,
+          "req": "[Tape 1] Completed \"...& Rage\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-tape-1-bloom",
+          "name": "Tape 1: BLOOM",
+          "gs": 100,
+          "req": "Completed Tape 1.",
+          "how": "Finish Tape 1; check the girls' relationship statuses on the end screen — you want at least New Friend with each."
+        }
+      ]
+    },
+    {
+      "id": "tape-1-memoirs",
+      "filter_label": "Tape 1 memoirs",
+      "title": "Tape 1 — camcorder & memoirs",
+      "subtitle": "11 achievements",
+      "intro": "22 Collectible Memoirs across both tapes; film new subjects whenever the camcorder prompts. Scenes must finish/replay for footage to count.",
+      "achievements": [
+        {
+          "id": "ach-blank-tape",
+          "name": "Blank Tape",
+          "gs": 30,
+          "req": "[Tape 1] Discovered your very first Collectible Memoir.",
+          "how": "Film a memoir subject; the first comes naturally early on."
+        },
+        {
+          "id": "ach-home-movie",
+          "name": "Home Movie",
+          "gs": 30,
+          "req": "[Tape 1] Completed your first Collectible Memoir.",
+          "how": "Fill every slot of one memoir."
+        },
+        {
+          "id": "ach-directorial-debut",
+          "name": "Directorial Debut",
+          "gs": 30,
+          "req": "[Tape 1] Watched your very first Memoir compilation.",
+          "how": "Open a completed memoir in the camcorder menu and play its compilation."
+        },
+        {
+          "id": "ach-editor",
+          "name": "Editor",
+          "gs": 30,
+          "req": "[Tape 1] Reordered a Memoir.",
+          "how": "In the camcorder menu, move a clip within a memoir."
+        },
+        {
+          "id": "ach-memory-remix",
+          "name": "Memory Remix",
+          "gs": 30,
+          "req": "[Tape 1] Replaced footage in a Memoir.",
+          "how": "Swap one clip in a memoir for different footage of the same subject."
+        },
+        {
+          "id": "ach-director-s-cut",
+          "name": "Director's Cut",
+          "gs": 30,
+          "req": "[Tape 1] Edited a Memoir after you've watched it's compilation.",
+          "how": "Watch a compilation first, then edit that memoir."
+        },
+        {
+          "id": "ach-producer-s-cut",
+          "name": "Producer's Cut",
+          "gs": 30,
+          "req": "[Tape 1] Deleted footage.",
+          "how": "Delete any clip from the camcorder."
+        },
+        {
+          "id": "ach-cinema-paradiso",
+          "name": "Cinema Paradiso",
+          "gs": 30,
+          "req": "[Tape 1] Marked 10 pieces of footage as favourites.",
+          "how": "Favourite ten clips in the camcorder menu.",
+          "counters": [
+            {
+              "label": "Clips favourited",
+              "target": 10,
+              "group": "favourites"
+            }
+          ]
+        },
+        {
+          "id": "ach-documentary-filmmaker",
+          "name": "Documentary Filmmaker",
+          "gs": 30,
+          "req": "[Tape 1] Captured a new subject in \"Collectible Mode\".",
+          "how": "Replay a scene in Collectible Mode and film a subject you missed first time — deliberately leave one easy subject unfilmed if needed."
+        },
+        {
+          "id": "ach-double-feature",
+          "name": "Double Feature",
+          "gs": 30,
+          "req": "[Tape 1] Completed 20% of all Collectible Memoirs.",
+          "how": "Cumulative across both tapes; arrives naturally while filming everything.",
+          "counters": [
+            {
+              "label": "Memoirs completed (%)",
+              "target": 20,
+              "group": "memoir-percent"
+            }
+          ]
+        },
+        {
+          "id": "ach-collector-s-edition",
+          "name": "Collector's Edition",
+          "gs": 60,
+          "req": "[Tape 1] Completed 50% of all Collectible Memoirs.",
+          "how": "Half of the 22 memoirs; clean up via Collectible Mode replays.",
+          "counters": [
+            {
+              "label": "Memoirs completed (%)",
+              "target": 50,
+              "group": "memoir-percent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tape-1-misc",
+      "filter_label": "Tape 1 misc",
+      "title": "Tape 1 — moments & secrets",
+      "subtitle": "15 achievements",
+      "intro": "Small interactions scattered through Tape 1 scenes; all replayable.",
+      "achievements": [
+        {
+          "id": "ach-schr-dinger-s-cat",
+          "name": "Schrödinger's Cat",
+          "gs": 30,
+          "req": "[Tape 1] Gave your cat a name.",
+          "how": "Name the cat when prompted at home."
+        },
+        {
+          "id": "ach-geez-o-meow",
+          "name": "Geez-o-Meow",
+          "gs": 30,
+          "req": "[Tape 1] Pet your cat on two different days.",
+          "how": "Pet the cat at home on two separate in-game days."
+        },
+        {
+          "id": "ach-silent-protagonist",
+          "name": "Silent Protagonist",
+          "gs": 30,
+          "req": "[Tape 1] Chose silence during three dialogues opportunities.",
+          "how": "Let three dialogue prompts time out / pick the silent option.",
+          "counters": [
+            {
+              "label": "Silent choices",
+              "target": 3,
+              "group": "silent-choices"
+            }
+          ]
+        },
+        {
+          "id": "ach-once-more-with-feeling",
+          "name": "Once More, With Feeling",
+          "gs": 30,
+          "req": "[Tape 1] Reminisced ten different times.",
+          "how": "Use reminisce prompts on objects/places ten times.",
+          "counters": [
+            {
+              "label": "Reminiscences",
+              "target": 10,
+              "group": "reminisce"
+            }
+          ]
+        },
+        {
+          "id": "ach-butterfly-effect",
+          "name": "Butterfly Effect",
+          "gs": 30,
+          "req": "[Tape 1] Altered the story.",
+          "how": "Make the story-altering choice in the Tape 1 Scene 6–7 stretch; guides flag this as the easy one to walk past."
+        },
+        {
+          "id": "ach-gordon-it-s-10-10am",
+          "name": "Gordon, it’s 10:10am",
+          "gs": 30,
+          "req": "[Tape 1] Examined the alarm clock at 10:10am.",
+          "how": "Examine Swann's alarm clock when it reads 10:10."
+        },
+        {
+          "id": "ach-chekhov-s-gun",
+          "name": "Chekhov's Gun",
+          "gs": 30,
+          "req": "[Tape 1] Peeked into Autumn's stuff.",
+          "how": "Snoop through Autumn's belongings when given the chance."
+        },
+        {
+          "id": "ach-dub-and-dubber",
+          "name": "Dub and Dubber",
+          "gs": 30,
+          "req": "[Tape 1] Imitated people on tape.",
+          "how": "Do the voice-imitation bits while filming people."
+        },
+        {
+          "id": "ach-critical-roll",
+          "name": "Critical Roll",
+          "gs": 30,
+          "req": "[Tape 1] Rolled a natural 20.",
+          "how": "Keep rolling the die when the opportunity appears until a 20 lands."
+        },
+        {
+          "id": "ach-patient-zero",
+          "name": "Patient Zero",
+          "gs": 30,
+          "req": "[Tape 1] Ate a dirty peanut.",
+          "how": "Eat the dubious peanut when offered/found."
+        },
+        {
+          "id": "ach-moo",
+          "name": "MOO!",
+          "gs": 30,
+          "req": "[Tape 1] Made the moo box moo.",
+          "how": "Flip the moo box toy until it moos."
+        },
+        {
+          "id": "ach-heartbreak",
+          "name": "Heartbreak",
+          "gs": 30,
+          "req": "[Tape 1] Removed lovelock from the fence.",
+          "how": "Take the lovelock off the fence when you find it."
+        },
+        {
+          "id": "ach-jusant",
+          "name": "Jusant",
+          "gs": 30,
+          "req": "[Tape 1] Completed a cairn.",
+          "how": "Stack the cairn stones where you find them."
+        },
+        {
+          "id": "ach-here-s-mary",
+          "name": "Here’s Mary!",
+          "gs": 30,
+          "req": "[Tape 1] Went all the way through the Bloody Mary.",
+          "how": "Finish the full Bloody Mary ritual sequence."
+        },
+        {
+          "id": "ach-lights-out",
+          "name": "Lights Out",
+          "gs": 30,
+          "req": "[Tape 1] Turned off the power when using the bar's breaker panel.",
+          "how": "At the bar breaker panel, choose to cut the power."
+        }
+      ]
+    },
+    {
+      "id": "tape-2-story",
+      "filter_label": "Tape 2 story",
+      "title": "Tape 2: Rage — story & bonds",
+      "subtitle": "9 achievements",
+      "intro": "Bond achievements need heart choices all game: key scenes are Autumn Tape 1 Sc.7 + Tape 2 Sc.6, Nora Tape 1 Sc.17 + Tape 2 Sc.7, Kat Tape 1 Sc.23.",
+      "achievements": [
+        {
+          "id": "ach-lost-and-found",
+          "name": "Lost and Found",
+          "gs": 30,
+          "req": "[Tape 2] Completed \"Pieces of Autumn Part 2\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-partners-in-time",
+          "name": "Partners in Time",
+          "gs": 30,
+          "req": "[Tape 2] Resolved Autumn's break down.",
+          "how": "Calm Autumn during her panic attack at Fawn's Rest (Tape 2 Scene 6) — needs a strong Autumn bond."
+        },
+        {
+          "id": "ach-breakfast-club",
+          "name": "Breakfast Club",
+          "gs": 30,
+          "req": "[Tape 2] Recounted the full infiltration to Nora.",
+          "how": "Tell Nora the whole infiltration story (extra scene, Tape 2 Scene 8) — needs a strong Nora bond."
+        },
+        {
+          "id": "ach-dead-poets-society",
+          "name": "Dead Poets Society",
+          "gs": 30,
+          "req": "[Tape 2] Supported Kat in her decision.",
+          "how": "Back Kat's decision (extra scene, Tape 2 Scene 9; BFF status) — she trusts Swann with the haircut."
+        },
+        {
+          "id": "ach-stand-by-me",
+          "name": "Stand by Me",
+          "gs": 30,
+          "req": "[Tape 2] Bonded with all the girls.",
+          "how": "Story-locked if bonds are healthy."
+        },
+        {
+          "id": "ach-the-pact",
+          "name": "The Pact",
+          "gs": 30,
+          "req": "[Tape 2] Completed \"Enter the Void\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-enter-the-void",
+          "name": "Enter the Void",
+          "gs": 60,
+          "req": "[Tape 2] Went down the abyss…",
+          "how": "In the final scene, choose to jump into the abyss."
+        },
+        {
+          "id": "ach-remember-us",
+          "name": "Remember Us",
+          "gs": 30,
+          "req": "[Tape 2] Completed \"Remember Me/Remember Us\".",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-tape-2-rage",
+          "name": "Tape 2: RAGE",
+          "gs": 100,
+          "req": "Completed Tape 2.",
+          "how": "Finish Tape 2."
+        }
+      ]
+    },
+    {
+      "id": "tape-2-misc",
+      "filter_label": "Tape 2 misc",
+      "title": "Tape 2 — memoirs & moments",
+      "subtitle": "10 achievements",
+      "intro": "Collectible Mode cleans up anything missed.",
+      "achievements": [
+        {
+          "id": "ach-complete-box-set",
+          "name": "Complete Box Set",
+          "gs": 100,
+          "req": "[Tape 2] Completed all Collectible Memoirs.",
+          "how": "All 22 memoirs across both tapes. Film every prompted subject; finish/replay scenes so footage registers.",
+          "counters": [
+            {
+              "label": "Memoirs completed (%)",
+              "target": 100,
+              "group": "memoir-percent"
+            }
+          ]
+        },
+        {
+          "id": "ach-screening-room",
+          "name": "Screening Room",
+          "gs": 30,
+          "req": "[Tape 2] Played back the concert video on your TV.",
+          "how": "Tape 2 Scene 3: turn on Swann's TV and let the concert play."
+        },
+        {
+          "id": "ach-i-ll-see-you-again-in-27-years",
+          "name": "I’ll see you again in 27 years.",
+          "gs": 30,
+          "req": "[Tape 2] Called the wrong number.",
+          "how": "Tape 2 Scene 3: use Swann's phone to call the car-rental pamphlet number from Tape 1 Scene 1."
+        },
+        {
+          "id": "ach-90s-chic",
+          "name": "90s Chic",
+          "gs": 30,
+          "req": "[Tape 2] Changed outfits at every opportunity.",
+          "how": "Change Swann's outfit every time the game offers, across both tapes."
+        },
+        {
+          "id": "ach-nailed-it",
+          "name": "Nailed it!",
+          "gs": 30,
+          "req": "[Tape 2] Tried all shapes on the pin screen.",
+          "how": "Press every shape into the pin screen toy."
+        },
+        {
+          "id": "ach-eye-see-you",
+          "name": "Eye See You",
+          "gs": 30,
+          "req": "[Tape 2] Revealed all the images from the Magic Eye book.",
+          "how": "Work through every Magic Eye page until each image resolves."
+        },
+        {
+          "id": "ach-dear-diary",
+          "name": "Dear Diary",
+          "gs": 30,
+          "req": "[Tape 2] Examined all items in Swann's secret spot.",
+          "how": "Examine every item in the secret spot, one by one."
+        },
+        {
+          "id": "ach-un-unpacking",
+          "name": "Un-Unpacking",
+          "gs": 30,
+          "req": "[Tape 2] Packed your box in less than 3 minutes.",
+          "how": "Packing sequence: move fast and don't dither; replay the scene if you run over."
+        },
+        {
+          "id": "ach-heart-event",
+          "name": "Heart Event",
+          "gs": 30,
+          "req": "[Tape 2] Found Pam's missing book.",
+          "how": "Tape 2 Scene 4: Pam at the Blue Spruce parking lot lost a book — check the dumpster on the left and return it."
+        },
+        {
+          "id": "ach-free-spirit",
+          "name": "Free Spirit",
+          "gs": 30,
+          "req": "[Tape 2] Gave Gertie some love.",
+          "how": "Pet/interact with Gertie when you meet her."
+        }
+      ]
+    }
+  ]
+}

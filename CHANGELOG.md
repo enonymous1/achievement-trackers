@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Games #21–31: December batch
+
+### Added
+
+- **Eleven games** from Justin's TrueAchievements list, full
+  Xbox lists incl. DLC/update packs where they carry
+  Gamerscore: Brews & Bastards (15 / 1,000G), Lost Records:
+  Bloom & Rage (49 / 1,740G incl. Tape 2), Symphonia
+  (22 / 1,000G), FINAL FANTASY Pixel Remaster (23 / 1,000G),
+  Nickelodeon All-Star Brawl 2 (28 / 1,000G, no online
+  required), House Flipper (81 / 2,345G; HGTV/Apocalypse have
+  no Xbox achievements), Legend of Mana (29 / 1,000G,
+  8 missables flagged), Monster Sanctuary (41 / 1,200G incl.
+  Forgotten World), Visions of Mana (45 / 1,000G), Trials of
+  Mana (44 / 1,000G, three NG+ routes), For The King II
+  (144 / 2,495G incl. eight update packs, Dec 2026 snapshot).
+  SteamGridDB header art for all eleven. Library now 31 games ·
+  1,244 achievements · 36,295G.
+
 ## 2026-12-11 — Game #20: A Game About Digging A Hole
 
 ### Added

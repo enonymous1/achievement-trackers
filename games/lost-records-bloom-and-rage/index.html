@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Records: Bloom &amp; Rage — Achievement Tracker</title>
+<meta name="description" content="Achievement-first tracker for Lost Records: Bloom &amp; Rage: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:title" content="Lost Records: Bloom &amp; Rage — Achievement Tracker">
+<meta property="og:description" content="Achievement-first tracker for Lost Records: Bloom &amp; Rage: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
+  (function () {
+    var mode = "auto";
+    try {
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
+      }
+    } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../assets/vendor/adminlte.min.css">
+<link rel="stylesheet" href="../../assets/css/sidebar.css">
+<link rel="stylesheet" href="../../assets/css/tracker-cards.css">
+<style>
+  /* Page rules only: the card language itself lives in
+     assets/css/tracker-cards.css, shared with the How page demos. */
+  /* v2's contained column, not AdminLTE's full-width fluid layout. */
+  .app-main .container-fluid{max-width:1100px;margin-left:auto;margin-right:auto}
+  /* The top bar is frozen, and it carries the compact progress:
+     the text was already in the navbar, and the thin bar along
+     its bottom edge mirrors the card's bar. The big progress
+     card below is not pinned — it scrolls away with the rest of
+     the page. Search, filters and the Order/Scope text live in
+     the card below it and scroll away too. */
+  .app-header{position:sticky;top:0;z-index:1030}
+  .nav-progress{position:absolute;left:0;right:0;bottom:0;height:3px}
+  #overallBarNav{height:100%;width:0%;background:linear-gradient(90deg,var(--at-green),#a8e07a)}
+  .progress-card{margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* AdminLTE's layout-fixed sets .app-main to overflow:auto (via
+     .sidebar-expand-lg.layout-fixed .app-main), which would make
+     it its own scroll container. Keep visible overflow at the
+     same specificity, so the page keeps scrolling on the
+     viewport — the behaviour the frozen header and the rest of
+     the page rely on. (Added for the old sticky progress card;
+     the card is gone, but the scrolling behaviour stays.) */
+  .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  /* Bootstrap's joined accordion zeroes border-top on every item
+     after the first; these are separate cards, so restore it. */
+  .guide-accordion .guide-section{border-top:1px solid var(--bs-border-color)}
+  /* Strict header grid, matching the hub: title column, right-
+     aligned meta column, fixed 1rem chevron column. */
+  .guide-section-button{display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;align-items:center;column-gap:.75rem;padding:.75rem;text-align:left;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button::after{width:1rem;height:1rem;background-size:1rem;margin:0;justify-self:end}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
+  /* Card inset matches the header padding on every side —
+     including the top, so the first card row does not sit flush
+     against the accordion header and lose its top border. */
+  .section-body{padding:.75rem}
+  @media (max-width:575.98px){.guide-section-button{grid-template-columns:minmax(0,1fr) 1rem}.guide-section-meta{grid-column:1;text-align:left}.guide-section-button::after{grid-row:1;grid-column:2}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
+  /* Overall progress bar: v2's rounded gradient pill, not the flat
+     Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
+  #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
+  .progress:has(#overallBar){height:14px;border-radius:99px;overflow:hidden}
+  /* Phase filters are separate pills (v2), not a joined button group;
+     the active pill is solid green with dark text, as in v2. */
+  /* Phase pills read as normal text (v2), not Bootstrap's dark-green
+     outline-success text, which is near-illegible on a dark card. */
+  .filter{--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--at-green);--bs-btn-active-color:var(--bs-body-color)}
+  .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
+  [data-bs-theme="dark"] .filter.active{color:#12140f !important}
+  .hidden{display:none !important}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
+</style>
+</head>
+<body class="layout-fixed sidebar-expand-lg">
+<script>
+  /* Restore the sidebar's collapsed/open state before AdminLTE's
+     own init runs, so the drawer does not flash open on every page.
+     The observer in assets/js/sidebar-state.js saves each change. */
+  (function(){try{var s=localStorage.getItem('at-sidebar');if(s==='collapsed')document.body.classList.add('sidebar-collapse');if(s==='open')document.body.classList.add('sidebar-open');}catch(e){}})();
+</script>
+<div class="app-wrapper">
+  <nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 49 · 0G</span></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
+  </nav>
+  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+      <a href="../../" class="brand-link"><span class="brand-text fw-light">🏆 Achievement Trackers</span></a>
+    </div>
+    <div class="sidebar-wrapper">
+      <nav class="mt-2">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+              <li class="nav-item"><a href="../../" class="nav-link"><i class="nav-icon bi bi-house"></i><p>Home</p></a></li>
+              <li class="nav-header">Games</li>
+              <li class="nav-header">#</li>
+              <li class="nav-item"><a href="../../games/1000xresist/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>1000xRESIST</p></a></li>
+              <li class="nav-header">A</li>
+              <li class="nav-item"><a href="../../games/a-game-about-digging-a-hole/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>A Game About Digging A Hole</p></a></li>
+              <li class="nav-header">B</li>
+              <li class="nav-item"><a href="../../games/barbie-horse-trails/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Barbie Horse Trails</p></a></li>
+              <li class="nav-item"><a href="../../games/brews-and-bastards/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Brews &amp; Bastards</p></a></li>
+              <li class="nav-header">C</li>
+              <li class="nav-item"><a href="../../games/clone-drone-in-the-danger-zone/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Clone Drone in the Danger Zone</p></a></li>
+              <li class="nav-header">D</li>
+              <li class="nav-item"><a href="../../games/dragon-ball-xenoverse-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Dragon Ball Xenoverse 2</p></a></li>
+              <li class="nav-header">F</li>
+              <li class="nav-item"><a href="../../games/final-fantasy-pixel-remaster/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY Pixel Remaster</p></a></li>
+              <li class="nav-item"><a href="../../games/final-fantasy-vii-remake-intergrade/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY VII REMAKE INTERGRADE</p></a></li>
+              <li class="nav-item"><a href="../../games/firefighting-simulator-the-squad/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Firefighting Simulator: The Squad</p></a></li>
+              <li class="nav-item"><a href="../../games/for-the-king-ii/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>For The King II</p></a></li>
+              <li class="nav-header">G</li>
+              <li class="nav-item"><a href="../../games/gabbys-dollhouse-ready-to-party/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Gabby&#x27;s Dollhouse: Ready to Party</p></a></li>
+              <li class="nav-item"><a href="../../games/generation-zero/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Generation Zero</p></a></li>
+              <li class="nav-item"><a href="../../games/genshin-impact/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Genshin Impact</p></a></li>
+              <li class="nav-item"><a href="../../games/goldeneye-007/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>GoldenEye 007</p></a></li>
+              <li class="nav-item"><a href="../../games/great-god-grove/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Great God Grove</p></a></li>
+              <li class="nav-header">H</li>
+              <li class="nav-item"><a href="../../games/house-flipper/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>House Flipper</p></a></li>
+              <li class="nav-header">L</li>
+              <li class="nav-item"><a href="../../games/legend-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Legend of Mana</p></a></li>
+              <li class="nav-item"><a href="../../games/lost-records-bloom-and-rage/" class="nav-link active"><i class="nav-icon bi bi-controller"></i><p>Lost Records: Bloom &amp; Rage</p></a></li>
+              <li class="nav-header">M</li>
+              <li class="nav-item"><a href="../../games/minecraft-dungeons/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Minecraft Dungeons</p></a></li>
+              <li class="nav-item"><a href="../../games/monster-sanctuary/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Monster Sanctuary</p></a></li>
+              <li class="nav-item"><a href="../../games/moonlighter/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Moonlighter</p></a></li>
+              <li class="nav-header">N</li>
+              <li class="nav-item"><a href="../../games/nickelodeon-all-star-brawl-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Nickelodeon All-Star Brawl 2</p></a></li>
+              <li class="nav-header">P</li>
+              <li class="nav-item"><a href="../../games/pigeon-simulator/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Pigeon Simulator</p></a></li>
+              <li class="nav-item"><a href="../../games/police-simulator-patrol-officers/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Police Simulator: Patrol Officers</p></a></li>
+              <li class="nav-header">R</li>
+              <li class="nav-item"><a href="../../games/relic-hunters-legend/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Relic Hunters Legend</p></a></li>
+              <li class="nav-header">S</li>
+              <li class="nav-item"><a href="../../games/symphonia/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Symphonia 𝄞</p></a></li>
+              <li class="nav-header">T</li>
+              <li class="nav-item"><a href="../../games/total-chaos/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Total Chaos</p></a></li>
+              <li class="nav-item"><a href="../../games/trials-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Trials of Mana</p></a></li>
+              <li class="nav-header">V</li>
+              <li class="nav-item"><a href="../../games/visions-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Visions of Mana</p></a></li>
+              <li class="nav-header">W</li>
+              <li class="nav-item"><a href="../../games/winter-burrow/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Winter Burrow</p></a></li>
+              <li class="nav-item"><a href="../../games/wreckfest/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Wreckfest</p></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+          <li class="nav-item"><a href="../../how-it-works/" class="nav-link"><i class="nav-icon bi bi-question-circle"></i><p>How it works</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-12">
+            <h3 class="mb-0">Lost Records: Bloom &amp; Rage <small class="text-secondary">— Achievement Tracker</small></h3>
+            <p class="text-secondary mb-0">Swann, summer 1995 and 2022 — camcorder memoirs, four friends, and the abyss.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-content">
+      <div class="container-fluid">
+
+        <div class="card progress-card">
+          <div class="card-header d-flex justify-content-between flex-wrap gap-2">
+            <h3 class="card-title">Gamerscore progress</h3>
+            <span id="overallText">0 / 49 achievements · 0 / 1740G</span>
+          </div>
+          <div class="card-body">
+            <div class="progress" role="progressbar" aria-label="Gamerscore progress">
+              <div class="progress-bar bg-success" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="controls d-flex flex-wrap gap-2 align-items-center">
+              <input type="search" id="search" class="form-control flex-grow-1" style="min-width:220px" placeholder="Search achievements, missions, gear…" aria-label="Search tracker">
+              <label class="form-check-label"><input type="checkbox" id="incompleteOnly" class="form-check-input me-1"> Incomplete only</label>
+              <button type="button" id="exportBtn" class="btn btn-outline-secondary btn-sm">Export progress</button>
+              <label class="btn btn-outline-secondary btn-sm mb-0" for="importFile">Import progress</label>
+              <input type="file" id="importFile" accept=".json,application/json" class="d-none">
+              <button type="button" id="resetBtn" class="btn btn-outline-danger btn-sm">Reset all</button>
+              <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
+            </div>
+            <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tape-1-story" aria-pressed="false">Tape 1 story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tape-1-memoirs" aria-pressed="false">Tape 1 memoirs</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tape-1-misc" aria-pressed="false">Tape 1 misc</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tape-2-story" aria-pressed="false">Tape 2 story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tape-2-misc" aria-pressed="false">Tape 2 misc</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
+            </div>
+            <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Play both tapes choosing heart dialogue options to keep Autumn, Nora and Kat close — three Tape 2 achievements need strong bonds (New Friend by end of Tape 1, BFFs in Tape 2). Film everything with the camcorder for the 22 Collectible Memoirs. Missed scenes/collectibles are recoverable: Collectible Mode replays don&#x27;t touch story progress, but Story Mode replay re-locks later scenes, so clean up after finishing each tape.</p>
+            <p class="text-secondary mb-0"><strong>Scope:</strong> Full Xbox list: all 49 achievements / 1,740G — Tape 1: Bloom base game 30 / 1,000G plus Tape 2: Rage 19 / 740G. Roughly 8–10 hours for Tape 1; guides put the full completion around 16 hours. Nothing is permanently missable thanks to scene replay, but the three bond achievements can force a partial Story Mode replay if relationships end low. Route notes paraphrased from the sources below.</p>
+          </div>
+        </div>
+
+
+
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-tape-1-story" data-cat="tape-1-story">
+<h2 class="accordion-header" id="heading-tape-1-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tape-1-story" aria-expanded="true" aria-controls="collapse-tape-1-story"><span class="guide-section-title">Tape 1: Bloom — story</span><span class="guide-section-meta">4 achievements · <span class="sec-progress" data-section="tape-1-story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tape-1-story" class="accordion-collapse collapse show" aria-labelledby="heading-tape-1-story">
+<div class="accordion-body section-body">
+<p class="text-secondary">Unmissable scene completions.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="New Beginnings [Tape 1] Completed &quot;Autumn Lockheart, 1995&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-new-beginnings" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">New Beginnings</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-new-beginnings" title="Notes for New Beginnings" aria-label="Notes for New Beginnings"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed &quot;Autumn Lockheart, 1995&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Abyss [Tape 1] Completed &quot;The Abyss&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-abyss" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">The Abyss</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-the-abyss" title="Notes for The Abyss" aria-label="Notes for The Abyss"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed &quot;The Abyss&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Last Note [Tape 1] Completed &quot;...&amp; Rage&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-last-note" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">The Last Note</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-the-last-note" title="Notes for The Last Note" aria-label="Notes for The Last Note"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed &quot;...&amp; Rage&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Tape 1: BLOOM Completed Tape 1. Finish Tape 1; check the girls&#x27; relationship statuses on the end screen — you want at least New Friend with each."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tape-1-bloom" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Tape 1: BLOOM</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-tape-1-bloom" title="Notes for Tape 1: BLOOM" aria-label="Notes for Tape 1: BLOOM"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Completed Tape 1.</p><p class="how">Finish Tape 1; check the girls&#x27; relationship statuses on the end screen — you want at least New Friend with each.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tape-1-memoirs" data-cat="tape-1-memoirs">
+<h2 class="accordion-header" id="heading-tape-1-memoirs">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tape-1-memoirs" aria-expanded="false" aria-controls="collapse-tape-1-memoirs"><span class="guide-section-title">Tape 1 — camcorder &amp; memoirs</span><span class="guide-section-meta">11 achievements · <span class="sec-progress" data-section="tape-1-memoirs"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tape-1-memoirs" class="accordion-collapse collapse" aria-labelledby="heading-tape-1-memoirs">
+<div class="accordion-body section-body">
+<p class="text-secondary">22 Collectible Memoirs across both tapes; film new subjects whenever the camcorder prompts. Scenes must finish/replay for footage to count.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Blank Tape [Tape 1] Discovered your very first Collectible Memoir. Film a memoir subject; the first comes naturally early on."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-blank-tape" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Blank Tape</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-blank-tape" title="Notes for Blank Tape" aria-label="Notes for Blank Tape"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Discovered your very first Collectible Memoir.</p><p class="how">Film a memoir subject; the first comes naturally early on.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Home Movie [Tape 1] Completed your first Collectible Memoir. Fill every slot of one memoir."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-home-movie" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Home Movie</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-home-movie" title="Notes for Home Movie" aria-label="Notes for Home Movie"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed your first Collectible Memoir.</p><p class="how">Fill every slot of one memoir.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Directorial Debut [Tape 1] Watched your very first Memoir compilation. Open a completed memoir in the camcorder menu and play its compilation."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-directorial-debut" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Directorial Debut</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-directorial-debut" title="Notes for Directorial Debut" aria-label="Notes for Directorial Debut"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Watched your very first Memoir compilation.</p><p class="how">Open a completed memoir in the camcorder menu and play its compilation.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Editor [Tape 1] Reordered a Memoir. In the camcorder menu, move a clip within a memoir."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-editor" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Editor</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-editor" title="Notes for Editor" aria-label="Notes for Editor"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Reordered a Memoir.</p><p class="how">In the camcorder menu, move a clip within a memoir.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Memory Remix [Tape 1] Replaced footage in a Memoir. Swap one clip in a memoir for different footage of the same subject."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-memory-remix" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Memory Remix</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-memory-remix" title="Notes for Memory Remix" aria-label="Notes for Memory Remix"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Replaced footage in a Memoir.</p><p class="how">Swap one clip in a memoir for different footage of the same subject.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Director&#x27;s Cut [Tape 1] Edited a Memoir after you&#x27;ve watched it&#x27;s compilation. Watch a compilation first, then edit that memoir."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-director-s-cut" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Director&#x27;s Cut</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-director-s-cut" title="Notes for Director&#x27;s Cut" aria-label="Notes for Director&#x27;s Cut"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Edited a Memoir after you&#x27;ve watched it&#x27;s compilation.</p><p class="how">Watch a compilation first, then edit that memoir.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Producer&#x27;s Cut [Tape 1] Deleted footage. Delete any clip from the camcorder."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-producer-s-cut" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Producer&#x27;s Cut</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-producer-s-cut" title="Notes for Producer&#x27;s Cut" aria-label="Notes for Producer&#x27;s Cut"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Deleted footage.</p><p class="how">Delete any clip from the camcorder.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Cinema Paradiso [Tape 1] Marked 10 pieces of footage as favourites. Favourite ten clips in the camcorder menu."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cinema-paradiso" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Cinema Paradiso</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-cinema-paradiso" title="Notes for Cinema Paradiso" aria-label="Notes for Cinema Paradiso"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="favourites" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 1] Marked 10 pieces of footage as favourites.</p><p class="how">Favourite ten clips in the camcorder menu.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease favourites counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="favourites" data-target="10" min="0" value="0" aria-label="favourites counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase favourites counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Documentary Filmmaker [Tape 1] Captured a new subject in &quot;Collectible Mode&quot;. Replay a scene in Collectible Mode and film a subject you missed first time — deliberately leave one easy subject unfilmed if needed."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-documentary-filmmaker" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Documentary Filmmaker</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-documentary-filmmaker" title="Notes for Documentary Filmmaker" aria-label="Notes for Documentary Filmmaker"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Captured a new subject in &quot;Collectible Mode&quot;.</p><p class="how">Replay a scene in Collectible Mode and film a subject you missed first time — deliberately leave one easy subject unfilmed if needed.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Double Feature [Tape 1] Completed 20% of all Collectible Memoirs. Cumulative across both tapes; arrives naturally while filming everything."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-double-feature" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Double Feature</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-double-feature" title="Notes for Double Feature" aria-label="Notes for Double Feature"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="memoir-percent" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed 20% of all Collectible Memoirs.</p><p class="how">Cumulative across both tapes; arrives naturally while filming everything.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease memoir-percent counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="memoir-percent" data-target="20" min="0" value="0" aria-label="memoir-percent counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase memoir-percent counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Collector&#x27;s Edition [Tape 1] Completed 50% of all Collectible Memoirs. Half of the 22 memoirs; clean up via Collectible Mode replays."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-collector-s-edition" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Collector&#x27;s Edition</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-collector-s-edition" title="Notes for Collector&#x27;s Edition" aria-label="Notes for Collector&#x27;s Edition"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="memoir-percent" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed 50% of all Collectible Memoirs.</p><p class="how">Half of the 22 memoirs; clean up via Collectible Mode replays.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease memoir-percent counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="memoir-percent" data-target="50" min="0" value="0" aria-label="memoir-percent counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase memoir-percent counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tape-1-misc" data-cat="tape-1-misc">
+<h2 class="accordion-header" id="heading-tape-1-misc">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tape-1-misc" aria-expanded="false" aria-controls="collapse-tape-1-misc"><span class="guide-section-title">Tape 1 — moments &amp; secrets</span><span class="guide-section-meta">15 achievements · <span class="sec-progress" data-section="tape-1-misc"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tape-1-misc" class="accordion-collapse collapse" aria-labelledby="heading-tape-1-misc">
+<div class="accordion-body section-body">
+<p class="text-secondary">Small interactions scattered through Tape 1 scenes; all replayable.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Schrödinger&#x27;s Cat [Tape 1] Gave your cat a name. Name the cat when prompted at home."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-schr-dinger-s-cat" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Schrödinger&#x27;s Cat</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-schr-dinger-s-cat" title="Notes for Schrödinger&#x27;s Cat" aria-label="Notes for Schrödinger&#x27;s Cat"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Gave your cat a name.</p><p class="how">Name the cat when prompted at home.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Geez-o-Meow [Tape 1] Pet your cat on two different days. Pet the cat at home on two separate in-game days."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-geez-o-meow" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Geez-o-Meow</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-geez-o-meow" title="Notes for Geez-o-Meow" aria-label="Notes for Geez-o-Meow"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Pet your cat on two different days.</p><p class="how">Pet the cat at home on two separate in-game days.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Silent Protagonist [Tape 1] Chose silence during three dialogues opportunities. Let three dialogue prompts time out / pick the silent option."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-silent-protagonist" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Silent Protagonist</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-silent-protagonist" title="Notes for Silent Protagonist" aria-label="Notes for Silent Protagonist"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="silent-choices" data-target="3"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 1] Chose silence during three dialogues opportunities.</p><p class="how">Let three dialogue prompts time out / pick the silent option.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease silent-choices counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="silent-choices" data-target="3" min="0" value="0" aria-label="silent-choices counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase silent-choices counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Once More, With Feeling [Tape 1] Reminisced ten different times. Use reminisce prompts on objects/places ten times."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-once-more-with-feeling" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Once More, With Feeling</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-once-more-with-feeling" title="Notes for Once More, With Feeling" aria-label="Notes for Once More, With Feeling"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="reminisce" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 1] Reminisced ten different times.</p><p class="how">Use reminisce prompts on objects/places ten times.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease reminisce counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="reminisce" data-target="10" min="0" value="0" aria-label="reminisce counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase reminisce counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Butterfly Effect [Tape 1] Altered the story. Make the story-altering choice in the Tape 1 Scene 6–7 stretch; guides flag this as the easy one to walk past."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-butterfly-effect" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Butterfly Effect</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-butterfly-effect" title="Notes for Butterfly Effect" aria-label="Notes for Butterfly Effect"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Altered the story.</p><p class="how">Make the story-altering choice in the Tape 1 Scene 6–7 stretch; guides flag this as the easy one to walk past.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Gordon, it’s 10:10am [Tape 1] Examined the alarm clock at 10:10am. Examine Swann&#x27;s alarm clock when it reads 10:10."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gordon-it-s-10-10am" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Gordon, it’s 10:10am</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-gordon-it-s-10-10am" title="Notes for Gordon, it’s 10:10am" aria-label="Notes for Gordon, it’s 10:10am"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Examined the alarm clock at 10:10am.</p><p class="how">Examine Swann&#x27;s alarm clock when it reads 10:10.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Chekhov&#x27;s Gun [Tape 1] Peeked into Autumn&#x27;s stuff. Snoop through Autumn&#x27;s belongings when given the chance."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-chekhov-s-gun" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Chekhov&#x27;s Gun</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-chekhov-s-gun" title="Notes for Chekhov&#x27;s Gun" aria-label="Notes for Chekhov&#x27;s Gun"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Peeked into Autumn&#x27;s stuff.</p><p class="how">Snoop through Autumn&#x27;s belongings when given the chance.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dub and Dubber [Tape 1] Imitated people on tape. Do the voice-imitation bits while filming people."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dub-and-dubber" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Dub and Dubber</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-dub-and-dubber" title="Notes for Dub and Dubber" aria-label="Notes for Dub and Dubber"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Imitated people on tape.</p><p class="how">Do the voice-imitation bits while filming people.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Critical Roll [Tape 1] Rolled a natural 20. Keep rolling the die when the opportunity appears until a 20 lands."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-critical-roll" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Critical Roll</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-critical-roll" title="Notes for Critical Roll" aria-label="Notes for Critical Roll"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Rolled a natural 20.</p><p class="how">Keep rolling the die when the opportunity appears until a 20 lands.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Patient Zero [Tape 1] Ate a dirty peanut. Eat the dubious peanut when offered/found."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-patient-zero" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Patient Zero</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-patient-zero" title="Notes for Patient Zero" aria-label="Notes for Patient Zero"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Ate a dirty peanut.</p><p class="how">Eat the dubious peanut when offered/found.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="MOO! [Tape 1] Made the moo box moo. Flip the moo box toy until it moos."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-moo" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">MOO!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-moo" title="Notes for MOO!" aria-label="Notes for MOO!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Made the moo box moo.</p><p class="how">Flip the moo box toy until it moos.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Heartbreak [Tape 1] Removed lovelock from the fence. Take the lovelock off the fence when you find it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-heartbreak" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Heartbreak</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-heartbreak" title="Notes for Heartbreak" aria-label="Notes for Heartbreak"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Removed lovelock from the fence.</p><p class="how">Take the lovelock off the fence when you find it.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Jusant [Tape 1] Completed a cairn. Stack the cairn stones where you find them."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-jusant" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Jusant</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-jusant" title="Notes for Jusant" aria-label="Notes for Jusant"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Completed a cairn.</p><p class="how">Stack the cairn stones where you find them.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Here’s Mary! [Tape 1] Went all the way through the Bloody Mary. Finish the full Bloody Mary ritual sequence."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-here-s-mary" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Here’s Mary!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-here-s-mary" title="Notes for Here’s Mary!" aria-label="Notes for Here’s Mary!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Went all the way through the Bloody Mary.</p><p class="how">Finish the full Bloody Mary ritual sequence.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Lights Out [Tape 1] Turned off the power when using the bar&#x27;s breaker panel. At the bar breaker panel, choose to cut the power."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-lights-out" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Lights Out</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-lights-out" title="Notes for Lights Out" aria-label="Notes for Lights Out"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 1] Turned off the power when using the bar&#x27;s breaker panel.</p><p class="how">At the bar breaker panel, choose to cut the power.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tape-2-story" data-cat="tape-2-story">
+<h2 class="accordion-header" id="heading-tape-2-story">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tape-2-story" aria-expanded="false" aria-controls="collapse-tape-2-story"><span class="guide-section-title">Tape 2: Rage — story &amp; bonds</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="tape-2-story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tape-2-story" class="accordion-collapse collapse" aria-labelledby="heading-tape-2-story">
+<div class="accordion-body section-body">
+<p class="text-secondary">Bond achievements need heart choices all game: key scenes are Autumn Tape 1 Sc.7 + Tape 2 Sc.6, Nora Tape 1 Sc.17 + Tape 2 Sc.7, Kat Tape 1 Sc.23.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Lost and Found [Tape 2] Completed &quot;Pieces of Autumn Part 2&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-lost-and-found" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Lost and Found</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-lost-and-found" title="Notes for Lost and Found" aria-label="Notes for Lost and Found"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Completed &quot;Pieces of Autumn Part 2&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Partners in Time [Tape 2] Resolved Autumn&#x27;s break down. Calm Autumn during her panic attack at Fawn&#x27;s Rest (Tape 2 Scene 6) — needs a strong Autumn bond."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-partners-in-time" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Partners in Time</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-partners-in-time" title="Notes for Partners in Time" aria-label="Notes for Partners in Time"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Resolved Autumn&#x27;s break down.</p><p class="how">Calm Autumn during her panic attack at Fawn&#x27;s Rest (Tape 2 Scene 6) — needs a strong Autumn bond.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Breakfast Club [Tape 2] Recounted the full infiltration to Nora. Tell Nora the whole infiltration story (extra scene, Tape 2 Scene 8) — needs a strong Nora bond."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-breakfast-club" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">Breakfast Club</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-breakfast-club" title="Notes for Breakfast Club" aria-label="Notes for Breakfast Club"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Recounted the full infiltration to Nora.</p><p class="how">Tell Nora the whole infiltration story (extra scene, Tape 2 Scene 8) — needs a strong Nora bond.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dead Poets Society [Tape 2] Supported Kat in her decision. Back Kat&#x27;s decision (extra scene, Tape 2 Scene 9; BFF status) — she trusts Swann with the haircut."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dead-poets-society" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Dead Poets Society</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-dead-poets-society" title="Notes for Dead Poets Society" aria-label="Notes for Dead Poets Society"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Supported Kat in her decision.</p><p class="how">Back Kat&#x27;s decision (extra scene, Tape 2 Scene 9; BFF status) — she trusts Swann with the haircut.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Stand by Me [Tape 2] Bonded with all the girls. Story-locked if bonds are healthy."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-stand-by-me" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Stand by Me</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-stand-by-me" title="Notes for Stand by Me" aria-label="Notes for Stand by Me"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Bonded with all the girls.</p><p class="how">Story-locked if bonds are healthy.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Pact [Tape 2] Completed &quot;Enter the Void&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-pact" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">The Pact</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-the-pact" title="Notes for The Pact" aria-label="Notes for The Pact"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Completed &quot;Enter the Void&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Enter the Void [Tape 2] Went down the abyss… In the final scene, choose to jump into the abyss."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-enter-the-void" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">Enter the Void</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-enter-the-void" title="Notes for Enter the Void" aria-label="Notes for Enter the Void"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Went down the abyss…</p><p class="how">In the final scene, choose to jump into the abyss.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Remember Us [Tape 2] Completed &quot;Remember Me/Remember Us&quot;. Story progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-remember-us" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#38</span><span class="ach-name">Remember Us</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-remember-us" title="Notes for Remember Us" aria-label="Notes for Remember Us"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Completed &quot;Remember Me/Remember Us&quot;.</p><p class="how">Story progression.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Tape 2: RAGE Completed Tape 2. Finish Tape 2."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tape-2-rage" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#39</span><span class="ach-name">Tape 2: RAGE</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-tape-2-rage" title="Notes for Tape 2: RAGE" aria-label="Notes for Tape 2: RAGE"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Completed Tape 2.</p><p class="how">Finish Tape 2.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tape-2-misc" data-cat="tape-2-misc">
+<h2 class="accordion-header" id="heading-tape-2-misc">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tape-2-misc" aria-expanded="false" aria-controls="collapse-tape-2-misc"><span class="guide-section-title">Tape 2 — memoirs &amp; moments</span><span class="guide-section-meta">10 achievements · <span class="sec-progress" data-section="tape-2-misc"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tape-2-misc" class="accordion-collapse collapse" aria-labelledby="heading-tape-2-misc">
+<div class="accordion-body section-body">
+<p class="text-secondary">Collectible Mode cleans up anything missed.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Complete Box Set [Tape 2] Completed all Collectible Memoirs. All 22 memoirs across both tapes. Film every prompted subject; finish/replay scenes so footage registers."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-complete-box-set" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#40</span><span class="ach-name">Complete Box Set</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-complete-box-set" title="Notes for Complete Box Set" aria-label="Notes for Complete Box Set"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="memoir-percent" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">[Tape 2] Completed all Collectible Memoirs.</p><p class="how">All 22 memoirs across both tapes. Film every prompted subject; finish/replay scenes so footage registers.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease memoir-percent counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="memoir-percent" data-target="100" min="0" value="0" aria-label="memoir-percent counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase memoir-percent counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Screening Room [Tape 2] Played back the concert video on your TV. Tape 2 Scene 3: turn on Swann&#x27;s TV and let the concert play."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-screening-room" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">Screening Room</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-screening-room" title="Notes for Screening Room" aria-label="Notes for Screening Room"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Played back the concert video on your TV.</p><p class="how">Tape 2 Scene 3: turn on Swann&#x27;s TV and let the concert play.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="I’ll see you again in 27 years. [Tape 2] Called the wrong number. Tape 2 Scene 3: use Swann&#x27;s phone to call the car-rental pamphlet number from Tape 1 Scene 1."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-i-ll-see-you-again-in-27-years" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">I’ll see you again in 27 years.</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-i-ll-see-you-again-in-27-years" title="Notes for I’ll see you again in 27 years." aria-label="Notes for I’ll see you again in 27 years."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Called the wrong number.</p><p class="how">Tape 2 Scene 3: use Swann&#x27;s phone to call the car-rental pamphlet number from Tape 1 Scene 1.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="90s Chic [Tape 2] Changed outfits at every opportunity. Change Swann&#x27;s outfit every time the game offers, across both tapes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-90s-chic" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">90s Chic</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-90s-chic" title="Notes for 90s Chic" aria-label="Notes for 90s Chic"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Changed outfits at every opportunity.</p><p class="how">Change Swann&#x27;s outfit every time the game offers, across both tapes.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Nailed it! [Tape 2] Tried all shapes on the pin screen. Press every shape into the pin screen toy."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-nailed-it" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Nailed it!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-nailed-it" title="Notes for Nailed it!" aria-label="Notes for Nailed it!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Tried all shapes on the pin screen.</p><p class="how">Press every shape into the pin screen toy.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Eye See You [Tape 2] Revealed all the images from the Magic Eye book. Work through every Magic Eye page until each image resolves."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-eye-see-you" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Eye See You</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-eye-see-you" title="Notes for Eye See You" aria-label="Notes for Eye See You"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Revealed all the images from the Magic Eye book.</p><p class="how">Work through every Magic Eye page until each image resolves.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dear Diary [Tape 2] Examined all items in Swann&#x27;s secret spot. Examine every item in the secret spot, one by one."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dear-diary" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#46</span><span class="ach-name">Dear Diary</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-dear-diary" title="Notes for Dear Diary" aria-label="Notes for Dear Diary"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Examined all items in Swann&#x27;s secret spot.</p><p class="how">Examine every item in the secret spot, one by one.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Un-Unpacking [Tape 2] Packed your box in less than 3 minutes. Packing sequence: move fast and don&#x27;t dither; replay the scene if you run over."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-un-unpacking" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#47</span><span class="ach-name">Un-Unpacking</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-un-unpacking" title="Notes for Un-Unpacking" aria-label="Notes for Un-Unpacking"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Packed your box in less than 3 minutes.</p><p class="how">Packing sequence: move fast and don&#x27;t dither; replay the scene if you run over.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Heart Event [Tape 2] Found Pam&#x27;s missing book. Tape 2 Scene 4: Pam at the Blue Spruce parking lot lost a book — check the dumpster on the left and return it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-heart-event" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#48</span><span class="ach-name">Heart Event</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-heart-event" title="Notes for Heart Event" aria-label="Notes for Heart Event"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Found Pam&#x27;s missing book.</p><p class="how">Tape 2 Scene 4: Pam at the Blue Spruce parking lot lost a book — check the dumpster on the left and return it.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Free Spirit [Tape 2] Gave Gertie some love. Pet/interact with Gertie when you meet her."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-free-spirit" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#49</span><span class="ach-name">Free Spirit</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-free-spirit" title="Notes for Free Spirit" aria-label="Notes for Free Spirit"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">[Tape 2] Gave Gertie some love.</p><p class="how">Pet/interact with Gertie when you meet her.</p></div></article></div>
+</div></div></div></section>
+</div>
+
+        <div class="card">
+          <div class="card-body text-secondary">
+            <p class="mb-1"><strong>Sources:</strong> achievement names, requirements and Gamerscore from the achievement list linked below; route notes are short paraphrases of the linked walkthrough — the full guide text is not reproduced here. <a href="https://www.trueachievements.com/game/Lost-Records-Bloom-and-Rage/achievements">TrueAchievements — Achievements</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3429702308">Steam guide — 100% Achievements</a> · <a href="https://www.keengamer.com/articles/guides/lost-records-bloom-rage-tape-1-2-100-achievements-guide/">KeenGamer — Tape 1 &amp; 2 100% guide</a></p>
+            <p class="mb-0">Unofficial fan tracker, not affiliated with the achievement site, the walkthrough author, or the game's publisher. Shell: AdminLTE 4.10.0 + Bootstrap 5.3.8 + Bootstrap Icons 1.11.3, vendored under <code>assets/vendor/</code> (see <code>THIRD_PARTY_NOTICES.md</code>).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <strong>Achievement Trackers</strong> — <a href="../../">back to all games</a>
+  </footer>
+</div>
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/adminlte.min.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
+<script src="../../assets/js/sidebar-state.js"></script>
+<dialog id="media-modal" aria-label="Image viewer">
+  <div class="media-modal-inner">
+    <button type="button" class="media-modal-close" aria-label="Close image viewer">×</button>
+    <img id="media-modal-img" alt="">
+    <p id="media-modal-caption" class="media-modal-caption"></p>
+    <div id="media-modal-nav" class="media-modal-nav" style="display:none">
+      <button type="button" class="media-modal-prev btn btn-outline-light btn-sm">← Previous</button>
+      <span id="media-modal-count" class="media-modal-count"></span>
+      <button type="button" class="media-modal-next btn btn-outline-light btn-sm">Next →</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="notes-modal" aria-label="Notes">
+  <div class="notes-modal-inner">
+    <div class="d-flex justify-content-between align-items-center gap-3">
+      <h3 id="notes-modal-title" class="mb-0 fs-5">Notes</h3>
+      <button type="button" class="notes-modal-close" aria-label="Close notes">×</button>
+    </div>
+    <textarea id="notes-modal-text" class="form-control mt-2" rows="5" placeholder="Anything you want to remember for this one…"></textarea>
+    <p class="text-secondary mt-2 mb-0">Saved in this browser only, alongside your progress.</p>
+  </div>
+</dialog>
+<script>
+/* Tracker progress. The hub never writes progress, only reads it;
+   this script is the single writer for a game page. */
+(function(){
+  var KEY='lost-records-bloom-and-rage-tracker-v1';
+  var OLD='';
+  var MIGRATION={};
+  var TOTAL_GS=1740;
+  /* Tasks are now header toggle buttons, not checkboxes: the pressed
+     state lives in aria-pressed, and the id / data-gs contract with
+     save, export and the step auto-tick code is unchanged. */
+  var tasks=[].slice.call(document.querySelectorAll('button.task'));
+  var steps=[].slice.call(document.querySelectorAll('input.step'));
+  var counts=[].slice.call(document.querySelectorAll('input.count'));
+  var notesModal=document.getElementById('notes-modal');
+  var notesModalTitle=document.getElementById('notes-modal-title');
+  var notesModalText=document.getElementById('notes-modal-text');
+  /* Notes are one object, not one string: the game-wide note
+     lives under 'game', each achievement's under its card id.
+     Old saves and exports stored a single string — that was
+     the game-wide note, so it migrates to the 'game' key. */
+  var notesData={};
+  var notesKey=null;
+  var search=document.getElementById('search');
+  var incompleteOnly=document.getElementById('incompleteOnly');
+  var overallText=document.getElementById('overallText');
+  var overallTextNav=document.getElementById('overallTextNav');
+  var overallBar=document.getElementById('overallBar');
+  var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
+
+  /* Save dedupes shared counters: several achievements render an input
+     for the same group, but localStorage stores one value per group. */
+  function save(){
+    var data={checked:{},steps:{},counters:{},notes:notesData};
+    tasks.forEach(function(t){ if(t.getAttribute('aria-pressed')==='true') data.checked[t.id]=true; });
+    steps.forEach(function(s){ if(s.checked) data.steps[s.id]=true; });
+    var seen={};
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(!seen[g]){ data.counters[g]=c.value; seen[g]=true; } });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function applyData(data){
+    tasks.forEach(function(t){ t.setAttribute('aria-pressed', (data.checked&&data.checked[t.id]) ? 'true' : 'false'); });
+    steps.forEach(function(s){ s.checked=!!(data.steps&&data.steps[s.id]); });
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(data.counters&&data.counters[g]!==undefined) c.value=data.counters[g]; });
+    var n=data.notes;
+    if(typeof n==='string'){ notesData=n?{game:n}:{}; }
+    else if(n&&typeof n==='object'){ notesData=n; }
+    else { notesData={}; }
+    refreshNoteIcons();
+  }
+  /* Migration runs ONLY when no new-format progress exists. If a player
+     already has new progress, legacy data must not overwrite it; the
+     old key is left alone rather than deleted. */
+  function migrateLegacy(){
+    var raw; try{ raw=localStorage.getItem(OLD); }catch(e){ return; }
+    if(!raw||!MIGRATION) return;
+    try{
+      var d=JSON.parse(raw), checked=d.checked||{}, cnts=d.counts||{};
+      var out={checked:{},steps:{},counters:{},notes:{}};
+      Object.keys(MIGRATION.checked_map||{}).forEach(function(k){ if(checked[k]) MIGRATION.checked_map[k].forEach(function(a){ out.checked[a]=true; }); });
+      Object.keys(MIGRATION.step_map||{}).forEach(function(k){ if(checked[k]) out.steps[MIGRATION.step_map[k]]=true; });
+      Object.keys(MIGRATION.counter_map||{}).forEach(function(k){ if(cnts[k]) out.counters[MIGRATION.counter_map[k]]=cnts[k]; });
+      if(Object.keys(out.checked).length||Object.keys(out.steps).length||Object.keys(out.counters).length){
+        try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){}
+        applyData(out);
+      }
+    }catch(e){}
+  }
+  function load(){
+    var raw; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw){ migrateLegacy(); return; }
+    try{ applyData(JSON.parse(raw)); }catch(e){}
+  }
+  function syncCounters(source){
+    if(!source) return;
+    var g=source.getAttribute('data-counter');
+    counts.forEach(function(c){ if(c.getAttribute('data-counter')===g) c.value=source.value; });
+  }
+  function updateProgress(){
+    var done=tasks.filter(function(t){return t.getAttribute('aria-pressed')==='true';});
+    var gs=done.reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+    var text=done.length+' / '+tasks.length+' achievements · '+gs.toLocaleString('en-US')+' / '+TOTAL_GS.toLocaleString('en-US')+'G';
+    overallText.textContent=text;
+    if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
+    overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    sections.forEach(function(sec){
+      var box=sec.querySelectorAll('button.task');
+      if(!box.length) return;
+      var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
+      var d=[].slice.call(box).filter(pressed).length;
+      var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+      var el=sec.querySelector('.sec-progress');
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
+    });
+    counts.forEach(function(c){
+      var target=parseInt(c.getAttribute('data-target'),10)||0;
+      var val=parseInt(c.value,10)||0;
+      var pct=target?Math.min(100,Math.round(val/target*100)):0;
+      var wrap=c.closest('.counter');
+      var txt=wrap?wrap.querySelector('.count-text'):null;
+      if(txt) txt.textContent=' '+val.toLocaleString('en-US')+' / '+target.toLocaleString('en-US')+' ('+pct+'%)';
+      /* Bars live under the card header, not next to the input, and
+         are matched by group AND target: a shared group can feed
+         several thresholds, and each bar must show its own target. */
+      var g=c.getAttribute('data-counter');
+      document.querySelectorAll('.counter-bar[data-counter="'+g+'"][data-target="'+target+'"]').forEach(function(barEl){
+        var bar=barEl.querySelector('.progress-bar');
+        if(bar) bar.style.width=pct+'%';
+      });
+    });
+    /* Step progress bars under the headers of multi-step
+       achievements: the bar shows how many of that achievement's
+       sub-steps are ticked. Step cards have no parent, so they
+       carry no bar — this is only for achievement cards. */
+    document.querySelectorAll('.step-bar').forEach(function(barEl){
+      var parent=barEl.getAttribute('data-step-parent');
+      var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+parent+'"]'));
+      var done=sibs.filter(function(s){return s.checked;}).length;
+      var pct=sibs.length?Math.round(done/sibs.length*100):0;
+      var bar=barEl.querySelector('.progress-bar');
+      if(bar) bar.style.width=pct+'%';
+    });
+  }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
+  /* applyFilters hides whole sections, not just cards: a section with
+     no visible cards after filtering must not leave an empty heading
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
+  function applyFilters(){
+    var q=(search.value||'').toLowerCase().trim();
+    var active=document.querySelector('.filter.active');
+    var cat=active?active.getAttribute('data-filter'):'all';
+    var inc=incompleteOnly.checked;
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
+      var secCat=sec.getAttribute('data-cat');
+      var catMatch=(cat==='all'||cat===secCat);
+      var visibleItems=0;
+      sec.querySelectorAll('.item').forEach(function(item){
+        var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+        var qMatch=!q||name.indexOf(q)>-1;
+        var task=item.querySelector('button.task');
+        var incMatch=!inc||!task||task.getAttribute('aria-pressed')!=='true';
+        var show=catMatch&&qMatch&&incMatch;
+        item.classList.toggle('hidden',!show);
+        if(show) visibleItems++;
+      });
+      var hasItems=sec.querySelectorAll('.item').length>0;
+      sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
+    });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
+    fitHeaders();
+  }
+  /* Header normalisation: long names shrink toward a floor
+     (1.05rem to 0.85rem) before they are allowed to wrap, and
+     headers in the same visible row are then equalised to the
+     row's tallest, so card bodies start on one line instead of
+     staggering. Runs after every filter pass (which is also
+     every search, reset and import path), on resize, when a
+     section opens or closes, and once fonts arrive. */
+  function fitHeaders(){
+    document.querySelectorAll('.ach-head').forEach(function(h){ h.style.minHeight = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){ n.style.fontSize = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){
+      var floors = ['0.95rem', '0.85rem'];
+      for(var i = 0; i < floors.length; i++){
+        var line = parseFloat(getComputedStyle(n).lineHeight);
+        if(n.offsetHeight <= line + 1) break;
+        n.style.fontSize = floors[i];
+      }
+    });
+    var rows = {};
+    document.querySelectorAll('.item').forEach(function(item){
+      if(item.classList.contains('hidden') || !item.offsetParent) return;
+      var head = item.querySelector('.ach-head');
+      if(!head) return;
+      var sec = item.closest('.guide-section');
+      var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
+      (rows[key] = rows[key] || []).push(head);
+    });
+    Object.keys(rows).forEach(function(key){
+      var max = 0;
+      rows[key].forEach(function(h){ max = Math.max(max, h.offsetHeight); });
+      rows[key].forEach(function(h){ h.style.minHeight = max + 'px'; });
+    });
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function(){
+    if(fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHeaders, 150);
+  });
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
+    });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
+  });
+  /* Header toggle: clicking anywhere in the header flips aria-pressed.
+     Steps still use the change handler below; a button does not fire
+     change, so this click handler is the task toggle. */
+  /* Ticking an achievement fills its sub-requirements, unticking
+     clears them: every step is checked/unchecked, and each
+     counter is raised to at least its target on tick, or dropped
+     on untick to the highest target still needed by a ticked
+     sibling sharing the counter group (or 0). Ticking never
+     lowers a counter that already sits above the target, and
+     unticking never raises one — the shared value only ever
+     reflects what ticked achievements still need, or the higher
+     count already entered by hand. Programmatic fills never
+     fire the max gate: the target is allowed by definition. */
+  function syncSubRequirements(task, pressed){
+    var id=task.getAttribute('id');
+    document.querySelectorAll('.step[data-parent="'+id+'"]').forEach(function(s){ s.checked=pressed; });
+    var card=task.closest('article');
+    if(!card) return;
+    card.querySelectorAll('input.count').forEach(function(input){
+      var g=input.getAttribute('data-counter');
+      var target=parseInt(input.getAttribute('data-target'),10)||0;
+      var val=parseInt(input.value,10)||0;
+      if(pressed){
+        if(val<target){ input.value=target; syncCounters(input); }
+      }else{
+        var keep=0;
+        document.querySelectorAll('input.count[data-counter="'+g+'"]').forEach(function(other){
+          if(other===input) return;
+          var otherCard=other.closest('article');
+          var otherTask=otherCard?otherCard.querySelector('button.task'):null;
+          if(otherTask&&otherTask.getAttribute('aria-pressed')==='true'){
+            keep=Math.max(keep,parseInt(other.getAttribute('data-target'),10)||0);
+          }
+        });
+        if(val>keep){ input.value=keep; syncCounters(input); }
+      }
+    });
+  }
+  tasks.forEach(function(t){
+    t.addEventListener('click',function(){
+      var pressed=t.getAttribute('aria-pressed')!=='true';
+      t.setAttribute('aria-pressed', pressed?'true':'false');
+      syncSubRequirements(t, pressed);
+      save(); updateProgress(); applyFilters();
+    });
+  });
+  /* Counter maximum: a counter stops at its own card's target.
+     Pushing past it pops a yes/no gate ("Max reached — no need
+     to add more. Add anyway?"). Yes lets that card keep counting
+     for this visit — the shared value feeds sibling achievements
+     with higher targets — and No leaves the value where it was.
+     The override lives in memory only; it never reaches the
+     saved progress, so the gate asks again after a reload. */
+  var overMax={};
+  function counterTarget(input){
+    return parseInt(input.getAttribute('data-target'),10)||0;
+  }
+  function counterKey(input){
+    return (input.getAttribute('data-counter')||'')+':'+counterTarget(input);
+  }
+  function counterName(input){
+    var card=input.closest('article');
+    var n=card?card.querySelector('.ach-name'):null;
+    return n?n.textContent.trim():'this achievement';
+  }
+  function allowOverMax(input,next){
+    var target=counterTarget(input);
+    if(next<=target) return true;
+    if(overMax[counterKey(input)]) return true;
+    if(confirm('Max reached — '+counterName(input)+' needs '+target+'. No need to add more. Add anyway?')){
+      overMax[counterKey(input)]=true;
+      return true;
+    }
+    return false;
+  }
+  /* Counter steppers: -/+ buttons beside the input, clamped at 0
+     below and at the card's target above (via the gate above).
+     A programmatic value change fires no input event, so sync, save
+     and progress are called explicitly here. */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('.counter-btn') : null;
+    if(!btn) return;
+    var wrap=btn.closest('.counter');
+    var input=wrap?wrap.querySelector('input.count'):null;
+    if(!input) return;
+    var val=parseInt(input.value,10)||0;
+    var next=Math.max(0, val + (parseInt(btn.getAttribute('data-step'),10)||0));
+    if(next>val && !allowOverMax(input,next)) return;
+    input.value=next;
+    syncCounters(input); save(); updateProgress();
+  });
+  /* Typed values are gated on change (blur/Enter), not on input:
+     prompting mid-keystroke would fire while the number is still
+     being typed. Declining reverts to the value the field had
+     when it was focused, not to the target — the count may
+     already sit above it from a sibling card. */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('count')) t._prev=t.value;
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.classList.contains('step')&&t.getAttribute('data-parent')){
+      var parent=document.getElementById(t.getAttribute('data-parent'));
+      if(parent){
+        var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+t.getAttribute('data-parent')+'"]'));
+        if(sibs.length&&sibs.every(function(s){return s.checked;})) parent.setAttribute('aria-pressed','true');
+      }
+    }
+    if(t.classList.contains('count')){
+      var v=parseInt(t.value,10)||0;
+      var prev=parseInt(t._prev,10);
+      if(isNaN(prev)) prev=counterTarget(t);
+      if(v>counterTarget(t) && v>prev && !allowOverMax(t,v)){ t.value=prev; syncCounters(t); }
+    }
+    save(); updateProgress(); applyFilters();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target===search){ applyFilters(); return; }
+    if(e.target===incompleteOnly){ applyFilters(); return; }
+    if(e.target.classList.contains('count')) syncCounters(e.target);
+    save(); updateProgress();
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Reset all achievements, steps, counters and notes?')) return;
+    tasks.forEach(function(t){t.setAttribute('aria-pressed','false');});
+    steps.forEach(function(s){s.checked=false;});
+    counts.forEach(function(c){c.value=0;});
+    notesData={}; refreshNoteIcons();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateProgress(); applyFilters();
+  });
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    save();
+    var raw; try{ raw=localStorage.getItem(KEY)||'{}'; }catch(e){ raw='{}'; }
+    var blob=new Blob([raw],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='lost-records-bloom-and-rage-progress.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  document.getElementById('importFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=JSON.parse(r.result);
+        try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(err){}
+        applyData(data); updateProgress(); applyFilters();
+      }catch(err){ alert('That file did not look like a tracker export.'); }
+    };
+    r.readAsText(f);
+  });
+  /* Shared import preview/apply machinery, used by the Xbox sync
+     card. Only one import preview is live at a time, and Confirm
+     applies whichever is pending. Sync is additive only — it ticks
+     newly unlocked achievements and their sub-steps, and never
+     unticks, never touches notes or counters. */
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function achName(achId){ var b=document.getElementById(achId); var n=b?b.querySelector('.ach-name'):null; return n?n.textContent.trim():achId; }
+  function achHasCounter(achId){ var b=document.getElementById(achId); var it=b?b.closest('.item'):null; return !!(it&&it.querySelector('input.count')); }
+  /* planFor splits a candidate set into what is new, what is
+     already ticked, and the sub-steps/counters that go with the new
+     ones. matchedIds is the wider matched set (for the "left as
+     they are" count); appliedIds is the subset the preview will
+     actually tick. */
+  function planFor(appliedIds, matchedIds){
+    var isPressed=function(achId){ var b=document.getElementById(achId); return b&&b.getAttribute('aria-pressed')==='true'; };
+    var newAch=[], already=0;
+    appliedIds.forEach(function(achId){ if(isPressed(achId)) already++; else newAch.push(achId); });
+    var stepIds=[], stepNames=[];
+    newAch.forEach(function(achId){
+      [].slice.call(document.querySelectorAll('.step[data-parent="'+achId+'"]')).forEach(function(s){
+        if(!s.checked){ stepIds.push(s.id); stepNames.push((s.parentNode?s.parentNode.textContent:'').trim()); }
+      });
+    });
+    var counterNames=[];
+    newAch.forEach(function(achId){ if(achHasCounter(achId)) counterNames.push(achName(achId)); });
+    var matchedSet={};
+    matchedIds.forEach(function(id){ matchedSet[id]=true; });
+    var lockedCount=tasks.filter(function(t){ return !matchedSet[t.id]; }).length;
+    return {newAch:newAch, already:already, stepIds:stepIds, stepNames:stepNames, counterNames:counterNames, lockedCount:lockedCount};
+  }
+  var importPending=null;
+  function hideImportPreviews(){
+    document.querySelectorAll('.import-preview').forEach(function(el){ el.classList.add('hidden'); });
+    importPending=null;
+  }
+  /* opts: bodyEl, previewEl, confirmBtn, plan (from planFor),
+     warnings (strings), dates (achId -> date string), statsHtml
+     (an already rendered stats paragraph, or ''). */
+  function showImportPreview(opts){
+    hideImportPreviews();
+    var plan=opts.plan, html='';
+    (opts.warnings||[]).forEach(function(w){ html+='<p class="text-warning mb-2">'+escHtml(w)+'</p>'; });
+    if(plan.newAch.length){
+      html+='<p><strong>'+plan.newAch.length+' new achievement'+(plan.newAch.length===1?'':'s')+' will be ticked:</strong></p><ul>';
+      plan.newAch.forEach(function(achId){
+        html+='<li>'+escHtml(achName(achId));
+        if(opts.dates&&opts.dates[achId]) html+=' <span class="text-secondary">— unlocked '+escHtml(opts.dates[achId])+'</span>';
+        html+='</li>';
+      });
+      html+='</ul>';
+    } else {
+      html+='<p>Nothing new — every matched achievement is already ticked here.</p>';
+    }
+    if(plan.stepNames.length){
+      html+='<p><strong>'+plan.stepNames.length+' sub-step'+(plan.stepNames.length===1?'':'s')+' will also be ticked</strong> (they are the route to the achievements above):</p><ul>';
+      plan.stepNames.forEach(function(n){ html+='<li>'+escHtml(n)+'</li>'; });
+      html+='</ul>';
+    }
+    if(plan.counterNames.length){
+      html+='<p class="text-secondary">Counters stay manual: the source does not report raw counts, so the counters for '+plan.counterNames.map(escHtml).join(', ')+' are left as they are.</p>';
+    }
+    if(opts.statsHtml) html+=opts.statsHtml;
+    opts.bodyEl.innerHTML=html;
+    opts.previewEl.classList.remove('hidden');
+    opts.confirmBtn.style.display=plan.newAch.length?'':'none';
+    importPending={achIds:plan.newAch, stepIds:plan.stepIds};
+  }
+  /* Applies the pending import through the normal save path and
+     returns how many achievements were ticked (0 if none pending). */
+  function applyImportPending(){
+    if(!importPending) return 0;
+    var n=importPending.achIds.length;
+    importPending.achIds.forEach(function(achId){
+      var b=document.getElementById(achId);
+      if(b) b.setAttribute('aria-pressed','true');
+    });
+    importPending.stepIds.forEach(function(stepId){
+      var s=document.getElementById(stepId);
+      if(s) s.checked=true;
+    });
+    importPending=null;
+    save(); updateProgress(); applyFilters();
+    return n;
+  }
+  /* Xbox sync via OpenXBL (user-supplied key). The sync card is only
+     rendered for games whose JSON carries xbox_title_id and an
+     xbox_id per achievement; without the card this block is a no-op.
+     Sync is additive and previewed: it ticks newly unlocked
+     achievements (and their sub-steps) and never unticks, never
+     touches notes or counters. The key and gamertag live under the
+     separate 'at-xbox' localStorage key, so Export/Import — which
+     only read and write the progress key above — can never leak
+     them. Response shapes are handled tolerantly (see the extract
+     helpers): OpenXBL's published spec documents endpoints but no
+     response schema, so the first live response may still refine
+     these, and anything unrecognised fails loudly instead of
+     guessing a tick. */
+  var syncCard=document.getElementById('xbox-sync');
+  if(syncCard){
+    var XBOX_API='https://api.xbl.io/api/v2';
+    var XBOX_META_KEY='at-xbox';
+    var syncMap={};
+    try{ syncMap=JSON.parse(syncCard.getAttribute('data-xbox-map')||'{}'); }catch(e){ syncMap={}; }
+    var syncTitleId=syncCard.getAttribute('data-xbox-title-id')||'';
+    var gtInput=document.getElementById('xbox-gamertag');
+    var keyInput=document.getElementById('xbox-key');
+    var syncBtn=document.getElementById('xbox-sync-btn');
+    var clearKeyBtn=document.getElementById('xbox-clear-key');
+    var statusEl=document.getElementById('xbox-status');
+    var previewEl=document.getElementById('xbox-preview');
+    var previewBody=document.getElementById('xbox-preview-body');
+    var confirmBtn=document.getElementById('xbox-confirm');
+    var cancelBtn=document.getElementById('xbox-cancel');
+    var pasteInput=document.getElementById('xbox-paste');
+    var pasteBtn=document.getElementById('xbox-paste-btn');
+    function metaLoad(){ try{ return JSON.parse(localStorage.getItem(XBOX_META_KEY)||'{}'); }catch(e){ return {}; } }
+    function metaSave(m){ try{ localStorage.setItem(XBOX_META_KEY,JSON.stringify(m)); }catch(e){} }
+    var xboxMeta=metaLoad();
+    if(xboxMeta.gamertag) gtInput.value=xboxMeta.gamertag;
+    if(xboxMeta.key) keyInput.value=xboxMeta.key;
+    function setStatus(msg){ statusEl.textContent=msg; }
+    function persistInputs(){
+      var m=metaLoad();
+      var gt=gtInput.value.trim();
+      if(m.gamertag!==gt) m.xuid='';
+      m.gamertag=gt; m.key=keyInput.value.trim(); metaSave(m); xboxMeta=m;
+    }
+    gtInput.addEventListener('change',persistInputs);
+    keyInput.addEventListener('change',persistInputs);
+    function xboxFetch(path,key){
+      return fetch(XBOX_API+path,{headers:{'X-Authorization':key,'Accept':'application/json'}}).then(function(r){
+        if(!r.ok){ var err=new Error('HTTP '+r.status); err.status=r.status; throw err; }
+        return r.json();
+      });
+    }
+    /* Shape tolerance: the gamertag endpoint documents a flat
+       {xuid, gamertag, gamerscore} body, while profile endpoints
+       return profileUsers[0].id. Accept both, plus a bare array. */
+    function extractXuid(data){
+      if(!data) return null;
+      if(typeof data==='string') return data;
+      if(data.xuid) return String(data.xuid);
+      if(data.profileUsers&&data.profileUsers[0]&&data.profileUsers[0].id) return String(data.profileUsers[0].id);
+      if(Array.isArray(data)&&data[0]) return extractXuid(data[0]);
+      return null;
+    }
+    function extractAchievements(data){
+      if(!data) return null;
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data.achievements)) return data.achievements;
+      return null;
+    }
+    function isUnlocked(a){
+      return a.progressState==='Achieved'||!!(a.progression&&a.progression.timeUnlocked);
+    }
+    function fetchTitlePages(xuid,key){
+      var entries=[], token='', prevToken=null, pages=0;
+      function next(){
+        if(pages>=5) return Promise.reject(new Error('too many pages'));
+        pages++;
+        var url='/achievements/player/'+encodeURIComponent(xuid)+'/title/'+encodeURIComponent(syncTitleId);
+        if(token) url+='?continuationToken='+encodeURIComponent(token);
+        return xboxFetch(url,key).then(function(data){
+          var list=extractAchievements(data);
+          if(!list) throw new Error('unexpected response shape');
+          entries=entries.concat(list);
+          var t=(data.pagingInfo&&data.pagingInfo.continuationToken)||data.continuationToken||'';
+          if(!t) return entries;
+          if(t===prevToken) throw new Error('pagination loop');
+          prevToken=token; token=t; return next();
+        });
+      }
+      return next();
+    }
+    function buildPreview(entries,warnings){
+      var unlocked=[], skipped=0, seenIds={};
+      entries.forEach(function(a){
+        var id=(a&&a.id!==undefined)?String(a.id):null;
+        if(id===null){ skipped++; return; }
+        if(seenIds[id]) return; seenIds[id]=true;
+        if(isUnlocked(a)) unlocked.push(id);
+      });
+      var mapped=[], unmapped=0;
+      unlocked.forEach(function(id){
+        if(syncMap[id]) mapped.push(syncMap[id]); else unmapped++;
+      });
+      var plan=planFor(mapped,mapped);
+      showImportPreview({
+        bodyEl:previewBody, previewEl:previewEl, confirmBtn:confirmBtn,
+        warnings:warnings, plan:plan,
+        statsHtml:'<p class="text-secondary mb-0">Already ticked: '+plan.already+' · Xbox achievements not in this tracker: '+unmapped+' · Tracker achievements Xbox does not report unlocked (left exactly as they are, including manual ticks from other platforms): '+plan.lockedCount+(skipped?' · Entries without an id, ignored: '+skipped:'')+'.</p>'
+      });
+      setStatus('Preview ready — nothing has changed yet. Confirm to apply, or Cancel.');
+    }
+    function syncError(e){
+      hideImportPreviews();
+      if(e&&e.status===401) setStatus('That key was rejected — check it at xbl.io, or create a new one.');
+      else if(e&&e.status===429) setStatus('OpenXBL rate limit — wait a while and try again.');
+      else if(e&&e.status===403) setStatus('Xbox returned no data for this title — check your Xbox privacy settings (achievement history) or that you have played this game on Xbox.');
+      else if(e&&e.status===404) setStatus('No Xbox profile or title data found — check the gamertag spelling and that you have played this game on Xbox.');
+      else if(e&&e.message==='gamertag not found') setStatus('No Xbox profile found for that gamertag — check the spelling.');
+      else if(e&&e.message==='too many pages') setStatus('OpenXBL paginated this title beyond what this page follows — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='pagination loop') setStatus('OpenXBL returned the same page twice — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='unexpected response shape') setStatus('OpenXBL returned a response this page does not recognise — sync stopped, nothing changed.');
+      else if(e instanceof TypeError) setStatus('The browser could not reach OpenXBL — check your connection, or use the paste-JSON option below.');
+      else setStatus('Sync failed — nothing changed. ('+(e&&e.message?e.message:'unknown error')+')');
+    }
+    syncBtn.addEventListener('click',function(){
+      var key=keyInput.value.trim(), gt=gtInput.value.trim();
+      if(!gt){ setStatus('Enter a gamertag first.'); return; }
+      if(!key){ setStatus('Paste your OpenXBL API key first.'); return; }
+      persistInputs();
+      hideImportPreviews();
+      setStatus('Fetching…');
+      syncBtn.disabled=true;
+      var warnings=[];
+      var xuidPromise;
+      if(xboxMeta.xuid&&xboxMeta.gamertag===gt){
+        xuidPromise=Promise.resolve(xboxMeta.xuid);
+      } else {
+        xuidPromise=xboxFetch('/player/gamertag/'+encodeURIComponent(gt),key).then(function(prof){
+          var xuid=extractXuid(prof);
+          if(!xuid) throw new Error('gamertag not found');
+          return xboxFetch('/account',key).then(function(acct){
+            var acctXuid=extractXuid(acct);
+            if(acctXuid&&acctXuid!==xuid) warnings.push('This key belongs to a different gamertag — sync may return public-only data.');
+            xboxMeta.xuid=xuid; metaSave(xboxMeta);
+            return xuid;
+          });
+        });
+      }
+      xuidPromise.then(function(xuid){
+        return fetchTitlePages(xuid,key);
+      }).then(function(entries){
+        buildPreview(entries,warnings);
+      }).catch(syncError).then(function(){ syncBtn.disabled=false; });
+    });
+    pasteBtn.addEventListener('click',function(){
+      var text=pasteInput.value.trim();
+      if(!text){ setStatus('Paste an OpenXBL JSON response first.'); return; }
+      hideImportPreviews();
+      try{
+        var entries=extractAchievements(JSON.parse(text));
+        if(!entries) throw new Error('shape');
+        buildPreview(entries,['Pasted JSON — no gamertag or key was used.']);
+      }catch(e){
+        hideImportPreviews();
+        setStatus('That text did not look like an OpenXBL achievements response.');
+      }
+    });
+    confirmBtn.addEventListener('click',function(){
+      var n=applyImportPending();
+      hideImportPreviews();
+      var m=metaLoad(); m.lastSyncAt=new Date().toISOString(); metaSave(m); xboxMeta=m;
+      setStatus('Synced '+n+' new achievement'+(n===1?'':'s')+' from Xbox at '+new Date().toLocaleString()+'.');
+    });
+    cancelBtn.addEventListener('click',function(){
+      hideImportPreviews();
+      setStatus('Sync cancelled — nothing changed.');
+    });
+    clearKeyBtn.addEventListener('click',function(){
+      keyInput.value='';
+      var m=metaLoad(); m.key=''; metaSave(m); xboxMeta=m;
+      setStatus('Key cleared from this browser.');
+    });
+  }
+  /* Guide images that fail to load (moved, or the host blocks
+     loading them here) are swapped for a placeholder that says
+     why, instead of a broken-image icon. Images already broken
+     when this runs are swapped immediately. */
+  document.querySelectorAll('.ach-media img').forEach(function(img){
+    function swap(){
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var cred = fig ? fig.querySelector('.media-credit') : null;
+      var capText = cap ? cap.textContent : '';
+      var credText = cred ? cred.textContent : '';
+      var extra = capText + (capText && credText ? ' ' : '') + credText;
+      var d = document.createElement('div');
+      d.className = 'ach-media-fallback';
+      d.textContent = 'Guide image unavailable — it may have moved, or the host may block loading it here. The walkthrough linked in the sources below has the original.'
+        + (extra ? ' (' + extra + ')' : '');
+      img.replaceWith(d);
+    }
+    if(img.complete && img.naturalWidth === 0) swap();
+    else img.addEventListener('error', swap);
+  });
+  /* Walkthrough shots open their full-size version in an
+     on-page viewer instead of a new tab. The link's href is
+     kept, so without scripts (or on a browser too old for
+     <dialog>) the click still opens the image in a new tab,
+     per target=_blank. Escape and tapping outside close it;
+     the close event clears the image so it stops loading.
+     The viewer caption carries the image credit, since the
+     card itself now shows it only on hover. For slideshow
+     shots the viewer also gains Previous/Next: they drive
+     the card's own slideshow buttons, so the card and the
+     viewer never disagree about which slide is current, and
+     arrow keys work too. */
+  var modal = document.getElementById('media-modal');
+  var modalImg = document.getElementById('media-modal-img');
+  var modalCap = document.getElementById('media-modal-caption');
+  var modalNav = document.getElementById('media-modal-nav');
+  var modalCount = document.getElementById('media-modal-count');
+  var modalPrev = modal ? modal.querySelector('.media-modal-prev') : null;
+  var modalNext = modal ? modal.querySelector('.media-modal-next') : null;
+  var modalShow = null;
+  function modalCaption(fig){
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    var cred = fig ? fig.querySelector('.media-credit') : null;
+    var capText = cap ? cap.textContent : '';
+    var credText = cred ? cred.textContent : '';
+    return (capText + (capText && credText ? ' ' : '') + credText).trim();
+  }
+  function modalFromLink(a){
+    var img = a.querySelector('img');
+    var fig = a.closest('figure');
+    modalImg.src = a.getAttribute('href');
+    modalImg.alt = img ? img.alt : '';
+    var text = modalCaption(fig);
+    modalCap.textContent = text;
+    modalCap.style.display = text ? '' : 'none';
+  }
+  function modalSync(){
+    if(!modalShow) return;
+    var ss = modalShow.ss;
+    var active = ss.querySelector('.slideshow-slide.active');
+    var link = active ? active.querySelector('a') : null;
+    if(link) modalFromLink(link);
+    var idx = modalShow.links.indexOf(link);
+    modalCount.textContent = (idx + 1) + ' of ' + modalShow.links.length;
+    modalPrev.disabled = ss.querySelector('.slideshow-prev').disabled;
+    modalNext.disabled = ss.querySelector('.slideshow-next').disabled;
+  }
+  function modalStep(dir){
+    if(!modalShow) return;
+    var btn = modalShow.ss.querySelector(dir < 0 ? '.slideshow-prev' : '.slideshow-next');
+    if(btn) btn.click();
+    modalSync();
+  }
+  if(modal){
+    modal.addEventListener('close', function(){
+      modalImg.removeAttribute('src'); modalShow = null;
+      modal.classList.remove('media-modal-slideshow');
+    });
+    modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
+    var modalClose = modal.querySelector('.media-modal-close');
+    if(modalClose) modalClose.addEventListener('click', function(){ modal.close(); });
+    if(modalPrev) modalPrev.addEventListener('click', function(){ modalStep(-1); });
+    if(modalNext) modalNext.addEventListener('click', function(){ modalStep(1); });
+    modal.addEventListener('keydown', function(e){
+      if(!modalShow) return;
+      if(e.key === 'ArrowLeft') modalStep(-1);
+      else if(e.key === 'ArrowRight') modalStep(1);
+    });
+    /* Tapping the left or right side of a slideshow image steps
+       it too: the buttons underneath stay the discoverable
+       control, this is the faster path for repeat viewing. */
+    modalImg.addEventListener('click', function(e){
+      if(!modalShow) return;
+      var r = modalImg.getBoundingClientRect();
+      if(!r.width) return;
+      modalStep(e.clientX - r.left < r.width / 2 ? -1 : 1);
+    });
+    document.querySelectorAll('.ach-media a, .slideshow a').forEach(function(a){
+      a.addEventListener('click', function(e){
+        if(!modal.showModal) return;
+        e.preventDefault();
+        var ss = a.closest('.slideshow');
+        if(ss){
+          modalShow = {ss: ss, links: [].slice.call(ss.querySelectorAll('a'))};
+          modalNav.style.display = '';
+          modal.classList.add('media-modal-slideshow');
+          modalSync();
+        } else {
+          modalShow = null;
+          modalNav.style.display = 'none';
+          modal.classList.remove('media-modal-slideshow');
+          modalFromLink(a);
+        }
+        modal.showModal();
+      });
+    });
+  }
+  /* Notes live behind the note icons: one icon per card, one on
+     the filter card for game-wide notes. The popup saves as you
+     type, so closing it (button, Escape, outside tap) loses
+     nothing; the icon swaps to a check when its note is set. */
+  function refreshNoteIcons(){
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      var key=b.getAttribute('data-note-key');
+      var has=!!(notesData[key]||'').trim();
+      var icon=b.querySelector('i');
+      if(icon){
+        icon.classList.toggle('bi-journal-check', has);
+        icon.classList.toggle('bi-journal-text', !has);
+      }
+      b.classList.toggle('has-note', has);
+    });
+  }
+  function openNotes(key, title){
+    notesKey=key;
+    notesModalTitle.textContent=title;
+    notesModalText.value=notesData[key]||'';
+    if(notesModal.showModal) notesModal.showModal();
+  }
+  if(notesModal){
+    notesModalText.addEventListener('input', function(){
+      if(notesKey===null) return;
+      var v=notesModalText.value;
+      if(v) notesData[notesKey]=v; else delete notesData[notesKey];
+      save(); refreshNoteIcons();
+    });
+    var notesModalClose=notesModal.querySelector('.notes-modal-close');
+    if(notesModalClose) notesModalClose.addEventListener('click', function(){ notesModal.close(); });
+    notesModal.addEventListener('click', function(e){ if(e.target===notesModal) notesModal.close(); });
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var art=b.closest('article');
+        var title=art ? 'Notes: '+art.querySelector('.ach-name').textContent : 'Game notes';
+        openNotes(b.getAttribute('data-note-key'), title);
+      });
+    });
+  }
+  /* Slideshow cards: Previous/Next walk through the guide
+     slides; only one slide shows at a time, and the ends
+     disable their button. Hidden slides are also pulled out
+     of tab order, since they are visibility-hidden, not gone. */
+  document.querySelectorAll('.slideshow').forEach(function(ss){
+    var slides = ss.querySelectorAll('.slideshow-slide');
+    var prev = ss.querySelector('.slideshow-prev');
+    var next = ss.querySelector('.slideshow-next');
+    var count = ss.querySelector('.slideshow-count');
+    var cur = 0;
+    function show(i){
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function(s, j){
+        var on = j === cur;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach(function(a){
+          if(on){ a.removeAttribute('tabindex'); } else { a.setAttribute('tabindex', '-1'); }
+        });
+      });
+      count.textContent = (cur + 1) + ' of ' + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener('click', function(){ show(cur - 1); });
+    next.addEventListener('click', function(){ show(cur + 1); });
+    show(0);
+  });
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
+})();
+</script>
+</body>
+</html>

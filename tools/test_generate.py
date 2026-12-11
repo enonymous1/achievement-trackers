@@ -702,6 +702,31 @@ class TestXboxValidation(unittest.TestCase):
                        ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
 
+    def test_december_batch_games(self):
+        # Games #21-31: full lists incl. DLC packs, art present.
+        root = Path(__file__).parent.parent
+        expected = {
+            "brews-and-bastards": (15, 1000),
+            "lost-records-bloom-and-rage": (49, 1740),
+            "symphonia": (22, 1000),
+            "final-fantasy-pixel-remaster": (23, 1000),
+            "nickelodeon-all-star-brawl-2": (28, 1000),
+            "house-flipper": (81, 2345),
+            "legend-of-mana": (29, 1000),
+            "monster-sanctuary": (41, 1200),
+            "visions-of-mana": (45, 1000),
+            "trials-of-mana": (44, 1000),
+            "for-the-king-ii": (144, 2495),
+        }
+        for slug, (count, gs) in expected.items():
+            with self.subTest(slug=slug):
+                game = json.loads(
+                    (root / "data" / f"{slug}.json").read_text())
+                validate_game(f"{slug}.json", game)
+                self.assertEqual(game["_total_count"], count)
+                self.assertEqual(game["_total_gs"], gs)
+                self.assertIn("header_art", game)
+
     def test_digging_a_hole_full_game(self):
         # Game #20: 10 / 1,000G, three sections, counters present.
         root = Path(__file__).parent.parent

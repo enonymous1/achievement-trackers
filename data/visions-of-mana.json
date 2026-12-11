@@ -1,0 +1,483 @@
+{
+  "order_note": "One playthrough, any difficulty — play on Easy if you like. Everything except one boss can be cleaned up in the post-game (Chapter 10), so explore as you go but don't stress missed collectibles. The single trap: Aeve Zalaha in Chapter 10 must die on Hard and you only fight him once, so keep a separate save before him and switch difficulty just for that fight. New Game+ and Expert difficulty exist but no achievement needs them.",
+  "scope_note": "Full Xbox list: all 45 achievements / 1,000G, no DLC achievements. About 40–50 hours. Story is roughly 30 hours; the rest is post-game cleanup — 38 Li'l Cactus spots, 30 Nemeses, all Elemental Aeries, the full bestiary, and leveling toward ~80 for the Black Rabite. Route notes paraphrased from the sources below.",
+  "sections": [
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-that-fateful-day",
+          "name": "That Fateful Day...",
+          "req": "Complete the Prologue."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-to-the-mana-tree",
+          "name": "To the Mana Tree",
+          "req": "Complete Chapter 1."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-capital-of-the-deep",
+          "name": "Capital of the Deep",
+          "req": "Complete Chapter 2."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-faded-whispers",
+          "name": "Faded Whispers",
+          "req": "Complete Chapter 3."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock. Around here the party also gets its first elemental-plot Tonics from story bosses.",
+          "id": "ach-back-with-a-vengeance",
+          "name": "Back with a Vengeance",
+          "req": "Complete Chapter 4."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-were-alm-in-this-together",
+          "name": "We're Alm in This Together",
+          "req": "Complete Chapter 5."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-guardian-of-the-sanctuary",
+          "name": "Guardian of the Sanctuary",
+          "req": "Complete Chapter 6."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock. The Benevodon fights this chapter hand out each character's second Tonic.",
+          "id": "ach-the-shattered-sword",
+          "name": "The Shattered Sword",
+          "req": "Complete Chapter 7."
+        },
+        {
+          "gs": 10,
+          "how": "Unmissable story unlock.",
+          "id": "ach-where-the-heart-lies",
+          "name": "Where the Heart Lies",
+          "req": "Complete Chapter 8."
+        },
+        {
+          "gs": 90,
+          "how": "Finish Chapter 9 and beat Daelophos, on any difficulty. Save the clear data (crown icon), reload it, and talk to Iain in Illystana to start Chapter 10 — that's where the remaining cleanup and both superbosses live.",
+          "id": "ach-brave-new-realm",
+          "name": "Brave New Realm",
+          "req": "Beat the game."
+        }
+      ],
+      "filter_label": "Story",
+      "id": "story",
+      "intro": "Pure story progression, any difficulty. Chapter 9 ends the main story; loading the crown-marked clear save and speaking to Iain in Illystana opens the Chapter 10 post-game.",
+      "subtitle": "10 achievements",
+      "title": "Story — Prologue to the credits"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "Hit a glowing weak point until it breaks — the prologue boss's head works, and it will happen constantly in normal combat after that.",
+          "id": "ach-eyes-like-a-hawk",
+          "name": "Eyes Like a Hawk",
+          "req": "Fracture an enemy's weak spot for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Story-gated: your first of the eight elemental vessels, which is what unlocks class-changing.",
+          "id": "ach-blessed-vessels",
+          "name": "Blessed Vessels",
+          "req": "Obtain an elemental vessel for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Equip a vessel on any character to swap their class once the first vessel is in hand.",
+          "id": "ach-in-the-spirits-favor",
+          "name": "In the Spirits' Favor",
+          "req": "Change classes for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Spend Elemental Points (from leveling, elementite, or Gold Clovers) on any node of a character's elemental plot.",
+          "id": "ach-latent-power",
+          "name": "Latent Power",
+          "req": "Unlock a move, ability, or attack from the elemental plot for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Absorb energy from an elementite deposit — you need the matching vessel, so early deposits may need a backtrack once you own that element.",
+          "id": "ach-where-the-spirits-frolic",
+          "name": "Where the Spirits Frolic",
+          "req": "Find and gather elementite for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Find him hiding in an area (Tianeea has one early). The first find also reveals undiscovered chest/elementite counts per area, and later finds stack shop discounts and EXP boosts — worth grabbing as you go.",
+          "id": "ach-cactus-convoy",
+          "name": "Cactus Convoy",
+          "req": "Meet Li'l Cactus for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Story-gated ground mount; summon and ride one when the game hands it over.",
+          "id": "ach-mythic-earthwalker",
+          "name": "Mythic Earthwalker",
+          "req": "Call a pikul for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Story-gated sea mount; call him at a shore point once unlocked.",
+          "id": "ach-prince-of-the-ocean",
+          "name": "Prince of the Ocean",
+          "req": "Call on Vuscav for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Story-gated flying mount late in the game; take off once and this pops. Flammie is also how you reach the last cleanup spots.",
+          "id": "ach-sacred-beast",
+          "name": "Sacred Beast",
+          "req": "Fly on Flammie for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Corestones drop from monsters; trade a set in for an ability seed once. Keep doing it — 30 exchanges is its own achievement below.",
+          "id": "ach-seeds-and-stones-to-break-your-foes",
+          "name": "Seeds and Stones to Break Your Foes",
+          "req": "Exchange corestones for an ability seed for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Clear any one timed wave challenge at an Elemental Aerie. There are 32 in total (24 Lesser + 8 Greater); the full set is Aeriedynamic in the exploration section.",
+          "id": "ach-trial-and-aerie",
+          "name": "Trial and Aerie",
+          "req": "Complete a challenge at an Elemental Aerie for the first time."
+        }
+      ],
+      "filter_label": "Firsts & mounts",
+      "id": "firsts-and-mounts",
+      "intro": "One-time 'first time' unlocks that mostly pop naturally while playing. If one hasn't popped by the post-game, it's a two-minute detour — none of these can be locked out.",
+      "subtitle": "11 achievements",
+      "title": "Firsts & mounts — systems as they open"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "vessels",
+              "label": "Elemental vessels",
+              "target": 8
+            }
+          ],
+          "gs": 10,
+          "how": "Collect all eight vessels through the story — the last ones come late, so this is effectively a Chapter 7–8 unlock.",
+          "id": "ach-bearer-of-vessels",
+          "name": "Bearer of Vessels",
+          "req": "Obtain all elemental vessels."
+        },
+        {
+          "gs": 10,
+          "how": "Pops with the eighth vessel — every vessel unlocks one class for every character, so no per-character grind.",
+          "id": "ach-peerless-soul-guard",
+          "name": "Peerless Soul Guard",
+          "req": "Unlock all of Val's classes."
+        },
+        {
+          "gs": 10,
+          "how": "Pops with the eighth vessel, same as Val's.",
+          "id": "ach-peerless-wind-oracle",
+          "name": "Peerless Wind Oracle",
+          "req": "Unlock all of Careena's classes."
+        },
+        {
+          "gs": 10,
+          "how": "Pops with the eighth vessel, same as Val's.",
+          "id": "ach-peerless-radiant-knight",
+          "name": "Peerless Radiant Knight",
+          "req": "Unlock all of Morley's classes."
+        },
+        {
+          "gs": 10,
+          "how": "Pops with the eighth vessel, same as Val's.",
+          "id": "ach-peerless-water-queen",
+          "name": "Peerless Water Queen",
+          "req": "Unlock all of Palamena's classes."
+        },
+        {
+          "gs": 10,
+          "how": "Pops with the eighth vessel, same as Val's.",
+          "id": "ach-peerless-wood-sprite",
+          "name": "Peerless Wood Sprite",
+          "req": "Unlock all of Julei's classes."
+        },
+        {
+          "gs": 10,
+          "how": "Use a character's Tonic on their elemental plot to open the next node column. First Tonics drop from story bosses around Chapter 4.",
+          "id": "ach-linked-with-the-spirits",
+          "name": "Linked with the Spirits",
+          "req": "Expand an elemental plot for the first time."
+        },
+        {
+          "gs": 10,
+          "how": "Buy every node in a single class row for one character (about 500 Elemental Points for the row). Points come from levels, elementite, and Gold Clovers; by the post-game you'll have plenty — just don't spread points across everyone.",
+          "id": "ach-partners-with-the-spirits",
+          "name": "Partners with the Spirits",
+          "req": "Max out one class's elemental plot."
+        },
+        {
+          "gs": 30,
+          "how": "Apply all three of one character's Tonics. Tiers one and two are story/Benevodon drops; tier three only appears after the credits at a Dudbear Grizzly Exchange for 20 Grizzly Syrup — keep at least 20 syrup in reserve. Only one character needs it.",
+          "id": "ach-journeying-with-the-spirits",
+          "name": "Journeying with the Spirits",
+          "req": "Fully expand the elemental plot of any character."
+        }
+      ],
+      "filter_label": "Classes & plots",
+      "id": "classes-and-plots",
+      "intro": "Eight vessels give each of the five characters a class per element. The Peerless set all land when the last vessel arrives; the plot achievements need Tonics, and the final Tonic tier is post-game only.",
+      "subtitle": "9 achievements",
+      "title": "Classes & elemental plots"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "cactus",
+              "label": "Li'l Cactus spots",
+              "target": 38
+            }
+          ],
+          "gs": 30,
+          "how": "38 hiding spots, one per area, each adding a diary entry. Some only spawn after story beats in that area, so sweep leftovers in the post-game. Rewards along the way (discounts, up to 2x EXP at 30) make early finds worth it.",
+          "id": "ach-cactus-confidant",
+          "name": "Cactus Confidant",
+          "req": "Find Li'l Cactus in all possible areas."
+        },
+        {
+          "gs": 30,
+          "how": "Activate every mana meridian (save/fast-travel point). They show as teal spots on the minimap when you enter an area. Two are awkward: one midway through the Chapter 9 Distorted Sanctuary, and the final one just before Aeve Zalaha in Chapter 10 — so this can't finish before the post-game.",
+          "id": "ach-wanderers-of-the-world",
+          "name": "Wanderers of the World",
+          "req": "Unlock all meridians."
+        },
+        {
+          "counters": [
+            {
+              "group": "aeries",
+              "label": "Elemental Aerie challenges",
+              "target": 32
+            }
+          ],
+          "gs": 30,
+          "how": "32 timed trials: three Lesser Aeries per element unlock that element's Greater Aerie. The Greater trials are the hard ones (tight timers, high-level waves) — come back overleveled in the post-game and enter with a charged class strike. Failing costs nothing; retry freely.",
+          "id": "ach-aeriedynamic",
+          "name": "Aeriedynamic",
+          "req": "Complete the challenges at all Elemental Aeries."
+        },
+        {
+          "counters": [
+            {
+              "group": "ruins",
+              "label": "Ancient ruins",
+              "target": 8
+            }
+          ],
+          "gs": 30,
+          "how": "Find all eight ancient ruins. Clearing the enemies outside each ruin opens its inner room, which holds a Nemesis — pair this sweep with Expert Exterminator.",
+          "id": "ach-vestiges-of-the-past",
+          "name": "Vestiges of the Past",
+          "req": "Discover all ancient ruins."
+        },
+        {
+          "gs": 30,
+          "how": "Absorb every elementite deposit. Each needs its matching vessel, so early areas need revisits as vessels arrive; the last deposits sit on the Floating Isle of Ulul in Chapter 10. The area screen tracks how many remain once you've met Li'l Cactus.",
+          "id": "ach-elemental-odyssey",
+          "name": "Elemental Odyssey",
+          "req": "Find and gather elementite from all possible locations."
+        },
+        {
+          "counters": [
+            {
+              "group": "chests",
+              "label": "Treasure chests opened",
+              "target": 100
+            }
+          ],
+          "gs": 10,
+          "how": "Chests are marked on the map and counted per area; there are far more than 100 in the world, so this pops naturally if you loot as you explore.",
+          "id": "ach-treasure-seeker",
+          "name": "Treasure Seeker",
+          "req": "Open 100 treasure chests."
+        }
+      ],
+      "filter_label": "Exploration",
+      "id": "exploration",
+      "intro": "The area checklists. Nothing here locks out: every area stays revisitable in the post-game, and the final meridian and elementite spots are actually in Chapter 10 territory. Use the per-area undiscovered counts from Li'l Cactus to sweep.",
+      "subtitle": "6 achievements",
+      "title": "Exploration — collectibles & challenges"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "lucre",
+              "label": "Lucre earned (total)",
+              "target": 100000
+            }
+          ],
+          "gs": 10,
+          "how": "Cumulative earnings, not lucre held — spending doesn't hurt. Enemy drops, chests, and side quests get you here mid-game.",
+          "id": "ach-saver",
+          "name": "Saver",
+          "req": "Earn at least 100,000 lucre in total."
+        },
+        {
+          "counters": [
+            {
+              "group": "lucre",
+              "label": "Lucre earned (total)",
+              "target": 500000
+            }
+          ],
+          "gs": 30,
+          "how": "Same cumulative counter as Saver. The post-game sweep (Nemeses, Aeries, ruins) plus selling off surplus usually closes the gap; Li'l Cactus shop discounts help you keep what you earn.",
+          "id": "ach-wealthy",
+          "name": "Wealthy",
+          "req": "Earn at least 500,000 lucre in total."
+        },
+        {
+          "counters": [
+            {
+              "group": "corestones",
+              "label": "Corestone exchanges",
+              "target": 30
+            }
+          ],
+          "gs": 30,
+          "how": "Trade corestones for ability seeds 30 times total. Corestones drop from regular monsters all game, so exchange whenever you're in town instead of hoarding them.",
+          "id": "ach-keep-the-change",
+          "name": "Keep the Change",
+          "req": "Exchange corestones for ability seeds 30 times."
+        },
+        {
+          "counters": [
+            {
+              "group": "syrup",
+              "label": "Items received via syrup trades",
+              "target": 132
+            }
+          ],
+          "gs": 10,
+          "how": "Grizzly Syrup blobs float around the fields — walk or fall through them to collect. Spend syrup at Dudbear Grizzly Exchanges in towns; the counter tracks items received, so many cheap trades beat a few pricey ones. Keep 20 syrup back for a post-game Tonic (Journeying with the Spirits).",
+          "id": "ach-dubababa",
+          "name": "Dubababa!",
+          "req": "Receive 132 items through trading Grizzly Syrup."
+        }
+      ],
+      "filter_label": "Grinds",
+      "id": "grinds-and-exchanges",
+      "intro": "Cumulative counters that fill up during normal play and the post-game sweep. No dedicated farm should be needed if you fight, loot, and trade as you go.",
+      "subtitle": "4 achievements",
+      "title": "Grinds & exchanges — lucre, seeds, syrup"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 90,
+          "how": "MISSABLE — the only one. Aeve Zalaha (level 74, Floating Isle of Ulul) is the one-time Chapter 10 finale boss. Play the whole game on Easy if you want, but switch to Hard before this fight and keep a separate save beforehand: win on any other difficulty and save over it, and only a New Game+ run gives another shot.",
+          "id": "ach-the-spawn-of-calamity",
+          "missable": true,
+          "name": "The Spawn of Calamity",
+          "req": "Defeat Aeve Zalaha on Hard. You may change the difficulty setting midway."
+        },
+        {
+          "gs": 90,
+          "how": "Level 80 superboss in the Distorted Sanctuary (Mt. Gala area), reachable once Chapter 10 opens — return to the windmill/ruins entrance there. Any difficulty counts, so drop back to Easy after Aeve. Bring a tuned party around level 80 and plenty of healing/revival items; it splits into three smaller Rabites near the end.",
+          "id": "ach-rabite-season",
+          "name": "Rabite Season",
+          "req": "Defeat the Black Rabite."
+        },
+        {
+          "counters": [
+            {
+              "group": "nemeses",
+              "label": "Nemeses defeated",
+              "target": 30
+            }
+          ],
+          "gs": 30,
+          "how": "30 named elite monsters scattered across the fields. Eight hide inside the ancient ruins; several others are pointed at by side quests (e.g. Death's Portent, Devil in the Dunes), and the Nemesis Takedown quest from Illystana tracks the ruin set. They glow and change the music when you're close. Most are level 50+, so this is post-game work.",
+          "id": "ach-expert-exterminator",
+          "name": "Expert Exterminator",
+          "req": "Defeat all Nemeses."
+        },
+        {
+          "gs": 30,
+          "how": "Every common enemy, all 30 Nemeses, and every boss including Aeve Zalaha and the Black Rabite. The easy-to-miss entries: Lizardon (weaken a Tonpole in Dura Gorge and let it transform before killing it — set allies to do nothing), Dragodon (same trick with a Tanpole in Mylos Woods), and Shadow Zero-One (disguised, red-glowing enemy on the Floating Isle of Ulul in the post-game). Note the bestiary does not carry into New Game+, and some players report the tracker sticking — keep a backup save before the final Nemesis/boss sweep.",
+          "id": "ach-know-thine-enemy",
+          "name": "Know Thine Enemy",
+          "req": "Complete all Bestiary entries."
+        },
+        {
+          "gs": 120,
+          "how": "The platinum-equivalent: pops when the other 44 are done. If it's the last thing standing, the usual culprits are a bestiary entry or one missed elementite/meridian.",
+          "id": "ach-visions-of-mana",
+          "name": "Visions of Mana",
+          "req": "Earned all achievements."
+        }
+      ],
+      "filter_label": "Post-game",
+      "id": "post-game",
+      "intro": "Load the clear save, see Iain in Illystana, and work through Chapter 10. Level toward ~80 (the 2x EXP Li'l Cactus bonus helps), keep a backup save before Aeve Zalaha, and finish the bestiary last.",
+      "subtitle": "5 achievements",
+      "title": "Post-game — Chapter 10 & completion"
+    }
+  ],
+  "slug": "visions-of-mana",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Visions-of-Mana/achievements?gamerid=600950"
+    },
+    {
+      "label": "XCT.live — Xbox achievement list",
+      "url": "https://xct.live/game/1777774126/visions-of-mana"
+    },
+    {
+      "label": "Game8 — Trophy / achievement guide",
+      "url": "https://game8.co/games/Visions-of-Mana/archives/470737"
+    },
+    {
+      "label": "Gamer Guides — Know Thine Enemy",
+      "url": "https://www.gamerguides.com/visions-of-mana/guide/trophies-and-achievements/guides/know-thine-enemy-trophy-achievement-guide"
+    },
+    {
+      "label": "Neoseeker — Post-game content",
+      "url": "https://www.neoseeker.com/visions-of-mana/Post_Game_Content"
+    },
+    {
+      "label": "Steam guide — All Li'l Cactus locations",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3320581268"
+    }
+  ],
+  "storage_key": "visions-of-mana-tracker-v1",
+  "tagline": "Escort the Alms to the Mana Tree, swap elemental classes, and clean up the post-game superbosses.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/4d8a337d9b65b033e5e494d5c9dce2cc.jpg",
+    "credit": "Nunakh",
+    "source": "SteamGridDB"
+  },
+  "title": "Visions of Mana",
+  "total_count": 45,
+  "total_gs": 1000
+}

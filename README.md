@@ -35,8 +35,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 20 games · 723 achievements ·
-21,515G) and links to this repo.
+totals the whole library (currently: 31 games · 1,244 achievements ·
+36,295G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -103,7 +103,18 @@ committed rather than built on deploy.
 | Genshin Impact | 57 | 1,815G | Full Xbox list incl. update packs; snapshot Dec 2026 |
 | Clone Drone in the Danger Zone | 70 | 1,450G | Full game incl. 7 free update packs; route order |
 | A Game About Digging A Hole | 10 | 1,000G | Full game; achievement-mode route |
-| **Total** | **723** | **21,515G** | |
+| Brews & Bastards | 15 | 1,000G | Full game; boss/hero-clear route |
+| Lost Records: Bloom & Rage | 49 | 1,740G | Full game incl. Tape 2; memoir route |
+| Symphonia | 22 | 1,000G | Full game; collectible route |
+| FINAL FANTASY (Pixel Remaster) | 23 | 1,000G | Full game; bestiary/chest route |
+| Nickelodeon All-Star Brawl 2 | 28 | 1,000G | Full game; no online required |
+| House Flipper | 81 | 2,345G | Full game incl. DLC packs with Xbox achievements |
+| Legend of Mana | 29 | 1,000G | Full game; 8 missables flagged |
+| Monster Sanctuary | 41 | 1,200G | Full game incl. Forgotten World |
+| Visions of Mana | 45 | 1,000G | Full game; post-game Chapter 10 |
+| Trials of Mana | 44 | 1,000G | Full game; three NG+ routes |
+| For The King II | 144 | 2,495G | Full list incl. 8 update packs; snapshot Dec 2026 |
+| **Total** | **1,244** | **36,295G** | |
 
 ## Prerequisites
 

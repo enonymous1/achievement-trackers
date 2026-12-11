@@ -1,0 +1,189 @@
+{
+  "slug": "brews-and-bastards",
+  "title": "Brews & Bastards",
+  "tagline": "Twin-stick tavern brawler — four drunken heroes, stolen Brew Stone, very large bastards.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/thumb/65364a43f0cb938ca0dacf1b813a32e8.jpg",
+    "credit": "Mellushii",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Four character clears are the spine: finish any mode once with each hero, learning bosses as you go. The cumulative grinds (alements, brew activations, chickens) ride along across runs. Save the no-damage level and the no-death run for last, on the hero and mode you know best — co-op makes both kinder.",
+  "scope_note": "Full Xbox list: all 15 achievements / 1,000G, no DLC. About 6–8 hours. Nothing is missable; every feat can be retried on another run. Route notes paraphrased from the sources below.",
+  "total_count": 15,
+  "total_gs": 1000,
+  "storage_key": "brews-and-bastards-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Brews-and-Bastards/achievements"
+    },
+    {
+      "label": "Exophase — Xbox achievements",
+      "url": "https://www.exophase.com/game/brews-bastards-xbox/achievements/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bosses",
+      "filter_label": "Bosses",
+      "title": "The big bastards",
+      "subtitle": "4 achievements",
+      "intro": "Four boss kills on the road through the brewery, in order.",
+      "achievements": [
+        {
+          "id": "ach-drunked-up-knight-that-bastard",
+          "name": "Drunked Up Knight, That Bastard",
+          "gs": 50,
+          "req": "Defeat the first big bastard.",
+          "how": "Story boss; keep moving, clear adds, spend brews freely while learning patterns."
+        },
+        {
+          "id": "ach-lazarat-that-bastard",
+          "name": "Lazarat, That Bastard",
+          "gs": 60,
+          "req": "Defeat the second big bastard.",
+          "how": "Story boss; save a strong brew/artifact combo for the later phases."
+        },
+        {
+          "id": "ach-mr-vitis-the-tentapool-table-that-bastard",
+          "name": "Mr. Vitis, The Tentapool Table, That Bastard",
+          "gs": 70,
+          "req": "Defeat the third big bastard.",
+          "how": "Story boss; watch the table's reach and don't get cornered by adds."
+        },
+        {
+          "id": "ach-the-biggest-bastard-of-them-all",
+          "name": "The Biggest Bastard Of Them All",
+          "gs": 80,
+          "req": "Defeat the final big bastard.",
+          "how": "Temperance, the last bastard. Bring your best build; co-op partners make the finale far safer."
+        }
+      ]
+    },
+    {
+      "id": "character-clears",
+      "filter_label": "Heroes",
+      "title": "Finish with every hero",
+      "subtitle": "4 achievements",
+      "intro": "One full clear per hero, any mode. These four runs carry the grinds.",
+      "achievements": [
+        {
+          "id": "ach-barrels-of-fun",
+          "name": "Barrels of Fun",
+          "gs": 100,
+          "req": "Finish any game mode with Oak the Keggernaught.",
+          "how": "Oak's keg-heavy kit is forgiving for a first clear."
+        },
+        {
+          "id": "ach-chugg-a-lug",
+          "name": "Chugg-a-lug!",
+          "gs": 100,
+          "req": "Finish any game mode with Chugg the Beerzerker.",
+          "how": "Chugg's run; lean into his close-range damage."
+        },
+        {
+          "id": "ach-aged-like-a-fine-rhine",
+          "name": "Aged Like A Fine Rhine",
+          "gs": 100,
+          "req": "Finish any game mode with Rhine the Rieslinger.",
+          "how": "Rhine's run — her champagne shots are also your Pop Pop setup."
+        },
+        {
+          "id": "ach-the-whole-nine-yardies",
+          "name": "The Whole Nine Yardies",
+          "gs": 100,
+          "req": "Finish any game mode with Mugg the Meadmancer.",
+          "how": "Mugg's run; alement-heavy play feeds 100 Proof at the same time."
+        }
+      ]
+    },
+    {
+      "id": "grinds",
+      "filter_label": "Grinds",
+      "title": "Brews, chickens & alements",
+      "subtitle": "5 achievements",
+      "intro": "Cumulative across runs and heroes.",
+      "achievements": [
+        {
+          "id": "ach-100-proof",
+          "name": "100 Proof",
+          "gs": 40,
+          "req": "Inflict 100 enemies with alements.",
+          "how": "Alement-applying brews/weapons on dense packs; Mugg's run covers much of it.",
+          "counters": [
+            {
+              "label": "Enemies inflicted with alements",
+              "target": 100,
+              "group": "alements"
+            }
+          ]
+        },
+        {
+          "id": "ach-drunkard",
+          "name": "Drunkard",
+          "gs": 20,
+          "req": "Activate Brews 50 times.",
+          "how": "Use brews on cooldown instead of hoarding them.",
+          "counters": [
+            {
+              "label": "Brew activations",
+              "target": 50,
+              "group": "brew-activations"
+            }
+          ]
+        },
+        {
+          "id": "ach-hangover-cure",
+          "name": "Hangover Cure",
+          "gs": 20,
+          "req": "Eat 50 chickens.",
+          "how": "Chickens are the health pickups — eat them even at full-ish health when safe.",
+          "counters": [
+            {
+              "label": "Chickens eaten",
+              "target": 50,
+              "group": "chickens"
+            }
+          ]
+        },
+        {
+          "id": "ach-top-shelf",
+          "name": "Top Shelf",
+          "gs": 20,
+          "req": "Obtain a Top Shelf brew or artifact.",
+          "how": "Top Shelf is the highest rarity tier; check every brew/artifact choice and shop — it shows up over a few runs."
+        },
+        {
+          "id": "ach-pop-pop-pop-pop-pop-pop-pop-pop-pop-pop",
+          "name": "Pop Pop Pop Pop Pop Pop Pop Pop Pop Pop",
+          "gs": 50,
+          "req": "Hit 10 enemies with a single champagne shot.",
+          "how": "Rhine's champagne shot through a packed corridor/doorway; herd enemies into a line first."
+        }
+      ]
+    },
+    {
+      "id": "challenge-runs",
+      "filter_label": "Challenge",
+      "title": "Clean runs",
+      "subtitle": "2 achievements",
+      "intro": "The two skill feats, best attempted last.",
+      "achievements": [
+        {
+          "id": "ach-didn-t-spill-a-drop",
+          "name": "Didn't Spill A Drop",
+          "gs": 70,
+          "req": "Finish a level without taking damage.",
+          "how": "Replay an early level once overpowered; play at max range and let co-op partners draw aggro if available."
+        },
+        {
+          "id": "ach-high-tolerance",
+          "name": "High Tolerance",
+          "gs": 120,
+          "req": "Finish any game mode without dying.",
+          "how": "The completion wall. Shortest/easiest mode, your best hero, defensive brews, chickens saved for emergencies — and co-op revives insurance if partners are available."
+        }
+      ]
+    }
+  ]
+}

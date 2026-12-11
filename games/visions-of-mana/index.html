@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visions of Mana — Achievement Tracker</title>
+<meta name="description" content="Achievement-first tracker for Visions of Mana: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:title" content="Visions of Mana — Achievement Tracker">
+<meta property="og:description" content="Achievement-first tracker for Visions of Mana: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
+  (function () {
+    var mode = "auto";
+    try {
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
+      }
+    } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../assets/vendor/adminlte.min.css">
+<link rel="stylesheet" href="../../assets/css/sidebar.css">
+<link rel="stylesheet" href="../../assets/css/tracker-cards.css">
+<style>
+  /* Page rules only: the card language itself lives in
+     assets/css/tracker-cards.css, shared with the How page demos. */
+  /* v2's contained column, not AdminLTE's full-width fluid layout. */
+  .app-main .container-fluid{max-width:1100px;margin-left:auto;margin-right:auto}
+  /* The top bar is frozen, and it carries the compact progress:
+     the text was already in the navbar, and the thin bar along
+     its bottom edge mirrors the card's bar. The big progress
+     card below is not pinned — it scrolls away with the rest of
+     the page. Search, filters and the Order/Scope text live in
+     the card below it and scroll away too. */
+  .app-header{position:sticky;top:0;z-index:1030}
+  .nav-progress{position:absolute;left:0;right:0;bottom:0;height:3px}
+  #overallBarNav{height:100%;width:0%;background:linear-gradient(90deg,var(--at-green),#a8e07a)}
+  .progress-card{margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* AdminLTE's layout-fixed sets .app-main to overflow:auto (via
+     .sidebar-expand-lg.layout-fixed .app-main), which would make
+     it its own scroll container. Keep visible overflow at the
+     same specificity, so the page keeps scrolling on the
+     viewport — the behaviour the frozen header and the rest of
+     the page rely on. (Added for the old sticky progress card;
+     the card is gone, but the scrolling behaviour stays.) */
+  .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  /* Bootstrap's joined accordion zeroes border-top on every item
+     after the first; these are separate cards, so restore it. */
+  .guide-accordion .guide-section{border-top:1px solid var(--bs-border-color)}
+  /* Strict header grid, matching the hub: title column, right-
+     aligned meta column, fixed 1rem chevron column. */
+  .guide-section-button{display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;align-items:center;column-gap:.75rem;padding:.75rem;text-align:left;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button::after{width:1rem;height:1rem;background-size:1rem;margin:0;justify-self:end}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
+  /* Card inset matches the header padding on every side —
+     including the top, so the first card row does not sit flush
+     against the accordion header and lose its top border. */
+  .section-body{padding:.75rem}
+  @media (max-width:575.98px){.guide-section-button{grid-template-columns:minmax(0,1fr) 1rem}.guide-section-meta{grid-column:1;text-align:left}.guide-section-button::after{grid-row:1;grid-column:2}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
+  /* Overall progress bar: v2's rounded gradient pill, not the flat
+     Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
+  #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
+  .progress:has(#overallBar){height:14px;border-radius:99px;overflow:hidden}
+  /* Phase filters are separate pills (v2), not a joined button group;
+     the active pill is solid green with dark text, as in v2. */
+  /* Phase pills read as normal text (v2), not Bootstrap's dark-green
+     outline-success text, which is near-illegible on a dark card. */
+  .filter{--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--at-green);--bs-btn-active-color:var(--bs-body-color)}
+  .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
+  [data-bs-theme="dark"] .filter.active{color:#12140f !important}
+  .hidden{display:none !important}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
+</style>
+</head>
+<body class="layout-fixed sidebar-expand-lg">
+<script>
+  /* Restore the sidebar's collapsed/open state before AdminLTE's
+     own init runs, so the drawer does not flash open on every page.
+     The observer in assets/js/sidebar-state.js saves each change. */
+  (function(){try{var s=localStorage.getItem('at-sidebar');if(s==='collapsed')document.body.classList.add('sidebar-collapse');if(s==='open')document.body.classList.add('sidebar-open');}catch(e){}})();
+</script>
+<div class="app-wrapper">
+  <nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 45 · 0G</span></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
+  </nav>
+  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+      <a href="../../" class="brand-link"><span class="brand-text fw-light">🏆 Achievement Trackers</span></a>
+    </div>
+    <div class="sidebar-wrapper">
+      <nav class="mt-2">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+              <li class="nav-item"><a href="../../" class="nav-link"><i class="nav-icon bi bi-house"></i><p>Home</p></a></li>
+              <li class="nav-header">Games</li>
+              <li class="nav-header">#</li>
+              <li class="nav-item"><a href="../../games/1000xresist/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>1000xRESIST</p></a></li>
+              <li class="nav-header">A</li>
+              <li class="nav-item"><a href="../../games/a-game-about-digging-a-hole/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>A Game About Digging A Hole</p></a></li>
+              <li class="nav-header">B</li>
+              <li class="nav-item"><a href="../../games/barbie-horse-trails/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Barbie Horse Trails</p></a></li>
+              <li class="nav-item"><a href="../../games/brews-and-bastards/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Brews &amp; Bastards</p></a></li>
+              <li class="nav-header">C</li>
+              <li class="nav-item"><a href="../../games/clone-drone-in-the-danger-zone/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Clone Drone in the Danger Zone</p></a></li>
+              <li class="nav-header">D</li>
+              <li class="nav-item"><a href="../../games/dragon-ball-xenoverse-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Dragon Ball Xenoverse 2</p></a></li>
+              <li class="nav-header">F</li>
+              <li class="nav-item"><a href="../../games/final-fantasy-pixel-remaster/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY Pixel Remaster</p></a></li>
+              <li class="nav-item"><a href="../../games/final-fantasy-vii-remake-intergrade/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY VII REMAKE INTERGRADE</p></a></li>
+              <li class="nav-item"><a href="../../games/firefighting-simulator-the-squad/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Firefighting Simulator: The Squad</p></a></li>
+              <li class="nav-item"><a href="../../games/for-the-king-ii/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>For The King II</p></a></li>
+              <li class="nav-header">G</li>
+              <li class="nav-item"><a href="../../games/gabbys-dollhouse-ready-to-party/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Gabby&#x27;s Dollhouse: Ready to Party</p></a></li>
+              <li class="nav-item"><a href="../../games/generation-zero/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Generation Zero</p></a></li>
+              <li class="nav-item"><a href="../../games/genshin-impact/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Genshin Impact</p></a></li>
+              <li class="nav-item"><a href="../../games/goldeneye-007/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>GoldenEye 007</p></a></li>
+              <li class="nav-item"><a href="../../games/great-god-grove/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Great God Grove</p></a></li>
+              <li class="nav-header">H</li>
+              <li class="nav-item"><a href="../../games/house-flipper/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>House Flipper</p></a></li>
+              <li class="nav-header">L</li>
+              <li class="nav-item"><a href="../../games/legend-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Legend of Mana</p></a></li>
+              <li class="nav-item"><a href="../../games/lost-records-bloom-and-rage/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Lost Records: Bloom &amp; Rage</p></a></li>
+              <li class="nav-header">M</li>
+              <li class="nav-item"><a href="../../games/minecraft-dungeons/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Minecraft Dungeons</p></a></li>
+              <li class="nav-item"><a href="../../games/monster-sanctuary/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Monster Sanctuary</p></a></li>
+              <li class="nav-item"><a href="../../games/moonlighter/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Moonlighter</p></a></li>
+              <li class="nav-header">N</li>
+              <li class="nav-item"><a href="../../games/nickelodeon-all-star-brawl-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Nickelodeon All-Star Brawl 2</p></a></li>
+              <li class="nav-header">P</li>
+              <li class="nav-item"><a href="../../games/pigeon-simulator/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Pigeon Simulator</p></a></li>
+              <li class="nav-item"><a href="../../games/police-simulator-patrol-officers/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Police Simulator: Patrol Officers</p></a></li>
+              <li class="nav-header">R</li>
+              <li class="nav-item"><a href="../../games/relic-hunters-legend/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Relic Hunters Legend</p></a></li>
+              <li class="nav-header">S</li>
+              <li class="nav-item"><a href="../../games/symphonia/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Symphonia 𝄞</p></a></li>
+              <li class="nav-header">T</li>
+              <li class="nav-item"><a href="../../games/total-chaos/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Total Chaos</p></a></li>
+              <li class="nav-item"><a href="../../games/trials-of-mana/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Trials of Mana</p></a></li>
+              <li class="nav-header">V</li>
+              <li class="nav-item"><a href="../../games/visions-of-mana/" class="nav-link active"><i class="nav-icon bi bi-controller"></i><p>Visions of Mana</p></a></li>
+              <li class="nav-header">W</li>
+              <li class="nav-item"><a href="../../games/winter-burrow/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Winter Burrow</p></a></li>
+              <li class="nav-item"><a href="../../games/wreckfest/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Wreckfest</p></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+          <li class="nav-item"><a href="../../how-it-works/" class="nav-link"><i class="nav-icon bi bi-question-circle"></i><p>How it works</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-12">
+            <h3 class="mb-0">Visions of Mana <small class="text-secondary">— Achievement Tracker</small></h3>
+            <p class="text-secondary mb-0">Escort the Alms to the Mana Tree, swap elemental classes, and clean up the post-game superbosses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-content">
+      <div class="container-fluid">
+
+        <div class="card progress-card">
+          <div class="card-header d-flex justify-content-between flex-wrap gap-2">
+            <h3 class="card-title">Gamerscore progress</h3>
+            <span id="overallText">0 / 45 achievements · 0 / 1000G</span>
+          </div>
+          <div class="card-body">
+            <div class="progress" role="progressbar" aria-label="Gamerscore progress">
+              <div class="progress-bar bg-success" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="controls d-flex flex-wrap gap-2 align-items-center">
+              <input type="search" id="search" class="form-control flex-grow-1" style="min-width:220px" placeholder="Search achievements, missions, gear…" aria-label="Search tracker">
+              <label class="form-check-label"><input type="checkbox" id="incompleteOnly" class="form-check-input me-1"> Incomplete only</label>
+              <button type="button" id="exportBtn" class="btn btn-outline-secondary btn-sm">Export progress</button>
+              <label class="btn btn-outline-secondary btn-sm mb-0" for="importFile">Import progress</label>
+              <input type="file" id="importFile" accept=".json,application/json" class="d-none">
+              <button type="button" id="resetBtn" class="btn btn-outline-danger btn-sm">Reset all</button>
+              <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
+            </div>
+            <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="story" aria-pressed="false">Story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="firsts-and-mounts" aria-pressed="false">Firsts &amp; mounts</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="classes-and-plots" aria-pressed="false">Classes &amp; plots</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="exploration" aria-pressed="false">Exploration</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="grinds-and-exchanges" aria-pressed="false">Grinds</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="post-game" aria-pressed="false">Post-game</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
+            </div>
+            <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> One playthrough, any difficulty — play on Easy if you like. Everything except one boss can be cleaned up in the post-game (Chapter 10), so explore as you go but don&#x27;t stress missed collectibles. The single trap: Aeve Zalaha in Chapter 10 must die on Hard and you only fight him once, so keep a separate save before him and switch difficulty just for that fight. New Game+ and Expert difficulty exist but no achievement needs them.</p>
+            <p class="text-secondary mb-0"><strong>Scope:</strong> Full Xbox list: all 45 achievements / 1,000G, no DLC achievements. About 40–50 hours. Story is roughly 30 hours; the rest is post-game cleanup — 38 Li&#x27;l Cactus spots, 30 Nemeses, all Elemental Aeries, the full bestiary, and leveling toward ~80 for the Black Rabite. Route notes paraphrased from the sources below.</p>
+          </div>
+        </div>
+
+
+
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-story" data-cat="story">
+<h2 class="accordion-header" id="heading-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-story" aria-expanded="true" aria-controls="collapse-story"><span class="guide-section-title">Story — Prologue to the credits</span><span class="guide-section-meta">10 achievements · <span class="sec-progress" data-section="story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-story" class="accordion-collapse collapse show" aria-labelledby="heading-story">
+<div class="accordion-body section-body">
+<p class="text-secondary">Pure story progression, any difficulty. Chapter 9 ends the main story; loading the crown-marked clear save and speaking to Iain in Illystana opens the Chapter 10 post-game.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="That Fateful Day... Complete the Prologue. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-that-fateful-day" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">That Fateful Day...</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-that-fateful-day" title="Notes for That Fateful Day..." aria-label="Notes for That Fateful Day..."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the Prologue.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="To the Mana Tree Complete Chapter 1. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-to-the-mana-tree" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">To the Mana Tree</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-to-the-mana-tree" title="Notes for To the Mana Tree" aria-label="Notes for To the Mana Tree"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 1.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Capital of the Deep Complete Chapter 2. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-capital-of-the-deep" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Capital of the Deep</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-capital-of-the-deep" title="Notes for Capital of the Deep" aria-label="Notes for Capital of the Deep"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 2.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Faded Whispers Complete Chapter 3. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-faded-whispers" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Faded Whispers</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-faded-whispers" title="Notes for Faded Whispers" aria-label="Notes for Faded Whispers"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 3.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Back with a Vengeance Complete Chapter 4. Unmissable story unlock. Around here the party also gets its first elemental-plot Tonics from story bosses."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-back-with-a-vengeance" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Back with a Vengeance</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-back-with-a-vengeance" title="Notes for Back with a Vengeance" aria-label="Notes for Back with a Vengeance"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 4.</p><p class="how">Unmissable story unlock. Around here the party also gets its first elemental-plot Tonics from story bosses.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="We&#x27;re Alm in This Together Complete Chapter 5. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-were-alm-in-this-together" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">We&#x27;re Alm in This Together</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-were-alm-in-this-together" title="Notes for We&#x27;re Alm in This Together" aria-label="Notes for We&#x27;re Alm in This Together"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 5.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Guardian of the Sanctuary Complete Chapter 6. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-guardian-of-the-sanctuary" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Guardian of the Sanctuary</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-guardian-of-the-sanctuary" title="Notes for Guardian of the Sanctuary" aria-label="Notes for Guardian of the Sanctuary"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 6.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Shattered Sword Complete Chapter 7. Unmissable story unlock. The Benevodon fights this chapter hand out each character&#x27;s second Tonic."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-shattered-sword" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">The Shattered Sword</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-shattered-sword" title="Notes for The Shattered Sword" aria-label="Notes for The Shattered Sword"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 7.</p><p class="how">Unmissable story unlock. The Benevodon fights this chapter hand out each character&#x27;s second Tonic.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Where the Heart Lies Complete Chapter 8. Unmissable story unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-where-the-heart-lies" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Where the Heart Lies</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-where-the-heart-lies" title="Notes for Where the Heart Lies" aria-label="Notes for Where the Heart Lies"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 8.</p><p class="how">Unmissable story unlock.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Brave New Realm Beat the game. Finish Chapter 9 and beat Daelophos, on any difficulty. Save the clear data (crown icon), reload it, and talk to Iain in Illystana to start Chapter 10 — that&#x27;s where the remaining cleanup and both superbosses live."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-brave-new-realm" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Brave New Realm</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-brave-new-realm" title="Notes for Brave New Realm" aria-label="Notes for Brave New Realm"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Beat the game.</p><p class="how">Finish Chapter 9 and beat Daelophos, on any difficulty. Save the clear data (crown icon), reload it, and talk to Iain in Illystana to start Chapter 10 — that&#x27;s where the remaining cleanup and both superbosses live.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-firsts-and-mounts" data-cat="firsts-and-mounts">
+<h2 class="accordion-header" id="heading-firsts-and-mounts">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-firsts-and-mounts" aria-expanded="false" aria-controls="collapse-firsts-and-mounts"><span class="guide-section-title">Firsts &amp; mounts — systems as they open</span><span class="guide-section-meta">11 achievements · <span class="sec-progress" data-section="firsts-and-mounts"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-firsts-and-mounts" class="accordion-collapse collapse" aria-labelledby="heading-firsts-and-mounts">
+<div class="accordion-body section-body">
+<p class="text-secondary">One-time &#x27;first time&#x27; unlocks that mostly pop naturally while playing. If one hasn&#x27;t popped by the post-game, it&#x27;s a two-minute detour — none of these can be locked out.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Eyes Like a Hawk Fracture an enemy&#x27;s weak spot for the first time. Hit a glowing weak point until it breaks — the prologue boss&#x27;s head works, and it will happen constantly in normal combat after that."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-eyes-like-a-hawk" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Eyes Like a Hawk</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-eyes-like-a-hawk" title="Notes for Eyes Like a Hawk" aria-label="Notes for Eyes Like a Hawk"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fracture an enemy&#x27;s weak spot for the first time.</p><p class="how">Hit a glowing weak point until it breaks — the prologue boss&#x27;s head works, and it will happen constantly in normal combat after that.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Blessed Vessels Obtain an elemental vessel for the first time. Story-gated: your first of the eight elemental vessels, which is what unlocks class-changing."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-blessed-vessels" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Blessed Vessels</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-blessed-vessels" title="Notes for Blessed Vessels" aria-label="Notes for Blessed Vessels"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain an elemental vessel for the first time.</p><p class="how">Story-gated: your first of the eight elemental vessels, which is what unlocks class-changing.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="In the Spirits&#x27; Favor Change classes for the first time. Equip a vessel on any character to swap their class once the first vessel is in hand."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-in-the-spirits-favor" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">In the Spirits&#x27; Favor</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-in-the-spirits-favor" title="Notes for In the Spirits&#x27; Favor" aria-label="Notes for In the Spirits&#x27; Favor"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Change classes for the first time.</p><p class="how">Equip a vessel on any character to swap their class once the first vessel is in hand.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Latent Power Unlock a move, ability, or attack from the elemental plot for the first time. Spend Elemental Points (from leveling, elementite, or Gold Clovers) on any node of a character&#x27;s elemental plot."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-latent-power" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Latent Power</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-latent-power" title="Notes for Latent Power" aria-label="Notes for Latent Power"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock a move, ability, or attack from the elemental plot for the first time.</p><p class="how">Spend Elemental Points (from leveling, elementite, or Gold Clovers) on any node of a character&#x27;s elemental plot.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Where the Spirits Frolic Find and gather elementite for the first time. Absorb energy from an elementite deposit — you need the matching vessel, so early deposits may need a backtrack once you own that element."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-where-the-spirits-frolic" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Where the Spirits Frolic</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-where-the-spirits-frolic" title="Notes for Where the Spirits Frolic" aria-label="Notes for Where the Spirits Frolic"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find and gather elementite for the first time.</p><p class="how">Absorb energy from an elementite deposit — you need the matching vessel, so early deposits may need a backtrack once you own that element.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Cactus Convoy Meet Li&#x27;l Cactus for the first time. Find him hiding in an area (Tianeea has one early). The first find also reveals undiscovered chest/elementite counts per area, and later finds stack shop discounts and EXP boosts — worth grabbing as you go."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cactus-convoy" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Cactus Convoy</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-cactus-convoy" title="Notes for Cactus Convoy" aria-label="Notes for Cactus Convoy"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Meet Li&#x27;l Cactus for the first time.</p><p class="how">Find him hiding in an area (Tianeea has one early). The first find also reveals undiscovered chest/elementite counts per area, and later finds stack shop discounts and EXP boosts — worth grabbing as you go.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Mythic Earthwalker Call a pikul for the first time. Story-gated ground mount; summon and ride one when the game hands it over."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mythic-earthwalker" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Mythic Earthwalker</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-mythic-earthwalker" title="Notes for Mythic Earthwalker" aria-label="Notes for Mythic Earthwalker"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Call a pikul for the first time.</p><p class="how">Story-gated ground mount; summon and ride one when the game hands it over.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Prince of the Ocean Call on Vuscav for the first time. Story-gated sea mount; call him at a shore point once unlocked."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-prince-of-the-ocean" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Prince of the Ocean</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-prince-of-the-ocean" title="Notes for Prince of the Ocean" aria-label="Notes for Prince of the Ocean"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Call on Vuscav for the first time.</p><p class="how">Story-gated sea mount; call him at a shore point once unlocked.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Sacred Beast Fly on Flammie for the first time. Story-gated flying mount late in the game; take off once and this pops. Flammie is also how you reach the last cleanup spots."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-sacred-beast" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Sacred Beast</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-sacred-beast" title="Notes for Sacred Beast" aria-label="Notes for Sacred Beast"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fly on Flammie for the first time.</p><p class="how">Story-gated flying mount late in the game; take off once and this pops. Flammie is also how you reach the last cleanup spots.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Seeds and Stones to Break Your Foes Exchange corestones for an ability seed for the first time. Corestones drop from monsters; trade a set in for an ability seed once. Keep doing it — 30 exchanges is its own achievement below."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-seeds-and-stones-to-break-your-foes" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Seeds and Stones to Break Your Foes</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-seeds-and-stones-to-break-your-foes" title="Notes for Seeds and Stones to Break Your Foes" aria-label="Notes for Seeds and Stones to Break Your Foes"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Exchange corestones for an ability seed for the first time.</p><p class="how">Corestones drop from monsters; trade a set in for an ability seed once. Keep doing it — 30 exchanges is its own achievement below.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Trial and Aerie Complete a challenge at an Elemental Aerie for the first time. Clear any one timed wave challenge at an Elemental Aerie. There are 32 in total (24 Lesser + 8 Greater); the full set is Aeriedynamic in the exploration section."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-trial-and-aerie" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Trial and Aerie</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-trial-and-aerie" title="Notes for Trial and Aerie" aria-label="Notes for Trial and Aerie"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete a challenge at an Elemental Aerie for the first time.</p><p class="how">Clear any one timed wave challenge at an Elemental Aerie. There are 32 in total (24 Lesser + 8 Greater); the full set is Aeriedynamic in the exploration section.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-classes-and-plots" data-cat="classes-and-plots">
+<h2 class="accordion-header" id="heading-classes-and-plots">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-classes-and-plots" aria-expanded="false" aria-controls="collapse-classes-and-plots"><span class="guide-section-title">Classes &amp; elemental plots</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="classes-and-plots"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-classes-and-plots" class="accordion-collapse collapse" aria-labelledby="heading-classes-and-plots">
+<div class="accordion-body section-body">
+<p class="text-secondary">Eight vessels give each of the five characters a class per element. The Peerless set all land when the last vessel arrives; the plot achievements need Tonics, and the final Tonic tier is post-game only.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Bearer of Vessels Obtain all elemental vessels. Collect all eight vessels through the story — the last ones come late, so this is effectively a Chapter 7–8 unlock."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bearer-of-vessels" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Bearer of Vessels</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-bearer-of-vessels" title="Notes for Bearer of Vessels" aria-label="Notes for Bearer of Vessels"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="vessels" data-target="8"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Obtain all elemental vessels.</p><p class="how">Collect all eight vessels through the story — the last ones come late, so this is effectively a Chapter 7–8 unlock.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease vessels counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="vessels" data-target="8" min="0" value="0" aria-label="vessels counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase vessels counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peerless Soul Guard Unlock all of Val&#x27;s classes. Pops with the eighth vessel — every vessel unlocks one class for every character, so no per-character grind."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peerless-soul-guard" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Peerless Soul Guard</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peerless-soul-guard" title="Notes for Peerless Soul Guard" aria-label="Notes for Peerless Soul Guard"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all of Val&#x27;s classes.</p><p class="how">Pops with the eighth vessel — every vessel unlocks one class for every character, so no per-character grind.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peerless Wind Oracle Unlock all of Careena&#x27;s classes. Pops with the eighth vessel, same as Val&#x27;s."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peerless-wind-oracle" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Peerless Wind Oracle</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peerless-wind-oracle" title="Notes for Peerless Wind Oracle" aria-label="Notes for Peerless Wind Oracle"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all of Careena&#x27;s classes.</p><p class="how">Pops with the eighth vessel, same as Val&#x27;s.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peerless Radiant Knight Unlock all of Morley&#x27;s classes. Pops with the eighth vessel, same as Val&#x27;s."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peerless-radiant-knight" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Peerless Radiant Knight</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peerless-radiant-knight" title="Notes for Peerless Radiant Knight" aria-label="Notes for Peerless Radiant Knight"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all of Morley&#x27;s classes.</p><p class="how">Pops with the eighth vessel, same as Val&#x27;s.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peerless Water Queen Unlock all of Palamena&#x27;s classes. Pops with the eighth vessel, same as Val&#x27;s."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peerless-water-queen" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">Peerless Water Queen</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peerless-water-queen" title="Notes for Peerless Water Queen" aria-label="Notes for Peerless Water Queen"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all of Palamena&#x27;s classes.</p><p class="how">Pops with the eighth vessel, same as Val&#x27;s.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peerless Wood Sprite Unlock all of Julei&#x27;s classes. Pops with the eighth vessel, same as Val&#x27;s."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peerless-wood-sprite" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Peerless Wood Sprite</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peerless-wood-sprite" title="Notes for Peerless Wood Sprite" aria-label="Notes for Peerless Wood Sprite"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all of Julei&#x27;s classes.</p><p class="how">Pops with the eighth vessel, same as Val&#x27;s.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Linked with the Spirits Expand an elemental plot for the first time. Use a character&#x27;s Tonic on their elemental plot to open the next node column. First Tonics drop from story bosses around Chapter 4."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-linked-with-the-spirits" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Linked with the Spirits</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-linked-with-the-spirits" title="Notes for Linked with the Spirits" aria-label="Notes for Linked with the Spirits"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Expand an elemental plot for the first time.</p><p class="how">Use a character&#x27;s Tonic on their elemental plot to open the next node column. First Tonics drop from story bosses around Chapter 4.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Partners with the Spirits Max out one class&#x27;s elemental plot. Buy every node in a single class row for one character (about 500 Elemental Points for the row). Points come from levels, elementite, and Gold Clovers; by the post-game you&#x27;ll have plenty — just don&#x27;t spread points across everyone."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-partners-with-the-spirits" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Partners with the Spirits</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-partners-with-the-spirits" title="Notes for Partners with the Spirits" aria-label="Notes for Partners with the Spirits"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Max out one class&#x27;s elemental plot.</p><p class="how">Buy every node in a single class row for one character (about 500 Elemental Points for the row). Points come from levels, elementite, and Gold Clovers; by the post-game you&#x27;ll have plenty — just don&#x27;t spread points across everyone.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Journeying with the Spirits Fully expand the elemental plot of any character. Apply all three of one character&#x27;s Tonics. Tiers one and two are story/Benevodon drops; tier three only appears after the credits at a Dudbear Grizzly Exchange for 20 Grizzly Syrup — keep at least 20 syrup in reserve. Only one character needs it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-journeying-with-the-spirits" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Journeying with the Spirits</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-journeying-with-the-spirits" title="Notes for Journeying with the Spirits" aria-label="Notes for Journeying with the Spirits"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fully expand the elemental plot of any character.</p><p class="how">Apply all three of one character&#x27;s Tonics. Tiers one and two are story/Benevodon drops; tier three only appears after the credits at a Dudbear Grizzly Exchange for 20 Grizzly Syrup — keep at least 20 syrup in reserve. Only one character needs it.</p></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-exploration" data-cat="exploration">
+<h2 class="accordion-header" id="heading-exploration">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-exploration" aria-expanded="false" aria-controls="collapse-exploration"><span class="guide-section-title">Exploration — collectibles &amp; challenges</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="exploration"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-exploration" class="accordion-collapse collapse" aria-labelledby="heading-exploration">
+<div class="accordion-body section-body">
+<p class="text-secondary">The area checklists. Nothing here locks out: every area stays revisitable in the post-game, and the final meridian and elementite spots are actually in Chapter 10 territory. Use the per-area undiscovered counts from Li&#x27;l Cactus to sweep.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Cactus Confidant Find Li&#x27;l Cactus in all possible areas. 38 hiding spots, one per area, each adding a diary entry. Some only spawn after story beats in that area, so sweep leftovers in the post-game. Rewards along the way (discounts, up to 2x EXP at 30) make early finds worth it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cactus-confidant" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Cactus Confidant</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-cactus-confidant" title="Notes for Cactus Confidant" aria-label="Notes for Cactus Confidant"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="cactus" data-target="38"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Find Li&#x27;l Cactus in all possible areas.</p><p class="how">38 hiding spots, one per area, each adding a diary entry. Some only spawn after story beats in that area, so sweep leftovers in the post-game. Rewards along the way (discounts, up to 2x EXP at 30) make early finds worth it.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease cactus counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="cactus" data-target="38" min="0" value="0" aria-label="cactus counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase cactus counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Wanderers of the World Unlock all meridians. Activate every mana meridian (save/fast-travel point). They show as teal spots on the minimap when you enter an area. Two are awkward: one midway through the Chapter 9 Distorted Sanctuary, and the final one just before Aeve Zalaha in Chapter 10 — so this can&#x27;t finish before the post-game."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wanderers-of-the-world" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Wanderers of the World</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-wanderers-of-the-world" title="Notes for Wanderers of the World" aria-label="Notes for Wanderers of the World"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock all meridians.</p><p class="how">Activate every mana meridian (save/fast-travel point). They show as teal spots on the minimap when you enter an area. Two are awkward: one midway through the Chapter 9 Distorted Sanctuary, and the final one just before Aeve Zalaha in Chapter 10 — so this can&#x27;t finish before the post-game.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Aeriedynamic Complete the challenges at all Elemental Aeries. 32 timed trials: three Lesser Aeries per element unlock that element&#x27;s Greater Aerie. The Greater trials are the hard ones (tight timers, high-level waves) — come back overleveled in the post-game and enter with a charged class strike. Failing costs nothing; retry freely."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-aeriedynamic" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">Aeriedynamic</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-aeriedynamic" title="Notes for Aeriedynamic" aria-label="Notes for Aeriedynamic"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="aeries" data-target="32"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete the challenges at all Elemental Aeries.</p><p class="how">32 timed trials: three Lesser Aeries per element unlock that element&#x27;s Greater Aerie. The Greater trials are the hard ones (tight timers, high-level waves) — come back overleveled in the post-game and enter with a charged class strike. Failing costs nothing; retry freely.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease aeries counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="aeries" data-target="32" min="0" value="0" aria-label="aeries counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase aeries counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Vestiges of the Past Discover all ancient ruins. Find all eight ancient ruins. Clearing the enemies outside each ruin opens its inner room, which holds a Nemesis — pair this sweep with Expert Exterminator."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vestiges-of-the-past" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Vestiges of the Past</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-vestiges-of-the-past" title="Notes for Vestiges of the Past" aria-label="Notes for Vestiges of the Past"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ruins" data-target="8"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Discover all ancient ruins.</p><p class="how">Find all eight ancient ruins. Clearing the enemies outside each ruin opens its inner room, which holds a Nemesis — pair this sweep with Expert Exterminator.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ruins counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ruins" data-target="8" min="0" value="0" aria-label="ruins counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ruins counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Elemental Odyssey Find and gather elementite from all possible locations. Absorb every elementite deposit. Each needs its matching vessel, so early areas need revisits as vessels arrive; the last deposits sit on the Floating Isle of Ulul in Chapter 10. The area screen tracks how many remain once you&#x27;ve met Li&#x27;l Cactus."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-elemental-odyssey" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Elemental Odyssey</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-elemental-odyssey" title="Notes for Elemental Odyssey" aria-label="Notes for Elemental Odyssey"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find and gather elementite from all possible locations.</p><p class="how">Absorb every elementite deposit. Each needs its matching vessel, so early areas need revisits as vessels arrive; the last deposits sit on the Floating Isle of Ulul in Chapter 10. The area screen tracks how many remain once you&#x27;ve met Li&#x27;l Cactus.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Treasure Seeker Open 100 treasure chests. Chests are marked on the map and counted per area; there are far more than 100 in the world, so this pops naturally if you loot as you explore."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-treasure-seeker" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">Treasure Seeker</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-treasure-seeker" title="Notes for Treasure Seeker" aria-label="Notes for Treasure Seeker"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="chests" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Open 100 treasure chests.</p><p class="how">Chests are marked on the map and counted per area; there are far more than 100 in the world, so this pops naturally if you loot as you explore.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease chests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="chests" data-target="100" min="0" value="0" aria-label="chests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase chests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-grinds-and-exchanges" data-cat="grinds-and-exchanges">
+<h2 class="accordion-header" id="heading-grinds-and-exchanges">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-grinds-and-exchanges" aria-expanded="false" aria-controls="collapse-grinds-and-exchanges"><span class="guide-section-title">Grinds &amp; exchanges — lucre, seeds, syrup</span><span class="guide-section-meta">4 achievements · <span class="sec-progress" data-section="grinds-and-exchanges"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-grinds-and-exchanges" class="accordion-collapse collapse" aria-labelledby="heading-grinds-and-exchanges">
+<div class="accordion-body section-body">
+<p class="text-secondary">Cumulative counters that fill up during normal play and the post-game sweep. No dedicated farm should be needed if you fight, loot, and trade as you go.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Saver Earn at least 100,000 lucre in total. Cumulative earnings, not lucre held — spending doesn&#x27;t hurt. Enemy drops, chests, and side quests get you here mid-game."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-saver" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">Saver</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-saver" title="Notes for Saver" aria-label="Notes for Saver"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="lucre" data-target="100000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn at least 100,000 lucre in total.</p><p class="how">Cumulative earnings, not lucre held — spending doesn&#x27;t hurt. Enemy drops, chests, and side quests get you here mid-game.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease lucre counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="lucre" data-target="100000" min="0" value="0" aria-label="lucre counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase lucre counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Wealthy Earn at least 500,000 lucre in total. Same cumulative counter as Saver. The post-game sweep (Nemeses, Aeries, ruins) plus selling off surplus usually closes the gap; Li&#x27;l Cactus shop discounts help you keep what you earn."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wealthy" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#38</span><span class="ach-name">Wealthy</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-wealthy" title="Notes for Wealthy" aria-label="Notes for Wealthy"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="lucre" data-target="500000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn at least 500,000 lucre in total.</p><p class="how">Same cumulative counter as Saver. The post-game sweep (Nemeses, Aeries, ruins) plus selling off surplus usually closes the gap; Li&#x27;l Cactus shop discounts help you keep what you earn.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease lucre counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="lucre" data-target="500000" min="0" value="0" aria-label="lucre counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase lucre counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Keep the Change Exchange corestones for ability seeds 30 times. Trade corestones for ability seeds 30 times total. Corestones drop from regular monsters all game, so exchange whenever you&#x27;re in town instead of hoarding them."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-keep-the-change" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#39</span><span class="ach-name">Keep the Change</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-keep-the-change" title="Notes for Keep the Change" aria-label="Notes for Keep the Change"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="corestones" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Exchange corestones for ability seeds 30 times.</p><p class="how">Trade corestones for ability seeds 30 times total. Corestones drop from regular monsters all game, so exchange whenever you&#x27;re in town instead of hoarding them.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease corestones counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="corestones" data-target="30" min="0" value="0" aria-label="corestones counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase corestones counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dubababa! Receive 132 items through trading Grizzly Syrup. Grizzly Syrup blobs float around the fields — walk or fall through them to collect. Spend syrup at Dudbear Grizzly Exchanges in towns; the counter tracks items received, so many cheap trades beat a few pricey ones. Keep 20 syrup back for a post-game Tonic (Journeying with the Spirits)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dubababa" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#40</span><span class="ach-name">Dubababa!</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-dubababa" title="Notes for Dubababa!" aria-label="Notes for Dubababa!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="syrup" data-target="132"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Receive 132 items through trading Grizzly Syrup.</p><p class="how">Grizzly Syrup blobs float around the fields — walk or fall through them to collect. Spend syrup at Dudbear Grizzly Exchanges in towns; the counter tracks items received, so many cheap trades beat a few pricey ones. Keep 20 syrup back for a post-game Tonic (Journeying with the Spirits).</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease syrup counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="syrup" data-target="132" min="0" value="0" aria-label="syrup counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase syrup counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-post-game" data-cat="post-game">
+<h2 class="accordion-header" id="heading-post-game">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-post-game" aria-expanded="false" aria-controls="collapse-post-game"><span class="guide-section-title">Post-game — Chapter 10 &amp; completion</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="post-game"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-post-game" class="accordion-collapse collapse" aria-labelledby="heading-post-game">
+<div class="accordion-body section-body">
+<p class="text-secondary">Load the clear save, see Iain in Illystana, and work through Chapter 10. Level toward ~80 (the 2x EXP Li&#x27;l Cactus bonus helps), keep a backup save before Aeve Zalaha, and finish the bestiary last.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Spawn of Calamity Defeat Aeve Zalaha on Hard. You may change the difficulty setting midway. MISSABLE — the only one. Aeve Zalaha (level 74, Floating Isle of Ulul) is the one-time Chapter 10 finale boss. Play the whole game on Easy if you want, but switch to Hard before this fight and keep a separate save beforehand: win on any other difficulty and save over it, and only a New Game+ run gives another shot."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-spawn-of-calamity" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">The Spawn of Calamity</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-the-spawn-of-calamity" title="Notes for The Spawn of Calamity" aria-label="Notes for The Spawn of Calamity"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat Aeve Zalaha on Hard. You may change the difficulty setting midway.</p><p class="how">MISSABLE — the only one. Aeve Zalaha (level 74, Floating Isle of Ulul) is the one-time Chapter 10 finale boss. Play the whole game on Easy if you want, but switch to Hard before this fight and keep a separate save beforehand: win on any other difficulty and save over it, and only a New Game+ run gives another shot.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Rabite Season Defeat the Black Rabite. Level 80 superboss in the Distorted Sanctuary (Mt. Gala area), reachable once Chapter 10 opens — return to the windmill/ruins entrance there. Any difficulty counts, so drop back to Easy after Aeve. Bring a tuned party around level 80 and plenty of healing/revival items; it splits into three smaller Rabites near the end."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rabite-season" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">Rabite Season</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-rabite-season" title="Notes for Rabite Season" aria-label="Notes for Rabite Season"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat the Black Rabite.</p><p class="how">Level 80 superboss in the Distorted Sanctuary (Mt. Gala area), reachable once Chapter 10 opens — return to the windmill/ruins entrance there. Any difficulty counts, so drop back to Easy after Aeve. Bring a tuned party around level 80 and plenty of healing/revival items; it splits into three smaller Rabites near the end.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Expert Exterminator Defeat all Nemeses. 30 named elite monsters scattered across the fields. Eight hide inside the ancient ruins; several others are pointed at by side quests (e.g. Death&#x27;s Portent, Devil in the Dunes), and the Nemesis Takedown quest from Illystana tracks the ruin set. They glow and change the music when you&#x27;re close. Most are level 50+, so this is post-game work."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-expert-exterminator" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">Expert Exterminator</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-expert-exterminator" title="Notes for Expert Exterminator" aria-label="Notes for Expert Exterminator"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="nemeses" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Defeat all Nemeses.</p><p class="how">30 named elite monsters scattered across the fields. Eight hide inside the ancient ruins; several others are pointed at by side quests (e.g. Death&#x27;s Portent, Devil in the Dunes), and the Nemesis Takedown quest from Illystana tracks the ruin set. They glow and change the music when you&#x27;re close. Most are level 50+, so this is post-game work.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease nemeses counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="nemeses" data-target="30" min="0" value="0" aria-label="nemeses counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase nemeses counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Know Thine Enemy Complete all Bestiary entries. Every common enemy, all 30 Nemeses, and every boss including Aeve Zalaha and the Black Rabite. The easy-to-miss entries: Lizardon (weaken a Tonpole in Dura Gorge and let it transform before killing it — set allies to do nothing), Dragodon (same trick with a Tanpole in Mylos Woods), and Shadow Zero-One (disguised, red-glowing enemy on the Floating Isle of Ulul in the post-game). Note the bestiary does not carry into New Game+, and some players report the tracker sticking — keep a backup save before the final Nemesis/boss sweep."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-know-thine-enemy" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Know Thine Enemy</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-know-thine-enemy" title="Notes for Know Thine Enemy" aria-label="Notes for Know Thine Enemy"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Bestiary entries.</p><p class="how">Every common enemy, all 30 Nemeses, and every boss including Aeve Zalaha and the Black Rabite. The easy-to-miss entries: Lizardon (weaken a Tonpole in Dura Gorge and let it transform before killing it — set allies to do nothing), Dragodon (same trick with a Tanpole in Mylos Woods), and Shadow Zero-One (disguised, red-glowing enemy on the Floating Isle of Ulul in the post-game). Note the bestiary does not carry into New Game+, and some players report the tracker sticking — keep a backup save before the final Nemesis/boss sweep.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Visions of Mana Earned all achievements. The platinum-equivalent: pops when the other 44 are done. If it&#x27;s the last thing standing, the usual culprits are a bestiary entry or one missed elementite/meridian."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-visions-of-mana" data-gs="120" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Visions of Mana</span><span class="gs badge text-bg-warning ms-auto">120G</span></button><button type="button" class="note-btn" data-note-key="ach-visions-of-mana" title="Notes for Visions of Mana" aria-label="Notes for Visions of Mana"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Earned all achievements.</p><p class="how">The platinum-equivalent: pops when the other 44 are done. If it&#x27;s the last thing standing, the usual culprits are a bestiary entry or one missed elementite/meridian.</p></div></article></div>
+</div></div></div></section>
+</div>
+
+        <div class="card">
+          <div class="card-body text-secondary">
+            <p class="mb-1"><strong>Sources:</strong> achievement names, requirements and Gamerscore from the achievement list linked below; route notes are short paraphrases of the linked walkthrough — the full guide text is not reproduced here. <a href="https://www.trueachievements.com/game/Visions-of-Mana/achievements?gamerid=600950">TrueAchievements — Achievements</a> · <a href="https://xct.live/game/1777774126/visions-of-mana">XCT.live — Xbox achievement list</a> · <a href="https://game8.co/games/Visions-of-Mana/archives/470737">Game8 — Trophy / achievement guide</a> · <a href="https://www.gamerguides.com/visions-of-mana/guide/trophies-and-achievements/guides/know-thine-enemy-trophy-achievement-guide">Gamer Guides — Know Thine Enemy</a> · <a href="https://www.neoseeker.com/visions-of-mana/Post_Game_Content">Neoseeker — Post-game content</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3320581268">Steam guide — All Li&#x27;l Cactus locations</a></p>
+            <p class="mb-0">Unofficial fan tracker, not affiliated with the achievement site, the walkthrough author, or the game's publisher. Shell: AdminLTE 4.10.0 + Bootstrap 5.3.8 + Bootstrap Icons 1.11.3, vendored under <code>assets/vendor/</code> (see <code>THIRD_PARTY_NOTICES.md</code>).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <strong>Achievement Trackers</strong> — <a href="../../">back to all games</a>
+  </footer>
+</div>
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/adminlte.min.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
+<script src="../../assets/js/sidebar-state.js"></script>
+<dialog id="media-modal" aria-label="Image viewer">
+  <div class="media-modal-inner">
+    <button type="button" class="media-modal-close" aria-label="Close image viewer">×</button>
+    <img id="media-modal-img" alt="">
+    <p id="media-modal-caption" class="media-modal-caption"></p>
+    <div id="media-modal-nav" class="media-modal-nav" style="display:none">
+      <button type="button" class="media-modal-prev btn btn-outline-light btn-sm">← Previous</button>
+      <span id="media-modal-count" class="media-modal-count"></span>
+      <button type="button" class="media-modal-next btn btn-outline-light btn-sm">Next →</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="notes-modal" aria-label="Notes">
+  <div class="notes-modal-inner">
+    <div class="d-flex justify-content-between align-items-center gap-3">
+      <h3 id="notes-modal-title" class="mb-0 fs-5">Notes</h3>
+      <button type="button" class="notes-modal-close" aria-label="Close notes">×</button>
+    </div>
+    <textarea id="notes-modal-text" class="form-control mt-2" rows="5" placeholder="Anything you want to remember for this one…"></textarea>
+    <p class="text-secondary mt-2 mb-0">Saved in this browser only, alongside your progress.</p>
+  </div>
+</dialog>
+<script>
+/* Tracker progress. The hub never writes progress, only reads it;
+   this script is the single writer for a game page. */
+(function(){
+  var KEY='visions-of-mana-tracker-v1';
+  var OLD='';
+  var MIGRATION={};
+  var TOTAL_GS=1000;
+  /* Tasks are now header toggle buttons, not checkboxes: the pressed
+     state lives in aria-pressed, and the id / data-gs contract with
+     save, export and the step auto-tick code is unchanged. */
+  var tasks=[].slice.call(document.querySelectorAll('button.task'));
+  var steps=[].slice.call(document.querySelectorAll('input.step'));
+  var counts=[].slice.call(document.querySelectorAll('input.count'));
+  var notesModal=document.getElementById('notes-modal');
+  var notesModalTitle=document.getElementById('notes-modal-title');
+  var notesModalText=document.getElementById('notes-modal-text');
+  /* Notes are one object, not one string: the game-wide note
+     lives under 'game', each achievement's under its card id.
+     Old saves and exports stored a single string — that was
+     the game-wide note, so it migrates to the 'game' key. */
+  var notesData={};
+  var notesKey=null;
+  var search=document.getElementById('search');
+  var incompleteOnly=document.getElementById('incompleteOnly');
+  var overallText=document.getElementById('overallText');
+  var overallTextNav=document.getElementById('overallTextNav');
+  var overallBar=document.getElementById('overallBar');
+  var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
+
+  /* Save dedupes shared counters: several achievements render an input
+     for the same group, but localStorage stores one value per group. */
+  function save(){
+    var data={checked:{},steps:{},counters:{},notes:notesData};
+    tasks.forEach(function(t){ if(t.getAttribute('aria-pressed')==='true') data.checked[t.id]=true; });
+    steps.forEach(function(s){ if(s.checked) data.steps[s.id]=true; });
+    var seen={};
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(!seen[g]){ data.counters[g]=c.value; seen[g]=true; } });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function applyData(data){
+    tasks.forEach(function(t){ t.setAttribute('aria-pressed', (data.checked&&data.checked[t.id]) ? 'true' : 'false'); });
+    steps.forEach(function(s){ s.checked=!!(data.steps&&data.steps[s.id]); });
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(data.counters&&data.counters[g]!==undefined) c.value=data.counters[g]; });
+    var n=data.notes;
+    if(typeof n==='string'){ notesData=n?{game:n}:{}; }
+    else if(n&&typeof n==='object'){ notesData=n; }
+    else { notesData={}; }
+    refreshNoteIcons();
+  }
+  /* Migration runs ONLY when no new-format progress exists. If a player
+     already has new progress, legacy data must not overwrite it; the
+     old key is left alone rather than deleted. */
+  function migrateLegacy(){
+    var raw; try{ raw=localStorage.getItem(OLD); }catch(e){ return; }
+    if(!raw||!MIGRATION) return;
+    try{
+      var d=JSON.parse(raw), checked=d.checked||{}, cnts=d.counts||{};
+      var out={checked:{},steps:{},counters:{},notes:{}};
+      Object.keys(MIGRATION.checked_map||{}).forEach(function(k){ if(checked[k]) MIGRATION.checked_map[k].forEach(function(a){ out.checked[a]=true; }); });
+      Object.keys(MIGRATION.step_map||{}).forEach(function(k){ if(checked[k]) out.steps[MIGRATION.step_map[k]]=true; });
+      Object.keys(MIGRATION.counter_map||{}).forEach(function(k){ if(cnts[k]) out.counters[MIGRATION.counter_map[k]]=cnts[k]; });
+      if(Object.keys(out.checked).length||Object.keys(out.steps).length||Object.keys(out.counters).length){
+        try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){}
+        applyData(out);
+      }
+    }catch(e){}
+  }
+  function load(){
+    var raw; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw){ migrateLegacy(); return; }
+    try{ applyData(JSON.parse(raw)); }catch(e){}
+  }
+  function syncCounters(source){
+    if(!source) return;
+    var g=source.getAttribute('data-counter');
+    counts.forEach(function(c){ if(c.getAttribute('data-counter')===g) c.value=source.value; });
+  }
+  function updateProgress(){
+    var done=tasks.filter(function(t){return t.getAttribute('aria-pressed')==='true';});
+    var gs=done.reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+    var text=done.length+' / '+tasks.length+' achievements · '+gs.toLocaleString('en-US')+' / '+TOTAL_GS.toLocaleString('en-US')+'G';
+    overallText.textContent=text;
+    if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
+    overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    sections.forEach(function(sec){
+      var box=sec.querySelectorAll('button.task');
+      if(!box.length) return;
+      var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
+      var d=[].slice.call(box).filter(pressed).length;
+      var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+      var el=sec.querySelector('.sec-progress');
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
+    });
+    counts.forEach(function(c){
+      var target=parseInt(c.getAttribute('data-target'),10)||0;
+      var val=parseInt(c.value,10)||0;
+      var pct=target?Math.min(100,Math.round(val/target*100)):0;
+      var wrap=c.closest('.counter');
+      var txt=wrap?wrap.querySelector('.count-text'):null;
+      if(txt) txt.textContent=' '+val.toLocaleString('en-US')+' / '+target.toLocaleString('en-US')+' ('+pct+'%)';
+      /* Bars live under the card header, not next to the input, and
+         are matched by group AND target: a shared group can feed
+         several thresholds, and each bar must show its own target. */
+      var g=c.getAttribute('data-counter');
+      document.querySelectorAll('.counter-bar[data-counter="'+g+'"][data-target="'+target+'"]').forEach(function(barEl){
+        var bar=barEl.querySelector('.progress-bar');
+        if(bar) bar.style.width=pct+'%';
+      });
+    });
+    /* Step progress bars under the headers of multi-step
+       achievements: the bar shows how many of that achievement's
+       sub-steps are ticked. Step cards have no parent, so they
+       carry no bar — this is only for achievement cards. */
+    document.querySelectorAll('.step-bar').forEach(function(barEl){
+      var parent=barEl.getAttribute('data-step-parent');
+      var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+parent+'"]'));
+      var done=sibs.filter(function(s){return s.checked;}).length;
+      var pct=sibs.length?Math.round(done/sibs.length*100):0;
+      var bar=barEl.querySelector('.progress-bar');
+      if(bar) bar.style.width=pct+'%';
+    });
+  }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
+  /* applyFilters hides whole sections, not just cards: a section with
+     no visible cards after filtering must not leave an empty heading
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
+  function applyFilters(){
+    var q=(search.value||'').toLowerCase().trim();
+    var active=document.querySelector('.filter.active');
+    var cat=active?active.getAttribute('data-filter'):'all';
+    var inc=incompleteOnly.checked;
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
+      var secCat=sec.getAttribute('data-cat');
+      var catMatch=(cat==='all'||cat===secCat);
+      var visibleItems=0;
+      sec.querySelectorAll('.item').forEach(function(item){
+        var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+        var qMatch=!q||name.indexOf(q)>-1;
+        var task=item.querySelector('button.task');
+        var incMatch=!inc||!task||task.getAttribute('aria-pressed')!=='true';
+        var show=catMatch&&qMatch&&incMatch;
+        item.classList.toggle('hidden',!show);
+        if(show) visibleItems++;
+      });
+      var hasItems=sec.querySelectorAll('.item').length>0;
+      sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
+    });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
+    fitHeaders();
+  }
+  /* Header normalisation: long names shrink toward a floor
+     (1.05rem to 0.85rem) before they are allowed to wrap, and
+     headers in the same visible row are then equalised to the
+     row's tallest, so card bodies start on one line instead of
+     staggering. Runs after every filter pass (which is also
+     every search, reset and import path), on resize, when a
+     section opens or closes, and once fonts arrive. */
+  function fitHeaders(){
+    document.querySelectorAll('.ach-head').forEach(function(h){ h.style.minHeight = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){ n.style.fontSize = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){
+      var floors = ['0.95rem', '0.85rem'];
+      for(var i = 0; i < floors.length; i++){
+        var line = parseFloat(getComputedStyle(n).lineHeight);
+        if(n.offsetHeight <= line + 1) break;
+        n.style.fontSize = floors[i];
+      }
+    });
+    var rows = {};
+    document.querySelectorAll('.item').forEach(function(item){
+      if(item.classList.contains('hidden') || !item.offsetParent) return;
+      var head = item.querySelector('.ach-head');
+      if(!head) return;
+      var sec = item.closest('.guide-section');
+      var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
+      (rows[key] = rows[key] || []).push(head);
+    });
+    Object.keys(rows).forEach(function(key){
+      var max = 0;
+      rows[key].forEach(function(h){ max = Math.max(max, h.offsetHeight); });
+      rows[key].forEach(function(h){ h.style.minHeight = max + 'px'; });
+    });
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function(){
+    if(fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHeaders, 150);
+  });
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
+    });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
+  });
+  /* Header toggle: clicking anywhere in the header flips aria-pressed.
+     Steps still use the change handler below; a button does not fire
+     change, so this click handler is the task toggle. */
+  /* Ticking an achievement fills its sub-requirements, unticking
+     clears them: every step is checked/unchecked, and each
+     counter is raised to at least its target on tick, or dropped
+     on untick to the highest target still needed by a ticked
+     sibling sharing the counter group (or 0). Ticking never
+     lowers a counter that already sits above the target, and
+     unticking never raises one — the shared value only ever
+     reflects what ticked achievements still need, or the higher
+     count already entered by hand. Programmatic fills never
+     fire the max gate: the target is allowed by definition. */
+  function syncSubRequirements(task, pressed){
+    var id=task.getAttribute('id');
+    document.querySelectorAll('.step[data-parent="'+id+'"]').forEach(function(s){ s.checked=pressed; });
+    var card=task.closest('article');
+    if(!card) return;
+    card.querySelectorAll('input.count').forEach(function(input){
+      var g=input.getAttribute('data-counter');
+      var target=parseInt(input.getAttribute('data-target'),10)||0;
+      var val=parseInt(input.value,10)||0;
+      if(pressed){
+        if(val<target){ input.value=target; syncCounters(input); }
+      }else{
+        var keep=0;
+        document.querySelectorAll('input.count[data-counter="'+g+'"]').forEach(function(other){
+          if(other===input) return;
+          var otherCard=other.closest('article');
+          var otherTask=otherCard?otherCard.querySelector('button.task'):null;
+          if(otherTask&&otherTask.getAttribute('aria-pressed')==='true'){
+            keep=Math.max(keep,parseInt(other.getAttribute('data-target'),10)||0);
+          }
+        });
+        if(val>keep){ input.value=keep; syncCounters(input); }
+      }
+    });
+  }
+  tasks.forEach(function(t){
+    t.addEventListener('click',function(){
+      var pressed=t.getAttribute('aria-pressed')!=='true';
+      t.setAttribute('aria-pressed', pressed?'true':'false');
+      syncSubRequirements(t, pressed);
+      save(); updateProgress(); applyFilters();
+    });
+  });
+  /* Counter maximum: a counter stops at its own card's target.
+     Pushing past it pops a yes/no gate ("Max reached — no need
+     to add more. Add anyway?"). Yes lets that card keep counting
+     for this visit — the shared value feeds sibling achievements
+     with higher targets — and No leaves the value where it was.
+     The override lives in memory only; it never reaches the
+     saved progress, so the gate asks again after a reload. */
+  var overMax={};
+  function counterTarget(input){
+    return parseInt(input.getAttribute('data-target'),10)||0;
+  }
+  function counterKey(input){
+    return (input.getAttribute('data-counter')||'')+':'+counterTarget(input);
+  }
+  function counterName(input){
+    var card=input.closest('article');
+    var n=card?card.querySelector('.ach-name'):null;
+    return n?n.textContent.trim():'this achievement';
+  }
+  function allowOverMax(input,next){
+    var target=counterTarget(input);
+    if(next<=target) return true;
+    if(overMax[counterKey(input)]) return true;
+    if(confirm('Max reached — '+counterName(input)+' needs '+target+'. No need to add more. Add anyway?')){
+      overMax[counterKey(input)]=true;
+      return true;
+    }
+    return false;
+  }
+  /* Counter steppers: -/+ buttons beside the input, clamped at 0
+     below and at the card's target above (via the gate above).
+     A programmatic value change fires no input event, so sync, save
+     and progress are called explicitly here. */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('.counter-btn') : null;
+    if(!btn) return;
+    var wrap=btn.closest('.counter');
+    var input=wrap?wrap.querySelector('input.count'):null;
+    if(!input) return;
+    var val=parseInt(input.value,10)||0;
+    var next=Math.max(0, val + (parseInt(btn.getAttribute('data-step'),10)||0));
+    if(next>val && !allowOverMax(input,next)) return;
+    input.value=next;
+    syncCounters(input); save(); updateProgress();
+  });
+  /* Typed values are gated on change (blur/Enter), not on input:
+     prompting mid-keystroke would fire while the number is still
+     being typed. Declining reverts to the value the field had
+     when it was focused, not to the target — the count may
+     already sit above it from a sibling card. */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('count')) t._prev=t.value;
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.classList.contains('step')&&t.getAttribute('data-parent')){
+      var parent=document.getElementById(t.getAttribute('data-parent'));
+      if(parent){
+        var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+t.getAttribute('data-parent')+'"]'));
+        if(sibs.length&&sibs.every(function(s){return s.checked;})) parent.setAttribute('aria-pressed','true');
+      }
+    }
+    if(t.classList.contains('count')){
+      var v=parseInt(t.value,10)||0;
+      var prev=parseInt(t._prev,10);
+      if(isNaN(prev)) prev=counterTarget(t);
+      if(v>counterTarget(t) && v>prev && !allowOverMax(t,v)){ t.value=prev; syncCounters(t); }
+    }
+    save(); updateProgress(); applyFilters();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target===search){ applyFilters(); return; }
+    if(e.target===incompleteOnly){ applyFilters(); return; }
+    if(e.target.classList.contains('count')) syncCounters(e.target);
+    save(); updateProgress();
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Reset all achievements, steps, counters and notes?')) return;
+    tasks.forEach(function(t){t.setAttribute('aria-pressed','false');});
+    steps.forEach(function(s){s.checked=false;});
+    counts.forEach(function(c){c.value=0;});
+    notesData={}; refreshNoteIcons();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateProgress(); applyFilters();
+  });
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    save();
+    var raw; try{ raw=localStorage.getItem(KEY)||'{}'; }catch(e){ raw='{}'; }
+    var blob=new Blob([raw],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='visions-of-mana-progress.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  document.getElementById('importFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=JSON.parse(r.result);
+        try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(err){}
+        applyData(data); updateProgress(); applyFilters();
+      }catch(err){ alert('That file did not look like a tracker export.'); }
+    };
+    r.readAsText(f);
+  });
+  /* Shared import preview/apply machinery, used by the Xbox sync
+     card. Only one import preview is live at a time, and Confirm
+     applies whichever is pending. Sync is additive only — it ticks
+     newly unlocked achievements and their sub-steps, and never
+     unticks, never touches notes or counters. */
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function achName(achId){ var b=document.getElementById(achId); var n=b?b.querySelector('.ach-name'):null; return n?n.textContent.trim():achId; }
+  function achHasCounter(achId){ var b=document.getElementById(achId); var it=b?b.closest('.item'):null; return !!(it&&it.querySelector('input.count')); }
+  /* planFor splits a candidate set into what is new, what is
+     already ticked, and the sub-steps/counters that go with the new
+     ones. matchedIds is the wider matched set (for the "left as
+     they are" count); appliedIds is the subset the preview will
+     actually tick. */
+  function planFor(appliedIds, matchedIds){
+    var isPressed=function(achId){ var b=document.getElementById(achId); return b&&b.getAttribute('aria-pressed')==='true'; };
+    var newAch=[], already=0;
+    appliedIds.forEach(function(achId){ if(isPressed(achId)) already++; else newAch.push(achId); });
+    var stepIds=[], stepNames=[];
+    newAch.forEach(function(achId){
+      [].slice.call(document.querySelectorAll('.step[data-parent="'+achId+'"]')).forEach(function(s){
+        if(!s.checked){ stepIds.push(s.id); stepNames.push((s.parentNode?s.parentNode.textContent:'').trim()); }
+      });
+    });
+    var counterNames=[];
+    newAch.forEach(function(achId){ if(achHasCounter(achId)) counterNames.push(achName(achId)); });
+    var matchedSet={};
+    matchedIds.forEach(function(id){ matchedSet[id]=true; });
+    var lockedCount=tasks.filter(function(t){ return !matchedSet[t.id]; }).length;
+    return {newAch:newAch, already:already, stepIds:stepIds, stepNames:stepNames, counterNames:counterNames, lockedCount:lockedCount};
+  }
+  var importPending=null;
+  function hideImportPreviews(){
+    document.querySelectorAll('.import-preview').forEach(function(el){ el.classList.add('hidden'); });
+    importPending=null;
+  }
+  /* opts: bodyEl, previewEl, confirmBtn, plan (from planFor),
+     warnings (strings), dates (achId -> date string), statsHtml
+     (an already rendered stats paragraph, or ''). */
+  function showImportPreview(opts){
+    hideImportPreviews();
+    var plan=opts.plan, html='';
+    (opts.warnings||[]).forEach(function(w){ html+='<p class="text-warning mb-2">'+escHtml(w)+'</p>'; });
+    if(plan.newAch.length){
+      html+='<p><strong>'+plan.newAch.length+' new achievement'+(plan.newAch.length===1?'':'s')+' will be ticked:</strong></p><ul>';
+      plan.newAch.forEach(function(achId){
+        html+='<li>'+escHtml(achName(achId));
+        if(opts.dates&&opts.dates[achId]) html+=' <span class="text-secondary">— unlocked '+escHtml(opts.dates[achId])+'</span>';
+        html+='</li>';
+      });
+      html+='</ul>';
+    } else {
+      html+='<p>Nothing new — every matched achievement is already ticked here.</p>';
+    }
+    if(plan.stepNames.length){
+      html+='<p><strong>'+plan.stepNames.length+' sub-step'+(plan.stepNames.length===1?'':'s')+' will also be ticked</strong> (they are the route to the achievements above):</p><ul>';
+      plan.stepNames.forEach(function(n){ html+='<li>'+escHtml(n)+'</li>'; });
+      html+='</ul>';
+    }
+    if(plan.counterNames.length){
+      html+='<p class="text-secondary">Counters stay manual: the source does not report raw counts, so the counters for '+plan.counterNames.map(escHtml).join(', ')+' are left as they are.</p>';
+    }
+    if(opts.statsHtml) html+=opts.statsHtml;
+    opts.bodyEl.innerHTML=html;
+    opts.previewEl.classList.remove('hidden');
+    opts.confirmBtn.style.display=plan.newAch.length?'':'none';
+    importPending={achIds:plan.newAch, stepIds:plan.stepIds};
+  }
+  /* Applies the pending import through the normal save path and
+     returns how many achievements were ticked (0 if none pending). */
+  function applyImportPending(){
+    if(!importPending) return 0;
+    var n=importPending.achIds.length;
+    importPending.achIds.forEach(function(achId){
+      var b=document.getElementById(achId);
+      if(b) b.setAttribute('aria-pressed','true');
+    });
+    importPending.stepIds.forEach(function(stepId){
+      var s=document.getElementById(stepId);
+      if(s) s.checked=true;
+    });
+    importPending=null;
+    save(); updateProgress(); applyFilters();
+    return n;
+  }
+  /* Xbox sync via OpenXBL (user-supplied key). The sync card is only
+     rendered for games whose JSON carries xbox_title_id and an
+     xbox_id per achievement; without the card this block is a no-op.
+     Sync is additive and previewed: it ticks newly unlocked
+     achievements (and their sub-steps) and never unticks, never
+     touches notes or counters. The key and gamertag live under the
+     separate 'at-xbox' localStorage key, so Export/Import — which
+     only read and write the progress key above — can never leak
+     them. Response shapes are handled tolerantly (see the extract
+     helpers): OpenXBL's published spec documents endpoints but no
+     response schema, so the first live response may still refine
+     these, and anything unrecognised fails loudly instead of
+     guessing a tick. */
+  var syncCard=document.getElementById('xbox-sync');
+  if(syncCard){
+    var XBOX_API='https://api.xbl.io/api/v2';
+    var XBOX_META_KEY='at-xbox';
+    var syncMap={};
+    try{ syncMap=JSON.parse(syncCard.getAttribute('data-xbox-map')||'{}'); }catch(e){ syncMap={}; }
+    var syncTitleId=syncCard.getAttribute('data-xbox-title-id')||'';
+    var gtInput=document.getElementById('xbox-gamertag');
+    var keyInput=document.getElementById('xbox-key');
+    var syncBtn=document.getElementById('xbox-sync-btn');
+    var clearKeyBtn=document.getElementById('xbox-clear-key');
+    var statusEl=document.getElementById('xbox-status');
+    var previewEl=document.getElementById('xbox-preview');
+    var previewBody=document.getElementById('xbox-preview-body');
+    var confirmBtn=document.getElementById('xbox-confirm');
+    var cancelBtn=document.getElementById('xbox-cancel');
+    var pasteInput=document.getElementById('xbox-paste');
+    var pasteBtn=document.getElementById('xbox-paste-btn');
+    function metaLoad(){ try{ return JSON.parse(localStorage.getItem(XBOX_META_KEY)||'{}'); }catch(e){ return {}; } }
+    function metaSave(m){ try{ localStorage.setItem(XBOX_META_KEY,JSON.stringify(m)); }catch(e){} }
+    var xboxMeta=metaLoad();
+    if(xboxMeta.gamertag) gtInput.value=xboxMeta.gamertag;
+    if(xboxMeta.key) keyInput.value=xboxMeta.key;
+    function setStatus(msg){ statusEl.textContent=msg; }
+    function persistInputs(){
+      var m=metaLoad();
+      var gt=gtInput.value.trim();
+      if(m.gamertag!==gt) m.xuid='';
+      m.gamertag=gt; m.key=keyInput.value.trim(); metaSave(m); xboxMeta=m;
+    }
+    gtInput.addEventListener('change',persistInputs);
+    keyInput.addEventListener('change',persistInputs);
+    function xboxFetch(path,key){
+      return fetch(XBOX_API+path,{headers:{'X-Authorization':key,'Accept':'application/json'}}).then(function(r){
+        if(!r.ok){ var err=new Error('HTTP '+r.status); err.status=r.status; throw err; }
+        return r.json();
+      });
+    }
+    /* Shape tolerance: the gamertag endpoint documents a flat
+       {xuid, gamertag, gamerscore} body, while profile endpoints
+       return profileUsers[0].id. Accept both, plus a bare array. */
+    function extractXuid(data){
+      if(!data) return null;
+      if(typeof data==='string') return data;
+      if(data.xuid) return String(data.xuid);
+      if(data.profileUsers&&data.profileUsers[0]&&data.profileUsers[0].id) return String(data.profileUsers[0].id);
+      if(Array.isArray(data)&&data[0]) return extractXuid(data[0]);
+      return null;
+    }
+    function extractAchievements(data){
+      if(!data) return null;
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data.achievements)) return data.achievements;
+      return null;
+    }
+    function isUnlocked(a){
+      return a.progressState==='Achieved'||!!(a.progression&&a.progression.timeUnlocked);
+    }
+    function fetchTitlePages(xuid,key){
+      var entries=[], token='', prevToken=null, pages=0;
+      function next(){
+        if(pages>=5) return Promise.reject(new Error('too many pages'));
+        pages++;
+        var url='/achievements/player/'+encodeURIComponent(xuid)+'/title/'+encodeURIComponent(syncTitleId);
+        if(token) url+='?continuationToken='+encodeURIComponent(token);
+        return xboxFetch(url,key).then(function(data){
+          var list=extractAchievements(data);
+          if(!list) throw new Error('unexpected response shape');
+          entries=entries.concat(list);
+          var t=(data.pagingInfo&&data.pagingInfo.continuationToken)||data.continuationToken||'';
+          if(!t) return entries;
+          if(t===prevToken) throw new Error('pagination loop');
+          prevToken=token; token=t; return next();
+        });
+      }
+      return next();
+    }
+    function buildPreview(entries,warnings){
+      var unlocked=[], skipped=0, seenIds={};
+      entries.forEach(function(a){
+        var id=(a&&a.id!==undefined)?String(a.id):null;
+        if(id===null){ skipped++; return; }
+        if(seenIds[id]) return; seenIds[id]=true;
+        if(isUnlocked(a)) unlocked.push(id);
+      });
+      var mapped=[], unmapped=0;
+      unlocked.forEach(function(id){
+        if(syncMap[id]) mapped.push(syncMap[id]); else unmapped++;
+      });
+      var plan=planFor(mapped,mapped);
+      showImportPreview({
+        bodyEl:previewBody, previewEl:previewEl, confirmBtn:confirmBtn,
+        warnings:warnings, plan:plan,
+        statsHtml:'<p class="text-secondary mb-0">Already ticked: '+plan.already+' · Xbox achievements not in this tracker: '+unmapped+' · Tracker achievements Xbox does not report unlocked (left exactly as they are, including manual ticks from other platforms): '+plan.lockedCount+(skipped?' · Entries without an id, ignored: '+skipped:'')+'.</p>'
+      });
+      setStatus('Preview ready — nothing has changed yet. Confirm to apply, or Cancel.');
+    }
+    function syncError(e){
+      hideImportPreviews();
+      if(e&&e.status===401) setStatus('That key was rejected — check it at xbl.io, or create a new one.');
+      else if(e&&e.status===429) setStatus('OpenXBL rate limit — wait a while and try again.');
+      else if(e&&e.status===403) setStatus('Xbox returned no data for this title — check your Xbox privacy settings (achievement history) or that you have played this game on Xbox.');
+      else if(e&&e.status===404) setStatus('No Xbox profile or title data found — check the gamertag spelling and that you have played this game on Xbox.');
+      else if(e&&e.message==='gamertag not found') setStatus('No Xbox profile found for that gamertag — check the spelling.');
+      else if(e&&e.message==='too many pages') setStatus('OpenXBL paginated this title beyond what this page follows — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='pagination loop') setStatus('OpenXBL returned the same page twice — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='unexpected response shape') setStatus('OpenXBL returned a response this page does not recognise — sync stopped, nothing changed.');
+      else if(e instanceof TypeError) setStatus('The browser could not reach OpenXBL — check your connection, or use the paste-JSON option below.');
+      else setStatus('Sync failed — nothing changed. ('+(e&&e.message?e.message:'unknown error')+')');
+    }
+    syncBtn.addEventListener('click',function(){
+      var key=keyInput.value.trim(), gt=gtInput.value.trim();
+      if(!gt){ setStatus('Enter a gamertag first.'); return; }
+      if(!key){ setStatus('Paste your OpenXBL API key first.'); return; }
+      persistInputs();
+      hideImportPreviews();
+      setStatus('Fetching…');
+      syncBtn.disabled=true;
+      var warnings=[];
+      var xuidPromise;
+      if(xboxMeta.xuid&&xboxMeta.gamertag===gt){
+        xuidPromise=Promise.resolve(xboxMeta.xuid);
+      } else {
+        xuidPromise=xboxFetch('/player/gamertag/'+encodeURIComponent(gt),key).then(function(prof){
+          var xuid=extractXuid(prof);
+          if(!xuid) throw new Error('gamertag not found');
+          return xboxFetch('/account',key).then(function(acct){
+            var acctXuid=extractXuid(acct);
+            if(acctXuid&&acctXuid!==xuid) warnings.push('This key belongs to a different gamertag — sync may return public-only data.');
+            xboxMeta.xuid=xuid; metaSave(xboxMeta);
+            return xuid;
+          });
+        });
+      }
+      xuidPromise.then(function(xuid){
+        return fetchTitlePages(xuid,key);
+      }).then(function(entries){
+        buildPreview(entries,warnings);
+      }).catch(syncError).then(function(){ syncBtn.disabled=false; });
+    });
+    pasteBtn.addEventListener('click',function(){
+      var text=pasteInput.value.trim();
+      if(!text){ setStatus('Paste an OpenXBL JSON response first.'); return; }
+      hideImportPreviews();
+      try{
+        var entries=extractAchievements(JSON.parse(text));
+        if(!entries) throw new Error('shape');
+        buildPreview(entries,['Pasted JSON — no gamertag or key was used.']);
+      }catch(e){
+        hideImportPreviews();
+        setStatus('That text did not look like an OpenXBL achievements response.');
+      }
+    });
+    confirmBtn.addEventListener('click',function(){
+      var n=applyImportPending();
+      hideImportPreviews();
+      var m=metaLoad(); m.lastSyncAt=new Date().toISOString(); metaSave(m); xboxMeta=m;
+      setStatus('Synced '+n+' new achievement'+(n===1?'':'s')+' from Xbox at '+new Date().toLocaleString()+'.');
+    });
+    cancelBtn.addEventListener('click',function(){
+      hideImportPreviews();
+      setStatus('Sync cancelled — nothing changed.');
+    });
+    clearKeyBtn.addEventListener('click',function(){
+      keyInput.value='';
+      var m=metaLoad(); m.key=''; metaSave(m); xboxMeta=m;
+      setStatus('Key cleared from this browser.');
+    });
+  }
+  /* Guide images that fail to load (moved, or the host blocks
+     loading them here) are swapped for a placeholder that says
+     why, instead of a broken-image icon. Images already broken
+     when this runs are swapped immediately. */
+  document.querySelectorAll('.ach-media img').forEach(function(img){
+    function swap(){
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var cred = fig ? fig.querySelector('.media-credit') : null;
+      var capText = cap ? cap.textContent : '';
+      var credText = cred ? cred.textContent : '';
+      var extra = capText + (capText && credText ? ' ' : '') + credText;
+      var d = document.createElement('div');
+      d.className = 'ach-media-fallback';
+      d.textContent = 'Guide image unavailable — it may have moved, or the host may block loading it here. The walkthrough linked in the sources below has the original.'
+        + (extra ? ' (' + extra + ')' : '');
+      img.replaceWith(d);
+    }
+    if(img.complete && img.naturalWidth === 0) swap();
+    else img.addEventListener('error', swap);
+  });
+  /* Walkthrough shots open their full-size version in an
+     on-page viewer instead of a new tab. The link's href is
+     kept, so without scripts (or on a browser too old for
+     <dialog>) the click still opens the image in a new tab,
+     per target=_blank. Escape and tapping outside close it;
+     the close event clears the image so it stops loading.
+     The viewer caption carries the image credit, since the
+     card itself now shows it only on hover. For slideshow
+     shots the viewer also gains Previous/Next: they drive
+     the card's own slideshow buttons, so the card and the
+     viewer never disagree about which slide is current, and
+     arrow keys work too. */
+  var modal = document.getElementById('media-modal');
+  var modalImg = document.getElementById('media-modal-img');
+  var modalCap = document.getElementById('media-modal-caption');
+  var modalNav = document.getElementById('media-modal-nav');
+  var modalCount = document.getElementById('media-modal-count');
+  var modalPrev = modal ? modal.querySelector('.media-modal-prev') : null;
+  var modalNext = modal ? modal.querySelector('.media-modal-next') : null;
+  var modalShow = null;
+  function modalCaption(fig){
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    var cred = fig ? fig.querySelector('.media-credit') : null;
+    var capText = cap ? cap.textContent : '';
+    var credText = cred ? cred.textContent : '';
+    return (capText + (capText && credText ? ' ' : '') + credText).trim();
+  }
+  function modalFromLink(a){
+    var img = a.querySelector('img');
+    var fig = a.closest('figure');
+    modalImg.src = a.getAttribute('href');
+    modalImg.alt = img ? img.alt : '';
+    var text = modalCaption(fig);
+    modalCap.textContent = text;
+    modalCap.style.display = text ? '' : 'none';
+  }
+  function modalSync(){
+    if(!modalShow) return;
+    var ss = modalShow.ss;
+    var active = ss.querySelector('.slideshow-slide.active');
+    var link = active ? active.querySelector('a') : null;
+    if(link) modalFromLink(link);
+    var idx = modalShow.links.indexOf(link);
+    modalCount.textContent = (idx + 1) + ' of ' + modalShow.links.length;
+    modalPrev.disabled = ss.querySelector('.slideshow-prev').disabled;
+    modalNext.disabled = ss.querySelector('.slideshow-next').disabled;
+  }
+  function modalStep(dir){
+    if(!modalShow) return;
+    var btn = modalShow.ss.querySelector(dir < 0 ? '.slideshow-prev' : '.slideshow-next');
+    if(btn) btn.click();
+    modalSync();
+  }
+  if(modal){
+    modal.addEventListener('close', function(){
+      modalImg.removeAttribute('src'); modalShow = null;
+      modal.classList.remove('media-modal-slideshow');
+    });
+    modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
+    var modalClose = modal.querySelector('.media-modal-close');
+    if(modalClose) modalClose.addEventListener('click', function(){ modal.close(); });
+    if(modalPrev) modalPrev.addEventListener('click', function(){ modalStep(-1); });
+    if(modalNext) modalNext.addEventListener('click', function(){ modalStep(1); });
+    modal.addEventListener('keydown', function(e){
+      if(!modalShow) return;
+      if(e.key === 'ArrowLeft') modalStep(-1);
+      else if(e.key === 'ArrowRight') modalStep(1);
+    });
+    /* Tapping the left or right side of a slideshow image steps
+       it too: the buttons underneath stay the discoverable
+       control, this is the faster path for repeat viewing. */
+    modalImg.addEventListener('click', function(e){
+      if(!modalShow) return;
+      var r = modalImg.getBoundingClientRect();
+      if(!r.width) return;
+      modalStep(e.clientX - r.left < r.width / 2 ? -1 : 1);
+    });
+    document.querySelectorAll('.ach-media a, .slideshow a').forEach(function(a){
+      a.addEventListener('click', function(e){
+        if(!modal.showModal) return;
+        e.preventDefault();
+        var ss = a.closest('.slideshow');
+        if(ss){
+          modalShow = {ss: ss, links: [].slice.call(ss.querySelectorAll('a'))};
+          modalNav.style.display = '';
+          modal.classList.add('media-modal-slideshow');
+          modalSync();
+        } else {
+          modalShow = null;
+          modalNav.style.display = 'none';
+          modal.classList.remove('media-modal-slideshow');
+          modalFromLink(a);
+        }
+        modal.showModal();
+      });
+    });
+  }
+  /* Notes live behind the note icons: one icon per card, one on
+     the filter card for game-wide notes. The popup saves as you
+     type, so closing it (button, Escape, outside tap) loses
+     nothing; the icon swaps to a check when its note is set. */
+  function refreshNoteIcons(){
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      var key=b.getAttribute('data-note-key');
+      var has=!!(notesData[key]||'').trim();
+      var icon=b.querySelector('i');
+      if(icon){
+        icon.classList.toggle('bi-journal-check', has);
+        icon.classList.toggle('bi-journal-text', !has);
+      }
+      b.classList.toggle('has-note', has);
+    });
+  }
+  function openNotes(key, title){
+    notesKey=key;
+    notesModalTitle.textContent=title;
+    notesModalText.value=notesData[key]||'';
+    if(notesModal.showModal) notesModal.showModal();
+  }
+  if(notesModal){
+    notesModalText.addEventListener('input', function(){
+      if(notesKey===null) return;
+      var v=notesModalText.value;
+      if(v) notesData[notesKey]=v; else delete notesData[notesKey];
+      save(); refreshNoteIcons();
+    });
+    var notesModalClose=notesModal.querySelector('.notes-modal-close');
+    if(notesModalClose) notesModalClose.addEventListener('click', function(){ notesModal.close(); });
+    notesModal.addEventListener('click', function(e){ if(e.target===notesModal) notesModal.close(); });
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var art=b.closest('article');
+        var title=art ? 'Notes: '+art.querySelector('.ach-name').textContent : 'Game notes';
+        openNotes(b.getAttribute('data-note-key'), title);
+      });
+    });
+  }
+  /* Slideshow cards: Previous/Next walk through the guide
+     slides; only one slide shows at a time, and the ends
+     disable their button. Hidden slides are also pulled out
+     of tab order, since they are visibility-hidden, not gone. */
+  document.querySelectorAll('.slideshow').forEach(function(ss){
+    var slides = ss.querySelectorAll('.slideshow-slide');
+    var prev = ss.querySelector('.slideshow-prev');
+    var next = ss.querySelector('.slideshow-next');
+    var count = ss.querySelector('.slideshow-count');
+    var cur = 0;
+    function show(i){
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function(s, j){
+        var on = j === cur;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach(function(a){
+          if(on){ a.removeAttribute('tabindex'); } else { a.setAttribute('tabindex', '-1'); }
+        });
+      });
+      count.textContent = (cur + 1) + ' of ' + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener('click', function(){ show(cur - 1); });
+    next.addEventListener('click', function(){ show(cur + 1); });
+    show(0);
+  });
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
+})();
+</script>
+</body>
+</html>

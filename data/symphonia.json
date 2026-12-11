@@ -1,0 +1,227 @@
+{
+  "slug": "symphonia",
+  "title": "Symphonia 𝄞",
+  "tagline": "A violinist catapults through a silent musical world, gathering an orchestra.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/6615118356ca3619841737e9afc7be86.jpg",
+    "credit": "Luckspeare",
+    "source": "SteamGridDB"
+  },
+  "order_note": "First run: play through gathering every musical note and letter you can reach, and activate each memory ability as it unlocks. Then clean up collectibles, and finish with the two challenge runs — Shadows Chase mode and the sub-120-minute run (a ~4.5-hour game, so the timer is generous once you know the route).",
+  "scope_note": "Full Xbox list: all 22 achievements / 1,000G, no DLC (the Steam 'Legend of Symphonia' all-achievements unlock is not on Xbox). About 8–10 hours. Nothing is permanently missable; areas can be revisited. Route notes paraphrased from the sources below.",
+  "total_count": 22,
+  "total_gs": 1000,
+  "storage_key": "symphonia-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Symphonia/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "filter_label": "Story",
+      "title": "Story, concerts & memories",
+      "subtitle": "9 achievements",
+      "intro": "Progression through the Heart of Symphonia and the three musicians.",
+      "achievements": [
+        {
+          "id": "ach-the-center-of-it-all",
+          "name": "The Center of it All",
+          "gs": 15,
+          "req": "Reach the Heart of Symphonia",
+          "how": "Story progression into the hub."
+        },
+        {
+          "id": "ach-departure",
+          "name": "Departure",
+          "gs": 15,
+          "req": "Unlock Philemon’s first memory",
+          "how": "Story progression; memories grant new abilities."
+        },
+        {
+          "id": "ach-all-in-a-day-s-work",
+          "name": "All in a Day’s Work",
+          "gs": 30,
+          "req": "Play a concert with the Matriarch",
+          "how": "Recruit the Matriarch and play her concert."
+        },
+        {
+          "id": "ach-freedom",
+          "name": "Freedom",
+          "gs": 30,
+          "req": "Unlock Philemon’s second memory",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-the-outcast-s-lament",
+          "name": "The Outcast’s lament",
+          "gs": 30,
+          "req": "Play a concert with the Trickster",
+          "how": "Recruit the Trickster and play his concert."
+        },
+        {
+          "id": "ach-foundation",
+          "name": "Foundation",
+          "gs": 30,
+          "req": "Unlock Philemon’s third memory",
+          "how": "Story progression."
+        },
+        {
+          "id": "ach-a-matter-of-trust",
+          "name": "A Matter of Trust",
+          "gs": 30,
+          "req": "Play a concert with the Kinglet",
+          "how": "Recruit the Kinglet and play his concert."
+        },
+        {
+          "id": "ach-vanishing",
+          "name": "Vanishing",
+          "gs": 100,
+          "req": "Unlock Philemon’s last memory",
+          "how": "Final memory, late game."
+        },
+        {
+          "id": "ach-harmony-prevails",
+          "name": "Harmony Prevails",
+          "gs": 100,
+          "req": "Finish the game for the first time",
+          "how": "Complete the story."
+        }
+      ]
+    },
+    {
+      "id": "collectibles",
+      "filter_label": "Collectibles",
+      "title": "Notes, letters & the piano",
+      "subtitle": "8 achievements",
+      "intro": "Musical notes hide off the main path; letters sit in each musician's area.",
+      "achievements": [
+        {
+          "id": "ach-the-first-of-many",
+          "name": "The First of Many",
+          "gs": 15,
+          "req": "Collect your first musical note",
+          "how": "First note collectible; they glow and chime."
+        },
+        {
+          "id": "ach-a-slumbering-power",
+          "name": "A Slumbering Power…",
+          "gs": 30,
+          "req": "Collect half of all the musical notes",
+          "how": "Halfway on notes; sweep each area before moving on."
+        },
+        {
+          "id": "ach-awakened-by-music",
+          "name": "… Awakened by Music",
+          "gs": 90,
+          "req": "Collect all of the musical notes",
+          "how": "Every note in the game; revisit areas with later abilities for unreachable ones."
+        },
+        {
+          "id": "ach-without-ever-falling",
+          "name": "Without Ever Falling",
+          "gs": 15,
+          "req": "Collect the Matriarch’s letter",
+          "how": "Hidden letter in the Matriarch's area."
+        },
+        {
+          "id": "ach-abandoned-by-all",
+          "name": "Abandoned by All",
+          "gs": 15,
+          "req": "Collect the Trickster’s letter",
+          "how": "Hidden letter in the Trickster's area."
+        },
+        {
+          "id": "ach-the-weight-of-responsibilities",
+          "name": "The Weight of Responsibilities",
+          "gs": 15,
+          "req": "Collect the Kinglet’s letter",
+          "how": "Hidden letter in the Kinglet's area."
+        },
+        {
+          "id": "ach-states-of-mind",
+          "name": "States of Mind",
+          "gs": 90,
+          "req": "Collect all three of the Prodigy’s letters",
+          "how": "Three Prodigy letters across the world; the deep-exploration set.",
+          "counters": [
+            {
+              "label": "Prodigy's letters",
+              "target": 3,
+              "group": "prodigy-letters"
+            }
+          ]
+        },
+        {
+          "id": "ach-taking-notes",
+          "name": "Taking Notes",
+          "gs": 30,
+          "req": "Unveil the piano’s secret",
+          "how": "Interact with the piano and follow its secret through."
+        }
+      ]
+    },
+    {
+      "id": "abilities",
+      "filter_label": "Abilities",
+      "title": "Virtuoso feats",
+      "subtitle": "3 achievements",
+      "intro": "Memory abilities, used at least once each.",
+      "achievements": [
+        {
+          "id": "ach-once-a-virtuoso",
+          "name": "Once a Virtuoso…",
+          "gs": 15,
+          "req": "Activate a gameplay ability unlocked from one of Philemon's memories for the first time",
+          "how": "Use your first unlocked memory ability."
+        },
+        {
+          "id": "ach-always-a-virtuoso",
+          "name": "… Always a Virtuoso",
+          "gs": 90,
+          "req": "Activate all gameplay abilities unlocked from Philemon's memories at least once",
+          "how": "Deliberately trigger every memory ability once after the last unlock."
+        },
+        {
+          "id": "ach-silence-in-the-back",
+          "name": "Silence in the Back!",
+          "gs": 15,
+          "req": "Respawn 20 times in a row in the same room",
+          "how": "Die/respawn 20 times without leaving one room — pick an early hazard.",
+          "counters": [
+            {
+              "label": "Respawns in one room",
+              "target": 20,
+              "group": "respawns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenge-runs",
+      "filter_label": "Challenge runs",
+      "title": "Shadows & speed",
+      "subtitle": "2 achievements",
+      "intro": "Two full-game challenge runs to finish.",
+      "achievements": [
+        {
+          "id": "ach-bird-of-prey",
+          "name": "Bird of Prey",
+          "gs": 100,
+          "req": "Finish the game in Shadows Chase mode",
+          "how": "The chase mode adds pressure to every room; do it after collectibles, when routes are familiar."
+        },
+        {
+          "id": "ach-faster-than-music",
+          "name": "Faster than Music",
+          "gs": 100,
+          "req": "Finish the game in under 120 minutes",
+          "how": "Speedrun a ~4.5-hour game in two hours: main path only, no collectible detours."
+        }
+      ]
+    }
+  ]
+}

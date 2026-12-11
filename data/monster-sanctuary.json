@@ -1,0 +1,475 @@
+{
+  "order_note": "One playthrough, nothing missable: story first (clear the Sun Palace when you can to unlock shifted monsters early), champions and collection riding along, then post-game mop-up — champions are rematchable in the Keepers' Tower and everything else stays farmable. Donate spare monsters/eggs to the Monster Army as you go instead of releasing them. The Forgotten World area is late-game (before the Abandoned Tower or after the story). No achievements are tied to New Game+, Randomizer, Permadeath or Bravery mode, and your starting Spectral Familiar choice locks nothing — the other three are earnable at Eternity's End.",
+  "scope_note": "Full Xbox list: all 41 achievements / 1,200G — base game 34 / 1,000G plus the free Forgotten World update 7 / 200G. About 40–50 hours. Route notes paraphrased from the sources below.",
+  "sections": [
+    {
+      "achievements": [
+        {
+          "gs": 5,
+          "how": "Tutorial beat: win the first wild fight, then hatch the egg it drops from your inventory.",
+          "id": "ach-new-best-friend",
+          "name": "New Best Friend",
+          "req": "Hatch first monster"
+        },
+        {
+          "gs": 10,
+          "how": "Follow Old Buran's training on the Mountain Path, ending with your first Champion fight (Steam Golem).",
+          "id": "ach-the-keepers-trail",
+          "name": "The Keepers' Trail",
+          "req": "Complete Old Buran's training"
+        },
+        {
+          "gs": 15,
+          "how": "Backtrack on the Mountain Path with the key Old Buran gave you, open the locked door near the teleporter, and beat the optional Champion Monk behind it.",
+          "id": "ach-friendly-neighbourhood",
+          "name": "Friendly Neighbourhood",
+          "req": "Help out a resident of the Sanctuary"
+        },
+        {
+          "gs": 15,
+          "how": "Story: work through the Blue Caves and settle what's disturbing them (Champion Minitaur guards the way on).",
+          "id": "ach-ariadnes-thread",
+          "name": "Ariadne's Thread",
+          "req": "Calm the Blue Caves"
+        }
+      ],
+      "filter_label": "Story I",
+      "id": "story-early",
+      "intro": "Opening hours: pick a Spectral Familiar, learn the ropes, and calm the first troubled area. All unmissable.",
+      "subtitle": "4 achievements",
+      "title": "Story — Mountain Path & Blue Caves"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 15,
+          "how": "Story: push through the Stronghold Dungeon to its library and face the Alchemists there.",
+          "id": "ach-dungeon-master",
+          "name": "Dungeon Master",
+          "req": "Confront the Alchemists in the Library"
+        },
+        {
+          "gs": 15,
+          "how": "Story: the Goblin King waits at the end of the Ancient Woods route.",
+          "id": "ach-become-as-gobs",
+          "name": "Become as Gobs",
+          "req": "Defeat the Goblin King"
+        },
+        {
+          "gs": 15,
+          "how": "Story: reach the Oracle in the Snowy Peaks and pass her test.",
+          "id": "ach-cassandras-wisdom",
+          "name": "Cassandra's Wisdom",
+          "req": "Pass the Oracle's test"
+        },
+        {
+          "gs": 30,
+          "how": "Story: finish the Sun Palace. Shifted (light/dark) monsters start appearing in the wild shortly after, so don't leave this too late.",
+          "id": "ach-icarus-folly",
+          "name": "Icarus' Folly",
+          "req": "Restore balance to the Sun Palace"
+        },
+        {
+          "gs": 30,
+          "how": "Story: complete the Magma Chamber leg of the journey.",
+          "id": "ach-vulcans-forge",
+          "name": "Vulcan's Forge",
+          "req": "Prove a worthy opponent"
+        }
+      ],
+      "filter_label": "Story II",
+      "id": "story-mid",
+      "intro": "The mid-game opens up and area order gets flexible. Clearing the Sun Palace sooner unlocks shifted monsters for the rest of the run.",
+      "subtitle": "5 achievements",
+      "title": "Story — Dungeon, Woods, Peaks, Palace, Magma"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 30,
+          "how": "Story: complete the Underworld section.",
+          "id": "ach-persephones-journey",
+          "name": "Persephone's Journey",
+          "req": "Explore the forbidden catacombs"
+        },
+        {
+          "gs": 30,
+          "how": "Story: complete the Mystical Workshop section and learn where Marduk's power comes from.",
+          "id": "ach-all-seeing-mad-eye",
+          "name": "All Seeing Mad Eye",
+          "req": "Uncover the source of Marduk's powers"
+        },
+        {
+          "gs": 100,
+          "how": "Final boss at the top of the Abandoned Tower. Bring a real team — debuff/buff synergy matters more than levels. The game continues into post-game afterwards.",
+          "id": "ach-tower-of-secrets",
+          "name": "Tower of Secrets",
+          "req": "Defeat Marduk"
+        }
+      ],
+      "filter_label": "Story III",
+      "id": "story-late",
+      "intro": "Endgame story. Beating Marduk doesn't end the file — post-game keeps everything open for the mop-up sections.",
+      "subtitle": "3 achievements",
+      "title": "Story — Underworld, Workshop & the Tower"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "In the Ancient Woods an NPC hands you Magical Clay to evolve a Ninki at the Tree of Evolution; other catalysts come from rare drops, Champion rewards and reward boxes.",
+          "id": "ach-metamorphosis",
+          "name": "Metamorphosis",
+          "req": "Evolve a monster"
+        },
+        {
+          "gs": 10,
+          "how": "After the Sun Palace, light/dark shifted monsters appear in wild encounters — beat one well enough to get its egg and hatch it.",
+          "id": "ach-beautiful-plumage",
+          "name": "Beautiful Plumage",
+          "req": "Obtain a shifted monster"
+        },
+        {
+          "gs": 15,
+          "how": "Tanuki is a rare extra spawn in wild encounters (about 3%, rising to about 15% in the Sun Palace). Farm Sun Palace fights with high star ratings until its egg drops.",
+          "id": "ach-illusionist",
+          "name": "Illusionist",
+          "req": "Receive a Tanuki Egg"
+        },
+        {
+          "counters": [
+            {
+              "group": "species",
+              "label": "Species in journal",
+              "target": 111
+            }
+          ],
+          "gs": 100,
+          "how": "Fill the monster journal: 111 species with the Forgotten World update installed (101 in the base game). Each must be hatched or evolved at least once on the same playthrough; shifted forms don't count separately. Champion-only species come from 5-star Champion wins (rematchable), and the three Spectral Familiars you didn't pick are won at Eternity's End after reaching Keeper Master.",
+          "id": "ach-gotta-hatch-em-all",
+          "name": "Gotta Hatch 'em All!",
+          "req": "Obtain all monsters"
+        }
+      ],
+      "filter_label": "Collection",
+      "id": "collection",
+      "intro": "Eggs drop from wild wins (better battle ratings, better odds); some species only come from evolving or from 5-starring Champions. The journal tracks what's missing.",
+      "subtitle": "4 achievements",
+      "title": "Collection — eggs, evolutions & the full journal"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "wild-wins",
+              "label": "Wild encounters won",
+              "target": 200
+            }
+          ],
+          "gs": 30,
+          "how": "Cumulative wild wins — comes naturally while egg-hunting; don't smoke-bomb past everything.",
+          "id": "ach-monster-tamer",
+          "name": "Monster Tamer",
+          "req": "Win 200 wild encounters"
+        },
+        {
+          "gs": 15,
+          "how": "Fast, clean wins score best. Easiest by backtracking to an early area once you have area attacks and wiping a pack inside a turn.",
+          "id": "ach-strategist",
+          "name": "Strategist",
+          "req": "Five-star a battle"
+        },
+        {
+          "gs": 15,
+          "how": "Same trick as Strategist: return to the Mountain Path overlevelled and clear a whole pack in one turn.",
+          "id": "ach-youll-never-see-it-coming",
+          "name": "You'll Never See It Coming",
+          "req": "Defeat all monsters in a single turn"
+        },
+        {
+          "gs": 30,
+          "how": "Build around multi-hit attacks and extra-hit passives (debuff-proc skills count as hits); debuff-stacking teams like Fungi lineups rack up huge combos in one turn.",
+          "id": "ach-teamwork",
+          "name": "Teamwork!",
+          "req": "Achieve at least a 25 x Combo"
+        },
+        {
+          "gs": 30,
+          "how": "Late-game: stack a big combo multiplier first, then land a buffed critical hit on a weakness with your hardest hitter. Expect a few attempts for the crit.",
+          "id": "ach-incoming",
+          "name": "Incoming!",
+          "req": "Deal over 10,000 damage in a single hit"
+        }
+      ],
+      "filter_label": "Battle",
+      "id": "battle",
+      "intro": "Mostly natural over a full run; the combo and damage ones want a purpose-built team late-game.",
+      "subtitle": "5 achievements",
+      "title": "Battle — ratings, combos & big hits"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 5,
+          "how": "Break a cracked wall / find a concealed entrance with a monster's exploration ability — you'll likely trip over one early.",
+          "id": "ach-off-the-beaten-path",
+          "name": "Off The Beaten Path",
+          "req": "Discover a hidden room entrance"
+        },
+        {
+          "gs": 30,
+          "how": "The treasure chest sits in the Horizon Beach room where you fight the Elderjel Champion — loot it while you're there or come back later.",
+          "id": "ach-dread-pirate-carter",
+          "name": "Dread Pirate Carter",
+          "req": "Recover long lost treasure"
+        },
+        {
+          "gs": 50,
+          "how": "Find the three Blob Locks (Stronghold Dungeon, Sun Palace, Mystical Workshop), beat Old Buran in a Keeper Duel for the Blob Keys, unlock all three, and enter Blob Burg via the Magma Chamber.",
+          "id": "ach-why-would-you-ever-leave",
+          "name": "Why Would You Ever Leave?",
+          "req": "Enter the Land of Blobs"
+        },
+        {
+          "gs": 75,
+          "how": "Reveal every map tile, including secret rooms, Blob Burg, the Keepers' Tower rooms and Eternity's End (Keeper Master only). Sweep area by area against the map screen late-game; a handful of tiles hide behind late exploration abilities.",
+          "id": "ach-wanderlust",
+          "name": "Wanderlust",
+          "req": "Uncover the whole map"
+        }
+      ],
+      "filter_label": "Exploration",
+      "id": "exploration",
+      "intro": "Hidden rooms and Blob Locks reward checking every wall; Wanderlust is the long tail of the completion run.",
+      "subtitle": "4 achievements",
+      "title": "Exploration — secrets, treasure & the whole map"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "The Monster Army NPC sits below the teleporter in the Keepers' Stronghold. Donate spare monsters/eggs; rewards arrive at army-strength milestones.",
+          "id": "ach-spoils-of-war",
+          "name": "Spoils of War",
+          "req": "Receive a reward from the Monster Army"
+        },
+        {
+          "counters": [
+            {
+              "group": "army-donations",
+              "label": "Monsters donated",
+              "target": 100
+            }
+          ],
+          "gs": 50,
+          "how": "Feed every duplicate from egg farming to the Monster Army instead of releasing it — 100 donations total.",
+          "id": "ach-centurion",
+          "name": "Centurion",
+          "req": "Donate 100 Monsters to the Monster Army"
+        },
+        {
+          "counters": [
+            {
+              "group": "gear-upgrades",
+              "label": "Gear upgrades",
+              "target": 50
+            }
+          ],
+          "gs": 15,
+          "how": "Each smith upgrade step counts. By endgame you'll have materials to spare; cheap low-tier gear upgrades count the same as +5s.",
+          "id": "ach-keep-it-fresh",
+          "name": "Keep It Fresh",
+          "req": "Upgrade 50 pieces of gear"
+        },
+        {
+          "counters": [
+            {
+              "group": "arena-battles",
+              "label": "Arena/PvP battles",
+              "target": 25
+            }
+          ],
+          "gs": 15,
+          "how": "Cumulative across runs, so short Infinity Arena attempts in the Keepers' Tower (unlocks at Keeper Seeker) all count; online PvP battles work too but aren't needed.",
+          "id": "ach-path-to-infinity",
+          "name": "Path to Infinity",
+          "req": "Complete twenty five battles in the Infinity Arena OR PvP"
+        },
+        {
+          "counters": [
+            {
+              "group": "gotthelm",
+              "label": "Gotthelm challenges beaten",
+              "target": 7
+            }
+          ],
+          "gs": 30,
+          "how": "Gotthelm's Duel Circle in the Keepers' Tower (Keeper Novice to enter) holds 7 rank-gated 6v6 duel challenges, Novice through Dragoon — check back as your rank rises; the last teams are level 38.",
+          "id": "ach-nothing-left-to-teach",
+          "name": "Nothing Left to Teach",
+          "req": "Beat all of Trainer Gotthelm's challenges"
+        },
+        {
+          "gs": 15,
+          "how": "Rematch any beaten Champion in the Keepers' Tower Champion Challenge and 5-star it — an early Champion with an endgame team is trivial.",
+          "id": "ach-practice-makes-perfect",
+          "name": "Practice Makes Perfect!",
+          "req": "Receive a 5 star score in the Champion Challenge"
+        },
+        {
+          "counters": [
+            {
+              "group": "champions-defeated",
+              "label": "Champions defeated",
+              "target": 7
+            }
+          ],
+          "gs": 15,
+          "how": "Keeper rank rises with unique Champion defeats; Lancer is rank 4 at 7 Champions beaten.",
+          "id": "ach-champion-hunter",
+          "name": "Champion Hunter",
+          "req": "Become A Keeper Lancer"
+        },
+        {
+          "counters": [
+            {
+              "group": "champions-defeated",
+              "label": "Champions defeated",
+              "target": 27
+            }
+          ],
+          "gs": 50,
+          "how": "Top rank: defeat all 27 Champion Monsters (24 base game + 3 added by Forgotten World). A few hide behind late exploration abilities or odd triggers (e.g. Vertraag's clock, post-game Aazerach); also unlocks Eternity's End.",
+          "id": "ach-legend-of-the-sanctuary",
+          "name": "Legend of the Sanctuary",
+          "req": "Become a Keeper Master"
+        },
+        {
+          "counters": [
+            {
+              "group": "champions-5star",
+              "label": "Champions 5-starred",
+              "target": 27
+            }
+          ],
+          "gs": 75,
+          "how": "5-star all 27 Champions. Scores can be improved in Champion Challenge rematches, so build one or two dedicated Champion teams (debuff/combo lineups) and sweep the list post-game.",
+          "id": "ach-champion-of-champions",
+          "name": "Champion of Champions",
+          "req": "Receive 5 star scores against all Champions"
+        }
+      ],
+      "filter_label": "Challenges",
+      "id": "stronghold-challenges",
+      "intro": "The post-game core: donate spares, climb Keeper ranks by beating Champions, then 5-star every one of them via rematches.",
+      "subtitle": "9 achievements",
+      "title": "Keepers' Stronghold & Tower — army, arena, Champions"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "Entrance is in the south-west of Horizon Beach, past the Legendary Keeper statue area; the achievement pops as you drop in. Doable before the Abandoned Tower or in post-game.",
+          "id": "ach-journey-to-the-forgotten-world",
+          "name": "Journey to the Forgotten World",
+          "req": "Tread where no Keeper has gone before"
+        },
+        {
+          "gs": 20,
+          "how": "Forgotten World story beat — unmissable while clearing the area.",
+          "id": "ach-frozen-in-time",
+          "name": "Frozen in Time",
+          "req": "Free the Wanderer from their icy prison"
+        },
+        {
+          "gs": 40,
+          "how": "Finish the Forgotten World storyline.",
+          "id": "ach-but-thats-a-tale-for-another-time",
+          "name": "But that's a tale for another time…",
+          "req": "Restore the World Tree and learn about the true form of your Spectral Familiar"
+        },
+        {
+          "gs": 30,
+          "how": "A Bard joins during the Forgotten World story; fill every one of its equipment slots with instrument-type gear.",
+          "id": "ach-bardic-inspiration",
+          "name": "Bardic Inspiration",
+          "req": "Fully equip a Bard with instruments"
+        },
+        {
+          "gs": 30,
+          "how": "The update raises the level cap to 42 — any monster reaching 42 pops it; normal late-game play gets there.",
+          "id": "ach-final-form",
+          "name": "Final Form",
+          "req": "Reach max level with a Monster"
+        },
+        {
+          "counters": [
+            {
+              "group": "outfits",
+              "label": "Outfits unlocked",
+              "target": 9
+            }
+          ],
+          "gs": 30,
+          "how": "9 outfits tracked at the Stylist in the Keepers' Stronghold: some hidden in the world (incl. the new Dungeon Explorer in the Stronghold Dungeon), one crafted in the Snowy Peaks, and others tied to finishing the story, Keeper Master rank and collecting all monsters — so this is effectively a last-achievement candidate.",
+          "id": "ach-fashionista",
+          "name": "Fashionista",
+          "req": "Unlock all alternative outfits"
+        },
+        {
+          "counters": [
+            {
+              "group": "legendary-keepers",
+              "label": "Legendary Keepers beaten",
+              "target": 25
+            }
+          ],
+          "gs": 40,
+          "how": "25 Legendary Keeper statue battles in total (10 added by this update), all at level 42 with full 6-monster teams. Beaten statues light up, so progress is visible; bring your best endgame team.",
+          "id": "ach-mythical-keeper",
+          "name": "Mythical Keeper",
+          "req": "Defeat all Legendary Keeper Battles"
+        }
+      ],
+      "filter_label": "Forgotten World",
+      "id": "forgotten-world",
+      "intro": "Free title update: a large late-game area off Horizon Beach (needs a late exploration ability), 10 new monsters, level cap 42, and the hardest Keeper battles in the game.",
+      "subtitle": "7 achievements · 200G",
+      "title": "Forgotten World — free update / DLC"
+    }
+  ],
+  "slug": "monster-sanctuary",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Monster-Sanctuary/achievements"
+    },
+    {
+      "label": "TrueAchievements — Forgotten World DLC",
+      "url": "https://www.trueachievements.com/game/Monster-Sanctuary/dlc/Forgotten-World"
+    },
+    {
+      "label": "Exophase — Xbox achievements (Gamerscore cross-check)",
+      "url": "https://www.exophase.com/game/monster-sanctuary-xbox/achievements/"
+    },
+    {
+      "label": "Steam guide — The Keeper Master's Achievement Guide",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2793062597"
+    },
+    {
+      "label": "Neoseeker — Achievements Guide",
+      "url": "https://www.neoseeker.com/monster-sanctuary/Achievements"
+    }
+  ],
+  "storage_key": "monster-sanctuary-tracker-v1",
+  "tagline": "Monster taming meets Metroidvania — hatch, evolve and 3v3-battle your way to Keeper Master.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/89d2beca71917a7d24d865a25a811304.jpg",
+    "credit": "RabidLime",
+    "source": "SteamGridDB"
+  },
+  "title": "Monster Sanctuary",
+  "total_count": 41,
+  "total_gs": 1200
+}

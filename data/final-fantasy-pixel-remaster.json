@@ -1,0 +1,334 @@
+{
+  "order_note": "One playthrough, and nothing is permanently missable: every chest, bestiary entry and map location can be revisited, and clear data after Chaos drops you back before the final fight for cleanup. Use the built-in boosters freely — EXP and gil multipliers up to 4x, random encounters on/off. Keep encounters on and fight anything new for the bestiary (don't flee unfamiliar sprites), then switch encounters off for chest-marker cleanup. Grab the 15 Puzzle as soon as you get the ship, farm Warmech on the Flying Fortress bridge before Tiamat, and keep a manual save outside the Chaos Shrine before touching the Black Crystal.",
+  "scope_note": "Full Xbox list: all 23 achievements / 1,000G, no DLC. About 10–12 hours with boosters. The grind is the 128-entry bestiary (rare Warmech), all 249 chests, all 27 map locations and level 50 for the whole party. Route notes paraphrased from the sources below.",
+  "sections": [
+    {
+      "achievements": [
+        {
+          "gs": 15,
+          "how": "Story. Gear up in Cornelia, head north to the Chaos Shrine and beat Garland, then report back to Sarah for the Lute before crossing the bridge.",
+          "id": "ach-a-heros-journey",
+          "name": "A Hero's Journey",
+          "req": "Saved Princess Sarah by defeating Garland."
+        },
+        {
+          "gs": 30,
+          "how": "Once Bikke hands over the ship in Pravoka, board it and hold Confirm (A) while tapping Cancel (B) repeatedly until the 15 Puzzle opens. Starting a round is enough — no need to solve it.",
+          "id": "ach-hidden-game",
+          "name": "Hidden Game",
+          "req": "Played the 15 Puzzle game."
+        }
+      ],
+      "filter_label": "Opening",
+      "id": "cornelia-and-the-ship",
+      "intro": "Rescue the princess, then beat Bikke's pirates in Pravoka for the ship — and open the hidden puzzle before you sail anywhere.",
+      "subtitle": "2 achievements",
+      "title": "Cornelia & the ship"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 15,
+          "how": "Story. After the Mystic Key and the canal, work through Melmond's Cavern of Earth: beat the Vampire, trade the Star Ruby for the Earth Rod, then descend to Lich. Check the Crystal is lit before taking the exit warp.",
+          "id": "ach-earths-blessing",
+          "name": "Earth's Blessing",
+          "req": "Restored the Earth Crystal's light."
+        },
+        {
+          "gs": 15,
+          "how": "Story. Get the canoe from the Crescent Lake sages and paddle to Mt. Gulg; Marilith waits at the bottom. The volcano holds the most chests in the game (37) — clear the side rooms while you're there.",
+          "id": "ach-rekindled-flame",
+          "name": "Rekindled Flame",
+          "req": "Restored the Fire Crystal's light."
+        },
+        {
+          "gs": 15,
+          "how": "Once you have the airship (Levistone from the Cavern of Ice), fetch the Rat's Tail from the Citadel of Trials and present it to Bahamut in the Dragon Caves. This is the class promotion — do it before the last two Crystals.",
+          "id": "ach-token-of-courage",
+          "name": "Token of Courage",
+          "req": "Gained titles of courage from Bahamut."
+        },
+        {
+          "gs": 15,
+          "how": "Story. Buy the Bottled Faerie at the desert caravan (40,000 gil), follow it to Gaia's spring for the Oxyale, then dive to the Sunken Shrine and beat Kraken. Sweep the mermaid floors for chests before leaving.",
+          "id": "ach-revitalizing-waters",
+          "name": "Revitalizing Waters",
+          "req": "Restored the Water Crystal's light."
+        },
+        {
+          "gs": 15,
+          "how": "Story. Warp Cube from the Waterfall Cavern, Chime from Lufenia (via the Rosetta Stone and Dr. Unne), then Mirage Tower up to the Flying Fortress and Tiamat. Farm the bridge before Tiamat for Warmech while you're here — it's the rarest bestiary entry.",
+          "id": "ach-winds-caress",
+          "name": "Wind's Caress",
+          "req": "Restored the Wind Crystal's light."
+        },
+        {
+          "gs": 90,
+          "how": "Pick up the Adamantite in a side room on the Flying Fortress's second floor, then take it back to the blacksmith at Mt. Duergar, who forges Excalibur on the spot. Easy to walk past; not missable — the fortress stays open.",
+          "id": "ach-sword-of-myth",
+          "name": "Sword of Myth",
+          "req": "Obtained Excalibur."
+        },
+        {
+          "gs": 30,
+          "how": "Keep a manual save outside the Chaos Shrine (and an Exit spell charge if you can), touch the Black Crystal to go 2,000 years back, refight the four Fiends — they have separate bestiary entries — and beat Chaos. Clear data returns you to just before Chaos, so cleanup can continue after the credits.",
+          "id": "ach-prophecy-foretold",
+          "name": "Prophecy Foretold",
+          "req": "Defeated Chaos and restored peace to the world."
+        }
+      ],
+      "filter_label": "Story",
+      "id": "crystals-and-chaos",
+      "intro": "The story spine: Earth, Fire, class promotion, Water, Wind, Excalibur on the way, then the time loop. Open every chest and fight every new monster as you go — the completion section is just cleanup if you do.",
+      "subtitle": "7 achievements",
+      "title": "Four Crystals, Bahamut & Chaos"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "monsters-defeated",
+              "label": "Monsters defeated",
+              "target": 100
+            }
+          ],
+          "gs": 15,
+          "how": "Counts individual monsters, not battles. Pops naturally in the opening hours if encounters stay on.",
+          "id": "ach-apprentice-warrior",
+          "name": "Apprentice Warrior",
+          "req": "Defeated 100 monsters."
+        },
+        {
+          "counters": [
+            {
+              "group": "monsters-defeated",
+              "label": "Monsters defeated",
+              "target": 300
+            }
+          ],
+          "gs": 30,
+          "how": "Same counter, next tier. Still on the natural path — no dedicated farming needed.",
+          "id": "ach-experienced-warrior",
+          "name": "Experienced Warrior",
+          "req": "Defeated 300 monsters."
+        },
+        {
+          "counters": [
+            {
+              "group": "monsters-defeated",
+              "label": "Monsters defeated",
+              "target": 500
+            }
+          ],
+          "gs": 90,
+          "how": "Arrives well before the end if you fight new encounters instead of fleeing — which the bestiary wants anyway.",
+          "id": "ach-legendary-warrior",
+          "name": "Legendary Warrior",
+          "req": "Defeated 500 monsters."
+        },
+        {
+          "counters": [
+            {
+              "group": "gil-obtained",
+              "label": "Gil obtained (lifetime)",
+              "target": 10000
+            }
+          ],
+          "gs": 15,
+          "how": "Lifetime gil obtained, not your current balance — spending never sets it back. The 4x gil booster makes every tier trivial.",
+          "id": "ach-thrifty-spender",
+          "name": "Thrifty Spender",
+          "req": "Obtained 10,000 gil."
+        },
+        {
+          "counters": [
+            {
+              "group": "gil-obtained",
+              "label": "Gil obtained (lifetime)",
+              "target": 50000
+            }
+          ],
+          "gs": 30,
+          "how": "Same lifetime counter. You'll pass this while saving for the 40,000-gil Bottled Faerie and late-game spells.",
+          "id": "ach-smart-saver",
+          "name": "Smart Saver",
+          "req": "Obtained 50,000 gil."
+        },
+        {
+          "counters": [
+            {
+              "group": "gil-obtained",
+              "label": "Gil obtained (lifetime)",
+              "target": 100000
+            }
+          ],
+          "gs": 90,
+          "how": "Top gil tier. With the gil booster up during bestiary/level cleanup it lands on its own; chest gil counts toward the total too.",
+          "id": "ach-moneybags",
+          "name": "Moneybags",
+          "req": "Obtained 100,000 gil."
+        },
+        {
+          "counters": [
+            {
+              "group": "party-level",
+              "label": "Lowest party level",
+              "target": 50
+            }
+          ],
+          "gs": 100,
+          "how": "All four heroes, so track the lowest level. Set EXP to 4x and level during the Warmech hunt or in the past Chaos Shrine; a normal clear ends well below 50 without the booster.",
+          "id": "ach-seasoned-hero",
+          "name": "Seasoned Hero",
+          "req": "Reached level 50 for all party members."
+        }
+      ],
+      "filter_label": "Grinds",
+      "id": "battle-gil-and-levels",
+      "intro": "Cumulative counters that mostly fill themselves. The boosters do the heavy lifting: 4x EXP for levels, 4x gil for the money tiers, auto-battle for the kill count.",
+      "subtitle": "7 achievements",
+      "title": "Battle, gil & levels"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "bestiary-entries",
+              "label": "Bestiary entries",
+              "target": 13
+            }
+          ],
+          "gs": 15,
+          "how": "About 13 of the 128 entries. Fight everything once instead of fleeing and this pops in the first few areas.",
+          "id": "ach-field-research-basic",
+          "name": "Field Research- Basic",
+          "req": "Completed 10% of the Bestiary entries."
+        },
+        {
+          "counters": [
+            {
+              "group": "bestiary-entries",
+              "label": "Bestiary entries",
+              "target": 64
+            }
+          ],
+          "gs": 30,
+          "how": "64 of 128 entries. On pace if you've been fighting new sprites in each dungeon, sea and river encounter table.",
+          "id": "ach-field-research-advanced",
+          "name": "Field Research- Advanced",
+          "req": "Completed 50% of the Bestiary entries."
+        },
+        {
+          "counters": [
+            {
+              "group": "bestiary-entries",
+              "label": "Bestiary entries",
+              "target": 128
+            }
+          ],
+          "gs": 100,
+          "how": "All 128 entries, including the separate past-Chaos-Shrine versions of the four Fiends and Chaos himself. The usual holdouts are rare spawns: Warmech on the Flying Fortress bridge before Tiamat, Ochre Jelly deep in the Cavern of Earth, Iron Golem in the past shrine. Use the bestiary's map display to hunt missing entries by area; encounters must be on.",
+          "id": "ach-field-research-professional",
+          "name": "Field Research- Professional",
+          "req": "Completed 100% of the Bestiary entries."
+        },
+        {
+          "counters": [
+            {
+              "group": "chests-opened",
+              "label": "Chests opened",
+              "target": 25
+            }
+          ],
+          "gs": 15,
+          "how": "About 25 of 249 chests. Turn on the map's unopened-chest markers from the start and clear each area before leaving it.",
+          "id": "ach-rookie-treasure-hunter",
+          "name": "Rookie Treasure Hunter",
+          "req": "Collected treasure from 10% of the chests."
+        },
+        {
+          "counters": [
+            {
+              "group": "chests-opened",
+              "label": "Chests opened",
+              "target": 125
+            }
+          ],
+          "gs": 30,
+          "how": "About 125 of 249. Remember the Mystic Key backtrack: locked treasure rooms in Cornelia Castle, the Chaos Shrine, Western Keep, Elfheim Castle, Marsh Cave and Mt. Duergar.",
+          "id": "ach-veteran-treasure-hunter",
+          "name": "Veteran Treasure Hunter",
+          "req": "Collected treasure from 50% of the chests."
+        },
+        {
+          "counters": [
+            {
+              "group": "chests-opened",
+              "label": "Chests opened",
+              "target": 249
+            }
+          ],
+          "gs": 100,
+          "how": "All 249 chests, none missable. The world map lists each area's chest total, so cleanup is mechanical: switch encounters off, fly area to area, and clear the remaining markers — Sunken Shrine mermaid floors and the Masamune room in the past shrine are common leftovers.",
+          "id": "ach-legendary-treasure-hunter",
+          "name": "Legendary Treasure Hunter",
+          "req": "Collected treasure from 100% of the chests."
+        },
+        {
+          "counters": [
+            {
+              "group": "map-locations",
+              "label": "Map locations visited",
+              "target": 27
+            }
+          ],
+          "gs": 100,
+          "how": "All 27 map locations entered at least once; the world map marks visited spots yellow and unvisited grey. Easy to skip: Matoya's Cave, the Giant's Cave and Sadda's cave, the desert caravan, the Citadel of Trials, the separate Dragon Caves and the Waterfall Cavern.",
+          "id": "ach-adventurous-wayfarer",
+          "name": "Adventurous Wayfarer",
+          "req": "Traveled to all the map locations."
+        }
+      ],
+      "filter_label": "Completion",
+      "id": "bestiary-chests-and-map",
+      "intro": "The 100% sweep: 128 bestiary entries, 249 chests, 27 locations. None of it is missable — the map shows unopened-chest markers and per-area totals, and the bestiary (Config menu) shows exactly which entries are missing.",
+      "subtitle": "7 achievements",
+      "title": "Bestiary, chests & the map"
+    }
+  ],
+  "slug": "final-fantasy-pixel-remaster",
+  "sources": [
+    {
+      "label": "TrueAchievements — Xbox achievement lists",
+      "url": "https://www.trueachievements.com/news/final-fantasy-pixel-remaster-xbox-achievements"
+    },
+    {
+      "label": "XCT.live — FINAL FANTASY achievements",
+      "url": "https://xct.live/game/1727396789/final-fantasy"
+    },
+    {
+      "label": "Steam guide — Walkthrough (100%)",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2560435354"
+    },
+    {
+      "label": "Steam guide — All Treasure Chest Locations",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2568950225"
+    },
+    {
+      "label": "Square Enix — Xbox launch / boost features",
+      "url": "https://press.na.square-enix.com/final-fantasy-pixel-remaster-series-legend-of-mana-and-trials-of-mana-"
+    }
+  ],
+  "storage_key": "final-fantasy-pixel-remaster-tracker-v1",
+  "tagline": "Four Warriors of Light, four darkened Crystals, and the original 1987 quest rebuilt.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/b55fe9b773878cf206d068481cdd4413.jpg",
+    "credit": "thewart",
+    "source": "SteamGridDB"
+  },
+  "title": "FINAL FANTASY Pixel Remaster",
+  "total_count": 23,
+  "total_gs": 1000
+}

@@ -1,0 +1,355 @@
+{
+  "order_note": "Campaign first on the easiest difficulty: five runs finish the story, bank perk currency, and unlock New Game+, which the post-patch highest-difficulty run needs. Then Arcade on easy with all 25 standard brawlers (saving the one-stock highest-difficulty run for your best character), and fold the versus grind into 1-stock local matches, rotating brawlers so the 100 battles also cover playing as everyone. Balloons minigame last, or between Arcade runs.",
+  "scope_note": "Full Xbox list: all 28 achievements / 1,000G. The four DLC brawlers (Mr. Krabs, Zuko, Rocksteady, Iroh) added no achievements and are not needed — 'standard brawlers' means the 25 base-game fighters. Nothing is missable and nothing requires online play: every 'local or online battle' achievement counts local matches against CPUs. About 12–15 hours, mostly the Arcade-with-everyone and 100-battle grinds plus the two highest-difficulty runs. Route notes paraphrased from the sources below.",
+  "sections": [
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "campaign-runs",
+              "label": "Campaign runs completed",
+              "target": 1
+            }
+          ],
+          "gs": 20,
+          "how": "The short opening run as SpongeBob, ending with King Jellyfish. Finishing it (win or lose the run's final fight, the run must complete) pops this and Jellyfishing together.",
+          "id": "ach-activate-the-plot-device",
+          "name": "ACTIVATE THE PLOT DEVICE!",
+          "req": "Complete your first Campaign run"
+        },
+        {
+          "gs": 30,
+          "how": "Boss of the first run. Its attacks are heavily telegraphed — dodge the ground slam and laser, jump the shockwave, and punish between moves.",
+          "id": "ach-jellyfishing",
+          "name": "Jellyfishing",
+          "req": "Defeat King Jellyfish in the Campaign"
+        },
+        {
+          "gs": 30,
+          "how": "Story boss in a later run. Bosses barely flinch, so hit and move rather than trading blows; bank healing items before boss nodes.",
+          "id": "ach-leedle-leedle-leedle-lee",
+          "name": "LEEDLE LEEDLE LEEDLE LEE",
+          "req": "Defeat the Flying Dutchman in the Campaign"
+        },
+        {
+          "gs": 30,
+          "how": "Story boss. Keep your distance when he winds up, punish the recovery, and don't chase him near the blast zones.",
+          "id": "ach-shredded",
+          "name": "Shredded",
+          "req": "Defeat Shredder in the Campaign"
+        },
+        {
+          "gs": 30,
+          "how": "Story boss. Same approach: safe pokes and charged strong attacks in the gaps, heal at shops before the boss node.",
+          "id": "ach-this-i-swear",
+          "name": "This I Swear!",
+          "req": "Defeat Sartana in the Campaign"
+        },
+        {
+          "gs": 30,
+          "how": "Story boss near the end of the campaign. Arrive with stocks and healing to spare by playing earlier nodes carefully.",
+          "id": "ach-going-ghost",
+          "name": "Going Ghost!",
+          "req": "Defeat Vlad Plasmius in the Campaign"
+        },
+        {
+          "gs": 30,
+          "how": "Final story boss. Beating him completes the story, so this and Savior of the World should pop together.",
+          "id": "ach-timed-out",
+          "name": "Timed Out",
+          "req": "Defeat Clockwork in the Campaign"
+        },
+        {
+          "counters": [
+            {
+              "group": "campaign-runs",
+              "label": "Campaign story runs completed",
+              "target": 5
+            }
+          ],
+          "gs": 100,
+          "how": "Five runs total on any difficulty — easiest is fine and recommended. Between runs, spend green slime on perks and purple splats on the hub shop so each run starts stronger.",
+          "id": "ach-savior-of-the-world",
+          "name": "Savior of the World",
+          "req": "Complete the Campaign's story"
+        },
+        {
+          "gs": 10,
+          "how": "Buy perk levels at the hub with green slime collected on runs. Focus one cheap perk (they cap at level 3 or 5 depending on the perk) instead of spreading currency around.",
+          "id": "ach-research-complete",
+          "name": "Research Complete!",
+          "req": "Level up a Campaign Perk to its max level"
+        },
+        {
+          "gs": 30,
+          "how": "Purple splats upgrade the hub shop; at shop level 4 every perk becomes available. Guides report availability is what counts — you don't have to buy every perk. Grab splats whenever a run offers them.",
+          "id": "ach-the-journey-is-the-destination-man",
+          "name": "The Journey is the Destination, Man",
+          "req": "Unlock all Campaign Perks"
+        },
+        {
+          "gs": 100,
+          "how": "Patch-changed: since the New Game+ update, the highest difficulty is 'Unstoppable Force', which only appears in New Game+ after finishing the story once — older guides naming the launch difficulty are outdated. You only need one run, not the whole story: the short opening SpongeBob run through King Jellyfish counts, and your purchased perks carry into New Game+. Damage carries between fights, so play safely, heal at shops, and keep Patrick at arm's length. Guides note that closing the game during the King Jellyfish dialogue after a loss reloads you at that fight for another attempt.",
+          "id": "ach-unleash-the-doom",
+          "name": "Unleash the DOOM!",
+          "req": "Complete a Campaign run in the highest difficulty"
+        }
+      ],
+      "filter_label": "Campaign",
+      "id": "campaign",
+      "intro": "The roguelike mode: branching runs of fights, shops and boss battles, with damage and perks carrying through a run. Play the story on the easiest difficulty, spend green slime on hub perks between runs, and collect purple splats to upgrade the hub shop. Bosses arrive across the five story runs.",
+      "subtitle": "11 achievements",
+      "title": "Campaign — story, bosses & perks"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "arcade-brawlers",
+              "label": "Brawlers cleared in Arcade",
+              "target": 1
+            }
+          ],
+          "gs": 10,
+          "how": "Any brawler, any difficulty. Start with someone comfortable to learn the ladder, including its boss fights.",
+          "id": "ach-no-nonsense-avatar",
+          "name": "No Nonsense Avatar",
+          "req": "Clear Arcade with 1 brawler"
+        },
+        {
+          "counters": [
+            {
+              "group": "arcade-brawlers",
+              "label": "Brawlers cleared in Arcade",
+              "target": 5
+            }
+          ],
+          "gs": 10,
+          "how": "Keep rotating to uncleared brawlers on the easiest difficulty; luring opponents to the edge and spiking them off is the fastest way through most fights.",
+          "id": "ach-bushido-tactics",
+          "name": "Bushido Tactics",
+          "req": "Clear Arcade with 5 brawlers"
+        },
+        {
+          "counters": [
+            {
+              "group": "arcade-brawlers",
+              "label": "Brawlers cleared in Arcade",
+              "target": 15
+            }
+          ],
+          "gs": 30,
+          "how": "Same easy-difficulty rotation. Strong attacks (especially upward) bully the bosses, who barely react to being hit.",
+          "id": "ach-world-domination-is-at-hand",
+          "name": "World Domination is at Hand!",
+          "req": "Clear Arcade with 15 brawlers"
+        },
+        {
+          "counters": [
+            {
+              "group": "arcade-brawlers",
+              "label": "Brawlers cleared in Arcade",
+              "target": 25
+            }
+          ],
+          "gs": 100,
+          "how": "All 25 base-game brawlers; the four DLC fighters are not required. Continues are allowed, so no run can truly fail — just keep clearing until the roster marks are full.",
+          "id": "ach-leave-everything-to-me",
+          "name": "Leave Everything to Me!",
+          "req": "Clear Arcade with all (standard) Brawlers"
+        },
+        {
+          "gs": 30,
+          "how": "Do it on the easiest difficulty with your best brawler — very doable there, and it will likely happen naturally during the roster grind. Play safe near edges; self-inflicted falls are the main risk.",
+          "id": "ach-dont-you-take-that-tone-with-me-young-man",
+          "name": "Don't you take that tone with me, young man!",
+          "req": "Complete an Arcade run without losing a single stock"
+        },
+        {
+          "gs": 30,
+          "how": "Highest difficulty is 'Unstoppable Force': level 9 CPUs and a single stock for the whole run, so it doubles as a no-stock-loss attempt. Guides favour a heavy hitter like Reptar; dash attacks help you slip past bosses, who don't stop attacking when hit. Expect a few attempts to learn the ladder.",
+          "id": "ach-blimey",
+          "name": "Blimey!",
+          "req": "Complete an Arcade run on the highest difficulty"
+        }
+      ],
+      "filter_label": "Arcade",
+      "id": "arcade",
+      "intro": "A ladder of 1v1, 2v1 and boss fights per brawler. Roster clears count on any difficulty and continues don't void them, so run the easiest setting for the grind — it also gives you more stocks. The character-select screen marks brawlers you've already cleared with.",
+      "subtitle": "6 achievements",
+      "title": "Arcade — clear it with everyone"
+    },
+    {
+      "achievements": [
+        {
+          "counters": [
+            {
+              "group": "battles",
+              "label": "Local or online battles",
+              "target": 1
+            }
+          ],
+          "gs": 10,
+          "how": "One local Battle match against a CPU. Winning isn't required for the battle-count achievements.",
+          "id": "ach-i-want-an-award",
+          "name": "I Want an Award!",
+          "req": "Compete in your first local or online battle"
+        },
+        {
+          "counters": [
+            {
+              "group": "battles",
+              "label": "Local or online battles",
+              "target": 10
+            }
+          ],
+          "gs": 10,
+          "how": "1-stock local matches, rematch each time. Rotate brawlers to work on Say My Name! at the same time.",
+          "id": "ach-way-of-the-ninja",
+          "name": "Way of the Ninja",
+          "req": "Compete in 10 local or online battles"
+        },
+        {
+          "counters": [
+            {
+              "group": "battles",
+              "label": "Local or online battles",
+              "target": 50
+            }
+          ],
+          "gs": 30,
+          "how": "Same 1-stock rematch loop. Self-KOs end matches fastest if you don't mind the losses.",
+          "id": "ach-monstrous-power",
+          "name": "Monstrous Power!",
+          "req": "Compete in 50 local or online battles"
+        },
+        {
+          "counters": [
+            {
+              "group": "battles",
+              "label": "Local or online battles",
+              "target": 100
+            }
+          ],
+          "gs": 100,
+          "how": "The long tail of the versus grind — an hour or so of 1-stock rematches if done in one sitting, less if spread across the roster rotation.",
+          "id": "ach-defender-of-the-earth",
+          "name": "Defender of the Earth",
+          "req": "Compete in 100 local or online battles"
+        },
+        {
+          "gs": 10,
+          "how": "Trivial against a low-level CPU: 1-stock match, knock them out once without falling yourself. Likely pops during the battle grind if you play the matches out.",
+          "id": "ach-smashing",
+          "name": "Smashing!",
+          "req": "Defeat an opponent without losing a single stock in a local or online battle"
+        },
+        {
+          "counters": [
+            {
+              "group": "versus-brawlers",
+              "label": "Standard brawlers played in versus",
+              "target": 25
+            }
+          ],
+          "gs": 10,
+          "how": "All 25 base-game brawlers (DLC not required), one local battle each. Fold it into the 100-battle grind by switching brawler every few matches and ticking them off here.",
+          "id": "ach-say-my-name",
+          "name": "Say My Name!",
+          "req": "Play at least once with all standard brawlers in a local or online battle"
+        },
+        {
+          "gs": 30,
+          "how": "Local Battle, one level 9 CPU, 1 stock if you want it over quickly either way. Use your main, stay centre-stage, and edge-guard — level 9 CPUs recover poorly once knocked off.",
+          "id": "ach-wicked",
+          "name": "Wicked",
+          "req": "Defeat a level 9 NPC in a 1v1 battle"
+        },
+        {
+          "gs": 100,
+          "how": "Don't fight fair: teams on, 1 stock, friendly fire on, you alone against three level 9 CPUs on one team. Guides exploit stage AI — on City Aquarium the CPUs fall in the central water trying to reach you, and on Rooftop Rumble they KO themselves if you hide at the far building edge. Retry until the stage does the work, finishing off any survivor.",
+          "id": "ach-not-even-a-contest",
+          "name": "Not Even a Contest",
+          "req": "Defeat three level 9 NPCs in a team-battle"
+        }
+      ],
+      "filter_label": "Versus",
+      "id": "versus",
+      "intro": "No online needed: local Battle against CPUs counts for everything here. For the battle-count grind, set 1-stock matches and either self-KO or beat an idle/low-level CPU, then rematch — and rotate your brawler each match so the 100 battles also cover playing as all 25.",
+      "subtitle": "8 achievements",
+      "title": "Versus — local battles & level 9 CPUs"
+    },
+    {
+      "achievements": [
+        {
+          "gs": 10,
+          "how": "Options → Online → My Profile, then change your badge. If there's nothing to change yet, unlock a banner or icon through Arcade or Campaign first.",
+          "id": "ach-handsome-style",
+          "name": "Handsome Style",
+          "req": "Customize your profile badge for the first time"
+        },
+        {
+          "gs": 10,
+          "how": "Single Player → Minigames → Pop the Slime Balloons; pop every balloon in one brawler's level. A break-the-targets style course — no timer pressure worth worrying about.",
+          "id": "ach-that-was-nuts",
+          "name": "That was Nuts!",
+          "req": "Complete a Pop the Slime Balloons minigame level"
+        },
+        {
+          "counters": [
+            {
+              "group": "balloons-brawlers",
+              "label": "Brawlers cleared in Pop the Slime Balloons",
+              "target": 25
+            }
+          ],
+          "gs": 30,
+          "how": "All 25 base-game brawlers, one level each; DLC fighters not required. Each level is short, so this is a steady rotation — check the clear marks on the select screen to see who's left.",
+          "id": "ach-brain-blast",
+          "name": "Brain Blast!",
+          "req": "Complete the Pop the Slime Balloons minigame with all (standard) brawlers"
+        }
+      ],
+      "filter_label": "Misc & minigame",
+      "id": "misc",
+      "intro": "A free profile tweak and the Pop the Slime Balloons minigame (Single Player → Minigames), which must be cleared with every standard brawler. Balloon nodes inside Campaign runs do not count — only the minigame mode does. The minigame tracks which brawlers you've cleared with.",
+      "subtitle": "3 achievements",
+      "title": "Misc & minigame — badge and balloons"
+    }
+  ],
+  "slug": "nickelodeon-all-star-brawl-2",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Nickelodeon-AllStar-Brawl-2/achievements"
+    },
+    {
+      "label": "Exophase — Xbox achievements",
+      "url": "https://www.exophase.com/game/nickelodeon-all-star-brawl-2-xbox/achievements/"
+    },
+    {
+      "label": "Knoef — Trophy guide (same list)",
+      "url": "https://knoef.info/trophy-guides/ps5/nickelodeon-all-star-brawl-2-trophy-guide/"
+    },
+    {
+      "label": "Steam guide — All Star Achievement Guide",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3083960372"
+    },
+    {
+      "label": "Steam guide — Highest-difficulty Campaign after the New Game+ update",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3400561619"
+    }
+  ],
+  "storage_key": "nickelodeon-all-star-brawl-2-tracker-v1",
+  "tagline": "Nicktoon platform fighter — roguelike Campaign, Arcade with the whole roster, and local-battle grinds.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/ca6c7d55eec10cf5f29abdcb70ebd885.jpg",
+    "credit": "MarqWithaQ",
+    "source": "SteamGridDB"
+  },
+  "title": "Nickelodeon All-Star Brawl 2",
+  "total_count": 28,
+  "total_gs": 1000
+}
