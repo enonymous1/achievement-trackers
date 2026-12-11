@@ -702,6 +702,20 @@ class TestXboxValidation(unittest.TestCase):
                        ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
 
+    def test_digging_a_hole_full_game(self):
+        # Game #20: 10 / 1,000G, three sections, counters present.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "a-game-about-digging-a-hole.json")
+                          .read_text())
+        validate_game("a-game-about-digging-a-hole.json", game)
+        self.assertEqual(game["_total_count"], 10)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [len(s["achievements"]) for s in game["sections"]],
+            [1, 8, 1])
+        self.assertIn("header_art", game)
+
     def test_clone_drone_full_game(self):
         # Game #19: 70 / 1,450G incl. seven update packs (one 0G),
         # seven route sections, counters on the kill masters.

@@ -4,6 +4,18 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Game #20: A Game About Digging A Hole
+
+### Added
+
+- **A Game About Digging A Hole** — full Xbox list: all 10
+  achievements / 1,000G. Route in three sections: first run to
+  unlock Achievement Mode (progress pops retroactively), the
+  counter/secret run (stones, wasted ores, crate keys, shovel,
+  dynamite, rainbow ores, $20,000, 4-second fall), then the
+  sub-30-minute speedrun. SteamGridDB header art included.
+  Library now 20 games · 723 achievements · 21,515G.
+
 ## 2026-12-11 — Game #19: Clone Drone in the Danger Zone
 
 ### Added
