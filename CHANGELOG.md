@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — README screenshots
+
+### Changed
+
+- Screenshots recaptured from the real local app at 31 games
+  and laid out dark/light side by side, desktop and mobile,
+  matching the other projects: hub, tracker (three
+  achievements ticked), and phone tracker in both themes.
+
 ## 2026-12-11 — Hub scroll performance
 
 ### Fixed

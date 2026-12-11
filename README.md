@@ -17,14 +17,18 @@ through a game in order instead of hunting through a flat list.
      a mocked animation. Uncomment it when that capture exists.
      Every other screenshot here was captured from the real local app.
 -->
-![Hub landing page, dark mode](docs/screenshots/hub-dark.png)
+| <img src="docs/screenshots/hub-dark.png" width="480" alt="Hub landing page, dark mode — per-game accordion with header-art thumbnails"> | <img src="docs/screenshots/hub-light.png" width="480" alt="Hub landing page, light mode — the same accordion"> |
+| --- | --- |
+
 <!-- ![Ticking achievements, counters and theme picker](docs/screenshots/tracker-demo.gif) -->
 
 ## What it looks like
 
-![Dungeons tracker, dark mode, with three achievements ticked](docs/screenshots/tracker-dark.png)
-![Same tracker, light mode](docs/screenshots/tracker-light.png)
-![Dungeons tracker on a phone](docs/screenshots/tracker-mobile.png)
+| <img src="docs/screenshots/tracker-dark.png" width="480" alt="Minecraft Dungeons tracker, dark mode, with three achievements ticked"> | <img src="docs/screenshots/tracker-light.png" width="480" alt="The same tracker, light mode"> |
+| --- | --- |
+
+| <img src="docs/screenshots/tracker-mobile-dark.png" width="300" alt="Minecraft Dungeons tracker on a phone, dark mode"> | <img src="docs/screenshots/tracker-mobile-light.png" width="300" alt="Minecraft Dungeons tracker on a phone, light mode"> |
+| --- | --- |
 
 The hub is the landing page: a welcome line, a search box with a
 sort control beside it (name, completion, achievements, started)
