@@ -51,6 +51,11 @@ versioned; the git log is the release history.
   and guide accordion headers are strict grids (fixed thumb /
   title / meta columns) with a 1rem chevron sized to the meta
   text instead of Bootstrap's 1.25rem.
+- Accordion cards below the first keep their top border
+  (Bootstrap's joined accordion zeroes it; these are separate
+  cards), and scrollbars are styled site-wide — thin themed
+  thumb, transparent track, stable gutter — from the shared
+  shell stylesheet, not just the sidebar.
 - README badges, recaptured screenshots, and How-it-works text
   for the picker and accordion. Sidebar gets a thin themed
   scrollbar with a stable gutter.

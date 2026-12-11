@@ -52,6 +52,9 @@
      rounded items, tight .75rem inset, independent (several games
      can stay open at once). */
   .game{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg)}
+  /* Bootstrap's joined accordion zeroes border-top on every item
+     after the first; these are separate cards, so restore it. */
+  .games-accordion .game{border-top:1px solid var(--bs-border-color)}
   /* Strict header grid: fixed thumb column, title+meta stacked in
      one left-aligned info column, fixed 1rem chevron column — the
      Bootstrap chevron (1.25rem, auto-margin) dwarfed the meta text

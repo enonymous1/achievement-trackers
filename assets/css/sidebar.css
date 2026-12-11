@@ -8,6 +8,32 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Styled scrollbars everywhere (standing checklist item, like the
+   theme picker): thin, themed thumb on a transparent track, stable
+   gutter so content does not shift when a bar appears. This file
+   loads on hub, game and How pages, so one rule covers the site;
+   the sidebar-wrapper rules below keep the same treatment. */
+html {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--bs-tertiary-color) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bs-tertiary-color);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bs-secondary-color);
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
 .sidebar-wrapper {
   flex: 1 1 auto;
   display: flex;
@@ -17,13 +43,13 @@
      not shift sideways when the bar appears. */
   scrollbar-width: thin;
   scrollbar-gutter: stable;
-  scrollbar-color: var(--bs-secondary-color) transparent;
+  scrollbar-color: var(--bs-tertiary-color) transparent;
 }
 .sidebar-wrapper::-webkit-scrollbar {
   width: 8px;
 }
 .sidebar-wrapper::-webkit-scrollbar-thumb {
-  background: var(--bs-secondary-color);
+  background: var(--bs-tertiary-color);
   border-radius: 99px;
 }
 .sidebar-wrapper::-webkit-scrollbar-track {

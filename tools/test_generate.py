@@ -727,6 +727,16 @@ class TestXboxValidation(unittest.TestCase):
         self.assertIn(".game-button::after{width:1rem", template)
         guide = (Path(__file__).parent / "template.html").read_text()
         self.assertIn(".guide-section-button::after{width:1rem", guide)
+        # Separate accordion cards keep their top border (Bootstrap
+        # zeroes it after the first joined item) and scrollbars are
+        # styled site-wide from the shared shell stylesheet.
+        self.assertIn(".games-accordion .game{border-top:1px", template)
+        self.assertIn(
+            ".guide-accordion .guide-section{border-top:1px", guide)
+        shell = (Path(__file__).parent.parent
+                 / "assets/css/sidebar.css").read_text()
+        self.assertIn("scrollbar-gutter: stable", shell)
+        self.assertIn("::-webkit-scrollbar-thumb", shell)
 
     def test_hub_sort_control(self):
         # The hub carries a sort control (name / completion /
