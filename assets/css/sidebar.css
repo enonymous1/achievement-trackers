@@ -96,6 +96,24 @@ html {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  /* AdminLTE's navbar rules zero .dropdown-item padding and its
+     active background, which left icons clipped at the menu edge
+     and the active mode unhighlighted; set both explicitly. */
+  padding: 0.4rem 0.9rem;
+}
+.theme-option > i:first-child {
+  width: 1.1rem;
+  text-align: center;
+}
+.theme-option:hover,
+.theme-option:focus-visible {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+.theme-option.active {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  font-weight: 600;
 }
 .theme-option span {
   flex: 1 1 auto;

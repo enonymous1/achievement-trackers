@@ -737,6 +737,10 @@ class TestXboxValidation(unittest.TestCase):
                  / "assets/css/sidebar.css").read_text()
         self.assertIn("scrollbar-gutter: stable", shell)
         self.assertIn("::-webkit-scrollbar-thumb", shell)
+        # Theme options carry their own padding/highlight: AdminLTE
+        # navbar rules zero both on .dropdown-item.
+        self.assertIn("padding: 0.4rem 0.9rem", shell)
+        self.assertIn(".theme-option.active", shell)
 
     def test_hub_sort_control(self):
         # The hub carries a sort control (name / completion /
@@ -975,6 +979,19 @@ class TestRender(unittest.TestCase):
                        "deploy-pages"):
             self.assertIn(f"actions/{action}", docs)
             self.assertIn(f"https://github.com/actions/{action}", docs)
+        # Header art is hotlinked, so a weekly workflow checks the
+        # URLs and opens one tracking issue instead of editing data.
+        art = (root / ".github" / "workflows"
+               / "header-art.yml").read_text()
+        for needle in ("schedule:", "check_header_art.py",
+                       "issues: write", "gh issue create"):
+            self.assertIn(needle, art)
+        self.assertIn("Header art check", docs)
+        from check_header_art import collect
+        entries = collect()
+        self.assertGreaterEqual(len(entries), 15)
+        for slug, url in entries:
+            self.assertTrue(url.startswith("https://"), slug)
 
     def test_ticking_achievement_fills_sub_requirements(self):
         # Clicking an achievement header fills its sub-requirements

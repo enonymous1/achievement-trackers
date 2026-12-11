@@ -1,0 +1,48 @@
+name: Header art check
+
+# Header art is hotlinked from SteamGridDB/RAWG CDNs and can rot
+# without any change in this repo. Weekly check; on failure it
+# opens (or reuses) one tracking issue and never edits data —
+# picking replacement art is a human call.
+
+on:
+  schedule:
+    - cron: "23 14 * * 1" # Mondays 14:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: header-art
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check header art URLs
+        id: check
+        run: |
+          set +e
+          python3 tools/check_header_art.py | tee header-art-report.txt
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update tracking issue
+        if: steps.check.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Header art check: dead image URLs"
+          body=$(printf 'The weekly header-art check found dead image URLs.\n\n```\n%s\n```\n\nPick replacement art and update `header_art` in the game JSON; this workflow never edits data itself.\n\nRun: %s' "$(cat header-art-report.txt)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+          exit 1

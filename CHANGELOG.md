@@ -45,9 +45,12 @@ versioned; the git log is the release history.
   sections carry no wide buffer and the first card row does
   not sit flush against the accordion header.
 - Hub headers carry SteamGridDB header-art thumbnails (112×63,
-  lazy-loaded, author credited on the thumbnail; 15 of 18 games —
+  lazy-loaded, author credited on the thumbnail; all 18 games —
   Barbie Horse Trails, Great God Grove and Pigeon Simulator have
-  no SteamGridDB heroes and get a controller placeholder). Hub
+  no SteamGridDB heroes, so they use SteamGridDB grid art instead,
+  and the controller placeholder remains the no-art fallback). A
+  weekly header-art workflow checks every hotlinked URL and opens
+  one tracking issue if any die. Hub
   and guide accordion headers are strict grids (fixed thumb /
   title / meta columns) with a 1rem chevron sized to the meta
   text instead of Bootstrap's 1.25rem.
@@ -56,6 +59,9 @@ versioned; the git log is the release history.
   cards), and scrollbars are styled site-wide — thin themed
   thumb, transparent track, stable gutter — from the shared
   shell stylesheet, not just the sidebar.
+- Theme picker menu options get explicit padding and an active
+  highlight (AdminLTE navbar rules zero both on dropdown items,
+  which clipped the icons at the menu edge).
 - README badges, recaptured screenshots, and How-it-works text
   for the picker and accordion. Sidebar gets a thin themed
   scrollbar with a stable gutter.

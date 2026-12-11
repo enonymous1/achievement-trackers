@@ -1,6 +1,11 @@
 {
   "slug": "pigeon-simulator",
   "title": "Pigeon Simulator",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/thumb/3f5f0fde4ed2fe0ae730daba06aef599.jpg",
+    "credit": "Mellushii",
+    "source": "SteamGridDB"
+  },
   "tagline": "Collect anomalies, fail once on purpose, then grind every upgrade in a single life.",
   "order_note": "In walkthrough order: the three tutorial gadgets first (they can be cheesed on the spot), then the first missions — including one deliberate failure — then the upgrade grind. Pops may vary slightly with the order you take days.",
   "scope_note": "Full game: all 10 achievements / 1,000G. No missables; about 1–2 hours in a single playthrough.",

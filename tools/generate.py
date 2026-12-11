@@ -145,7 +145,8 @@ def validate_game(filename, game):
         check(isinstance(art, dict)
               and isinstance(art.get("src"), str)
               and art["src"].startswith(
-                  "https://cdn2.steamgriddb.com/")
+                  ("https://cdn2.steamgriddb.com/",
+                   "https://media.rawg.io/"))
               and isinstance(art.get("credit"), str) and art["credit"],
               f"bad header_art entry: {art!r}")
     check(isinstance(game["sources"], list) and game["sources"],
@@ -750,7 +751,7 @@ def render_hub(games):
                 f'<img class="game-thumb" src="{esc(art["src"])}" '
                 f'alt="" loading="lazy" width="112" height="63" '
                 f'title="Header art by {esc(art["credit"])} '
-                f'via SteamGridDB">'
+                f'via {esc(art.get("source", "SteamGridDB"))}">'
             )
         else:
             thumb = ('<span class="game-thumb game-thumb-empty" '

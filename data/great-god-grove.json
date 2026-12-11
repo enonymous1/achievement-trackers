@@ -1,6 +1,11 @@
 {
   "slug": "great-god-grove",
   "title": "Great God Grove",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/thumb/58529499988c0634c885e1dd0573f53c.jpg",
+    "credit": "badblokebob",
+    "source": "SteamGridDB"
+  },
   "tagline": "Every card is an achievement. Tick it when it pops in-game; the route underneath is the short path to that one achievement.",
   "order_note": "Sections run in walkthrough order — Grove Cove, Milldread, HobbyHoo, BuzzHuzz, then the finale — and achievements sit where the walkthrough describes them popping. A few miscellaneous ones (the rabbits, the beach ball, the videos) are placed at the walkthrough moment that triggers them; chapter-end achievements may pop slightly earlier or later than listed.",
   "scope_note": "All 42 achievements / 1,000G — the full game. One playthrough covers everything if you use the cloud-save trick for the two deputy answers in Chapter 1; completed chapters can also be replayed from their start.",

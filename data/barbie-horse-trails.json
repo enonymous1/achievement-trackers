@@ -1,6 +1,11 @@
 {
   "slug": "barbie-horse-trails",
   "title": "Barbie Horse Trails",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/thumb/85e2da6c253c01d65a94ef85270f11b7.jpg",
+    "credit": "Mellushii",
+    "source": "SteamGridDB"
+  },
   "tagline": "An open-world ride through Canterbury Trails Park with Lucky.",
   "order_note": "In story/roadmap order: most unlock naturally as you finish the main and side quests, so later pops may vary with the order you take side quests.",
   "scope_note": "Full game: all 15 achievements / 1,000G. No missables; about 2–4 hours.",
