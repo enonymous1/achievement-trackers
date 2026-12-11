@@ -1,0 +1,658 @@
+{
+  "slug": "clone-drone-in-the-danger-zone",
+  "title": "Clone Drone in the Danger Zone",
+  "tagline": "Voxel robot slice-em-up — Insane story, challenge arenas, and the long climb to Insanium.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/dcf1a4dd5063573cddc47a2ef8a17441.jpg",
+    "credit": "Yamstreed",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Story first (normal to learn, then Insane chapters), solo challenges as the skill teacher, then Endless tiers and the kill masters riding along. Co-op challenges, Last Bot Standing and Team Battles need other humans — public lobbies count. Nothing is missable; the wall is Insanium (round 33) and the co-op/versus population.",
+  "scope_note": "Full Xbox list as of December 2026: all 70 achievements / 1,450G — base game 54 / 1,000G plus seven free update packs (Zombie, Ally, Spider-tron, Enemy Zombies, Ride or Die, Team Battles!, 10th Anniversary) worth 16 / 450G, one of them 0G. Route notes paraphrased from the sources below. About 40–50 hours for the base game; Insanium is the hard part.",
+  "total_count": 70,
+  "total_gs": 1450,
+  "storage_key": "clone-drone-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Clone-Drone-in-the-Danger-Zone/achievements"
+    },
+    {
+      "label": "TrueAchievements — DLC",
+      "url": "https://www.trueachievements.com/game/Clone-Drone-in-the-Danger-Zone/dlc"
+    },
+    {
+      "label": "Steam guide — All achievements",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2577639459"
+    },
+    {
+      "label": "Steam guide — Endless mode",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2572109734"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "filter_label": "Story",
+      "title": "Story — Insane chapters & secrets",
+      "subtitle": "9 achievements",
+      "intro": "Five chapters on Insane plus the story secrets. Bow + arrow deflect + clones is the standard build.",
+      "achievements": [
+        {
+          "id": "ach-story-insanity-1",
+          "name": "Story Insanity 1",
+          "gs": 30,
+          "req": "Beat Chapter 1 on Insane Difficulty!",
+          "how": "Learn the one-swing armoured kill (through the midsection gap as they raise their sword). Bow + arrow deflect, then clones; archers first, keep your distance."
+        },
+        {
+          "id": "ach-story-insanity-2",
+          "name": "Story Insanity 2",
+          "gs": 30,
+          "req": "Beat Chapter 2 on Insane Difficulty!",
+          "how": "Same build as Chapter 1; the hammer shines here. Bow for raptors, deflect for archers, clones as insurance."
+        },
+        {
+          "id": "ach-story-insanity-3",
+          "name": "Story Insanity 3",
+          "gs": 30,
+          "req": "Beat Chapter 3 on Insane Difficulty!",
+          "how": "Plenty of checkpoints and starting upgrades. Let your ally bot do work with a sword or hammer rather than the bow."
+        },
+        {
+          "id": "ach-story-insanity-4",
+          "name": "Story Insanity 4",
+          "gs": 30,
+          "req": "Beat Chapter 4 on Insane Difficulty!",
+          "how": "Dying is fine — you respawn into upgraded bots. Survive to each checkpoint, then clear methodically."
+        },
+        {
+          "id": "ach-story-insanity-5",
+          "name": "Story Insanity 5",
+          "gs": 30,
+          "req": "Beat Chapter 5 on Insane Difficulty!",
+          "how": "Ship section: missiles strip shields, lasers finish; kill the Emperor's assistants first. Boss: legs, then arms, dash through attacks, shoot down armour-giving assistants."
+        },
+        {
+          "id": "ach-easter-already",
+          "name": "Easter Already?",
+          "gs": 30,
+          "req": "Rescue the War Cubes!",
+          "how": "Chapter 2 Level 7, after clearing: jump pads to the ledge right of the elevator, follow the pink line through the fake wall."
+        },
+        {
+          "id": "ach-fool",
+          "name": "Fool!",
+          "gs": 10,
+          "req": "Jump into the Emperor's forcefield!",
+          "how": "Chapter 5: run straight into the Emperor's forcefield instead of fighting."
+        },
+        {
+          "id": "ach-the-garbage-is-mine",
+          "name": "The garbage is MINE!",
+          "gs": 10,
+          "req": "Kill all the garbage bots.",
+          "how": "In the upgrade basement between levels, kill every garbage bot wandering the floor."
+        },
+        {
+          "id": "ach-i-think-it-s-dead-now",
+          "name": "I think it's dead now",
+          "gs": 10,
+          "req": "Hit garbage on the ground repeatedly!",
+          "how": "Keep hitting a piece of garbage on the ground until it pops."
+        }
+      ]
+    },
+    {
+      "id": "solo-challenges",
+      "filter_label": "Solo challenges",
+      "title": "Solo challenges",
+      "subtitle": "12 achievements",
+      "intro": "The twelve Challenge Mode arenas. Clear these before pushing Endless tiers — same skills, shorter runs.",
+      "achievements": [
+        {
+          "id": "ach-endless-armor-challenge",
+          "name": "Endless Armor Challenge",
+          "gs": 20,
+          "req": "Defeat the Endless Armor Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-endless-bow-challenge",
+          "name": "Endless Bow Challenge",
+          "gs": 20,
+          "req": "Defeat the Endless Bow Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-greatsword-challenge",
+          "name": "Greatsword Challenge",
+          "gs": 20,
+          "req": "Defeat the Greatsword Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-mind-transfer-challenge",
+          "name": "Mind Transfer Challenge",
+          "gs": 20,
+          "req": "Defeat the Mind Transfer Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-endless-hammer-challenge",
+          "name": "Endless Hammer Challenge",
+          "gs": 20,
+          "req": "Defeat the Endless Hammer Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-inferno-challenge",
+          "name": "Inferno Challenge",
+          "gs": 20,
+          "req": "Defeat the Inferno Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-kick-only-challenge",
+          "name": "Kick Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Kick Only Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-laser-challenge",
+          "name": "Laser Challenge",
+          "gs": 20,
+          "req": "Defeat the Laser Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-random-upgrade-challenge",
+          "name": "Random Upgrade Challenge",
+          "gs": 20,
+          "req": "Defeat the Random Upgrade Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-raptor-insanity-challenge",
+          "name": "Raptor Insanity Challenge",
+          "gs": 20,
+          "req": "Defeat the Raptor Insanity Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        },
+        {
+          "id": "ach-raptor-challenge",
+          "name": "Raptor Challenge",
+          "gs": 20,
+          "req": "Defeat the Raptor Challenge!",
+          "how": "Challenge Mode arena run with this restriction. These are the skill teacher for Endless — clear them before pushing Titanium."
+        },
+        {
+          "id": "ach-spear-only-challenge",
+          "name": "Spear Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Spear Only Challenge!",
+          "how": "Challenge Mode arena run with this restriction; play patient, use hazards, and protect your clone count."
+        }
+      ]
+    },
+    {
+      "id": "endless",
+      "filter_label": "Endless",
+      "title": "Endless mode & weapon masters",
+      "subtitle": "19 achievements",
+      "intro": "Tiers run Bronze, Silver, Gold, Diamond, Titanium, Uranium, Insanium (round 33). Kill masters are cumulative across every mode.",
+      "achievements": [
+        {
+          "id": "ach-let-s-try-another-human",
+          "name": "Let's try another human!",
+          "gs": 10,
+          "req": "Die on level 1 of Endless Mode",
+          "how": "Start Endless and die on the first level on purpose."
+        },
+        {
+          "id": "ach-i-am-titanium",
+          "name": "I am Titanium!",
+          "gs": 20,
+          "req": "Reach Titanium in Endless Mode!",
+          "how": "Fifth tier (Bronze→Silver→Gold→Diamond→Titanium). No clones early — restart instead; safety clone from Gold, armour + get-up by Diamond."
+        },
+        {
+          "id": "ach-they-don-t-call-it-sanium",
+          "name": "They don't call it Sanium.",
+          "gs": 20,
+          "req": "Reach Insanium in Endless Mode!",
+          "how": "Insanium starts at round 33; complete 32 levels with at most 10 extra lives. Self-preservation: hazards, archer friendly-fire, sword block, bow for spider-trons/laser raptors, flame breath + jetpack late. One clone stocked, points in reserve."
+        },
+        {
+          "id": "ach-power-overwhelming",
+          "name": "POWER OVERWHELMING",
+          "gs": 20,
+          "req": "Get every upgrade in the upgrade tree!",
+          "how": "Needs a deep Endless run's points — easiest joining a public co-op Endless game already deep in Insanium and spending the points you're given."
+        },
+        {
+          "id": "ach-sword-master",
+          "name": "Sword Master",
+          "gs": 20,
+          "req": "Kill 500 enemies with a Sword!",
+          "how": "Cumulative across modes; story + challenges cover much of it.",
+          "counters": [
+            {
+              "label": "Sword kills",
+              "target": 500,
+              "group": "sword-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-bow-master",
+          "name": "Bow Master",
+          "gs": 20,
+          "req": "Kill 500 enemies with a Bow!",
+          "how": "Cumulative; Endless late tiers are bow country anyway.",
+          "counters": [
+            {
+              "label": "Bow kills",
+              "target": 500,
+              "group": "bow-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-hammer-master",
+          "name": "Hammer Master",
+          "gs": 20,
+          "req": "Kill 500 enemies with a Hammer!",
+          "how": "Cumulative; hammer throws armoured bots around for setups.",
+          "counters": [
+            {
+              "label": "Hammer kills",
+              "target": 500,
+              "group": "hammer-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-spear-master",
+          "name": "Spear Master",
+          "gs": 20,
+          "req": "Kill 500 enemies with a Spear!",
+          "how": "Cumulative across modes.",
+          "counters": [
+            {
+              "label": "Spear kills",
+              "target": 500,
+              "group": "spear-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-kick-master",
+          "name": "Kick Master",
+          "gs": 20,
+          "req": "Kill 200 enemies by kicking them!",
+          "how": "Kick bots into lava/hazards and off edges; counts fast in Endless.",
+          "counters": [
+            {
+              "label": "Kick kills",
+              "target": 200,
+              "group": "kick-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-i-am-on-fire",
+          "name": "I am on FIRE!",
+          "gs": 20,
+          "req": "Kill 300 enemies with Flame Breath!",
+          "how": "Flame breath ignores armour — walk up, aim, burn. Core Insanium tool.",
+          "counters": [
+            {
+              "label": "Flame breath kills",
+              "target": 300,
+              "group": "flame-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-jetpack-master",
+          "name": "Jetpack Master",
+          "gs": 30,
+          "req": "Kill 300 enemies while jetpacking!",
+          "how": "Kill while airborne on the jetpack; pair with flame breath.",
+          "counters": [
+            {
+              "label": "Jetpack kills",
+              "target": 300,
+              "group": "jetpack-kills"
+            }
+          ]
+        },
+        {
+          "id": "ach-pacifist",
+          "name": "Pacifist",
+          "gs": 10,
+          "req": "Beat a level without killing anyone!",
+          "how": "Early level: never land a killing blow yourself — let lava, hazards and enemy archers clear the arena while you evade."
+        },
+        {
+          "id": "ach-m-m-m-m-multikill",
+          "name": "M-m-m-m-multikill!",
+          "gs": 10,
+          "req": "Kill 3 enemies with one attack!",
+          "how": "One hammer swing, flame breath sweep, or laser through a packed group."
+        },
+        {
+          "id": "ach-i-m-like-a-bird",
+          "name": "I'm like a bird!",
+          "gs": 10,
+          "req": "Melee an enemy while high above the ground!",
+          "how": "Jetpack or jump pad up, then melee mid-air."
+        },
+        {
+          "id": "ach-tis-but-a-scratch",
+          "name": "Tis but a scratch!",
+          "gs": 10,
+          "req": "Win 3 levels in a row with only one leg!",
+          "how": "Lose a leg early in Endless and clear three straight levels hopping; early tiers are kindest."
+        },
+        {
+          "id": "ach-fire-on-my-mind",
+          "name": "Fire on my mind",
+          "gs": 10,
+          "req": "Mind transfer into a Flame raptor!",
+          "how": "Mind Transfer upgrade, then take over a flame raptor when one spawns."
+        },
+        {
+          "id": "ach-how-do-you-like-it",
+          "name": "How do you like it??",
+          "gs": 10,
+          "req": "Kick a kick bot to death!",
+          "how": "Keep kicking a kick bot (into a wall/hazard) until it dies."
+        },
+        {
+          "id": "ach-there-can-be-only-one",
+          "name": "There can be only one!",
+          "gs": 10,
+          "req": "Kill your clone.",
+          "how": "With a spare clone stocked, kill your own clone body."
+        },
+        {
+          "id": "ach-hello-fellow-human",
+          "name": "Hello fellow human!",
+          "gs": 10,
+          "req": "Exchange Hellos with a human.",
+          "how": "Use the hello emote at another human player and get one back."
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "filter_label": "Co-op",
+      "title": "Co-op challenges",
+      "subtitle": "12 achievements",
+      "intro": "Nine co-op arenas (~35 rounds each) plus co-op miscellany. Public games count; four players beats two.",
+      "achievements": [
+        {
+          "id": "ach-co-op-bow-only-challenge",
+          "name": "Co-op Bow Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Bow Only Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-hammer-only-challenge",
+          "name": "Co-op Hammer Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Hammer Only Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-inferno-challenge",
+          "name": "Co-op Inferno Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Inferno Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-kick-only-challenge",
+          "name": "Co-op Kick Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Kick Only Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-laser-challenge",
+          "name": "Co-op Laser Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Laser Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-random-upgrade-challenge",
+          "name": "Co-op Random Upgrade Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Random Upgrade Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-raptor-insanity-challenge",
+          "name": "Co-op Raptor Insanity Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Raptor Insanity Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-spear-only-challenge",
+          "name": "Co-op Spear Only Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op Spear Only Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-co-op-one-weapon-challenge",
+          "name": "Co-op One Weapon Challenge",
+          "gs": 20,
+          "req": "Defeat the Co-op One Weapon Challenge!",
+          "how": "Co-op Challenge arena, ~35 rounds into Insanium bots. Easier with 4 players than 2; team revives are the safety net."
+        },
+        {
+          "id": "ach-team-player",
+          "name": "Team Player",
+          "gs": 10,
+          "req": "Get 3 Team Revives in a public co-op game!",
+          "how": "Revive teammates three times in one public co-op match.",
+          "counters": [
+            {
+              "label": "Team revives",
+              "target": 3,
+              "group": "team-revives"
+            }
+          ]
+        },
+        {
+          "id": "ach-meet-people-go-insane",
+          "name": "Meet people, go insane!",
+          "gs": 20,
+          "req": "Reach Insanium in a public co-op match!",
+          "how": "Join a public co-op Endless game already deep — Insanium lobbies are common."
+        },
+        {
+          "id": "ach-this-is-not-co-op",
+          "name": "This is not co-op!",
+          "gs": 10,
+          "req": "Kick a clone towards the Elevator.",
+          "how": "Kick a teammate's clone toward the elevator between levels."
+        }
+      ]
+    },
+    {
+      "id": "last-bot-standing",
+      "filter_label": "Last Bot Standing",
+      "title": "Last Bot Standing",
+      "subtitle": "2 achievements",
+      "intro": "The battle-royale mode: win one, and finish second in one.",
+      "achievements": [
+        {
+          "id": "ach-the-best-human",
+          "name": "The best human!",
+          "gs": 20,
+          "req": "Win a game of Last Bot Standing!",
+          "how": "Battle-royale mode, up to 15 players, 5–10 minute games. Play the edges, third-party fights."
+        },
+        {
+          "id": "ach-so-close",
+          "name": "So close!",
+          "gs": 10,
+          "req": "Be the second to Last Bot Standing.",
+          "how": "Finish runner-up in Last Bot Standing."
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "filter_label": "Update packs",
+      "title": "Update-pack challenges",
+      "subtitle": "10 achievements",
+      "intro": "Free update packs: Zombie (0G), Ally, Spider-tron, Enemy Zombies, Ride or Die, and the 10th Anniversary trio.",
+      "achievements": [
+        {
+          "id": "ach-co-op-zombie-challenge",
+          "name": "Co-op Zombie Challenge",
+          "gs": 0,
+          "req": "Defeat the Co-op Zombie Challenge!",
+          "how": "Zombie Challenge update pack (0G). Co-op arena vs zombie bots."
+        },
+        {
+          "id": "ach-ally-challenge",
+          "name": "Ally Challenge",
+          "gs": 30,
+          "req": "Defeat the Ally Challenge!",
+          "how": "Ally Challenge update pack."
+        },
+        {
+          "id": "ach-spider-tron-challenge",
+          "name": "Spider-tron Challenge",
+          "gs": 30,
+          "req": "Defeat the Spider-tron Challenge!",
+          "how": "Spider-tron Challenge update pack. Bow/flame breath for the spider-trons."
+        },
+        {
+          "id": "ach-co-op-spider-tron-challenge",
+          "name": "Co-op Spider-tron Challenge",
+          "gs": 30,
+          "req": "Defeat the Co-op Spider-tron Challenge!",
+          "how": "Co-op version of the Spider-tron Challenge."
+        },
+        {
+          "id": "ach-attack-of-the-enemy-zombies",
+          "name": "Attack of the Enemy Zombies",
+          "gs": 30,
+          "req": "Defeat the Enemy Zombie Adventure!",
+          "how": "Attack of the Enemy Zombies update pack adventure."
+        },
+        {
+          "id": "ach-ride-or-die-challenge",
+          "name": "Ride or Die Challenge",
+          "gs": 30,
+          "req": "Defeat the Ride or Die Challenge!",
+          "how": "Ride or Die Challenge update pack."
+        },
+        {
+          "id": "ach-co-op-ride-or-die-challenge",
+          "name": "Co-op Ride or Die Challenge",
+          "gs": 30,
+          "req": "Defeat the Co-op Ride or Die Challenge!",
+          "how": "Co-op version of Ride or Die."
+        },
+        {
+          "id": "ach-anniversary-challenge",
+          "name": "Anniversary Challenge",
+          "gs": 30,
+          "req": "Defeat the Anniversary Challenge!",
+          "how": "10th Anniversary Update challenge."
+        },
+        {
+          "id": "ach-saw-dog-challenge",
+          "name": "Saw Dog Challenge",
+          "gs": 30,
+          "req": "Defeat the Saw Dog Challenge!",
+          "how": "10th Anniversary Update challenge."
+        },
+        {
+          "id": "ach-co-op-summon-walker-challenge",
+          "name": "Co-op Summon Walker Challenge",
+          "gs": 30,
+          "req": "Defeat the Co-op Summon Walker Challenge!",
+          "how": "10th Anniversary Update co-op challenge."
+        }
+      ]
+    },
+    {
+      "id": "team-battles",
+      "filter_label": "Team Battles",
+      "title": "Team Battles!",
+      "subtitle": "6 achievements",
+      "intro": "The Team Battles! update: ten wins on each commentator's team plus hill and social feats.",
+      "achievements": [
+        {
+          "id": "ach-analyze-this",
+          "name": "Analyze This!",
+          "gs": 30,
+          "req": "Win 10 team battle games on analysis-bot's team!",
+          "how": "Team Battles mode; wins only count on analysis-bot's team.",
+          "counters": [
+            {
+              "label": "Analysis-bot team wins",
+              "target": 10,
+              "group": "analysis-wins"
+            }
+          ]
+        },
+        {
+          "id": "ach-team-commentatron",
+          "name": "Team Commentatron!",
+          "gs": 30,
+          "req": "Win 10 team battle games on commentatron's team!",
+          "how": "Team Battles mode; wins only count on commentatron's team.",
+          "counters": [
+            {
+              "label": "Commentatron team wins",
+              "target": 10,
+              "group": "commentatron-wins"
+            }
+          ]
+        },
+        {
+          "id": "ach-upgrade-with-friends",
+          "name": "Upgrade With Friends",
+          "gs": 30,
+          "req": "Upgrade with a team mate in Team Battles!",
+          "how": "Buy an upgrade alongside a teammate in Team Battles."
+        },
+        {
+          "id": "ach-hill-killer",
+          "name": "Hill Killer",
+          "gs": 30,
+          "req": "Take over the hill by killing the last defender in Team Battles.",
+          "how": "Kill the hill's last defender to flip it."
+        },
+        {
+          "id": "ach-get-outta-here",
+          "name": "Get Outta Here",
+          "gs": 30,
+          "req": "Kick someone off the hill in Team Battles!",
+          "how": "Kick a defender off the hill."
+        },
+        {
+          "id": "ach-care-to-dance-exe",
+          "name": "Care to Dance.exe?",
+          "gs": 30,
+          "req": "Dance with another human!",
+          "how": "Dance emote with another human player."
+        }
+      ]
+    }
+  ]
+}

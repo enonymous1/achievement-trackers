@@ -4,6 +4,21 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Game #19: Clone Drone in the Danger Zone
+
+### Added
+
+- **Clone Drone in the Danger Zone** — full Xbox list: all 70
+  achievements / 1,450G, base game 54 / 1,000G plus seven free
+  update packs (Zombie, Ally, Spider-tron, Enemy Zombies, Ride
+  or Die, Team Battles!, 10th Anniversary) worth 16 / 450G.
+  Route order in seven sections: Insane story chapters and
+  secrets, solo challenges, Endless tiers and weapon masters
+  (counters on the kill grinds), co-op challenges, Last Bot
+  Standing, update-pack challenges, Team Battles. SteamGridDB
+  header art included. Library now 19 games · 713 achievements ·
+  20,515G.
+
 ## 2026-12-11 — UI and repo refresh: theme picker, accordion guides
 
 ### Changed

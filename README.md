@@ -35,8 +35,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 18 games · 643 achievements ·
-19,065G) and links to this repo.
+totals the whole library (currently: 19 games · 713 achievements ·
+20,515G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -101,7 +101,8 @@ committed rather than built on deploy.
 | Generation Zero | 50 | 1,000G | Base game only; 3 DLC packs out of scope |
 | FINAL FANTASY VII REMAKE INTERGRADE | 63 | 1,000G | Full game incl. INTERmission; route order |
 | Genshin Impact | 57 | 1,815G | Full Xbox list incl. update packs; snapshot Dec 2026 |
-| **Total** | **643** | **19,065G** | |
+| Clone Drone in the Danger Zone | 70 | 1,450G | Full game incl. 7 free update packs; route order |
+| **Total** | **713** | **20,515G** | |
 
 ## Prerequisites
 

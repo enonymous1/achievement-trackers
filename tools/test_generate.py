@@ -7,6 +7,7 @@ Deliberately stdlib-only (unittest): the project has no Python
 dependencies, and this file must not become the first one.
 """
 
+import json
 import unittest
 from pathlib import Path
 
@@ -700,6 +701,21 @@ class TestXboxValidation(unittest.TestCase):
                        "Started games open by default",
                        ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
+
+    def test_clone_drone_full_game(self):
+        # Game #19: 70 / 1,450G incl. seven update packs (one 0G),
+        # seven route sections, counters on the kill masters.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "clone-drone-in-the-danger-zone.json")
+                          .read_text())
+        validate_game("clone-drone-in-the-danger-zone.json", game)
+        self.assertEqual(game["_total_count"], 70)
+        self.assertEqual(game["_total_gs"], 1450)
+        self.assertEqual(
+            [len(s["achievements"]) for s in game["sections"]],
+            [9, 12, 19, 12, 2, 10, 6])
+        self.assertIn("header_art", game)
 
     def test_hub_header_art_and_grid(self):
         # SteamGridDB header art renders as a lazy 112x63 thumb with
