@@ -51,10 +51,10 @@
   .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
   .guide-section-check{display:none;color:var(--at-green)}
   .guide-section.is-complete .guide-section-check{display:inline-block}
-  /* Card inset matches the header padding, tighter than the
-     old 1rem so expanded sections do not carry a wide buffer
-     around the cards. */
-  .section-body{padding:0 .75rem .75rem}
+  /* Card inset matches the header padding on every side —
+     including the top, so the first card row does not sit flush
+     against the accordion header and lose its top border. */
+  .section-body{padding:.75rem}
   @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
   @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat

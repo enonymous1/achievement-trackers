@@ -40,9 +40,10 @@ versioned; the git log is the release history.
   auto-opens matches and clearing restores the open set, sort
   reorders items, expand/collapse-all beside the sort control,
   print expands everything.
-- Accordion card inset tightened from 1rem to .75rem (header
-  padding and section gap to match), so expanded sections do
-  not carry a wide buffer around the cards.
+- Accordion card inset is .75rem on every side, top included
+  (header padding and section gap to match), so expanded
+  sections carry no wide buffer and the first card row does
+  not sit flush against the accordion header.
 - README badges, recaptured screenshots, and How-it-works text
   for the picker and accordion. Sidebar gets a thin themed
   scrollbar with a stable gutter.

@@ -698,7 +698,7 @@ class TestXboxValidation(unittest.TestCase):
         template = (Path(__file__).parent / "hub_template.html").read_text()
         for needle in ("preFilterOpen", "setAllVisible",
                        "Started games open by default",
-                       ".game-body{padding:0 .75rem .75rem}"):
+                       ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
 
     def test_hub_sort_control(self):
@@ -833,7 +833,7 @@ class TestRender(unittest.TestCase):
                        "expandAllBtn", "collapseAllBtn",
                        "shown.bs.collapse", "prefers-reduced-motion",
                        ".guide-section .accordion-collapse{display:block",
-                       ".section-body{padding:0 .75rem .75rem}"):
+                       ".section-body{padding:.75rem}"):
             self.assertIn(needle, template)
         self.assertNotIn("details[data-cat]", template)
 
