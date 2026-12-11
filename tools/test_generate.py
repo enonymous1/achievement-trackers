@@ -476,6 +476,48 @@ class TestXboxValidation(unittest.TestCase):
                                  "cobigail-boo.jpg"])
         self.assertIn("full", cobi["slideshow"][-1])
 
+    def test_genshin_impact_full_xbox_list(self):
+        # Game #18: full Xbox list as of Dec 2026, 57 /
+        # 1,815G — base 42 / 1,440G plus four update
+        # packs (Series XI, Luna I, Luna VIII, 7.0) at
+        # 15 / 375G. The list grows per version, so this
+        # pins the snapshot. Nothing missable or
+        # event-locked; counters carry the verified
+        # levels (statues 10, offerings 50, reputation
+        # 8/8/10, Frostbearing Tree 12).
+        game = next(
+            g for g in load_games() if g["slug"] == "genshin-impact"
+        )
+        self.assertEqual(game["_total_count"], 57)
+        self.assertEqual(game["_total_gs"], 1815)
+        achs = {a["id"]: a for s in game["sections"]
+                for a in s["achievements"]}
+        self.assertEqual(len(achs), 57)
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-scarlet-sprouts-3"]["counters"]],
+            [12])
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-divine-roots"]["counters"]],
+            [50])
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-natures-infinite-wit"]["counters"]],
+            [10])
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-down-we-go-3"]["counters"]],
+            [12])
+        self.assertEqual(len(achs["ach-second-blooming"]["steps"]), 5)
+        self.assertEqual(len(achs["ach-into-the-painting"]["steps"]), 6)
+        self.assertFalse(any(a.get("missable") for a in achs.values()))
+        self.assertEqual(
+            [s["id"] for s in game["sections"]],
+            ["mondstadt", "liyue", "ascension", "inazuma",
+             "sumeru", "fontaine", "natlan", "nod-krai",
+             "snezhnaya"])
+
     def test_ffvii_remake_intergrade_full_game(self):
         # Game #17: full game, 63 / 1,000G — INTERmission's
         # nine are inside the core Xbox list, unlike PS5.

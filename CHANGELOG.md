@@ -4,6 +4,26 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Game #18: Genshin Impact
+
+### Added
+
+- **Genshin Impact** — full Xbox list as of December
+  2026: all 57 achievements / 1,815G, base game plus
+  the Series XI, Version Luna I, Version Luna VIII and
+  Version 7.0 update packs. Route order by nation in
+  nine sections: Mondstadt & Dragonspine, Liyue & the
+  Spiral Abyss, ascension, Inazuma, Sumeru, Fontaine,
+  Natlan, Nod-Krai, Snezhnaya. Counters track statue
+  and offering levels, reputation, Abyss floors and
+  ascension phases; checklists cover Second Blooming's
+  eleven-day chain, Salsa's six easels and the six
+  Graffiti-Marked Stones. Nothing missable, nothing
+  event-locked; Unswerving is the only co-op
+  achievement and only the host gets it. The list
+  grows with new versions, so this is a snapshot.
+  About 300–500 hours.
+
 ## 2026-12-11 — Game #17: FINAL FANTASY VII REMAKE INTERGRADE
 
 ### Added

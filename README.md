@@ -26,8 +26,8 @@ The hub is the landing page: a welcome line, a how-it-works card, a
 search box with a sort control beside it (name, completion,
 achievements, started), and one card per game showing its achievement count,
 Gamerscore total, and your saved progress on this browser. The footer
-totals the whole library (currently: 17 games · 586 achievements ·
-17,250G) and links to this repo.
+totals the whole library (currently: 18 games · 643 achievements ·
+19,065G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, and export / import / reset for
@@ -86,7 +86,8 @@ committed rather than built on deploy.
 | Gabby's Dollhouse: Ready to Party | 16 | 1,000G | Full game, walkthrough order |
 | Generation Zero | 50 | 1,000G | Base game only; 3 DLC packs out of scope |
 | FINAL FANTASY VII REMAKE INTERGRADE | 63 | 1,000G | Full game incl. INTERmission; route order |
-| **Total** | **586** | **17,250G** | |
+| Genshin Impact | 57 | 1,815G | Full Xbox list incl. update packs; snapshot Dec 2026 |
+| **Total** | **643** | **19,065G** | |
 
 ## Prerequisites
 
