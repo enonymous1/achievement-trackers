@@ -4,6 +4,21 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Hub scroll performance
+
+### Fixed
+
+- **Animated hero originals replaced** — Genshin Impact's
+  header art was a 47.8 MB animated WebP and Relic Hunters
+  Legend's 6.3 MB (animated heroes have no generated
+  thumbnail, so the full file was hotlinked); scrolling the
+  hub held while they decoded/animated. Both now use static
+  hero thumbnails (~100 KB). The generator rejects
+  `header_art` URLs pointing at hero originals, the weekly
+  checker caps art at 512 KB and retries connection failures
+  (CDN intermittently closes rapid HEADs), thumbs decode
+  async, and hub items use `content-visibility: auto`.
+
 ## 2026-12-11 — Games #21–31: December batch
 
 ### Added

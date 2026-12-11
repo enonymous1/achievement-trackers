@@ -12,6 +12,7 @@ Exit 0 when every URL answers 200 with an image content type,
 
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -33,8 +34,24 @@ def collect(data_dir=DATA_DIR):
     return found
 
 
-def check_url(url, timeout=20):
-    """None when the URL serves an image, else a short reason."""
+def check_url(url, timeout=20, attempts=3):
+    """None when the URL serves an image, else a short reason.
+
+    Connection-level failures retry: the CDN intermittently
+    closes rapid HEAD requests, and a false alarm would open a
+    tracking issue for art that is fine.
+    """
+    reason = "unreachable"
+    for attempt in range(attempts):
+        if attempt:
+            time.sleep(2 * attempt)
+        reason = _check_once(url, timeout)
+        if reason is None or reason.startswith(("HTTP", "image")):
+            return reason
+    return reason
+
+
+def _check_once(url, timeout=20):
     for method in ("HEAD", "GET"):
         request = urllib.request.Request(
             url, method=method, headers={"User-Agent": USER_AGENT})
@@ -42,6 +59,11 @@ def check_url(url, timeout=20):
             with urllib.request.urlopen(request, timeout=timeout) as resp:
                 content_type = resp.headers.get_content_type()
                 if resp.status == 200 and content_type.startswith("image/"):
+                    length = resp.headers.get("Content-Length")
+                    if length and int(length) > 512 * 1024:
+                        return (f"image too large: "
+                                f"{int(length) // 1024} KB (cap 512 KB); "
+                                "use a thumbnail, not an original")
                     return None
                 return f"HTTP {resp.status}, content-type {content_type}"
         except urllib.error.HTTPError as error:

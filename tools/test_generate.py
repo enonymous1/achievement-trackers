@@ -776,6 +776,16 @@ class TestXboxValidation(unittest.TestCase):
                              "credit": "x"}
         with self.assertRaises(SystemExit):
             validate_game("test.json", bad)
+        # Hero originals are rejected: animated WebP heroes have
+        # no thumbnail and the original can be tens of MB, which
+        # made the hub scroll jank (Genshin was 47.8 MB).
+        original = make_game()
+        original["header_art"] = {
+            "src": "https://cdn2.steamgriddb.com/hero/abc.webp",
+            "credit": "x"}
+        with self.assertRaises(SystemExit):
+            validate_game("test.json", original)
+        self.assertIn('decoding="async"', html)
         template = (Path(__file__).parent / "hub_template.html").read_text()
         self.assertIn(
             "grid-template-columns:112px minmax(0,1fr) 1rem", template)
@@ -786,6 +796,7 @@ class TestXboxValidation(unittest.TestCase):
         # zeroes it after the first joined item) and scrollbars are
         # styled site-wide from the shared shell stylesheet.
         self.assertIn(".games-accordion .game{border-top:1px", template)
+        self.assertIn("content-visibility:auto", template)
         self.assertIn(
             ".guide-accordion .guide-section{border-top:1px", guide)
         shell = (Path(__file__).parent.parent

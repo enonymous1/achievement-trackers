@@ -149,6 +149,12 @@ def validate_game(filename, game):
                    "https://media.rawg.io/"))
               and isinstance(art.get("credit"), str) and art["credit"],
               f"bad header_art entry: {art!r}")
+        # Thumbnails only: a full-size hero original (animated
+        # WebP heroes have no generated thumb) can be tens of MB
+        # and makes the hub scroll jank while it decodes/animates.
+        check("/hero/" not in art["src"],
+              "header_art.src must be a thumbnail (hero_thumb/ or "
+              f"thumb/), not a hero original: {art['src']!r}")
     check(isinstance(game["sources"], list) and game["sources"],
           "sources must list at least one source")
     for source in game["sources"]:
@@ -749,7 +755,7 @@ def render_hub(games):
         if art:
             thumb = (
                 f'<img class="game-thumb" src="{esc(art["src"])}" '
-                f'alt="" loading="lazy" width="112" height="63" '
+                f'alt="" loading="lazy" decoding="async" width="112" height="63" '
                 f'title="Header art by {esc(art["credit"])} '
                 f'via {esc(art.get("source", "SteamGridDB"))}">'
             )
