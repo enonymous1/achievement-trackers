@@ -786,6 +786,13 @@ class TestXboxValidation(unittest.TestCase):
         with self.assertRaises(SystemExit):
             validate_game("test.json", original)
         self.assertIn('decoding="async"', html)
+        # Game pages carry the same art left of the title, with a
+        # visible credit caption.
+        from generate import render_header_art
+        figure = render_header_art(game)
+        self.assertIn('class="page-thumb"', figure)
+        self.assertIn("Art by someone via SteamGridDB", figure)
+        self.assertEqual(render_header_art(make_game()), "")
         template = (Path(__file__).parent / "hub_template.html").read_text()
         self.assertIn(
             "grid-template-columns:112px minmax(0,1fr) 1rem", template)

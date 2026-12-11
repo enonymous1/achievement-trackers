@@ -52,6 +52,14 @@
      the page. Search, filters and the Order/Scope text live in
      the card below it and scroll away too. */
   .app-header{position:sticky;top:0;z-index:1030}
+  /* Header art left of the title, hub-thumb language at a
+     larger size; title/tagline stack to its right. */
+  .page-head{display:flex;gap:1rem;align-items:center}
+  .page-head-text{min-width:0}
+  .page-art{margin:0;flex:0 0 auto}
+  .page-thumb{width:160px;height:90px;object-fit:cover;border-radius:10px;display:block}
+  .page-art figcaption{font-size:.7rem;color:var(--bs-secondary-color);margin-top:.25rem;max-width:160px}
+  @media (max-width:575.98px){.page-thumb{width:112px;height:63px}.page-art figcaption{max-width:112px}}
   .nav-progress{position:absolute;left:0;right:0;bottom:0;height:3px}
   #overallBarNav{height:100%;width:0%;background:linear-gradient(90deg,var(--at-green),#a8e07a)}
   .progress-card{margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -201,8 +209,13 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-sm-12">
-            <h3 class="mb-0">Clone Drone in the Danger Zone <small class="text-secondary">— Achievement Tracker</small></h3>
-            <p class="text-secondary mb-0">Voxel robot slice-em-up — Insane story, challenge arenas, and the long climb to Insanium.</p>
+            <div class="page-head">
+              <figure class="page-art"><img class="page-thumb" src="https://cdn2.steamgriddb.com/hero_thumb/dcf1a4dd5063573cddc47a2ef8a17441.jpg" alt="" loading="lazy" decoding="async" width="160" height="90"><figcaption>Art by Yamstreed via SteamGridDB</figcaption></figure>
+              <div class="page-head-text">
+                <h3 class="mb-0">Clone Drone in the Danger Zone <small class="text-secondary">— Achievement Tracker</small></h3>
+                <p class="text-secondary mb-0">Voxel robot slice-em-up — Insane story, challenge arenas, and the long climb to Insanium.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

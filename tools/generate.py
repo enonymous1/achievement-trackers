@@ -682,6 +682,20 @@ def sidebar_how_href(prefix, current):
     return "./" if current == "how" else f"{prefix}how-it-works/"
 
 
+def render_header_art(game):
+    """Figure for the game page head, or empty without art."""
+    art = game.get("header_art")
+    if not art:
+        return ""
+    source = art.get("source", "SteamGridDB")
+    return (
+        '<figure class="page-art">'
+        f'<img class="page-thumb" src="{esc(art["src"])}" alt="" '
+        'loading="lazy" decoding="async" width="160" height="90">'
+        f'<figcaption>Art by {esc(art["credit"])} via '
+        f'{esc(source)}</figcaption></figure>')
+
+
 def render_game(game, all_games):
     """Render one game page from template.html plus its fragments."""
     template = (TOOLS_DIR / "template.html").read_text(encoding="utf-8")
@@ -709,6 +723,7 @@ def render_game(game, all_games):
         "HOW_ACTIVE": "",
         "TITLE": esc(game["title"]),
         "TAGLINE": esc(game["tagline"]),
+        "HEADER_ART": render_header_art(game),
         "ORDER_NOTE": esc(game["order_note"]),
         "SCOPE_NOTE": esc(game["scope_note"]),
         "SLUG": esc(game["slug"]),

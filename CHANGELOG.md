@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Header art on game pages
+
+### Added
+
+- Each game page now shows its SteamGridDB header art left of
+  the title (160×90, 112×63 on phones), title/tagline stacked
+  to its right, with a visible "Art by … via SteamGridDB"
+  caption. Same lazy/async thumbnail as the hub; games
+  without art render as before.
+
 ## 2026-12-11 — README screenshots
 
 ### Changed
