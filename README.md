@@ -26,10 +26,13 @@ through a game in order instead of hunting through a flat list.
 ![Same tracker, light mode](docs/screenshots/tracker-light.png)
 ![Dungeons tracker on a phone](docs/screenshots/tracker-mobile.png)
 
-The hub is the landing page: a welcome line, a how-it-works card, a
-search box with a sort control beside it (name, completion,
-achievements, started), and one card per game showing its achievement count,
-Gamerscore total, and your saved progress on this browser. The footer
+The hub is the landing page: a welcome line, a search box with a
+sort control beside it (name, completion, achievements, started)
+and expand/collapse-all, and one independent accordion item per
+game — header showing its achievement count, Gamerscore total, and
+your saved progress on this browser, body holding the scope note
+and the Open tracker link. Started games open by default; searching
+opens matches and clearing restores the open set. The footer
 totals the whole library (currently: 18 games · 643 achievements ·
 19,065G) and links to this repo.
 

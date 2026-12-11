@@ -34,6 +34,12 @@ versioned; the git log is the release history.
   ruff pinned, Dependabot grouped monthly for actions only, and
   `docs/workflows.md` documents every workflow and action with
   vendor, link and typical usage.
+- Hub games list is now a per-game independent accordion (header:
+  title, totals, saved progress, completion check; body: scope
+  note + Open tracker). Started games open by default, search
+  auto-opens matches and clearing restores the open set, sort
+  reorders items, expand/collapse-all beside the sort control,
+  print expands everything.
 - Accordion card inset tightened from 1rem to .75rem (header
   padding and section gap to match), so expanded sections do
   not carry a wide buffer around the cards.

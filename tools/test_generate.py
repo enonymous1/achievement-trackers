@@ -678,21 +678,33 @@ class TestXboxValidation(unittest.TestCase):
             '<a href="../assets/media/x.jpg" target="_blank" '
             'rel="noopener" title="Open image">', html)
 
-    def test_hub_game_cards_are_nested_in_columns(self):
-        # Regression: a card that IS the column touches its
-        # neighbour — the horizontal gutter is column padding, which
-        # sits inside a card-as-column's border and leaves zero
-        # visible gap. The card must sit inside the column so the
-        # gutter separates the two cards.
+    def test_hub_games_are_independent_accordion(self):
+        # One accordion item per game, no data-bs-parent (several
+        # games can stay open): header carries title/totals/progress,
+        # body carries scope + Open tracker. Started games open on
+        # load, search auto-opens matches and restores on clear.
         html = render_hub([validate_game("test.json", make_game())])
-        self.assertIn('<div class="game item col-12 col-md-6"', html)
-        self.assertIn('<div class="card h-100">', html)
-        self.assertNotIn("card col-12", html)
+        self.assertIn('<div class="accordion games-accordion mb-3" id="games">', html)
+        self.assertIn('<section class="game accordion-item"', html)
+        self.assertNotIn("data-bs-parent", html)
+        self.assertIn('id="heading-game-test"', html)
+        self.assertIn('data-bs-target="#collapse-game-test"', html)
+        self.assertIn('aria-controls="collapse-game-test"', html)
+        self.assertIn('id="collapse-game-test"', html)
+        self.assertIn('class="game-progress" data-slug="test"', html)
+        self.assertIn("Open tracker", html)
+        self.assertIn('id="expandAllBtn"', html)
+        self.assertIn('id="collapseAllBtn"', html)
+        template = (Path(__file__).parent / "hub_template.html").read_text()
+        for needle in ("preFilterOpen", "setAllVisible",
+                       "Started games open by default",
+                       ".game-body{padding:0 .75rem .75rem}"):
+            self.assertIn(needle, template)
 
     def test_hub_sort_control(self):
         # The hub carries a sort control (name / completion /
         # achievements / started), remembered across visits, and
-        # each card carries the static values sorting needs.
+        # each item carries the static values sorting needs.
         html = render_hub([validate_game("test.json", make_game())])
         self.assertIn('id="sort"', html)
         self.assertIn('value="completion"', html)
@@ -703,7 +715,7 @@ class TestXboxValidation(unittest.TestCase):
         self.assertIn('data-slug="test"', html)
         template = (Path(__file__).parent / "hub_template.html").read_text()
         self.assertIn("at-hub-sort", template)
-        self.assertIn("sortCards", template)
+        self.assertIn("sortGames", template)
 
     def test_no_privacy_import_on_game_pages(self):
         # The Microsoft export import was removed (the archive holds

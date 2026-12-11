@@ -23,14 +23,24 @@
   /* Integrated card headers (no divider strip), as on game pages. */
   .card-header{background:transparent;border-bottom:0;padding-bottom:0}
   .card-body{padding-top:.5rem}
-  /* Game cards sit inside grid columns: the row gutter is the
-     spacing, so the column (and the card inside it) carries no
-     bottom margin. A card must never be the column itself — the
-     horizontal gutter is column padding, which sits inside a
-     card-as-column's border and leaves zero visible gap. */
-  .game{margin-bottom:0}
+  /* Per-game accordion, styled like the guide sections: separate
+     rounded items, tight .75rem inset, independent (several games
+     can stay open at once). */
+  .game{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg)}
+  .game-button{flex-wrap:wrap;gap:.25rem .75rem;padding:.75rem;font-weight:700;font-size:1.05rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .game-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .game-button:focus-visible{outline:2px solid #7ac74f;outline-offset:-2px;box-shadow:none}
+  .game-title{flex:1 1 auto;min-width:12rem}
+  .game-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .game-check{display:none;color:#7ac74f}
+  .game.is-complete .game-check{display:inline-block}
+  .game-body{padding:0 .75rem .75rem}
+  .hub-controls{flex-wrap:wrap}
+  .hub-controls #search{flex:1 1 12rem}
   .hidden{display:none !important}
-  @media print{.app-header{display:none !important}}
+  @media (max-width:575.98px){.game-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.game .accordion-collapse,.game-button::after{transition:none}}
+  @media print{.app-header,.hub-controls{display:none !important}.game .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.game-button::after{display:none}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -83,7 +93,7 @@
     <div class="app-content">
       <div class="container-fluid">
 
-        <div class="mb-3 d-flex gap-2">
+        <div class="mb-3 d-flex gap-2 hub-controls">
           <input type="search" id="search" class="form-control" placeholder="Search games…" aria-label="Search games">
           <select id="sort" class="form-select w-auto" aria-label="Sort games">
             <option value="name">Sort: Name</option>
@@ -91,11 +101,14 @@
             <option value="achievements">Sort: Achievements</option>
             <option value="started">Sort: Started</option>
           </select>
+          <button type="button" id="expandAllBtn" class="btn btn-outline-secondary text-nowrap">Expand all</button>
+          <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary text-nowrap">Collapse all</button>
         </div>
 
-        <div class="row g-3 mb-3" id="games">
-@@GAMES_CARDS@@
+        <div class="accordion games-accordion mb-3" id="games">
+@@GAMES_ACCORDION@@
         </div>
+        <noscript><style>.games-accordion .accordion-collapse{display:block}</style></noscript>
 
       </div>
     </div>
@@ -116,7 +129,7 @@
   var GAMES=@@HUB_DATA@@;
   var search=document.getElementById('search');
   var sort=document.getElementById('sort');
-  var grid=document.getElementById('games');
+  var list=document.getElementById('games');
   /* Per-game progress, filled in by the display loop below and
      reused by sorting: completion and started both come from the
      saved progress, so they are only known here, in the browser. */
@@ -133,7 +146,10 @@
         if(data.checked&&data.checked[a.id]){ done++; gs+=a.gs; }
       });
       stats[game.slug].done=done;
-      if(done) el.textContent=done+' / '+game.achievements.length+' achievements · '+gs.toLocaleString('en-US')+'G';
+      if(done) el.textContent=done+' / '+game.achievements.length+' done · '+gs.toLocaleString('en-US')+'G';
+      if(done&&done===game.achievements.length){
+        var item=el.closest('.game'); if(item) item.classList.add('is-complete');
+      }
     }catch(e){}
   });
   function byName(a,b){
@@ -145,12 +161,30 @@
     var s=stats[slug]||{done:0,total:0};
     return s.total?s.done/s.total:0;
   }
-  /* Sorting reorders the cards in place; ties always fall back
+  var items=[].slice.call(list.querySelectorAll('.game'));
+  function setOpen(item,open){
+    var body=item.querySelector('.accordion-collapse');
+    var button=item.querySelector('.game-button');
+    body.classList.toggle('show',open);
+    body.classList.remove('collapsing');
+    body.style.height='';
+    button.classList.toggle('collapsed',!open);
+    button.setAttribute('aria-expanded',open?'true':'false');
+  }
+  function isOpen(item){
+    return item.querySelector('.accordion-collapse').classList.contains('show');
+  }
+  /* Started games open by default; untouched games stay collapsed
+     so the list scans as titles + progress. */
+  items.forEach(function(item){
+    if((stats[item.getAttribute('data-slug')]||{}).done>0) setOpen(item,true);
+  });
+  /* Sorting reorders the items in place; ties always fall back
      to name, so every order is stable and predictable. Started
      puts games with any progress first, most complete first. */
-  function sortCards(){
+  function sortGames(){
     var mode=sort.value;
-    var cards=[].slice.call(grid.querySelectorAll('.game'));
+    var cards=items.slice();
     cards.sort(function(a,b){
       var aslug=a.getAttribute('data-slug'), bslug=b.getAttribute('data-slug');
       if(mode==='completion'){
@@ -169,22 +203,50 @@
       }
       return byName(a,b);
     });
-    cards.forEach(function(card){ grid.appendChild(card); });
+    cards.forEach(function(card){ list.appendChild(card); });
     try{ localStorage.setItem('at-hub-sort',mode); }catch(e){}
   }
   try{
     var saved=localStorage.getItem('at-hub-sort');
     if(saved&&['name','completion','achievements','started'].indexOf(saved)>-1) sort.value=saved;
   }catch(e){}
-  sortCards();
-  sort.addEventListener('change',sortCards);
+  sortGames();
+  sort.addEventListener('change',sortGames);
+  /* Searching opens matching games; clearing restores the open
+     set from before the search, as on the guide pages. */
+  var preFilterOpen=null;
   search.addEventListener('input',function(){
     var q=search.value.toLowerCase().trim();
-    document.querySelectorAll('.game').forEach(function(card){
-      var name=(card.getAttribute('data-name')||'')+' '+card.textContent.toLowerCase();
-      card.classList.toggle('hidden',!!q&&name.indexOf(q)===-1);
+    if(q&&preFilterOpen===null){
+      preFilterOpen=items.filter(isOpen).map(function(item){
+        return item.getAttribute('data-slug');
+      });
+    }
+    items.forEach(function(item){
+      var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+      var match=!q||name.indexOf(q)>-1;
+      item.classList.toggle('hidden',!match);
+      if(q&&match) setOpen(item,true);
     });
+    if(!q&&preFilterOpen!==null){
+      items.forEach(function(item){
+        setOpen(item,preFilterOpen.indexOf(item.getAttribute('data-slug'))>-1);
+      });
+      preFilterOpen=null;
+    }
   });
+  function setAllVisible(open){
+    items.forEach(function(item){
+      if(!item.classList.contains('hidden')) setOpen(item,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen=items.filter(isOpen).map(function(item){
+        return item.getAttribute('data-slug');
+      });
+    }
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){ setAllVisible(true); });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){ setAllVisible(false); });
 })();
 </script>
 </body>

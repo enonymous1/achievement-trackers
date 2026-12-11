@@ -719,7 +719,7 @@ def render_game(game, all_games):
 
 def render_hub(games):
     template = (TOOLS_DIR / "hub_template.html").read_text(encoding="utf-8")
-    cards = []
+    items = []
     hub_data = []
     for game in games:
         total_gs, total_count = game["_total_gs"], game["_total_count"]
@@ -732,21 +732,35 @@ def render_hub(games):
             ],
         })
         slug = esc(game["slug"])
-        cards.append(
-            f'<div class="game item col-12 col-md-6" '
+        # One independent accordion item per game (no data-bs-parent,
+        # so several games can stay open): the header carries title,
+        # totals and saved progress; the scope note and Open tracker
+        # live in the body. Started games open on load (hub JS).
+        items.append(
+            f'<section class="game accordion-item" '
             f'data-name="{esc(game["title"])}" data-slug="{slug}" '
             f'data-count="{total_count}" data-gs="{total_gs}">'
-            f'<div class="card h-100">'
-            f'<div class="card-header"><h3 class="fs-5 mb-0">'
-            f'<a href="{GAMES_DIR}/{slug}/">{esc(game["title"])}</a></h3></div>'
-            f'<div class="card-body">'
-            f'<p class="text-secondary">{esc(game["scope_note"])}</p>'
-            f'<p><strong>{total_count} achievements · {total_gs:,}G</strong> · '
+            f'<h3 class="accordion-header" id="heading-game-{slug}">'
+            f'<button class="accordion-button collapsed game-button" '
+            f'type="button" data-bs-toggle="collapse" '
+            f'data-bs-target="#collapse-game-{slug}" '
+            f'aria-expanded="false" aria-controls="collapse-game-{slug}">'
+            f'<span class="game-title">{esc(game["title"])}</span>'
+            f'<span class="game-meta">'
+            f'<strong>{total_count} achievements · {total_gs:,}G</strong> · '
             f'<span class="game-progress" data-slug="{slug}">'
-            f'Not started yet</span></p>'
+            f'Not started yet</span> '
+            f'<i class="bi bi-check-circle-fill game-check" '
+            f'aria-hidden="true"></i></span>'
+            f'</button></h3>'
+            f'<div id="collapse-game-{slug}" '
+            f'class="accordion-collapse collapse" '
+            f'aria-labelledby="heading-game-{slug}">'
+            f'<div class="accordion-body game-body">'
+            f'<p class="text-secondary">{esc(game["scope_note"])}</p>'
             f'<p class="mb-0"><a class="btn btn-success" '
             f'href="{GAMES_DIR}/{slug}/">Open tracker →</a></p>'
-            f'</div></div></div>'
+            f'</div></div></section>'
         )
     total_games = len(games)
     total_count = sum(g["_total_count"] for g in games)
@@ -759,7 +773,7 @@ def render_hub(games):
         "SIDEBAR_PREFIX": "./",
         "HOW_HREF": sidebar_how_href("./", "home"),
         "HOW_ACTIVE": "",
-        "GAMES_CARDS": chr(10).join(cards),
+        "GAMES_ACCORDION": chr(10).join(items),
         "HUB_DATA": json.dumps(hub_data),
         "FOOTER_TOTALS": (
             f"{total_games} {game_word} · {total_count} achievements · "
