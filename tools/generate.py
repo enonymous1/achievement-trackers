@@ -148,7 +148,7 @@ def validate_game(filename, game):
               and source.get("url", "").startswith("https://"),
               f"bad source entry: {source!r}")
 
-    task_ids, step_ids, xbox_ids = set(), set(), set()
+    task_ids, step_ids, xbox_ids, section_ids = set(), set(), set(), set()
     achievements, total_gs = [], 0
     # Xbox sync is opt-in per game: a game with xbox_title_id must map
     # every achievement, and a game without it must map none. A partial
@@ -163,6 +163,13 @@ def validate_game(filename, game):
         check(isinstance(section, dict)
               and section.get("id") and section.get("title"),
               f"section missing id/title: {section!r}")
+        # Section ids become accordion element ids and filter keys,
+        # so they must be unique and URL-safe like game slugs.
+        check(re.fullmatch(r"[a-z0-9][a-z0-9-]*", section["id"]),
+              f"section id {section['id']!r} is not URL-safe")
+        check(section["id"] not in section_ids,
+              f"duplicate section id {section['id']!r}")
+        section_ids.add(section["id"])
         if "filter_label" not in section:
             # Warning, not failure: existing files predate filter_label
             # and fall back to FILTER_LABELS, but new sections should
@@ -286,6 +293,19 @@ def _fill(template, replacements):
         return replacements[key]
 
     return re.sub(r"@@([A-Z_]+)@@", sub, template)
+
+
+def theme_replacements():
+    """Shared theme-picker fragments for every page template.
+
+    The head fragment and picker markup live once under
+    tools/fragments/; templates carry placeholders only, so the
+    hub, game and How pages cannot drift into three pickers.
+    """
+    return {
+        "THEME_HEAD": _fragment("theme_head"),
+        "THEME_PICKER": _fragment("theme_picker"),
+    }
 
 
 def render_counter(counter):
@@ -518,38 +538,64 @@ def render_step_card(card, wrap=True):
 
 
 def render_sections(game, prefix="../"):
-    """Render all sections, in JSON order.
+    """Render all sections as an independent accordion, in JSON order.
 
-    Only the first section is open by default. That is a UX choice,
-    not an accident: the first run is where a new player starts, and
-    collapsed later sections keep the page scannable. Section titles
-    are escaped like every other data value — titles come from data,
-    not code, so a title containing ``&`` or ``<`` must not break the
-    page or inject markup. ``prefix`` is the relative path back to
-    the site root, for media URLs.
+    AdminLTE/Bootstrap accordion markup, but deliberately no
+    data-bs-parent: opening one guide section must not close
+    another the player is comparing against. The first section is
+    rendered open as the no-JS fallback; the tracker script then
+    moves the open state to the first incomplete section once
+    saved progress is loaded. Section titles are escaped like
+    every other data value. ``prefix`` is the relative path back
+    to the site root, for media URLs.
     """
     number = 0
-    out = []
+    out = ['<div class="accordion guide-accordion" id="guide-accordion">']
     for index, section in enumerate(game["sections"]):
         achievements = section.get("achievements", [])
         cards = section.get("step_cards", [])
-        open_attr = " open" if index == 0 else ""
+        section_id = esc(section["id"])
         title = esc(section["title"])
+        is_open = index == 0
         if achievements:
             sec_gs = sum(a["gs"] for a in achievements)
-            subtitle = f"{len(achievements)} achievements, {sec_gs}G"
-            if section.get("subtitle"):
-                subtitle = section["subtitle"]
-            section_id = esc(section["id"])
-            summary = (f'{title} <small>{esc(subtitle)} · '
-                       f'<span class="sec-progress" '
-                       f'data-section="{section_id}"></span></small>')
+            subtitle = section.get("subtitle") or (
+                f"{len(achievements)} achievements, {sec_gs:,}G"
+            )
+            meta = (
+                f'{esc(subtitle)} · <span class="sec-progress" '
+                f'data-section="{section_id}"></span>'
+            )
         else:
-            summary = (f'{title} <small>{esc(section.get("subtitle", ""))}</small>'
-                       if section.get("subtitle") else title)
-        out.append(f'<details{open_attr} data-cat="{esc(section["id"])}">')
-        out.append(f"<summary>{summary}</summary>")
-        out.append('<div class="section-body">')
+            meta = esc(section.get("subtitle") or "Guide steps")
+        button_class = "accordion-button guide-section-button"
+        if not is_open:
+            button_class += " collapsed"
+        collapse_class = "accordion-collapse collapse"
+        if is_open:
+            collapse_class += " show"
+        out.append(
+            f'<section class="accordion-item guide-section" '
+            f'id="section-{section_id}" data-cat="{section_id}">'
+        )
+        out.append(f'<h2 class="accordion-header" id="heading-{section_id}">')
+        out.append(
+            f'<button class="{button_class}" type="button" '
+            f'data-bs-toggle="collapse" '
+            f'data-bs-target="#collapse-{section_id}" '
+            f'aria-expanded="{"true" if is_open else "false"}" '
+            f'aria-controls="collapse-{section_id}">'
+            f'<span class="guide-section-title">{title}</span>'
+            f'<span class="guide-section-meta">{meta}</span>'
+            f'<i class="bi bi-check-circle-fill guide-section-check" '
+            f'aria-hidden="true"></i></button>'
+        )
+        out.append("</h2>")
+        out.append(
+            f'<div id="collapse-{section_id}" class="{collapse_class}" '
+            f'aria-labelledby="heading-{section_id}">'
+        )
+        out.append('<div class="accordion-body section-body">')
         if section.get("intro"):
             out.append(f'<p class="text-secondary">{esc(section["intro"])}</p>')
         out.append('<div class="row g-3">')
@@ -558,7 +604,8 @@ def render_sections(game, prefix="../"):
             out.append(render_achievement(ach, number, prefix))
         for card in cards:
             out.append(render_step_card(card))
-        out.append("</div></div></details>")
+        out.append("</div></div></div></section>")
+    out.append("</div>")
     return "\n".join(out)
 
 
@@ -631,13 +678,15 @@ def render_game(game, all_games):
             label = section["title"].split("·")[0].strip() or section["id"]
         filters.append(
             f'      <button type="button" class="filter '
-            f'btn btn-outline-success" data-filter="{esc(section["id"])}">'
+            f'btn btn-outline-success" data-filter="{esc(section["id"])}" '
+            f'aria-pressed="false">'
             f"{esc(label)}</button>"
         )
     sources = " · ".join(
         f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in game["sources"]
     )
     replacements = {
+        **theme_replacements(),
         "ASSET_PREFIX": "../../assets/",
         "SIDEBAR_MENU": sidebar_menu(all_games, "../../", game["slug"]),
         "SIDEBAR_PREFIX": "../../",
@@ -704,6 +753,7 @@ def render_hub(games):
     total_gs = sum(g["_total_gs"] for g in games)
     game_word = "game" if total_games == 1 else "games"
     replacements = {
+        **theme_replacements(),
         "ASSET_PREFIX": "./assets/",
         "SIDEBAR_MENU": sidebar_menu(games, "./", "home"),
         "SIDEBAR_PREFIX": "./",
@@ -863,6 +913,7 @@ def render_how(all_games):
     """Render the standalone How it works page (no game data)."""
     template = (TOOLS_DIR / "how_template.html").read_text(encoding="utf-8")
     replacements = {
+        **theme_replacements(),
         "ASSET_PREFIX": "../assets/",
         "SIDEBAR_MENU": sidebar_menu(all_games, "../", "how"),
         "SIDEBAR_PREFIX": "../",

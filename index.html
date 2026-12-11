@@ -9,15 +9,30 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <meta name="description" content="Interactive achievement trackers: every card is an achievement, grouped and ordered by how it typically unlocks, with Gamerscore progress saved in your browser.">
+<meta name="color-scheme" content="light dark">
 <script>
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css">
@@ -57,7 +72,14 @@
         <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
       </ul>
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
   </nav>
@@ -162,7 +184,7 @@
 </div>
 <script src="./assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="./assets/vendor/adminlte.min.js"></script>
-<script src="./assets/js/theme-toggle.js"></script>
+<script src="./assets/js/theme-picker.js"></script>
 <script src="./assets/js/sidebar-state.js"></script>
 <script>
 /* Hub progress summary. Read-only: it reads each game's localStorage

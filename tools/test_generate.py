@@ -103,6 +103,19 @@ class TestValidate(unittest.TestCase):
         with self.assertRaises(SystemExit):
             validate_game("test.json", game)
 
+    def test_duplicate_section_id_fails(self):
+        # Section ids become accordion element ids and filter keys.
+        game = make_game()
+        game["sections"].append(dict(game["sections"][0]))
+        with self.assertRaises(SystemExit):
+            validate_game("test.json", game)
+
+    def test_unsafe_section_id_fails(self):
+        game = make_game()
+        game["sections"][0]["id"] = "Story Mode!"
+        with self.assertRaises(SystemExit):
+            validate_game("test.json", game)
+
     def test_missing_achievement_id_fails_cleanly(self):
         game = make_game()
         del game["sections"][0]["achievements"][0]["id"]
@@ -772,7 +785,11 @@ class TestRender(unittest.TestCase):
         self.assertIn("&lt;b&gt;Bold", html)
         self.assertIn("&amp;", html)
 
-    def test_first_section_open_rest_collapsed(self):
+    def test_sections_render_as_independent_accordion(self):
+        # AdminLTE/Bootstrap accordion markup, but no data-bs-parent:
+        # opening one guide section must never close another. First
+        # section renders open as the no-JS fallback; the tracker
+        # script moves openness to the first incomplete section.
         game = make_game()
         game["sections"].append(
             {"id": "second", "title": "Second", "achievements": [] ,
@@ -780,8 +797,32 @@ class TestRender(unittest.TestCase):
                              "steps": [{"id": "s1", "label": "L"}]}]}
         )
         html = render_sections(game)
-        self.assertIn('<details open data-cat="story">', html)
-        self.assertIn('<details data-cat="second">', html)
+        self.assertIn('class="accordion guide-accordion"', html)
+        self.assertNotIn("data-bs-parent", html)
+        self.assertIn('id="section-story" data-cat="story"', html)
+        self.assertIn('data-bs-target="#collapse-story"', html)
+        self.assertIn('aria-expanded="true" aria-controls="collapse-story"',
+                      html)
+        self.assertIn('id="collapse-story" '
+                      'class="accordion-collapse collapse show"', html)
+        self.assertIn('aria-expanded="false" aria-controls="collapse-second"',
+                      html)
+        self.assertIn('id="collapse-second" '
+                      'class="accordion-collapse collapse"', html)
+        self.assertIn("guide-section-check", html)
+        self.assertIn("sec-progress", html)
+
+    def test_accordion_filter_behaviour_is_wired(self):
+        # Search/filter opens matching sections and clearing restores
+        # the pre-filter open set; first incomplete opens on load;
+        # expand/collapse-all and print expansion exist.
+        template = (Path(__file__).parent / "template.html").read_text()
+        for needle in ("openFirstIncompleteSection", "preFilterOpen",
+                       "expandAllBtn", "collapseAllBtn",
+                       "shown.bs.collapse", "prefers-reduced-motion",
+                       ".guide-section .accordion-collapse{display:block"):
+            self.assertIn(needle, template)
+        self.assertNotIn("details[data-cat]", template)
 
     def test_counter_bar_and_steppers(self):
         # The bar lives under the header (before the card body), the
@@ -831,19 +872,59 @@ class TestRender(unittest.TestCase):
             template = (Path(__file__).parent / name).read_text()
             self.assertIn(".app-header{position:sticky;top:0", template)
 
-    def test_theme_toggle_is_icon(self):
-        # The toggle is an icon-only button (moon in light mode,
-        # sun in dark mode), matching the icon-only sidebar toggle
-        # and note buttons — not a text button.
+    def test_theme_picker_is_standard(self):
+        # Single icon button (sun Light / moon Dark / half-circle
+        # Auto, no visible text) opening a labelled dropdown with
+        # the active mode checkmarked. Shared fragments only: the
+        # three templates carry placeholders, never their own copy.
+        root = Path(__file__).parent
         for name in ("template.html", "hub_template.html", "how_template.html"):
-            html = (Path(__file__).parent / name).read_text()
-            self.assertIn('<i class="bi bi-moon-fill"', html)
-            self.assertNotIn(">Theme</button>", html)
-        js = (Path(__file__).parent.parent / "assets" / "js"
-              / "theme-toggle.js").read_text()
-        self.assertIn("bi-sun-fill", js)
-        self.assertIn("bi-moon-fill", js)
-        self.assertNotIn("textContent", js)
+            html = (root / name).read_text()
+            self.assertIn("@@THEME_HEAD@@", html)
+            self.assertIn("@@THEME_PICKER@@", html)
+            self.assertIn("theme-picker.js", html)
+            self.assertNotIn("theme-toggle", html)
+        head = (root / "fragments" / "theme_head.html").read_text()
+        self.assertIn('<meta name="color-scheme" content="light dark">', head)
+        self.assertIn("data-theme-mode", head)
+        picker = (root / "fragments" / "theme_picker.html").read_text()
+        for needle in ("bi-sun-fill", "bi-moon-fill", "bi-circle-half",
+                       ">Light<", ">Dark<", ">Auto<",
+                       'role="menuitemradio"', "theme-check"):
+            self.assertIn(needle, picker)
+        js = (root.parent / "assets" / "js" / "theme-picker.js").read_text()
+        for needle in ('localStorage.setItem("at-theme", mode)',
+                       "prefers-color-scheme: dark", "addEventListener",
+                       "ArrowDown", "ArrowUp", "Home", "End", "Escape",
+                       "aria-checked"):
+            self.assertIn(needle, js)
+        self.assertFalse(
+            (root.parent / "assets" / "js" / "theme-toggle.js").exists())
+
+    def test_workflows_are_current_and_documented(self):
+        # Pages validate/build/deploy split, paired Pages actions,
+        # grouped monthly Dependabot, and docs/workflows.md naming
+        # every action used.
+        root = Path(__file__).parent.parent
+        pages = (root / ".github" / "workflows" / "pages.yml").read_text()
+        for needle in ("validate:", "build:", "deploy:",
+                       "actions/checkout@v7", "actions/configure-pages@v6",
+                       "actions/upload-pages-artifact@v5",
+                       "actions/deploy-pages@v5"):
+            self.assertIn(needle, pages)
+        check = (root / ".github" / "workflows" / "check.yml").read_text()
+        for needle in ("actions/setup-python@v7", "actions/setup-node@v7",
+                       'node-version: "24"', "ruff==0.17.6"):
+            self.assertIn(needle, check)
+        dependabot = (root / ".github" / "dependabot.yml").read_text()
+        self.assertIn("interval: monthly", dependabot)
+        self.assertIn("groups:", dependabot)
+        docs = (root / "docs" / "workflows.md").read_text()
+        for action in ("checkout", "setup-python", "setup-node",
+                       "configure-pages", "upload-pages-artifact",
+                       "deploy-pages"):
+            self.assertIn(f"actions/{action}", docs)
+            self.assertIn(f"https://github.com/actions/{action}", docs)
 
     def test_ticking_achievement_fills_sub_requirements(self):
         # Clicking an achievement header fills its sub-requirements

@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Pigeon Simulator: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 10 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,10 +206,14 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="tutorial">Tutorial</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="missions">Missions</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="grind">Grind</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tutorial" aria-pressed="false">Tutorial</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="missions" aria-pressed="false">Missions</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="grind" aria-pressed="false">Grind</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> In walkthrough order: the three tutorial gadgets first (they can be cheesed on the spot), then the first missions — including one deliberate failure — then the upgrade grind. Pops may vary slightly with the order you take days.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 10 achievements / 1,000G. No missables; about 1–2 hours in a single playthrough.</p>
@@ -189,31 +222,42 @@
 
 
 
-<details open data-cat="tutorial">
-<summary>Tutorial <small>Cheese the three gadgets before leaving the tutorial · <span class="sec-progress" data-section="tutorial"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-tutorial" data-cat="tutorial">
+<h2 class="accordion-header" id="heading-tutorial">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tutorial" aria-expanded="true" aria-controls="collapse-tutorial"><span class="guide-section-title">Tutorial</span><span class="guide-section-meta">Cheese the three gadgets before leaving the tutorial · <span class="sec-progress" data-section="tutorial"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tutorial" class="accordion-collapse collapse show" aria-labelledby="heading-tutorial">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Crime investigator! Use the Anomaly Revealer device 30 times In the tutorial, buy the Anomaly Revealer when prompted, then use it 30 times in a row."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-crime" data-gs="125" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Crime investigator!</span><span class="gs badge text-bg-warning ms-auto">125G</span></button><button type="button" class="note-btn" data-note-key="ach-crime" title="Notes for Crime investigator!" aria-label="Notes for Crime investigator!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="revealer" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Use the Anomaly Revealer device 30 times</p><p class="how">In the tutorial, buy the Anomaly Revealer when prompted, then use it 30 times in a row.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease revealer counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="revealer" data-target="30" min="0" value="0" aria-label="revealer counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase revealer counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Stop! Don&#x27;t Move! Use the Chaos Stabilizer 20 times In the next tutorial room, buy the Chaos Stabilizer and press use 20 times — each press counts even where it says you can&#x27;t use it here."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-stop" data-gs="145" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Stop! Don&#x27;t Move!</span><span class="gs badge text-bg-warning ms-auto">145G</span></button><button type="button" class="note-btn" data-note-key="ach-stop" title="Notes for Stop! Don&#x27;t Move!" aria-label="Notes for Stop! Don&#x27;t Move!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="stabilizer" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Use the Chaos Stabilizer 20 times</p><p class="how">In the next tutorial room, buy the Chaos Stabilizer and press use 20 times — each press counts even where it says you can&#x27;t use it here.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease stabilizer counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="stabilizer" data-target="20" min="0" value="0" aria-label="stabilizer counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase stabilizer counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Portal Wrapper! Use the Dimensional Seal device 10 times Buy the Dimensional Seal and use it 10 times. If presses don&#x27;t count where you bought it, carry it to the rift, close the rift with it, then use it 9 more times."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-portal" data-gs="165" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Portal Wrapper!</span><span class="gs badge text-bg-warning ms-auto">165G</span></button><button type="button" class="note-btn" data-note-key="ach-portal" title="Notes for Portal Wrapper!" aria-label="Notes for Portal Wrapper!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="seal" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Use the Dimensional Seal device 10 times</p><p class="how">Buy the Dimensional Seal and use it 10 times. If presses don&#x27;t count where you bought it, carry it to the rift, close the rift with it, then use it 9 more times.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease seal counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="seal" data-target="10" min="0" value="0" aria-label="seal counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase seal counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="missions">
-<summary>First missions <small>One upgrade, one start, one deliberate failure, then a clean day 1 · <span class="sec-progress" data-section="missions"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-missions" data-cat="missions">
+<h2 class="accordion-header" id="heading-missions">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-missions" aria-expanded="false" aria-controls="collapse-missions"><span class="guide-section-title">First missions</span><span class="guide-section-meta">One upgrade, one start, one deliberate failure, then a clean day 1 · <span class="sec-progress" data-section="missions"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-missions" class="accordion-collapse collapse" aria-labelledby="heading-missions">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Taste of power! Upgrade pigeon for the first time From the main menu choose Play to reach the mission start area, then buy any upgrade at the computer in front of you."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-taste" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Taste of power!</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-taste" title="Notes for Taste of power!" aria-label="Notes for Taste of power!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Upgrade pigeon for the first time</p><p class="how">From the main menu choose Play to reach the mission start area, then buy any upgrade at the computer in front of you.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome, Pigeon! Start the mission Climb into the van on the right of the mission start area and start a mission."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Welcome, Pigeon!</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome" title="Notes for Welcome, Pigeon!" aria-label="Notes for Welcome, Pigeon!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start the mission</p><p class="how">Climb into the van on the right of the mission start area and start a mission.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You are fired! Fail to collect the quota and fail the mission On day 1, do nothing: leave the van, wait for chaos to build, and let a moving, attacking anomaly kill you — don&#x27;t deliver anything to the collection area first. Dying resets your upgrades and drops you back to day 1, which is exactly what the route wants."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fired" data-gs="55" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">You are fired!</span><span class="gs badge text-bg-warning ms-auto">55G</span></button><button type="button" class="note-btn" data-note-key="ach-fired" title="Notes for You are fired!" aria-label="Notes for You are fired!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fail to collect the quota and fail the mission</p><p class="how">On day 1, do nothing: leave the van, wait for chaos to build, and let a moving, attacking anomaly kill you — don&#x27;t deliver anything to the collection area first. Dying resets your upgrades and drops you back to day 1, which is exactly what the route wants.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Experienced customer! Buy any piece of equipment in the shop for the first time After the reset, buy the chaos echo sensor from the item stand on the left of the mission start area. Equip the echo locator in the van before your next run — it helps find anomalies."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-experienced" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Experienced customer!</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-experienced" title="Notes for Experienced customer!" aria-label="Notes for Experienced customer!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Buy any piece of equipment in the shop for the first time</p><p class="how">After the reset, buy the chaos echo sensor from the item stand on the left of the mission start area. Equip the echo locator in the van before your next run — it helps find anomalies.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Collector! Fulfill the minimum quota on the mission Complete day 1 properly: collect anomalies (aim for around $1,000 worth, over the quota), then go into the van and hit the leave button — leaving takes about 30 seconds."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-collector" data-gs="35" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Collector!</span><span class="gs badge text-bg-warning ms-auto">35G</span></button><button type="button" class="note-btn" data-note-key="ach-collector" title="Notes for Collector!" aria-label="Notes for Collector!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Fulfill the minimum quota on the mission</p><p class="how">Complete day 1 properly: collect anomalies (aim for around $1,000 worth, over the quota), then go into the van and hit the leave button — leaving takes about 30 seconds.</p></div></article></div>
-</div></div></details>
-<details data-cat="grind">
-<summary>The grind <small>50 anomalies and every upgrade in one life · <span class="sec-progress" data-section="grind"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-grind" data-cat="grind">
+<h2 class="accordion-header" id="heading-grind">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-grind" aria-expanded="false" aria-controls="collapse-grind"><span class="guide-section-title">The grind</span><span class="guide-section-meta">50 anomalies and every upgrade in one life · <span class="sec-progress" data-section="grind"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-grind" class="accordion-collapse collapse" aria-labelledby="heading-grind">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Dutiful agent! Send 50 Anomalies for analysis Keep sending anomalies for analysis across runs until you&#x27;ve sent 50 in total."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dutiful" data-gs="110" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Dutiful agent!</span><span class="gs badge text-bg-warning ms-auto">110G</span></button><button type="button" class="note-btn" data-note-key="ach-dutiful" title="Notes for Dutiful agent!" aria-label="Notes for Dutiful agent!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="anomalies" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Send 50 Anomalies for analysis</p><p class="how">Keep sending anomalies for analysis across runs until you&#x27;ve sent 50 in total.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease anomalies counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="anomalies" data-target="50" min="0" value="0" aria-label="anomalies counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase anomalies counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You are an eagle now! Fully upgrade the pigeon Buy every upgrade in a single life, without dying — $27,860 in total. If you die on a day, dashboard and quit the game at once to roll back to before that day. Prioritize movement speed, grab the bread helmet/hat (it heals you while stood still — sit in the van to recover), switch to the Outskirts map on the second computer, and aim for $2,000–3,000 a day; expect around 10–15 runs. Some upgrades sit off-screen — scroll right to see them all."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-eagle" data-gs="180" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">You are an eagle now!</span><span class="gs badge text-bg-warning ms-auto">180G</span></button><button type="button" class="note-btn" data-note-key="ach-eagle" title="Notes for You are an eagle now!" aria-label="Notes for You are an eagle now!"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-eagle"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Fully upgrade the pigeon</p><p class="how">Buy every upgrade in a single life, without dying — $27,860 in total. If you die on a day, dashboard and quit the game at once to roll back to before that day. Prioritize movement speed, grab the bread helmet/hat (it heals you while stood still — sit in the van to recover), switch to the Outskirts map on the second computer, and aim for $2,000–3,000 a day; expect around 10–15 runs. Some upgrades sit off-screen — scroll right to see them all.</p><div class="steps"><label><input type="checkbox" class="step" id="step-ground" data-parent="ach-eagle"> Ground movement — $3,310</label><label><input type="checkbox" class="step" id="step-flying" data-parent="ach-eagle"> Flying movement — $12,650</label><label><input type="checkbox" class="step" id="step-shooting" data-parent="ach-eagle"> Shooting — $5,890</label><label><input type="checkbox" class="step" id="step-environment" data-parent="ach-eagle"> Environment — $6,010</label></div></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -231,7 +275,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -284,6 +328,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -341,14 +386,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -379,15 +425,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -402,7 +489,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -428,7 +522,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -443,15 +537,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1057,7 +1186,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

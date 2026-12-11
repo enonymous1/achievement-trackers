@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for GoldenEye 007: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 55 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,11 +206,15 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="story">Story</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="difficulty">Difficulty</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="cheats">Cheat times</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="multiplayer">Multiplayer</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="story" aria-pressed="false">Story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="difficulty" aria-pressed="false">Difficulty</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="cheats" aria-pressed="false">Cheat times</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="multiplayer" aria-pressed="false">Multiplayer</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> In walkthrough order: story missions first, then the three difficulty completions, then the cheat time trials, then multiplayer. Play Agent first, then Secret Agent, then 00 Agent — difficulty does not stack, so each of the first 18 levels must be finished on each difficulty, and the level-select checkmarks alone don&#x27;t prove a difficulty completion (check for a Best Time on the abort screen). Cheats can&#x27;t be used to unlock other achievements. Multiplayer needs no online play and can be boosted split-screen with a single controller in about 45 minutes once single player is done.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 55 achievements / 1,000G — the Xbox re-release of the 1997 classic. No missables; about 15–20 hours across 3 playthroughs plus the multiplayer cleanup.</p>
@@ -190,9 +223,13 @@
 
 
 
-<details open data-cat="story">
-<summary>Story missions <small>20 achievements · <span class="sec-progress" data-section="story"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-story" data-cat="story">
+<h2 class="accordion-header" id="heading-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-story" aria-expanded="true" aria-controls="collapse-story"><span class="guide-section-title">Story missions</span><span class="guide-section-meta">20 achievements · <span class="sec-progress" data-section="story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-story" class="accordion-collapse collapse show" aria-labelledby="heading-story">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="RUN! Complete Dam on any difficulty. Complete Dam on any difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dam" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">RUN!</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-dam" title="Notes for RUN!" aria-label="Notes for RUN!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Dam on any difficulty.</p><p class="how">Complete Dam on any difficulty.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Now try gunning for 2:05… Complete Facility on any difficulty. Complete Facility on any difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-facility" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Now try gunning for 2:05…</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-facility" title="Notes for Now try gunning for 2:05…" aria-label="Notes for Now try gunning for 2:05…"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Facility on any difficulty.</p><p class="how">Complete Facility on any difficulty.</p></div></article></div>
@@ -214,18 +251,24 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="The Cradle Will Fall Complete Cradle on any difficulty. Complete Cradle on any difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cradle" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">The Cradle Will Fall</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-cradle" title="Notes for The Cradle Will Fall" aria-label="Notes for The Cradle Will Fall"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Cradle on any difficulty.</p><p class="how">Complete Cradle on any difficulty.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="That Music, Though… Complete Aztec on any difficulty. Complete Aztec on any difficulty. Aztec is a bonus mission, unlocked after Cradle."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-aztec" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">That Music, Though…</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-aztec" title="Notes for That Music, Though…" aria-label="Notes for That Music, Though…"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Aztec on any difficulty.</p><p class="how">Complete Aztec on any difficulty. Aztec is a bonus mission, unlocked after Cradle.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Samedi Fight Fever! Complete Egyptian on any difficulty. Complete Egyptian on any difficulty. Egyptian is a bonus mission, unlocked after Cradle."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-egyptian" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Samedi Fight Fever!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-egyptian" title="Notes for Samedi Fight Fever!" aria-label="Notes for Samedi Fight Fever!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Egyptian on any difficulty.</p><p class="how">Complete Egyptian on any difficulty. Egyptian is a bonus mission, unlocked after Cradle.</p></div></article></div>
-</div></div></details>
-<details data-cat="difficulty">
-<summary>Difficulty completions <small>3 achievements · <span class="sec-progress" data-section="difficulty"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-difficulty" data-cat="difficulty">
+<h2 class="accordion-header" id="heading-difficulty">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-difficulty" aria-expanded="false" aria-controls="collapse-difficulty"><span class="guide-section-title">Difficulty completions</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="difficulty"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-difficulty" class="accordion-collapse collapse" aria-labelledby="heading-difficulty">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome Back, 007 Complete the GoldenEye story on Agent difficulty. Complete the story (the first 18 levels, Dam through Cradle) on Agent difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-agent" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Welcome Back, 007</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-agent" title="Notes for Welcome Back, 007" aria-label="Notes for Welcome Back, 007"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the GoldenEye story on Agent difficulty.</p><p class="how">Complete the story (the first 18 levels, Dam through Cradle) on Agent difficulty.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Loyal to the Mission Complete the GoldenEye story on Secret Agent difficulty. Complete the story (the first 18 levels, Dam through Cradle) on Secret Agent difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-secret" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Loyal to the Mission</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-secret" title="Notes for Loyal to the Mission" aria-label="Notes for Loyal to the Mission"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the GoldenEye story on Secret Agent difficulty.</p><p class="how">Complete the story (the first 18 levels, Dam through Cradle) on Secret Agent difficulty.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Bond... James Bond Complete the GoldenEye story on 00 Agent difficulty. Complete the story (the first 18 levels, Dam through Cradle) on 00 Agent difficulty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-00agent" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Bond... James Bond</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-00agent" title="Notes for Bond... James Bond" aria-label="Notes for Bond... James Bond"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the GoldenEye story on 00 Agent difficulty.</p><p class="how">Complete the story (the first 18 levels, Dam through Cradle) on 00 Agent difficulty.</p></div></article></div>
-</div></div></details>
-<details data-cat="cheats">
-<summary>Cheat time trials <small>21 achievements · <span class="sec-progress" data-section="cheats"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-cheats" data-cat="cheats">
+<h2 class="accordion-header" id="heading-cheats">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-cheats" aria-expanded="false" aria-controls="collapse-cheats"><span class="guide-section-title">Cheat time trials</span><span class="guide-section-meta">21 achievements · <span class="sec-progress" data-section="cheats"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-cheats" class="accordion-collapse collapse" aria-labelledby="heading-cheats">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Splash Damage Unlock Paintball Mode by completing Dam on Secret Agent in 2:40 or less. Beat Dam on Secret Agent in 2:40 or less to unlock Paintball Mode."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-paintball" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Splash Damage</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-paintball" title="Notes for Splash Damage" aria-label="Notes for Splash Damage"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock Paintball Mode by completing Dam on Secret Agent in 2:40 or less.</p><p class="how">Beat Dam on Secret Agent in 2:40 or less to unlock Paintball Mode.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I AM INVINCIBLE! Unlock Invincibility by completing Facility on 00 Agent in 2:05 or less. Beat Facility on 00 Agent in 2:05 or less to unlock Invincibility."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-invincibility" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">I AM INVINCIBLE!</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-invincibility" title="Notes for I AM INVINCIBLE!" aria-label="Notes for I AM INVINCIBLE!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock Invincibility by completing Facility on 00 Agent in 2:05 or less.</p><p class="how">Beat Facility on 00 Agent in 2:05 or less to unlock Invincibility.</p></div></article></div>
@@ -248,10 +291,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Double ZZZZAP! Unlock 2x Lasers by completing Aztec on Secret Agent in 9:00 or less. Beat Aztec on Secret Agent in 9:00 or less to unlock 2x Lasers."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-lasers" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">Double ZZZZAP!</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-lasers" title="Notes for Double ZZZZAP!" aria-label="Notes for Double ZZZZAP!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock 2x Lasers by completing Aztec on Secret Agent in 9:00 or less.</p><p class="how">Beat Aztec on Secret Agent in 9:00 or less to unlock 2x Lasers.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Full Arsenal! Unlock All Guns by completing Egyptian on 00 Agent in 6:00 or less. Beat Egyptian on 00 Agent in 6:00 or less to unlock All Guns."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-allguns" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">Full Arsenal!</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-allguns" title="Notes for Full Arsenal!" aria-label="Notes for Full Arsenal!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock All Guns by completing Egyptian on 00 Agent in 6:00 or less.</p><p class="how">Beat Egyptian on 00 Agent in 6:00 or less to unlock All Guns.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="One Shot, Just One… Unlock Golden Gun by completing Egyptian on any difficulty. Complete Egyptian on any difficulty to unlock the Golden Gun — no time limit on this one."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-goldengun" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">One Shot, Just One…</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-goldengun" title="Notes for One Shot, Just One…" aria-label="Notes for One Shot, Just One…"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock Golden Gun by completing Egyptian on any difficulty.</p><p class="how">Complete Egyptian on any difficulty to unlock the Golden Gun — no time limit on this one.</p></div></article></div>
-</div></div></details>
-<details data-cat="multiplayer">
-<summary>Multiplayer <small>11 achievements · <span class="sec-progress" data-section="multiplayer"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-multiplayer" data-cat="multiplayer">
+<h2 class="accordion-header" id="heading-multiplayer">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-multiplayer" aria-expanded="false" aria-controls="collapse-multiplayer"><span class="guide-section-title">Multiplayer</span><span class="guide-section-meta">11 achievements · <span class="sec-progress" data-section="multiplayer"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-multiplayer" class="accordion-collapse collapse" aria-labelledby="heading-multiplayer">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="World Tour Play a multiplayer match on every map. Play a match on every map — most can be done by starting a match, pausing, and exiting. Egyptian needs Egyptian on 00 Agent in single player first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-worldtour" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">World Tour</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-worldtour" title="Notes for World Tour" aria-label="Notes for World Tour"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-worldtour"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Play a multiplayer match on every map.</p><p class="how">Play a match on every map — most can be done by starting a match, pausing, and exiting. Egyptian needs Egyptian on 00 Agent in single player first.</p><div class="steps"><label><input type="checkbox" class="step" id="step-map-0" data-parent="ach-worldtour"> Complex</label><label><input type="checkbox" class="step" id="step-map-1" data-parent="ach-worldtour"> Temple</label><label><input type="checkbox" class="step" id="step-map-2" data-parent="ach-worldtour"> Caves</label><label><input type="checkbox" class="step" id="step-map-3" data-parent="ach-worldtour"> Library</label><label><input type="checkbox" class="step" id="step-map-4" data-parent="ach-worldtour"> Basement</label><label><input type="checkbox" class="step" id="step-map-5" data-parent="ach-worldtour"> Stack</label><label><input type="checkbox" class="step" id="step-map-6" data-parent="ach-worldtour"> Facility</label><label><input type="checkbox" class="step" id="step-map-7" data-parent="ach-worldtour"> Bunker</label><label><input type="checkbox" class="step" id="step-map-8" data-parent="ach-worldtour"> Archives</label><label><input type="checkbox" class="step" id="step-map-9" data-parent="ach-worldtour"> Caverns</label><label><input type="checkbox" class="step" id="step-map-10" data-parent="ach-worldtour"> Egyptian</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Decimated Play 10 multiplayer matches. Play 10 multiplayer matches."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-decimated" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#46</span><span class="ach-name">Decimated</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-decimated" title="Notes for Decimated" aria-label="Notes for Decimated"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="matches" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Play 10 multiplayer matches.</p><p class="how">Play 10 multiplayer matches.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease matches counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="matches" data-target="10" min="0" value="0" aria-label="matches counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase matches counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -264,7 +310,8 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Slapstick Comedy Play a match: Slappers Only, on Complex, Licence to Kill. Play a match with Slappers Only on Complex, Licence to Kill."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-slapstick" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#53</span><span class="ach-name">Slapstick Comedy</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-slapstick" title="Notes for Slapstick Comedy" aria-label="Notes for Slapstick Comedy"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Play a match: Slappers Only, on Complex, Licence to Kill.</p><p class="how">Play a match with Slappers Only on Complex, Licence to Kill.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Should Use a Guide Earn the &#x27;Mostly Harmless&#x27; multiplayer award. Earn the &#x27;Mostly Harmless&#x27; post-match award — it comes naturally while working through the other multiplayer matches."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-guide" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#54</span><span class="ach-name">Should Use a Guide</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-guide" title="Notes for Should Use a Guide" aria-label="Notes for Should Use a Guide"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Earn the &#x27;Mostly Harmless&#x27; multiplayer award.</p><p class="how">Earn the &#x27;Mostly Harmless&#x27; post-match award — it comes naturally while working through the other multiplayer matches.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Unusual Work Play as Oddjob in a multiplayer match. Play a match as Oddjob — he unlocks by completing Cradle on Agent in single player."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-oddjob" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#55</span><span class="ach-name">Unusual Work</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-oddjob" title="Notes for Unusual Work" aria-label="Notes for Unusual Work"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Play as Oddjob in a multiplayer match.</p><p class="how">Play a match as Oddjob — he unlocks by completing Cradle on Agent in single player.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -282,7 +329,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -335,6 +382,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -392,14 +440,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -430,15 +479,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -453,7 +543,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -479,7 +576,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -494,15 +591,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1108,7 +1240,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

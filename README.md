@@ -1,5 +1,9 @@
 # achievement-trackers
 
+[![CI](https://github.com/enonymous1/achievement-trackers/actions/workflows/ci.yml/badge.svg)](https://github.com/enonymous1/achievement-trackers/actions/workflows/ci.yml)
+[![Pages](https://github.com/enonymous1/achievement-trackers/actions/workflows/pages.yml/badge.svg)](https://github.com/enonymous1/achievement-trackers/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/github/license/enonymous1/achievement-trackers)](LICENSE)
+
 Interactive achievement trackers, housed in one GitHub Pages site.
 Every card *is* an achievement — its name, Gamerscore and requirement —
 with the short route to that achievement underneath it. Achievements
@@ -9,12 +13,12 @@ through a game in order instead of hunting through a flat list.
 **Live site:** https://enonymous1.github.io/achievement-trackers/
 
 <!-- The demo GIF below is still commented out on purpose: it needs a
-     real interaction recording (ticking, counting, theme toggle), not
+     real interaction recording (ticking, counting, theme picker), not
      a mocked animation. Uncomment it when that capture exists.
      Every other screenshot here was captured from the real local app.
 -->
 ![Hub landing page, dark mode](docs/screenshots/hub-dark.png)
-<!-- ![Ticking achievements, counters and theme toggle](docs/screenshots/tracker-demo.gif) -->
+<!-- ![Ticking achievements, counters and theme picker](docs/screenshots/tracker-demo.gif) -->
 
 ## What it looks like
 
@@ -30,8 +34,13 @@ totals the whole library (currently: 18 games · 643 achievements ·
 19,065G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
-incomplete-only toggle, phase filters, and export / import / reset for
-your progress. Ticking an achievement fills its steps and counters,
+incomplete-only toggle, phase filters, expand/collapse-all, and
+export / import / reset for your progress. Guide sections are an
+independent accordion — several can stay open at once — and the
+first incomplete section opens by default. Searching or filtering
+opens the sections containing matches; clearing the filter restores
+the sections you had open. The top-bar theme picker offers Light,
+Dark and Auto (the default, following your system live). Ticking an achievement fills its steps and counters,
 and unticking clears them; counters stop at their target with a
 yes/no gate to go past it. The top bar stays frozen while scrolling
 and carries the compact progress. Cards can carry notes, a Missable
@@ -94,7 +103,7 @@ committed rather than built on deploy.
 - **Python 3.12** — for `tools/generate.py` and `tools/check_js.py`.
   No Python packages to install; the tools use the standard library
   only.
-- **Node.js 20+** — only for `tools/check_js.py`, which runs
+- **Node.js 24+** — only for `tools/check_js.py`, which runs
   `node --check` on the inline scripts in the generated pages.
   If you never touch the templates, you can skip Node and still run
   the generator.
@@ -145,7 +154,7 @@ template placeholder, or an absolute path in a generated page.
 
 ```sh
 python3 -m unittest discover -s tools -v   # validator + rendering tests (stdlib only)
-pip install ruff && ruff check tools/       # lint (line length 100, see pyproject.toml)
+pip install ruff==0.17.6 && ruff check --no-cache tools/       # lint (line length 100, see pyproject.toml)
 python3 tools/generate.py --check           # generated pages match the data, without writing
 python3 tools/check_js.py                   # scripts pass node --check (requires Node)
 ```
@@ -168,8 +177,10 @@ Schema, per game file:
 - `legacy_key` and `legacy_migration` are optional, for moving
   progress from an older tracker key (see the Dungeons file).
 - Sections: `id`, `title`, optional `subtitle`, optional `intro`,
-  `achievements`, `step_cards`. The first section is open by
-  default; later sections start collapsed. If `subtitle` is set on
+  `achievements`, `step_cards`. Section ids must be unique and
+  URL-safe (they become accordion element ids). Sections render as
+  an independent accordion; the first incomplete section opens by
+  default. If `subtitle` is set on
   an achievement section it replaces the computed
   "N achievements, XG" summary; otherwise that summary is computed.
 - Achievements: `id`, `name`, `gs` (non-negative integer — a
@@ -227,16 +238,17 @@ achievement-trackers/
   assets/vendor/              # AdminLTE shell, vendored — no CDN
   assets/css/sidebar.css      # shared left-sidebar layout
   assets/css/tracker-cards.css # shared card language (game + How demos)
-  assets/js/theme-toggle.js   # shared theme toggle (see below)
+  assets/js/theme-picker.js   # shared Light/Dark/Auto theme picker
   assets/js/sidebar-state.js  # sidebar collapsed/open persistence
   assets/favicon.svg          # trophy favicon
   data/<slug>.json            # the game data — edit this
   data/schema.json            # human-readable schema for game data
   docs/architecture.svg       # pipeline diagram
+  docs/workflows.md           # GitHub Actions workflows and actions used
   docs/screenshots/           # real captures from the local app
   tools/generate.py           # validator + renderer
   tools/config.py             # repo URL, shell versions, vendor list
-  tools/fragments/            # card markup (achievement, step, counter)
+  tools/fragments/            # card + theme-picker markup fragments
   tools/check_js.py           # node --check for scripts
   tools/test_generate.py      # stdlib unit tests
   tools/template.html         # the tracker page template
@@ -258,7 +270,7 @@ achievement-trackers/
 | `declared total_gs … does not match sum` | A `gs` value in the JSON is wrong, or `total_gs` is stale. Fix the data, not the check. |
 | `duplicate achievement/step id` | Ids must be unique across the whole game file, not just within a section. Rename the newer one. |
 | `missing vendored shell asset` | `assets/vendor/` is incomplete (e.g. a partial clone). Restore it; the generator refuses to ship pages with broken shell links. |
-| `check_js.py: node not found` | Install Node 20+, or skip the JS check locally — CI still runs it. |
+| `check_js.py: node not found` | Install Node 24+, or skip the JS check locally — CI still runs it. |
 | Progress lost / "Not started yet" after clearing data | Progress lives in localStorage only. Clearing site data, switching browsers, or using private mode starts fresh. Export progress first if it matters. |
 
 ## Architecture
@@ -275,8 +287,13 @@ grouped under A–Z letter headers, and a How it works link anchored to the
 bottom; the sidebar collapses with the hamburger in the top bar,
 and that state persists across pages on its own localStorage key.
 The top bar is frozen while scrolling and carries the compact
-progress (text plus a thin bar) and the icon light/dark toggle, on
-the shared `at-theme` localStorage key. The generator computes the relative
+progress (text plus a thin bar) and the icon theme picker
+(Light / Dark / Auto, Auto by default and following the system
+live; the stored `at-theme` value is the mode, not the resolved
+theme). The picker's head script and markup are shared fragments
+under `tools/fragments/`, so the hub, game and How pages cannot
+drift into three pickers. Guide sections render as an independent
+AdminLTE/Bootstrap accordion: opening one never closes another. The generator computes the relative
 asset prefix per page (`./assets/` from the hub, `../assets/` from a
 game or How page), and refuses to emit absolute paths.
 
@@ -285,8 +302,8 @@ one key per game for ticks, steps, counters and notes, read by the hub
 to show per-game progress. Card markup lives in HTML fragments under
 `tools/fragments/` (not in Python strings), shell versions and the
 repo URL live in `tools/config.py`, and the tracker JS is inline in
-each generated page while the theme toggle and sidebar-state
-persistence are shared files (`assets/js/theme-toggle.js`,
+each generated page while the theme picker and sidebar-state
+persistence are shared files (`assets/js/theme-picker.js`,
 `assets/js/sidebar-state.js`) loaded by all three templates. The
 card styling itself is shared too (`assets/css/tracker-cards.css`),
 so the How page's live demo cards — real cards rendered from the
@@ -300,16 +317,20 @@ Deployment is GitHub Actions, not branch publishing:
 
 1. Push to `main` (or run the `Pages` workflow manually via
    `workflow_dispatch`).
-2. The `Pages` workflow first calls the shared `check.yml` workflow
-   (unit tests, ruff, `generate.py --check`, `check_js.py`), then —
-   on `main` only — stages only site files (`index.html`, `assets/`,
-   `how-it-works/`, and each game directory under `games/`, all
-   derived from the data slugs) into `_site/` and deploys with
-   `configure-pages` → `upload-pages-artifact` (`_site/`) →
-   `deploy-pages`, under the `github-pages` environment with
-   `contents: read`, `pages: write`, `id-token: write` permissions
-   and a `pages` concurrency group that never cancels an in-flight
-   deploy.
+2. The `Pages` workflow runs validate → build → deploy as three
+   separate jobs. Validate calls the shared `check.yml` workflow
+   (unit tests, ruff, `generate.py --check`, `check_js.py`). Build
+   — on `main` only — stages only site files (`index.html`,
+   `assets/`, `how-it-works/`, and each game directory under
+   `games/`, all derived from the data slugs) into `_site/` and
+   uploads it with `configure-pages` → `upload-pages-artifact`.
+   Deploy publishes that artifact with `deploy-pages` under the
+   `github-pages` environment; only the deploy job holds
+   `pages: write` + `id-token: write`, and a `pages` concurrency
+   group never cancels an in-flight deploy. Splitting build from
+   deploy avoids GitHub's same-job artifact-visibility transient.
+   See [docs/workflows.md](docs/workflows.md) for every workflow
+   and action used.
 3. The `CI` workflow calls the same shared checks on every push and
    pull request to `main`, so the two workflows cannot drift apart.
 

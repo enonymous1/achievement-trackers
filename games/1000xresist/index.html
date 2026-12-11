@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for 1000xRESIST: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 32 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,12 +206,16 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="prologue-ch1">Ch 1</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ch2-4">Ch 2–4</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ch5-6">Ch 5–6</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ch7-x">Ch 7–X</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="endings">Endings</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="prologue-ch1" aria-pressed="false">Ch 1</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ch2-4" aria-pressed="false">Ch 2–4</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ch5-6" aria-pressed="false">Ch 5–6</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ch7-x" aria-pressed="false">Ch 7–X</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="endings" aria-pressed="false">Endings</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> In story order, with each chapter&#x27;s talk-to-everyone achievement placed in its chapter and the Orchard landmarks grouped with Chapters 2–4 (they&#x27;re explorable from Chapter 2). The talk achievements must be done before each section&#x27;s confirmation interaction — most characters can&#x27;t be spoken to twice, so sweep with the compass before confirming. Endings are all chosen in the epilogue: view the five An Endings first, then the two Epitaphs; Chapter 10 via chapter select cleans up the rest.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 32 achievements / 1,000G. No TrueAchievements walkthrough exists, so route notes are paraphrased from the Steam 100% guide; about 12–15 hours.</p>
@@ -191,17 +224,24 @@
 
 
 
-<details open data-cat="prologue-ch1">
-<summary>Prologue &amp; Chapter 1 <small>3 achievements · <span class="sec-progress" data-section="prologue-ch1"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-prologue-ch1" data-cat="prologue-ch1">
+<h2 class="accordion-header" id="heading-prologue-ch1">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-prologue-ch1" aria-expanded="true" aria-controls="collapse-prologue-ch1"><span class="guide-section-title">Prologue &amp; Chapter 1</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="prologue-ch1"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-prologue-ch1" class="accordion-collapse collapse show" aria-labelledby="heading-prologue-ch1">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="I want you to see from the beginning Complete Chapter [REDACTED] Finish the prologue chapter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-beginning" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">I want you to see from the beginning</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-beginning" title="Notes for I want you to see from the beginning" aria-label="Notes for I want you to see from the beginning"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter [REDACTED]</p><p class="how">Finish the prologue chapter.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Her name was Iris Complete Chapter 1 Finish Chapter 1."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-iris" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Her name was Iris</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-iris" title="Notes for Her name was Iris" aria-label="Notes for Her name was Iris"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 1</p><p class="how">Finish Chapter 1.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Saying your goodbyes Talk to all characters in the High School in Chapter 1 Talk to everyone in the High School in both time periods before the chapter moves on — unlock time travel first (Gymnasium, Rooftop, Gym Door, Jiao&#x27;s Picture), then sweep with the compass; Jiao&#x27;s don&#x27;t count, and most people can&#x27;t be spoken to twice. It pops when you start talking to the last person."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-goodbyes" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Saying your goodbyes</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-goodbyes" title="Notes for Saying your goodbyes" aria-label="Notes for Saying your goodbyes"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Talk to all characters in the High School in Chapter 1</p><p class="how">Talk to everyone in the High School in both time periods before the chapter moves on — unlock time travel first (Gymnasium, Rooftop, Gym Door, Jiao&#x27;s Picture), then sweep with the compass; Jiao&#x27;s don&#x27;t count, and most people can&#x27;t be spoken to twice. It pops when you start talking to the last person.</p></div></article></div>
-</div></div></details>
-<details data-cat="ch2-4">
-<summary>Chapters 2–4 &amp; the Orchard <small>11 achievements · <span class="sec-progress" data-section="ch2-4"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ch2-4" data-cat="ch2-4">
+<h2 class="accordion-header" id="heading-ch2-4">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ch2-4" aria-expanded="false" aria-controls="collapse-ch2-4"><span class="guide-section-title">Chapters 2–4 &amp; the Orchard</span><span class="guide-section-meta">11 achievements · <span class="sec-progress" data-section="ch2-4"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ch2-4" class="accordion-collapse collapse" aria-labelledby="heading-ch2-4">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="I&#x27;ve been thinking about family Complete Chapter 2 Finish Chapter 2."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-family" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">I&#x27;ve been thinking about family</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-family" title="Notes for I&#x27;ve been thinking about family" aria-label="Notes for I&#x27;ve been thinking about family"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 2</p><p class="how">Finish Chapter 2.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Perform your function, Watcher Talk to all characters in the Orchard in Chapter 2 Talk to everyone in the Orchard before moving on — Bang Bang Fire doesn&#x27;t count. Use the compass to find stragglers."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-watcher" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Perform your function, Watcher</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-watcher" title="Notes for Perform your function, Watcher" aria-label="Notes for Perform your function, Watcher"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Talk to all characters in the Orchard in Chapter 2</p><p class="how">Talk to everyone in the Orchard before moving on — Bang Bang Fire doesn&#x27;t count. Use the compass to find stragglers.</p></div></article></div>
@@ -214,30 +254,39 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="A prayer room Find the pillar room in the Orchard Left of the waterfall into the glass walkway (Shrine Courtyard), straight past the white arch, right up the wooden spiral stairs, then the grey stairs on the left — don&#x27;t cross the bridge — into the prayer room."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-prayer" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">A prayer room</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-prayer" title="Notes for A prayer room" aria-label="Notes for A prayer room"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find the pillar room in the Orchard</p><p class="how">Left of the waterfall into the glass walkway (Shrine Courtyard), straight past the white arch, right up the wooden spiral stairs, then the grey stairs on the left — don&#x27;t cross the bridge — into the prayer room.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I think it&#x27;s a fox Find the skull shrine in the Orchard Left of the waterfall into the Shrine Courtyard, first right through the white arch."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fox" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">I think it&#x27;s a fox</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-fox" title="Notes for I think it&#x27;s a fox" aria-label="Notes for I think it&#x27;s a fox"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find the skull shrine in the Orchard</p><p class="how">Left of the waterfall into the Shrine Courtyard, first right through the white arch.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Do some self-reflection Find the mirror shrine in the Orchard Take stairs &#x27;D&#x27; by the waterfall and turn left toward the mirror shrine."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mirror" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Do some self-reflection</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-mirror" title="Notes for Do some self-reflection" aria-label="Notes for Do some self-reflection"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find the mirror shrine in the Orchard</p><p class="how">Take stairs &#x27;D&#x27; by the waterfall and turn left toward the mirror shrine.</p></div></article></div>
-</div></div></details>
-<details data-cat="ch5-6">
-<summary>Chapters 5–6 <small>5 achievements · <span class="sec-progress" data-section="ch5-6"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ch5-6" data-cat="ch5-6">
+<h2 class="accordion-header" id="heading-ch5-6">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ch5-6" aria-expanded="false" aria-controls="collapse-ch5-6"><span class="guide-section-title">Chapters 5–6</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="ch5-6"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ch5-6" class="accordion-collapse collapse" aria-labelledby="heading-ch5-6">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="I always find you, don&#x27;t I? Complete Chapter 5 Finish Chapter 5."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-findyou" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">I always find you, don&#x27;t I?</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-findyou" title="Notes for I always find you, don&#x27;t I?" aria-label="Notes for I always find you, don&#x27;t I?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 5</p><p class="how">Finish Chapter 5.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I want you to call me Blue Complete Chapter 6 Finish Chapter 6."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-blue" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">I want you to call me Blue</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-blue" title="Notes for I want you to call me Blue" aria-label="Notes for I want you to call me Blue"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 6</p><p class="how">Finish Chapter 6.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="A clone about town Talk to all characters in Old Town in Chapter 6 Part 1 After seeing the Bartender at The Bar but before returning her ingredients, talk to everyone in Old Town."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-clone" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">A clone about town</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-clone" title="Notes for A clone about town" aria-label="Notes for A clone about town"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Talk to all characters in Old Town in Chapter 6 Part 1</p><p class="how">After seeing the Bartender at The Bar but before returning her ingredients, talk to everyone in Old Town.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Destroy The Provisional Government Destroy The Provisional Government In Chapter 6, after gaining upstairs privileges and finishing the required tasks, take your seat in the audience to complete &#x27;Attend The Play&#x27;."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-destroy" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Destroy The Provisional Government</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-destroy" title="Notes for Destroy The Provisional Government" aria-label="Notes for Destroy The Provisional Government"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Destroy The Provisional Government</p><p class="how">In Chapter 6, after gaining upstairs privileges and finishing the required tasks, take your seat in the audience to complete &#x27;Attend The Play&#x27;.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Somebody has to tend bar Talk to all characters in Old Town and the Orchard in Chapter 6 Part 3 Talk to everyone in Old Town and the Orchard in Chapter 6 Part 3 — the Red Shells outside the residence don&#x27;t count, but you must speak to at least one Jiao-Type."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tendbar" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Somebody has to tend bar</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-tendbar" title="Notes for Somebody has to tend bar" aria-label="Notes for Somebody has to tend bar"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Talk to all characters in Old Town and the Orchard in Chapter 6 Part 3</p><p class="how">Talk to everyone in Old Town and the Orchard in Chapter 6 Part 3 — the Red Shells outside the residence don&#x27;t count, but you must speak to at least one Jiao-Type.</p></div></article></div>
-</div></div></details>
-<details data-cat="ch7-x">
-<summary>Chapters 7–X <small>5 achievements · <span class="sec-progress" data-section="ch7-x"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ch7-x" data-cat="ch7-x">
+<h2 class="accordion-header" id="heading-ch7-x">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ch7-x" aria-expanded="false" aria-controls="collapse-ch7-x"><span class="guide-section-title">Chapters 7–X</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="ch7-x"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ch7-x" class="accordion-collapse collapse" aria-labelledby="heading-ch7-x">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="噉慢慢爬囉 (Then just slowly crawl) Complete Chapter 7 Finish Chapter 7."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-crawl" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">噉慢慢爬囉 (Then just slowly crawl)</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-crawl" title="Notes for 噉慢慢爬囉 (Then just slowly crawl)" aria-label="Notes for 噉慢慢爬囉 (Then just slowly crawl)"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 7</p><p class="how">Finish Chapter 7.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Sometimes you don&#x27;t fit in the backpack Complete Chapter 8 Finish Chapter 8."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-backpack" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Sometimes you don&#x27;t fit in the backpack</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-backpack" title="Notes for Sometimes you don&#x27;t fit in the backpack" aria-label="Notes for Sometimes you don&#x27;t fit in the backpack"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 8</p><p class="how">Finish Chapter 8.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Our own path to blood Complete Chapter 9 Finish Chapter 9."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-blood" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Our own path to blood</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-blood" title="Notes for Our own path to blood" aria-label="Notes for Our own path to blood"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 9</p><p class="how">Finish Chapter 9.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pacific 50 Descend Talk to all recordings of members of The 50 in Chapter 9 Talk to every recording of The 50 across floors -16 to -01 in Chapter 9 — the guide lists them floor by floor; use the compass to catch stragglers."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pacific" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Pacific 50 Descend</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-pacific" title="Notes for Pacific 50 Descend" aria-label="Notes for Pacific 50 Descend"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Talk to all recordings of members of The 50 in Chapter 9</p><p class="how">Talk to every recording of The 50 across floors -16 to -01 in Chapter 9 — the guide lists them floor by floor; use the compass to catch stragglers.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Let this thread be… Complete Chapter X Finish Chapter X."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-thread" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Let this thread be…</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-thread" title="Notes for Let this thread be…" aria-label="Notes for Let this thread be…"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter X</p><p class="how">Finish Chapter X.</p></div></article></div>
-</div></div></details>
-<details data-cat="endings">
-<summary>Endings <small>8 achievements · <span class="sec-progress" data-section="endings"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-endings" data-cat="endings">
+<h2 class="accordion-header" id="heading-endings">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-endings" aria-expanded="false" aria-controls="collapse-endings"><span class="guide-section-title">Endings</span><span class="guide-section-meta">8 achievements · <span class="sec-progress" data-section="endings"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-endings" class="accordion-collapse collapse" aria-labelledby="heading-endings">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="An Ending: Scorched Earth An Ending: Scorched Earth In the epilogue, turn off every light (Parents may stay on) and confirm with Secretary."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-scorched" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">An Ending: Scorched Earth</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-scorched" title="Notes for An Ending: Scorched Earth" aria-label="Notes for An Ending: Scorched Earth"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">An Ending: Scorched Earth</p><p class="how">In the epilogue, turn off every light (Parents may stay on) and confirm with Secretary.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="An Ending: Her Name Is Not Mauve An Ending: Her Name Is Not Mauve In the epilogue, leave Mauve&#x27;s light on and confirm with Secretary."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mauve" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">An Ending: Her Name Is Not Mauve</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-mauve" title="Notes for An Ending: Her Name Is Not Mauve" aria-label="Notes for An Ending: Her Name Is Not Mauve"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">An Ending: Her Name Is Not Mauve</p><p class="how">In the epilogue, leave Mauve&#x27;s light on and confirm with Secretary.</p></div></article></div>
@@ -247,7 +296,8 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Ending: Epitaphs (Blue) Ending: Epitaphs (Blue) In the epilogue, turn off Mauve, Red Guard, and Principal (Sisters and Jiaos on), then confirm with Secretary."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-blue-end" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Ending: Epitaphs (Blue)</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-blue-end" title="Notes for Ending: Epitaphs (Blue)" aria-label="Notes for Ending: Epitaphs (Blue)"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Ending: Epitaphs (Blue)</p><p class="how">In the epilogue, turn off Mauve, Red Guard, and Principal (Sisters and Jiaos on), then confirm with Secretary.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Ending: Epitaphs (Red) Ending: Epitaphs (Red) In the epilogue, turn off Mauve and Red Guard only (Sisters, Jiaos, and Principal on), then confirm with Secretary."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-red-end" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Ending: Epitaphs (Red)</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-red-end" title="Notes for Ending: Epitaphs (Red)" aria-label="Notes for Ending: Epitaphs (Red)"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Ending: Epitaphs (Red)</p><p class="how">In the epilogue, turn off Mauve and Red Guard only (Sisters, Jiaos, and Principal on), then confirm with Secretary.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Hekki Allmo Complete The Game View the epilogue through either Epitaphs ending. Watch all five An Endings first — they return you to the final scene so you can change the lights; after your first finish, Chapter 10 via chapter select lets you collect the rest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-hekki" data-gs="100" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Hekki Allmo</span><span class="gs badge text-bg-warning ms-auto">100G</span></button><button type="button" class="note-btn" data-note-key="ach-hekki" title="Notes for Hekki Allmo" aria-label="Notes for Hekki Allmo"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete The Game</p><p class="how">View the epilogue through either Epitaphs ending. Watch all five An Endings first — they return you to the final scene so you can change the lights; after your first finish, Chapter 10 via chapter select lets you collect the rest.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -265,7 +315,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -318,6 +368,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -375,14 +426,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -413,15 +465,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -436,7 +529,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -462,7 +562,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -477,15 +577,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1091,7 +1226,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

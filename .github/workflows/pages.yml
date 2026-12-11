@@ -1,5 +1,10 @@
 name: Pages
 
+# Validate, build and deploy are separate jobs on purpose.
+# Uploading the Pages artifact and deploying it from the same job
+# can hit GitHub's "Found 0 artifact(s)" visibility transient;
+# the job handoff avoids it, and re-running a failed deploy never
+# uploads a second artifact. See docs/workflows.md.
 on:
   push:
     branches: [main]
@@ -8,27 +13,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  check:
+  validate:
     uses: ./.github/workflows/check.yml
 
-  deploy:
-    needs: check
+  build:
+    needs: validate
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
       # Stage only site files. Uploading the repo root would also
       # deploy .github/, tools/ and data/ — nothing secret, but no
       # visitor needs them, and a future accidental file would ship
@@ -48,9 +50,21 @@ jobs:
             slug=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['slug'])" "$d")
             cp -r "games/$slug" _site/games/
           done
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

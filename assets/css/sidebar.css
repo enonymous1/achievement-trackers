@@ -13,6 +13,21 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  /* Thin themed scrollbar with a stable gutter, so the menu does
+     not shift sideways when the bar appears. */
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--bs-secondary-color) transparent;
+}
+.sidebar-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar-wrapper::-webkit-scrollbar-thumb {
+  background: var(--bs-secondary-color);
+  border-radius: 99px;
+}
+.sidebar-wrapper::-webkit-scrollbar-track {
+  background: transparent;
 }
 .sidebar-bottom {
   margin-top: auto;
@@ -21,4 +36,47 @@
 }
 .sidebar-brand .brand-text {
   font-size: 1.05rem;
+}
+
+/* Theme picker: one icon button in the top bar (sun Light, moon
+   Dark, half-circle Auto, no visible text) opening a labelled
+   dropdown. The active mode is highlighted and checkmarked. */
+.theme-picker-button:focus-visible,
+.theme-option:focus-visible {
+  outline: 2px solid var(--bs-success);
+  outline-offset: 2px;
+}
+.theme-menu {
+  /* Self-managed menu (not Bootstrap's .dropdown-menu, whose
+     data-api keydown handler assumes a data-bs-toggle toggle). */
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+.theme-menu.show {
+  display: block;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.theme-option span {
+  flex: 1 1 auto;
+}
+.theme-option .theme-check {
+  visibility: hidden;
+}
+.theme-option[aria-checked="true"] .theme-check {
+  visibility: visible;
 }

@@ -4,6 +4,40 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — UI and repo refresh: theme picker, accordion guides
+
+### Changed
+
+- **Theme picker** — the binary light/dark toggle is now the
+  standard Light / Dark / Auto picker: one icon button in the top
+  bar (sun / moon / half-circle, no visible text) opening a
+  labelled dropdown with the active mode highlighted and
+  checkmarked, full keyboard support, Auto by default and
+  following the system live. The stored `at-theme` value is the
+  mode; an existing light/dark value reads as an explicit pick.
+  Head script and markup are shared fragments, so hub, game and
+  How pages cannot drift.
+- **Accordion guides** — sections render as an independent
+  AdminLTE/Bootstrap accordion (no one-open-at-a-time rule), with
+  progress and a completion check in each header, Expand all /
+  Collapse all, and the first incomplete section open by default.
+  Search, phase filters and "Incomplete only" open sections
+  containing matches — results are no longer stranded behind a
+  closed header — and clearing a filter restores the previously
+  open sections. Phase pills open and scroll to their section;
+  print expands everything. Section ids are now validated unique
+  and URL-safe, since they become accordion element ids.
+- **Workflows** — Pages is validate → build → deploy as three
+  jobs (no same-job artifact upload/deploy), actions bumped
+  (checkout/setup-python/setup-node v7, configure-pages v6,
+  upload-pages-artifact/deploy-pages v5 as a pair), Node 24,
+  ruff pinned, Dependabot grouped monthly for actions only, and
+  `docs/workflows.md` documents every workflow and action with
+  vendor, link and typical usage.
+- README badges, recaptured screenshots, and How-it-works text
+  for the picker and accordion. Sidebar gets a thin themed
+  scrollbar with a stable gutter.
+
 ## 2026-12-11 — Game #18: Genshin Impact
 
 ### Added

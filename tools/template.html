@@ -9,19 +9,7 @@
 <meta property="og:description" content="Achievement-first tracker for @@TITLE@@: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="@@ASSET_PREFIX@@favicon.svg">
-<script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
-  (function () {
-    try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-bs-theme", theme);
-    } catch (e) {}
-  })();
-</script>
+@@THEME_HEAD@@
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/adminlte.min.css">
@@ -50,13 +38,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +66,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +84,7 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / @@TOTAL_COUNT@@ · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        @@THEME_PICKER@@
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -148,8 +145,12 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
 @@FILTER_BUTTONS@@
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> @@ORDER_NOTE@@</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> @@SCOPE_NOTE@@</p>
@@ -176,7 +177,7 @@
 </div>
 <script src="@@ASSET_PREFIX@@vendor/bootstrap.bundle.min.js"></script>
 <script src="@@ASSET_PREFIX@@vendor/adminlte.min.js"></script>
-<script src="@@ASSET_PREFIX@@js/theme-toggle.js"></script>
+<script src="@@ASSET_PREFIX@@js/theme-picker.js"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -229,6 +230,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -286,14 +288,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -324,15 +327,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -347,7 +391,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -373,7 +424,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -388,15 +439,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1002,7 +1088,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

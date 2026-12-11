@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Genshin Impact: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 57 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,16 +206,20 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="mondstadt">Mondstadt</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="liyue">Liyue &amp; Abyss</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ascension">Ascension</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="inazuma">Inazuma</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="sumeru">Sumeru</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="fontaine">Fontaine</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="natlan">Natlan</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="nod-krai">Nod-Krai</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="snezhnaya">Snezhnaya</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="mondstadt" aria-pressed="false">Mondstadt</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="liyue" aria-pressed="false">Liyue &amp; Abyss</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ascension" aria-pressed="false">Ascension</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="inazuma" aria-pressed="false">Inazuma</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="sumeru" aria-pressed="false">Sumeru</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="fontaine" aria-pressed="false">Fontaine</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="natlan" aria-pressed="false">Natlan</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="nod-krai" aria-pressed="false">Nod-Krai</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="snezhnaya" aria-pressed="false">Snezhnaya</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Route order follows the Archon Quest through the nations: Mondstadt and Dragonspine, Liyue, Inazuma, Sumeru, Fontaine, Natlan, Nod-Krai, then Snezhnaya. Start the time gates early and keep them running in the background: reputation bounties/requests share one weekly cap across all nations, the Frostbearing Tree&#x27;s Crimson Wish refreshes Monday and Friday, and Second Blooming takes about eleven real days. Nothing is missable and no achievement is event-locked; the only co-op one is Unswerving, and only the host gets it.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full Xbox list as of December 2026: all 57 achievements / 1,815G — base game 42 / 1,440G plus four update packs (Series XI, Version Luna I, Version Luna VIII, Version 7.0) worth 15 / 375G. The list grows with new versions, so this page is a snapshot. The ~1,400 in-game achievements are not Xbox achievements and are out of scope. Route notes paraphrased from the sources below. About 300–500 hours.</p>
@@ -195,9 +228,13 @@
 
 
 
-<details open data-cat="mondstadt">
-<summary>Mondstadt &amp; Dragonspine <small>7 achievements · <span class="sec-progress" data-section="mondstadt"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-mondstadt" data-cat="mondstadt">
+<h2 class="accordion-header" id="heading-mondstadt">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-mondstadt" aria-expanded="true" aria-controls="collapse-mondstadt"><span class="guide-section-title">Mondstadt &amp; Dragonspine</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="mondstadt"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-mondstadt" class="accordion-collapse collapse show" aria-labelledby="heading-mondstadt">
+<div class="accordion-body section-body">
 <p class="text-secondary">Light the map, grab every waypoint, and start Hertha&#x27;s reputation weeks early — the weekly bounty/request cap is shared across every nation, so spend it on one region at a time. Dragonspine&#x27;s tree is the first offering system; its last levels are time-gated.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Mondstadt: Continental Explorer Light up the entire Mondstadt map (excluding the Dragonspine area). Activate every Statue of the Seven in Mondstadt to reveal the whole map. Comes naturally in the prologue."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-continental-explorer" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Mondstadt: Continental Explorer</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-continental-explorer" title="Notes for Mondstadt: Continental Explorer" aria-label="Notes for Mondstadt: Continental Explorer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Light up the entire Mondstadt map (excluding the Dragonspine area).</p><p class="how">Activate every Statue of the Seven in Mondstadt to reveal the whole map. Comes naturally in the prologue.</p></div></article></div>
@@ -207,10 +244,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Scarlet Sprouts (I) Raise the Frostbearing Tree to Lv. 4. Thaw the tree during In the Mountains, then offer Crimson Agates found around Dragonspine — 10 per level."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-scarlet-sprouts-1" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Scarlet Sprouts (I)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-scarlet-sprouts-1" title="Notes for Scarlet Sprouts (I)" aria-label="Notes for Scarlet Sprouts (I)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="frostbearing-tree" data-target="4"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Raise the Frostbearing Tree to Lv. 4.</p><p class="how">Thaw the tree during In the Mountains, then offer Crimson Agates found around Dragonspine — 10 per level.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease frostbearing-tree counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="frostbearing-tree" data-target="4" min="0" value="0" aria-label="frostbearing-tree counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase frostbearing-tree counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Scarlet Sprouts (II) Raise the Frostbearing Tree to Lv. 8. Keep offering Crimson Agates. Level 8 unlocks Crimson Wish, the repeatable source for the rest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-scarlet-sprouts-2" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Scarlet Sprouts (II)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-scarlet-sprouts-2" title="Notes for Scarlet Sprouts (II)" aria-label="Notes for Scarlet Sprouts (II)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="frostbearing-tree" data-target="8"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Raise the Frostbearing Tree to Lv. 8.</p><p class="how">Keep offering Crimson Agates. Level 8 unlocks Crimson Wish, the repeatable source for the rest.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease frostbearing-tree counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="frostbearing-tree" data-target="8" min="0" value="0" aria-label="frostbearing-tree counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase frostbearing-tree counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Scarlet Sprouts (III) Raise the Frostbearing Tree to Lv. 12. 110 Crimson Agates total, but only about 80 exist in the world. The rest come from Crimson Wish tasks, up to 5 every Monday and Friday — budget roughly three weeks."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-scarlet-sprouts-3" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Scarlet Sprouts (III)</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-scarlet-sprouts-3" title="Notes for Scarlet Sprouts (III)" aria-label="Notes for Scarlet Sprouts (III)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="frostbearing-tree" data-target="12"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Raise the Frostbearing Tree to Lv. 12.</p><p class="how">110 Crimson Agates total, but only about 80 exist in the world. The rest come from Crimson Wish tasks, up to 5 every Monday and Friday — budget roughly three weeks.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease frostbearing-tree counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="frostbearing-tree" data-target="12" min="0" value="0" aria-label="frostbearing-tree counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase frostbearing-tree counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="liyue">
-<summary>Liyue &amp; the Spiral Abyss <small>8 achievements · <span class="sec-progress" data-section="liyue"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-liyue" data-cat="liyue">
+<h2 class="accordion-header" id="heading-liyue">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-liyue" aria-expanded="false" aria-controls="collapse-liyue"><span class="guide-section-title">Liyue &amp; the Spiral Abyss</span><span class="guide-section-meta">8 achievements · <span class="sec-progress" data-section="liyue"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-liyue" class="accordion-collapse collapse" aria-labelledby="heading-liyue">
+<div class="accordion-body section-body">
 <p class="text-secondary">The Liyue Archon Quest, the game&#x27;s only co-op achievement, the first statue max, and the Abyss. Floor 12 is endgame — two built teams — so park Down We Go (III) until your roster is ready; stars are not required, just clear.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Geo: Of Mountains High Obtain the power of Geo. Resonate the Traveler with any Statue of the Seven in Liyue."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-of-mountains-high" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Geo: Of Mountains High</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-of-mountains-high" title="Notes for Geo: Of Mountains High" aria-label="Notes for Geo: Of Mountains High"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the power of Geo.</p><p class="how">Resonate the Traveler with any Statue of the Seven in Liyue.</p></div></article></div>
@@ -221,10 +261,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Down We Go (I) Clear Floor 4 of the Spiral Abyss. The Abyss sits on Musk Reef, reached through the portal at Cape Oath. Clear all three chambers of Floor 4."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-down-we-go-1" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Down We Go (I)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-down-we-go-1" title="Notes for Down We Go (I)" aria-label="Notes for Down We Go (I)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="spiral-abyss" data-target="4"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Clear Floor 4 of the Spiral Abyss.</p><p class="how">The Abyss sits on Musk Reef, reached through the portal at Cape Oath. Clear all three chambers of Floor 4.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease spiral-abyss counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="spiral-abyss" data-target="4" min="0" value="0" aria-label="spiral-abyss counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase spiral-abyss counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Down We Go (II) Clear Floor 8 of the Spiral Abyss. Floors 5–8 split into two halves, so you need two teams. Clearing is enough — star ratings do not matter here."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-down-we-go-2" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Down We Go (II)</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-down-we-go-2" title="Notes for Down We Go (II)" aria-label="Notes for Down We Go (II)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="spiral-abyss" data-target="8"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Clear Floor 8 of the Spiral Abyss.</p><p class="how">Floors 5–8 split into two halves, so you need two teams. Clearing is enough — star ratings do not matter here.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease spiral-abyss counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="spiral-abyss" data-target="8" min="0" value="0" aria-label="spiral-abyss counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase spiral-abyss counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Down We Go (III) Clear Floor 12 of the Spiral Abyss. The hardest combat check on the list. Come back with two level-80+ teams, levelled talents and decent artifacts; again, any clear counts, no stars needed."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-down-we-go-3" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Down We Go (III)</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-down-we-go-3" title="Notes for Down We Go (III)" aria-label="Notes for Down We Go (III)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="spiral-abyss" data-target="12"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Clear Floor 12 of the Spiral Abyss.</p><p class="how">The hardest combat check on the list. Come back with two level-80+ teams, levelled talents and decent artifacts; again, any clear counts, no stars needed.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease spiral-abyss counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="spiral-abyss" data-target="12" min="0" value="0" aria-label="spiral-abyss counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase spiral-abyss counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="ascension">
-<summary>Character &amp; weapon ascension <small>6 achievements · <span class="sec-progress" data-section="ascension"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ascension" data-cat="ascension">
+<h2 class="accordion-header" id="heading-ascension">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ascension" aria-expanded="false" aria-controls="collapse-ascension"><span class="guide-section-title">Character &amp; weapon ascension</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="ascension"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ascension" class="accordion-collapse collapse" aria-labelledby="heading-ascension">
+<div class="accordion-body section-body">
 <p class="text-secondary">These ride along with normal progression. Phase 6 means level 80 unlocked, so they land once your Adventure Rank and world level let you farm the materials.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Onward and Upward (I) Ascend a character to Phase 2 for the first time. Raise any character to level 40 and ascend. Your first boss-material farm."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-onward-and-upward-1" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Onward and Upward (I)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-onward-and-upward-1" title="Notes for Onward and Upward (I)" aria-label="Notes for Onward and Upward (I)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="char-ascension" data-target="2"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Ascend a character to Phase 2 for the first time.</p><p class="how">Raise any character to level 40 and ascend. Your first boss-material farm.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease char-ascension counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="char-ascension" data-target="2" min="0" value="0" aria-label="char-ascension counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase char-ascension counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -233,10 +276,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Re-Armed, Re-Forged (I) Ascend a weapon to Phase 2. Any weapon to level 40 and ascend; domain materials rotate by weekday."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-re-armed-re-forged-1" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Re-Armed, Re-Forged (I)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-re-armed-re-forged-1" title="Notes for Re-Armed, Re-Forged (I)" aria-label="Notes for Re-Armed, Re-Forged (I)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="weapon-ascension" data-target="2"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Ascend a weapon to Phase 2.</p><p class="how">Any weapon to level 40 and ascend; domain materials rotate by weekday.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease weapon-ascension counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="weapon-ascension" data-target="2" min="0" value="0" aria-label="weapon-ascension counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase weapon-ascension counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Re-Armed, Re-Forged (II) Ascend a weapon to Phase 4. Any weapon through its level 60 ascension."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-re-armed-re-forged-2" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Re-Armed, Re-Forged (II)</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-re-armed-re-forged-2" title="Notes for Re-Armed, Re-Forged (II)" aria-label="Notes for Re-Armed, Re-Forged (II)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="weapon-ascension" data-target="4"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Ascend a weapon to Phase 4.</p><p class="how">Any weapon through its level 60 ascension.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease weapon-ascension counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="weapon-ascension" data-target="4" min="0" value="0" aria-label="weapon-ascension counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase weapon-ascension counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Re-Armed, Re-Forged (III) Ascend a weapon to Phase 6. Any weapon through its level 80 ascension, towards the level 90 cap."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-re-armed-re-forged-3" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Re-Armed, Re-Forged (III)</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-re-armed-re-forged-3" title="Notes for Re-Armed, Re-Forged (III)" aria-label="Notes for Re-Armed, Re-Forged (III)"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="weapon-ascension" data-target="6"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Ascend a weapon to Phase 6.</p><p class="how">Any weapon through its level 80 ascension, towards the level 90 cap.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease weapon-ascension counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="weapon-ascension" data-target="6" min="0" value="0" aria-label="weapon-ascension counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase weapon-ascension counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="inazuma">
-<summary>Inazuma <small>5 achievements · <span class="sec-progress" data-section="inazuma"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-inazuma" data-cat="inazuma">
+<h2 class="accordion-header" id="heading-inazuma">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-inazuma" aria-expanded="false" aria-controls="collapse-inazuma"><span class="guide-section-title">Inazuma</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="inazuma"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-inazuma" class="accordion-collapse collapse" aria-labelledby="heading-inazuma">
+<div class="accordion-body section-body">
 <p class="text-secondary">Inazuma is gated behind the Archon Quest (AR 30). Start Tatara Tales the day you reach Kannazuka — Second Blooming is the longest real-time gate on the list.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Electro: Unlimited Power! Obtain the power of Electro. Resonate the Traveler with any Statue of the Seven in Inazuma."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-unlimited-power" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Electro: Unlimited Power!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-unlimited-power" title="Notes for Electro: Unlimited Power!" aria-label="Notes for Electro: Unlimited Power!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the power of Electro.</p><p class="how">Resonate the Traveler with any Statue of the Seven in Inazuma.</p></div></article></div>
@@ -244,10 +290,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Inazuma: Second Blooming Obtain Hanayama Kaoru&#x27;s gift. Heavily time-gated: the Tatara Tales questline runs one step per real day, then Hanayama&#x27;s flower plan takes three more days. About eleven days start to finish."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-second-blooming" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Inazuma: Second Blooming</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-second-blooming" title="Notes for Inazuma: Second Blooming" aria-label="Notes for Inazuma: Second Blooming"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-second-blooming"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Obtain Hanayama Kaoru&#x27;s gift.</p><p class="how">Heavily time-gated: the Tatara Tales questline runs one step per real day, then Hanayama&#x27;s flower plan takes three more days. About eleven days start to finish.</p><div class="steps"><label><input type="checkbox" class="step" id="step-second-blooming-tatara" data-parent="ach-second-blooming"> Complete Tatara Tales (starts with Toranosuke at the Kujou Encampment, one step per day)</label><label><input type="checkbox" class="step" id="step-second-blooming-seeds" data-parent="ach-second-blooming"> Get the Bag of Flower Seeds from Takashi&#x27;s conch chests (3 Mysterious Conches, one chest per day)</label><label><input type="checkbox" class="step" id="step-second-blooming-day1" data-parent="ach-second-blooming"> Give Hanayama Kaoru the seeds on Tatarasuna</label><label><input type="checkbox" class="step" id="step-second-blooming-day2" data-parent="ach-second-blooming"> Return the next day and defeat the two Electro Whopperflowers</label><label><input type="checkbox" class="step" id="step-second-blooming-day3" data-parent="ach-second-blooming"> Return the next day and give her 3 Sweet Flowers for the Sun-Dried Sweet Flower</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Inazuma: Eternal Thunder Upgrade the Statues of The Seven in Inazuma to their maximum level. Offer 180 Electroculi for statue level 10 (181 exist). Some sit behind Electrogranum barriers, so level the Sacred Sakura alongside."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-eternal-thunder" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Inazuma: Eternal Thunder</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-eternal-thunder" title="Notes for Inazuma: Eternal Thunder" aria-label="Notes for Inazuma: Eternal Thunder"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="eternal-thunder" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Upgrade the Statues of The Seven in Inazuma to their maximum level.</p><p class="how">Offer 180 Electroculi for statue level 10 (181 exist). Some sit behind Electrogranum barriers, so level the Sacred Sakura alongside.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease eternal-thunder counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="eternal-thunder" data-target="10" min="0" value="0" aria-label="eternal-thunder counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase eternal-thunder counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Inazuma: Divine Roots Reach the Max Level of Sacred Sakura&#x27;s Favor. Offer Electro Sigils from chests at the Grand Narukami Shrine: 25 per level, 1,250 total for level 50. Needs near-total Inazuma exploration, Enkanomiya included."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-divine-roots" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">Inazuma: Divine Roots</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-divine-roots" title="Notes for Inazuma: Divine Roots" aria-label="Notes for Inazuma: Divine Roots"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="divine-roots" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach the Max Level of Sacred Sakura&#x27;s Favor.</p><p class="how">Offer Electro Sigils from chests at the Grand Narukami Shrine: 25 per level, 1,250 total for level 50. Needs near-total Inazuma exploration, Enkanomiya included.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease divine-roots counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="divine-roots" data-target="50" min="0" value="0" aria-label="divine-roots counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase divine-roots counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="sumeru">
-<summary>Sumeru <small>7 achievements · <span class="sec-progress" data-section="sumeru"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-sumeru" data-cat="sumeru">
+<h2 class="accordion-header" id="heading-sumeru">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-sumeru" aria-expanded="false" aria-controls="collapse-sumeru"><span class="guide-section-title">Sumeru</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="sumeru"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-sumeru" class="accordion-collapse collapse" aria-labelledby="heading-sumeru">
+<div class="accordion-body section-body">
 <p class="text-secondary">Two long world-quest chains carry half of this section: Aranyaka in the rainforest and Golden Slumber in the desert. Reputation here goes to level 10, so keep the weekly slots pointed at Sumeru once you arrive.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Dendro: The Essence of Flora Obtain the power of Dendro. Resonate the Traveler with any Statue of the Seven in Sumeru."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-essence-of-flora" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Dendro: The Essence of Flora</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-essence-of-flora" title="Notes for Dendro: The Essence of Flora" aria-label="Notes for Dendro: The Essence of Flora"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the power of Dendro.</p><p class="how">Resonate the Traveler with any Statue of the Seven in Sumeru.</p></div></article></div>
@@ -257,10 +306,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Sumeru: Nature&#x27;s Infinite Wit Reach Reputation Lv. 10 in Sumeru. Effendi in Sumeru City. Quests and exploration cover much of it; weekly bounties and requests close the gap over several weeks."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-natures-infinite-wit" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Sumeru: Nature&#x27;s Infinite Wit</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-natures-infinite-wit" title="Notes for Sumeru: Nature&#x27;s Infinite Wit" aria-label="Notes for Sumeru: Nature&#x27;s Infinite Wit"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="natures-infinite-wit" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach Reputation Lv. 10 in Sumeru.</p><p class="how">Effendi in Sumeru City. Quests and exploration cover much of it; weekly bounties and requests close the gap over several weeks.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease natures-infinite-wit counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="natures-infinite-wit" data-target="10" min="0" value="0" aria-label="natures-infinite-wit counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase natures-infinite-wit counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Sumeru: Fluorescent Bloom Upgrade the Statues of The Seven in Sumeru to their maximum level. Offer 270 Dendroculi for statue level 10 (271 exist), spread across rainforest and desert, plenty underground."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fluorescent-bloom" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Sumeru: Fluorescent Bloom</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-fluorescent-bloom" title="Notes for Sumeru: Fluorescent Bloom" aria-label="Notes for Sumeru: Fluorescent Bloom"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="fluorescent-bloom" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Upgrade the Statues of The Seven in Sumeru to their maximum level.</p><p class="how">Offer 270 Dendroculi for statue level 10 (271 exist), spread across rainforest and desert, plenty underground.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease fluorescent-bloom counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="fluorescent-bloom" data-target="10" min="0" value="0" aria-label="fluorescent-bloom counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase fluorescent-bloom counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Sumeru: Culmination of the Great Dream Reach the Max Level of the Tree of Dreams in Vanarana. Offer Dendro Sigils from chests at the Tree of Dreams: 35 per level, 1,750 total for level 50."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-culmination-of-the-great-dream" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">Sumeru: Culmination of the Great Dream</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-culmination-of-the-great-dream" title="Notes for Sumeru: Culmination of the Great Dream" aria-label="Notes for Sumeru: Culmination of the Great Dream"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="culmination-of-the-great-dream" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach the Max Level of the Tree of Dreams in Vanarana.</p><p class="how">Offer Dendro Sigils from chests at the Tree of Dreams: 35 per level, 1,750 total for level 50.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease culmination-of-the-great-dream counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="culmination-of-the-great-dream" data-target="50" min="0" value="0" aria-label="culmination-of-the-great-dream counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase culmination-of-the-great-dream counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="fontaine">
-<summary>Fontaine <small>8 achievements · <span class="sec-progress" data-section="fontaine"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-fontaine" data-cat="fontaine">
+<h2 class="accordion-header" id="heading-fontaine">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-fontaine" aria-expanded="false" aria-controls="collapse-fontaine"><span class="guide-section-title">Fontaine</span><span class="guide-section-meta">8 achievements · <span class="sec-progress" data-section="fontaine"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-fontaine" class="accordion-collapse collapse" aria-labelledby="heading-fontaine">
+<div class="accordion-body section-body">
 <p class="text-secondary">Fontaine&#x27;s picks are mostly hidden world quests rather than reputation. The Narzissenkreuz chain is long; the rest are one-off errands scattered around the Court and Erinnyes.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Hydro: Land of Fair Springs Obtain the power of Hydro. Resonate the Traveler with any Statue of the Seven in Fontaine — also unlocks diving."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-land-of-fair-springs" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Hydro: Land of Fair Springs</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-land-of-fair-springs" title="Notes for Hydro: Land of Fair Springs" aria-label="Notes for Hydro: Land of Fair Springs"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the power of Hydro.</p><p class="how">Resonate the Traveler with any Statue of the Seven in Fontaine — also unlocks diving.</p></div></article></div>
@@ -271,19 +323,25 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Journey: Semnai Sans Shadow Meet a mysterious fairy on Erinnyes. The Wild Fairies of Erinnyes chain: clear the three groves (Foggy Forest, Weeping Willow, Loch Urania) for their keys, then open the passage at the Fountain of Lucine."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-semnai-sans-shadow" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#39</span><span class="ach-name">Journey: Semnai Sans Shadow</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-semnai-sans-shadow" title="Notes for Journey: Semnai Sans Shadow" aria-label="Notes for Journey: Semnai Sans Shadow"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Meet a mysterious fairy on Erinnyes.</p><p class="how">The Wild Fairies of Erinnyes chain: clear the three groves (Foggy Forest, Weeping Willow, Loch Urania) for their keys, then open the passage at the Fountain of Lucine.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Fontaine: Like Waters Clear Upgrade the Statues of The Seven in Fontaine to their maximum level. Offer 270 Hydroculi for statue level 10 (271 exist), above and below water."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-like-waters-clear" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#40</span><span class="ach-name">Fontaine: Like Waters Clear</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-like-waters-clear" title="Notes for Fontaine: Like Waters Clear" aria-label="Notes for Fontaine: Like Waters Clear"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="like-waters-clear" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Upgrade the Statues of The Seven in Fontaine to their maximum level.</p><p class="how">Offer 270 Hydroculi for statue level 10 (271 exist), above and below water.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease like-waters-clear counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="like-waters-clear" data-target="10" min="0" value="0" aria-label="like-waters-clear counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase like-waters-clear counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Fontaine: Dew Song Reach the Max Level of the Fountain of Lucine in the Court of Fontaine. Offer Hydro Sigils from chests at the fountain outside the Opera Epiclese: 30 per level, 1,500 total for level 50."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dew-song" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">Fontaine: Dew Song</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-dew-song" title="Notes for Fontaine: Dew Song" aria-label="Notes for Fontaine: Dew Song"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dew-song" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach the Max Level of the Fountain of Lucine in the Court of Fontaine.</p><p class="how">Offer Hydro Sigils from chests at the fountain outside the Opera Epiclese: 30 per level, 1,500 total for level 50.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dew-song counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dew-song" data-target="50" min="0" value="0" aria-label="dew-song counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dew-song counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="natlan">
-<summary>Natlan <small>3 achievements · <span class="sec-progress" data-section="natlan"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-natlan" data-cat="natlan">
+<h2 class="accordion-header" id="heading-natlan">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-natlan" aria-expanded="false" aria-controls="collapse-natlan"><span class="guide-section-title">Natlan</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="natlan"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-natlan" class="accordion-collapse collapse" aria-labelledby="heading-natlan">
+<div class="accordion-body section-body">
 <p class="text-secondary">The Series XI update pack. Short section, but the statue still wants a full-region oculus sweep.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pyro: Memory of Fire Obtain the power of Pyro. Resonate the Traveler with any Statue of the Seven in Natlan."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-memory-of-fire" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">Pyro: Memory of Fire</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-memory-of-fire" title="Notes for Pyro: Memory of Fire" aria-label="Notes for Pyro: Memory of Fire"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the power of Pyro.</p><p class="how">Resonate the Traveler with any Statue of the Seven in Natlan.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="“Into the Painting...” Enter the world behind the mural. Collect the six Broken, Graffiti-Marked Stones from puzzle chests across Natlan, then repair the mural underground at Teticpac Peak and step through."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-into-the-painting" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">“Into the Painting...”</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-into-the-painting" title="Notes for “Into the Painting...”" aria-label="Notes for “Into the Painting...”"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="into-the-painting" data-target="6"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-into-the-painting"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Enter the world behind the mural.</p><p class="how">Collect the six Broken, Graffiti-Marked Stones from puzzle chests across Natlan, then repair the mural underground at Teticpac Peak and step through.</p><div class="steps"><label><input type="checkbox" class="step" id="step-painting-sulfurous-veins" data-parent="ach-into-the-painting"> Stone — Sulfurous Veins, behind the Tepetlisaur-burrowed wall</label><label><input type="checkbox" class="step" id="step-painting-basin" data-parent="ach-into-the-painting"> Stone — Basin of Unnumbered Flames camp, offer a Quenepa Berry</label><label><input type="checkbox" class="step" id="step-painting-sanctum-pond" data-parent="ach-into-the-painting"> Stone — pond southeast of the Sanctum of Rainbow Spirits domain</label><label><input type="checkbox" class="step" id="step-painting-windmill" data-parent="ach-into-the-painting"> Stone — broken windmill southwest of Teticpac Peak&#x27;s north waypoint</label><label><input type="checkbox" class="step" id="step-painting-slimes" data-parent="ach-into-the-painting"> Stone — pop the Anemo Slimes as they cross the graffiti marks</label><label><input type="checkbox" class="step" id="step-painting-ancestral-temple" data-parent="ach-into-the-painting"> Stone — east of the Ancestral Temple, throw an explosive at the marked wall</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease into-the-painting counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="into-the-painting" data-target="6" min="0" value="0" aria-label="into-the-painting counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase into-the-painting counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Natlan: Radiant As Fire Upgrade the Statues of The Seven in Natlan to their maximum level. Offer 270 Pyroculi for statue level 10 (271 exist)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-radiant-as-fire" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Natlan: Radiant As Fire</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-radiant-as-fire" title="Notes for Natlan: Radiant As Fire" aria-label="Notes for Natlan: Radiant As Fire"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="radiant-as-fire" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Upgrade the Statues of The Seven in Natlan to their maximum level.</p><p class="how">Offer 270 Pyroculi for statue level 10 (271 exist).</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease radiant-as-fire counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="radiant-as-fire" data-target="10" min="0" value="0" aria-label="radiant-as-fire counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase radiant-as-fire counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="nod-krai">
-<summary>Nod-Krai <small>8 achievements · <span class="sec-progress" data-section="nod-krai"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-nod-krai" data-cat="nod-krai">
+<h2 class="accordion-header" id="heading-nod-krai">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-nod-krai" aria-expanded="false" aria-controls="collapse-nod-krai"><span class="guide-section-title">Nod-Krai</span><span class="guide-section-meta">8 achievements · <span class="sec-progress" data-section="nod-krai"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-nod-krai" class="accordion-collapse collapse" aria-labelledby="heading-nod-krai">
+<div class="accordion-body section-body">
 <p class="text-secondary">The Luna I and Luna VIII packs. Meeting Points replace reputation here: construction levels need Luna Sigils plus exploration thresholds in each area, so explore first, then build.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Journey: “Final Night Cemetery” Reach maximum Construction Level at the Final Night Cemetery. Unlock the Meeting Point with its world quest (To the Lighthouse), then offer Luna Sigils and push local exploration to raise construction to level 5."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-final-night-cemetery" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Journey: “Final Night Cemetery”</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-final-night-cemetery" title="Notes for Journey: “Final Night Cemetery”" aria-label="Notes for Journey: “Final Night Cemetery”"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="final-night-cemetery" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach maximum Construction Level at the Final Night Cemetery.</p><p class="how">Unlock the Meeting Point with its world quest (To the Lighthouse), then offer Luna Sigils and push local exploration to raise construction to level 5.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease final-night-cemetery counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="final-night-cemetery" data-target="5" min="0" value="0" aria-label="final-night-cemetery counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase final-night-cemetery counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -294,10 +352,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="One Small Step for Paimon Successfully land on the moon. Pops during Pioneers, in the Moon Gazing: Act II — Visitors From the Stars chain, when you take your first steps on the Frost Moon. Start the chain at the Misty Shoal statue."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-one-small-step-for-paimon" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#50</span><span class="ach-name">One Small Step for Paimon</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-one-small-step-for-paimon" title="Notes for One Small Step for Paimon" aria-label="Notes for One Small Step for Paimon"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Successfully land on the moon.</p><p class="how">Pops during Pioneers, in the Moon Gazing: Act II — Visitors From the Stars chain, when you take your first steps on the Frost Moon. Start the chain at the Misty Shoal statue.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="6EQUJ5 Witness Ninnin launch Project Moongazer. Complete the Moon Gazing chain through Project Moongazer on the Dark Side of the Moon."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-6equj5" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#51</span><span class="ach-name">6EQUJ5</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-6equj5" title="Notes for 6EQUJ5" aria-label="Notes for 6EQUJ5"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Witness Ninnin launch Project Moongazer.</p><p class="how">Complete the Moon Gazing chain through Project Moongazer on the Dark Side of the Moon.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Nod-Krai: Shine Bright Like the Moon Upgrade the Statues of the New Moon in Nod-Krai to their maximum level. Offer 270 Lunoculi for statue level 10 (271 exist), Frost Moon included."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-shine-bright-like-the-moon" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#52</span><span class="ach-name">Nod-Krai: Shine Bright Like the Moon</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-shine-bright-like-the-moon" title="Notes for Nod-Krai: Shine Bright Like the Moon" aria-label="Notes for Nod-Krai: Shine Bright Like the Moon"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="shine-bright-like-the-moon" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Upgrade the Statues of the New Moon in Nod-Krai to their maximum level.</p><p class="how">Offer 270 Lunoculi for statue level 10 (271 exist), Frost Moon included.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease shine-bright-like-the-moon counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="shine-bright-like-the-moon" data-target="10" min="0" value="0" aria-label="shine-bright-like-the-moon counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase shine-bright-like-the-moon counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="snezhnaya">
-<summary>Snezhnaya <small>5 achievements · <span class="sec-progress" data-section="snezhnaya"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-snezhnaya" data-cat="snezhnaya">
+<h2 class="accordion-header" id="heading-snezhnaya">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-snezhnaya" aria-expanded="false" aria-controls="collapse-snezhnaya"><span class="guide-section-title">Snezhnaya</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="snezhnaya"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-snezhnaya" class="accordion-collapse collapse" aria-labelledby="heading-snezhnaya">
+<div class="accordion-body section-body">
 <p class="text-secondary">The Version 7.0 pack. Snezhnaya opens after Archon Quest Prologue: Act III, which auto-unlocks a waypoint southwest of the Volkodlak Tundra — you can dip in early, but the Meeting Points want real exploration.</p>
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Journey: Tidesong Cavern Reach maximum Construction Level at the “Meeting Point: Tidesong Cavern.” Unlock the Meeting Point with its world quest, then raise construction to max with regional sigils and exploration thresholds."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tidesong-cavern" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#53</span><span class="ach-name">Journey: Tidesong Cavern</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-tidesong-cavern" title="Notes for Journey: Tidesong Cavern" aria-label="Notes for Journey: Tidesong Cavern"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Reach maximum Construction Level at the “Meeting Point: Tidesong Cavern.”</p><p class="how">Unlock the Meeting Point with its world quest, then raise construction to max with regional sigils and exploration thresholds.</p></div></article></div>
@@ -305,7 +366,8 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Journey: The Korolevskiy Theater Reach maximum Construction Level at the “Meeting Point: The Korolevskiy Theater.” Same pattern: world quest to unlock, sigils plus exploration to max construction."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-korolevskiy-theater" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#55</span><span class="ach-name">Journey: The Korolevskiy Theater</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-korolevskiy-theater" title="Notes for Journey: The Korolevskiy Theater" aria-label="Notes for Journey: The Korolevskiy Theater"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Reach maximum Construction Level at the “Meeting Point: The Korolevskiy Theater.”</p><p class="how">Same pattern: world quest to unlock, sigils plus exploration to max construction.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Journey: Rankova Zorya Complete the restoration of Rankova Zorya. Play the Rankova Zorya restoration questline in Snezhnaya through to the end."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rankova-zorya" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#56</span><span class="ach-name">Journey: Rankova Zorya</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-rankova-zorya" title="Notes for Journey: Rankova Zorya" aria-label="Notes for Journey: Rankova Zorya"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the restoration of Rankova Zorya.</p><p class="how">Play the Rankova Zorya restoration questline in Snezhnaya through to the end.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="“The Last Rose of Winter” ...Perishing like a moth to the flame. At the Sanctuary of Grief above Zapolyarny Palace, touch the scarlet moth and follow it to Signora&#x27;s tomb; a Luxurious Chest and the achievement follow."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-last-rose-of-winter" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#57</span><span class="ach-name">“The Last Rose of Winter”</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-last-rose-of-winter" title="Notes for “The Last Rose of Winter”" aria-label="Notes for “The Last Rose of Winter”"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">...Perishing like a moth to the flame.</p><p class="how">At the Sanctuary of Grief above Zapolyarny Palace, touch the scarlet moth and follow it to Signora&#x27;s tomb; a Luxurious Chest and the achievement follow.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -323,7 +385,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -376,6 +438,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -433,14 +496,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -471,15 +535,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -494,7 +599,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -520,7 +632,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -535,15 +647,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1149,7 +1296,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

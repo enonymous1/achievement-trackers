@@ -9,17 +9,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="@@ASSET_PREFIX@@favicon.svg">
 <meta name="description" content="How the achievement trackers work: cards, counters, saved progress, and how the site is built.">
-<script>
-  (function () {
-    try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-bs-theme", theme);
-    } catch (e) {}
-  })();
-</script>
+@@THEME_HEAD@@
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/adminlte.min.css">
@@ -63,7 +53,7 @@
         <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
       </ul>
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        @@THEME_PICKER@@
       </ul>
     </div>
   </nav>
@@ -124,7 +114,8 @@
             <p class="mb-1"><strong>Sub-steps</strong> under some achievements are the route to that one achievement; ticking every sub-step ticks the achievement itself.</p>
             <p class="mb-1"><strong>Counters</strong> track numbers (mobs defeated, emeralds, levels). Use the −/+ buttons beside the input, or type a number directly. Counters shared between achievements stay in sync, and each counter's progress bar sits right under its card header.</p>
             <p class="mb-1"><strong>Missable:</strong> a red Missable pill means the achievement can be passed without popping — usually a choice or a one-time window, so do it when the card says to. <strong>Media:</strong> where a card has a screenshot or clip, it sits under the route note. Guide images carry their credit on the image itself, shown when you hover it (and in the viewer caption), and if one can't load, a placeholder explains why instead of a broken-image icon. Tapping a walkthrough shot opens its full-size version in a viewer on the same page. Some achievements carry a step-by-step guide instead: use Previous and Next to walk through its slides, on the card or inside the viewer — inside the viewer, tapping the left or right side of the image steps it too.</p>
-          <p class="mb-1"><strong>Finding things:</strong> search matches achievement names, missions and gear; the phase pills filter to one section; "Incomplete only" hides everything already done. The slim Gamerscore progress bar pins to the top while you scroll.</p>
+          <p class="mb-1"><strong>Finding things:</strong> guide sections are an accordion, and several can stay open at once; the first incomplete section opens when the page loads. Search matches achievement names, missions and gear; the phase pills filter to one section; "Incomplete only" hides everything already done. Searching or filtering opens the sections containing matches, and clearing it restores the sections you had open. Expand all / Collapse all sit beside the phase pills. The slim Gamerscore progress bar pins to the top while you scroll.</p>
+          <p class="mb-1"><strong>Theme:</strong> the icon at the top right picks Light, Dark or Auto. Auto is the default and follows your system, including when it changes while the page is open.</p>
             <p class="mb-0"><strong>Your notes</strong> live on the cards: tap the note icon on any achievement card — or the note icon in the filter card for game-wide notes — and write in the popup. Notes save as you type, in your browser only, alongside your progress.</p>
           </div>
         </div>
@@ -167,7 +158,7 @@
 </div>
 <script src="@@ASSET_PREFIX@@vendor/bootstrap.bundle.min.js"></script>
 <script src="@@ASSET_PREFIX@@vendor/adminlte.min.js"></script>
-<script src="@@ASSET_PREFIX@@js/theme-toggle.js"></script>
+<script src="@@ASSET_PREFIX@@js/theme-picker.js"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -186,7 +177,7 @@
    tick and count exactly like the real ones, but this script never
    touches localStorage, so trying them cannot change your saved
    progress. Reloading the page resets them. Scoped to #card-demos
-   so it cannot interfere with the sidebar or theme toggle. */
+   so it cannot interfere with the sidebar or theme picker. */
 (function(){
   var root=document.getElementById('card-demos');
   if(!root) return;

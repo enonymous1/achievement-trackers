@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Total Chaos: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 37 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,13 +206,17 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="story">Story</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="merciful">Merciful run</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="endings">Endings</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="combat">Combat</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="crafting">Crafting &amp; survival</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="collectibles">Collectibles</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="story" aria-pressed="false">Story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="merciful" aria-pressed="false">Merciful run</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="endings" aria-pressed="false">Endings</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="combat" aria-pressed="false">Combat</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="crafting" aria-pressed="false">Crafting &amp; survival</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="collectibles" aria-pressed="false">Collectibles</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Sections run in chapter order — Arrival through Resolve — then the merciful run (the five chapter variants plus the good ending), the endings, combat, crafting, and the collectibles. The good ending and the full journal can&#x27;t be done in one playthrough: a journal in Forgotten sits behind the Protector fight, and killing her locks the good ending out. Plan on at least two runs — a merciful run for the good ending, and a journal run (which pairs well with Survivalist) for the rest.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> All 37 achievements / 1,000G — the full game, no DLC. No TrueAchievements walkthrough exists; route notes are paraphrased from the Twinfinite good-ending walkthrough (Serhii Patskan, Nov 2025) and TA achievement solutions. About 40–50 hours — and the Survivalist run is the hard part.</p>
@@ -192,9 +225,13 @@
 
 
 
-<details open data-cat="story">
-<summary>Story <small>9 achievements · <span class="sec-progress" data-section="story"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-story" data-cat="story">
+<h2 class="accordion-header" id="heading-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-story" aria-expanded="true" aria-controls="collapse-story"><span class="guide-section-title">Story</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-story" class="accordion-collapse collapse show" aria-labelledby="heading-story">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To Fort Oasis Complete Arrival Complete Chapter 1, Arrival — from the beach, through the sewers and the switch puzzles, to the hammer at the end."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-arrival" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Welcome To Fort Oasis</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-arrival" title="Notes for Welcome To Fort Oasis" aria-label="Notes for Welcome To Fort Oasis"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Arrival</p><p class="how">Complete Chapter 1, Arrival — from the beach, through the sewers and the switch puzzles, to the hammer at the end.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t Take Your Eyes Off Her Complete Decay Complete Chapter 2, Decay — through the utility tunnels, the cog puzzle, and the Blue Block access."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-decay" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Don&#x27;t Take Your Eyes Off Her</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-decay" title="Notes for Don&#x27;t Take Your Eyes Off Her" aria-label="Notes for Don&#x27;t Take Your Eyes Off Her"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Decay</p><p class="how">Complete Chapter 2, Decay — through the utility tunnels, the cog puzzle, and the Blue Block access.</p></div></article></div>
@@ -205,10 +242,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="You Loved This Place Once Complete Madness Complete Chapter 7, Madness — the Fort Oasis Catacombs and the flooded passages, following the flares."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-madness" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">You Loved This Place Once</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-madness" title="Notes for You Loved This Place Once" aria-label="Notes for You Loved This Place Once"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Madness</p><p class="how">Complete Chapter 7, Madness — the Fort Oasis Catacombs and the flooded passages, following the flares.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="The Source Of Suffering Complete Chaos Complete Chapter 8, Chaos — Fort Oasis Central, the Hazard Suit, and the mines."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-chaos" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">The Source Of Suffering</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-chaos" title="Notes for The Source Of Suffering" aria-label="Notes for The Source Of Suffering"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chaos</p><p class="how">Complete Chapter 8, Chaos — Fort Oasis Central, the Hazard Suit, and the mines.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="The Solution Complete Resolve Complete Chapter 9, Resolve — the mine, the wired cube, and the forest finale."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-resolve" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">The Solution</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-resolve" title="Notes for The Solution" aria-label="Notes for The Solution"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Resolve</p><p class="how">Complete Chapter 9, Resolve — the mine, the wired cube, and the forest finale.</p></div></article></div>
-</div></div></details>
-<details data-cat="merciful">
-<summary>Merciful run <small>6 achievements · <span class="sec-progress" data-section="merciful"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-merciful" data-cat="merciful">
+<h2 class="accordion-header" id="heading-merciful">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-merciful" aria-expanded="false" aria-controls="collapse-merciful"><span class="guide-section-title">Merciful run</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="merciful"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-merciful" class="accordion-collapse collapse" aria-labelledby="heading-merciful">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Love You, Kid Complete Forgotten without killing the Protector Spare the Protector: lure her to the &#x27;They&#x27;re gone…&#x27; wall so her scream cracks it, then slip out through the secret exit with the fuses. Killing her locks this out for the run."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-love-kid" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">I Love You, Kid</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-love-kid" title="Notes for I Love You, Kid" aria-label="Notes for I Love You, Kid"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-love-kid"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete Forgotten without killing the Protector</p><p class="how">Spare the Protector: lure her to the &#x27;They&#x27;re gone…&#x27; wall so her scream cracks it, then slip out through the secret exit with the fuses. Killing her locks this out for the run.</p><div class="steps"><label><input type="checkbox" class="step" id="step-love-kid-1" data-parent="ach-love-kid"> Collect 3 fuses</label><label><input type="checkbox" class="step" id="step-love-kid-2" data-parent="ach-love-kid"> Lure the Protector to the &#x27;They&#x27;re gone…&#x27; wall twice</label><label><input type="checkbox" class="step" id="step-love-kid-3" data-parent="ach-love-kid"> Damage her to trigger the explosion that cracks the wall</label><label><input type="checkbox" class="step" id="step-love-kid-4" data-parent="ach-love-kid"> Kill only the flesh pillars</label><label><input type="checkbox" class="step" id="step-love-kid-5" data-parent="ach-love-kid"> Ignore the downed boss — use the fuses in the slots for the secret exit</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="We Keep In Touch Complete Storm without killing the Forgotten Ones or burning the Connections Play Storm without killing a single Forgotten One and without burning the wall of Connections — bait them past instead."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-keep-touch" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">We Keep In Touch</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-keep-touch" title="Notes for We Keep In Touch" aria-label="Notes for We Keep In Touch"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-keep-touch"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete Storm without killing the Forgotten Ones or burning the Connections</p><p class="how">Play Storm without killing a single Forgotten One and without burning the wall of Connections — bait them past instead.</p><div class="steps"><label><input type="checkbox" class="step" id="step-keep-touch-1" data-parent="ach-keep-touch"> Skip the save at the record player in the shop</label><label><input type="checkbox" class="step" id="step-keep-touch-2" data-parent="ach-keep-touch"> Bait the Forgotten Ones but don&#x27;t kill them</label><label><input type="checkbox" class="step" id="step-keep-touch-3" data-parent="ach-keep-touch"> Don&#x27;t burn the Connections wall with Molotovs</label></div></div></article></div>
@@ -216,18 +256,24 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Keep Growing Complete Regression without killing the Tree Lurker Don&#x27;t pull any valve until the final one at the end of the level — the Radio Voice will tell you to, ignore it — and spare the Tree Lurker."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-keep-growing" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Keep Growing</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-keep-growing" title="Notes for Keep Growing" aria-label="Notes for Keep Growing"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-keep-growing"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete Regression without killing the Tree Lurker</p><p class="how">Don&#x27;t pull any valve until the final one at the end of the level — the Radio Voice will tell you to, ignore it — and spare the Tree Lurker.</p><div class="steps"><label><input type="checkbox" class="step" id="step-keep-growing-1" data-parent="ach-keep-growing"> Ignore every valve except the final one</label><label><input type="checkbox" class="step" id="step-keep-growing-2" data-parent="ach-keep-growing"> Spare the Tree Lurker</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Won&#x27;t Kill Them Complete Chaos without killing the Forgotten Ones Take the alternate paths around every Forgotten One in Chaos — killing even one locks this out."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wont-kill" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">I Won&#x27;t Kill Them</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-wont-kill" title="Notes for I Won&#x27;t Kill Them" aria-label="Notes for I Won&#x27;t Kill Them"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-wont-kill"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete Chaos without killing the Forgotten Ones</p><p class="how">Take the alternate paths around every Forgotten One in Chaos — killing even one locks this out.</p><div class="steps"><label><input type="checkbox" class="step" id="step-wont-kill-1" data-parent="ach-wont-kill"> Take the alternate paths around the Forgotten Ones</label><label><input type="checkbox" class="step" id="step-wont-kill-2" data-parent="ach-wont-kill"> Don&#x27;t kill any of them</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Was Wrong Finish Total Chaos by getting the Good Ending The merciful run: ignore the Radio Voice, spare or bypass every boss and Forgotten One, and do the chapter mercies below. Missing even one locks the good ending out for that playthrough."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-good-ending" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">I Was Wrong</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-good-ending" title="Notes for I Was Wrong" aria-label="Notes for I Was Wrong"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-good-ending"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Finish Total Chaos by getting the Good Ending</p><p class="how">The merciful run: ignore the Radio Voice, spare or bypass every boss and Forgotten One, and do the chapter mercies below. Missing even one locks the good ending out for that playthrough.</p><div class="steps"><label><input type="checkbox" class="step" id="step-good-ending-1" data-parent="ach-good-ending"> Ch 1: avoid unnecessary kills</label><label><input type="checkbox" class="step" id="step-good-ending-2" data-parent="ach-good-ending"> Ch 2: grab Leda&#x27;s cassette under the graveyard</label><label><input type="checkbox" class="step" id="step-good-ending-3" data-parent="ach-good-ending"> Ch 3: spare the Protector</label><label><input type="checkbox" class="step" id="step-good-ending-4" data-parent="ach-good-ending"> Ch 4: spare the Forgotten Ones, don&#x27;t burn the Connections</label><label><input type="checkbox" class="step" id="step-good-ending-5" data-parent="ach-good-ending"> Ch 5: stay insane (pills, phones, no record-player saves)</label><label><input type="checkbox" class="step" id="step-good-ending-6" data-parent="ach-good-ending"> Ch 6: spare the Tree Lurker</label><label><input type="checkbox" class="step" id="step-good-ending-7" data-parent="ach-good-ending"> Ch 7: find the hidden tape</label><label><input type="checkbox" class="step" id="step-good-ending-8" data-parent="ach-good-ending"> Ch 8: spare the Forgotten Ones, take the alternate paths</label></div></div></article></div>
-</div></div></details>
-<details data-cat="endings">
-<summary>Endings <small>3 achievements · <span class="sec-progress" data-section="endings"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-endings" data-cat="endings">
+<h2 class="accordion-header" id="heading-endings">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-endings" aria-expanded="false" aria-controls="collapse-endings"><span class="guide-section-title">Endings</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="endings"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-endings" class="accordion-collapse collapse" aria-labelledby="heading-endings">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Death Sentence Finish Total Chaos Finish the game — any ending counts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-death-sentence" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Death Sentence</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-death-sentence" title="Notes for Death Sentence" aria-label="Notes for Death Sentence"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finish Total Chaos</p><p class="how">Finish the game — any ending counts.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Chaotic Excursion Finish Total Chaos in Survivalist Mode Finish the game on Survivalist difficulty: far fewer resources, no autosave (you spend disc records to save), and enemies hit much harder. It has a reputation for soft-locks — keep spare saves, and if the Chapter 4 record player freezes you, save with a disc record, quit, and reload. Tip: drop everything before putting on the radiation suit in Chaos, then pick it all back up — equipping it wipes your inventory."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-chaotic" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Chaotic Excursion</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-chaotic" title="Notes for Chaotic Excursion" aria-label="Notes for Chaotic Excursion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finish Total Chaos in Survivalist Mode</p><p class="how">Finish the game on Survivalist difficulty: far fewer resources, no autosave (you spend disc records to save), and enemies hit much harder. It has a reputation for soft-locks — keep spare saves, and if the Chapter 4 record player freezes you, save with a disc record, quit, and reload. Tip: drop everything before putting on the radiation suit in Chaos, then pick it all back up — equipping it wipes your inventory.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Plenty Of Fish In The Sea Leave the island with your boat Do this first: at the very start of a fresh run, walk forward to your boat and leave. It ends the game on the spot."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-boat" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Plenty Of Fish In The Sea</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-boat" title="Notes for Plenty Of Fish In The Sea" aria-label="Notes for Plenty Of Fish In The Sea"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Leave the island with your boat</p><p class="how">Do this first: at the very start of a fresh run, walk forward to your boat and leave. It ends the game on the spot.</p></div></article></div>
-</div></div></details>
-<details data-cat="combat">
-<summary>Combat <small>9 achievements · <span class="sec-progress" data-section="combat"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-combat" data-cat="combat">
+<h2 class="accordion-header" id="heading-combat">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-combat" aria-expanded="false" aria-controls="collapse-combat"><span class="guide-section-title">Combat</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="combat"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-combat" class="accordion-collapse collapse" aria-labelledby="heading-combat">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Try Again If You Dare Repel a monster attack by parrying Deflect a monster&#x27;s attack with your pickaxe — the strengthened pickaxe from the Coastline Bench works for this. Don&#x27;t kill it if you&#x27;re on the merciful run."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-parry" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Try Again If You Dare</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-parry" title="Notes for Try Again If You Dare" aria-label="Notes for Try Again If You Dare"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Repel a monster attack by parrying</p><p class="how">Deflect a monster&#x27;s attack with your pickaxe — the strengthened pickaxe from the Coastline Bench works for this. Don&#x27;t kill it if you&#x27;re on the merciful run.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Nightmare Hunter Kill a monster Kill any monster. Kills count against the merciful run — do your killing on the journal or Survivalist run."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-kill" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Nightmare Hunter</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-kill" title="Notes for Nightmare Hunter" aria-label="Notes for Nightmare Hunter"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Kill a monster</p><p class="how">Kill any monster. Kills count against the merciful run — do your killing on the journal or Survivalist run.</p></div></article></div>
@@ -238,10 +284,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t Come Near Me Escape the first Brute in Arrival without taking damage In Arrival, avoid the first Brute entirely — don&#x27;t fight it, pull the switches and hide behind the rolling gate until you can move on. Reload your save if it lands a hit."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-brute" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Don&#x27;t Come Near Me</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-brute" title="Notes for Don&#x27;t Come Near Me" aria-label="Notes for Don&#x27;t Come Near Me"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Escape the first Brute in Arrival without taking damage</p><p class="how">In Arrival, avoid the first Brute entirely — don&#x27;t fight it, pull the switches and hide behind the rolling gate until you can move on. Reload your save if it lands a hit.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Knock, Knock! Die by being burned by a Slammer Let a Slammer burn you to death — just stand in its fire until you drop."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-slammer" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">Knock, Knock!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-slammer" title="Notes for Knock, Knock!" aria-label="Notes for Knock, Knock!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Die by being burned by a Slammer</p><p class="how">Let a Slammer burn you to death — just stand in its fire until you drop.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Drowning Not Allowed Die by drowning Stay underwater too long — in Forgotten&#x27;s flooded sections, don&#x27;t surface and you&#x27;ll drown."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-drowning" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Drowning Not Allowed</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-drowning" title="Notes for Drowning Not Allowed" aria-label="Notes for Drowning Not Allowed"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Die by drowning</p><p class="how">Stay underwater too long — in Forgotten&#x27;s flooded sections, don&#x27;t surface and you&#x27;ll drown.</p></div></article></div>
-</div></div></details>
-<details data-cat="crafting">
-<summary>Crafting &amp; survival <small>7 achievements · <span class="sec-progress" data-section="crafting"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-crafting" data-cat="crafting">
+<h2 class="accordion-header" id="heading-crafting">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-crafting" aria-expanded="false" aria-controls="collapse-crafting"><span class="guide-section-title">Crafting &amp; survival</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="crafting"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-crafting" class="accordion-collapse collapse" aria-labelledby="heading-crafting">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Prepared For All Situations Exceed your inventory weight limit Pick up items until you go over your weight limit — the game will tell you you&#x27;re overencumbered."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-weight" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Prepared For All Situations</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-weight" title="Notes for Prepared For All Situations" aria-label="Notes for Prepared For All Situations"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Exceed your inventory weight limit</p><p class="how">Pick up items until you go over your weight limit — the game will tell you you&#x27;re overencumbered.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Crafty Miner Craft an item Craft anything at a workbench — glass or metal shivs in Decay are the first chance."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-craft" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Crafty Miner</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-craft" title="Notes for Crafty Miner" aria-label="Notes for Crafty Miner"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Craft an item</p><p class="how">Craft anything at a workbench — glass or metal shivs in Decay are the first chance.</p></div></article></div>
@@ -250,15 +299,19 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Winner Winner Monster Dinner! Cook a monster meat Cook monster meat on the gas cooker (picked up in Crossroads) — heat it until it&#x27;s done."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cook" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Winner Winner Monster Dinner!</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-cook" title="Notes for Winner Winner Monster Dinner!" aria-label="Notes for Winner Winner Monster Dinner!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Cook a monster meat</p><p class="how">Cook monster meat on the gas cooker (picked up in Crossroads) — heat it until it&#x27;s done.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I&#x27;m Not Going To Die, Not Yet Stop your bleeding with a bandage When you&#x27;re bleeding, use a bandage from your inventory. Bandages are craftable from Decay on."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bandage" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">I&#x27;m Not Going To Die, Not Yet</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-bandage" title="Notes for I&#x27;m Not Going To Die, Not Yet" aria-label="Notes for I&#x27;m Not Going To Die, Not Yet"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Stop your bleeding with a bandage</p><p class="how">When you&#x27;re bleeding, use a bandage from your inventory. Bandages are craftable from Decay on.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Down In My Cellar Clear your Madness level at a save zone Let your Madness build up, then clear it at a save zone (a shrine or record player). Note: clearing Madness this way can break the Crossroads insane run — do that one without saving."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-madness-clear" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Down In My Cellar</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-madness-clear" title="Notes for Down In My Cellar" aria-label="Notes for Down In My Cellar"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Clear your Madness level at a save zone</p><p class="how">Let your Madness build up, then clear it at a save zone (a shrine or record player). Note: clearing Madness this way can break the Crossroads insane run — do that one without saving.</p></div></article></div>
-</div></div></details>
-<details data-cat="collectibles">
-<summary>Collectibles <small>3 achievements · <span class="sec-progress" data-section="collectibles"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-collectibles" data-cat="collectibles">
+<h2 class="accordion-header" id="heading-collectibles">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-collectibles" aria-expanded="false" aria-controls="collapse-collectibles"><span class="guide-section-title">Collectibles</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="collectibles"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-collectibles" class="accordion-collapse collapse" aria-labelledby="heading-collectibles">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Things Best Left Undisturbed Find the cassette tape under the graveyard in Decay In Decay&#x27;s graveyard, break the boards on the ground to reach the secret area underneath and grab Leda&#x27;s cassette tape. Also needed for the good ending."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cassette" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Things Best Left Undisturbed</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-cassette" title="Notes for Things Best Left Undisturbed" aria-label="Notes for Things Best Left Undisturbed"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Find the cassette tape under the graveyard in Decay</p><p class="how">In Decay&#x27;s graveyard, break the boards on the ground to reach the secret area underneath and grab Leda&#x27;s cassette tape. Also needed for the good ending.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Will Make Good Use Of It Open Miller&#x27;s storage in Decay In Decay, drop through the vertical tunnel and pick up Miller&#x27;s Key behind the rolling gate, then use it to open Miller&#x27;s storage."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-miller" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">I Will Make Good Use Of It</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-miller" title="Notes for I Will Make Good Use Of It" aria-label="Notes for I Will Make Good Use Of It"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Open Miller&#x27;s storage in Decay</p><p class="how">In Decay, drop through the vertical tunnel and pick up Miller&#x27;s Key behind the rolling gate, then use it to open Miller&#x27;s storage.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Know Who I Am Complete the Journal with everything there is to find in Fort Oasis Collect all 45 journals: Arrival 5, Decay 8, Forgotten 7, Storm 7, Crossroads 5, Regression 4, Madness 5, Chaos 3, Resolve 1. One journal in Forgotten sits behind the Protector fight — killing her for it locks out the good ending, so the full journal and the good ending need separate playthroughs; combine the journal run with Survivalist to save a run."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-journal" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">I Know Who I Am</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-journal" title="Notes for I Know Who I Am" aria-label="Notes for I Know Who I Am"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the Journal with everything there is to find in Fort Oasis</p><p class="how">Collect all 45 journals: Arrival 5, Decay 8, Forgotten 7, Storm 7, Crossroads 5, Regression 4, Madness 5, Chaos 3, Resolve 1. One journal in Forgotten sits behind the Protector fight — killing her for it locks out the good ending, so the full journal and the good ending need separate playthroughs; combine the journal run with Survivalist to save a run.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -276,7 +329,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -329,6 +382,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -386,14 +440,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -424,15 +479,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -447,7 +543,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -473,7 +576,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -488,15 +591,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1102,7 +1240,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

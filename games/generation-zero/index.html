@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Generation Zero: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 50 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,12 +206,16 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="story">Story</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="machines">Machine kills</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="weapons">Weapons &amp; feats</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="explore">Exploration &amp; collectibles</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="gear">Gear &amp; characters</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="story" aria-pressed="false">Story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="machines" aria-pressed="false">Machine kills</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="weapons" aria-pressed="false">Weapons &amp; feats</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="explore" aria-pressed="false">Exploration &amp; collectibles</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="gear" aria-pressed="false">Gear &amp; characters</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> One playthrough, nothing missable, any order — but do the story first for the safehouses and gear, hunt collectibles region by region, and keep the second character for Player Two and Postgraduate only. Answering machines and side missions must be done on one character (your main).</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Base game only: all 50 achievements / 1,000G. The 3 DLC packs (22 achievements / 390G) are out of scope. No TrueAchievements walkthrough exists; route notes paraphrased from the Generation Zero platinum guide (messymoddingstore) and TA achievement solutions. About 40–50 hours.</p>
@@ -191,9 +224,13 @@
 
 
 
-<details open data-cat="story">
-<summary>Story <small>7 achievements · <span class="sec-progress" data-section="story"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-story" data-cat="story">
+<h2 class="accordion-header" id="heading-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-story" aria-expanded="true" aria-controls="collapse-story"><span class="guide-section-title">Story</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-story" class="accordion-collapse collapse show" aria-labelledby="heading-story">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Grey Dawn Complete all Intro Missions. Play the introductory missions — they teach the basics and open the map."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-grey-dawn" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Grey Dawn</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-grey-dawn" title="Notes for Grey Dawn" aria-label="Notes for Grey Dawn"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Intro Missions.</p><p class="how">Play the introductory missions — they teach the basics and open the map.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="If It Bleeds, We Can Kill It. Complete the Main Mission &quot;A Wrench in the Works&quot;. Complete the main mission &quot;A Wrench in the Works&quot; — the first of the four named main missions."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bleeds" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">If It Bleeds, We Can Kill It.</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-bleeds" title="Notes for If It Bleeds, We Can Kill It." aria-label="Notes for If It Bleeds, We Can Kill It."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the Main Mission &quot;A Wrench in the Works&quot;.</p><p class="how">Complete the main mission &quot;A Wrench in the Works&quot; — the first of the four named main missions.</p></div></article></div>
@@ -202,10 +239,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Rise Of The Phoenix Complete the Main Mission &quot;Behind the Curtain&quot;. Complete the main mission &quot;Behind the Curtain&quot;."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-phoenix" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Rise Of The Phoenix</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-phoenix" title="Notes for Rise Of The Phoenix" aria-label="Notes for Rise Of The Phoenix"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the Main Mission &quot;Behind the Curtain&quot;.</p><p class="how">Complete the main mission &quot;Behind the Curtain&quot;.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="It&#x27;s The Final Countdown Complete all Main Missions. Complete all main missions — the intro missions, the four named ones, and the finale."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-final-countdown" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">It&#x27;s The Final Countdown</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-final-countdown" title="Notes for It&#x27;s The Final Countdown" aria-label="Notes for It&#x27;s The Final Countdown"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Main Missions.</p><p class="how">Complete all main missions — the intro missions, the four named ones, and the finale.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Go-Getter Complete 25 Side Missions. Complete 25 side missions. Do them on your main character — side-mission progress doesn&#x27;t count across characters. Take them as they appear while you play."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-go-getter" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Go-Getter</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-go-getter" title="Notes for Go-Getter" aria-label="Notes for Go-Getter"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="side-missions" data-target="25"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete 25 Side Missions.</p><p class="how">Complete 25 side missions. Do them on your main character — side-mission progress doesn&#x27;t count across characters. Take them as they appear while you play.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease side-missions counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="side-missions" data-target="25" min="0" value="0" aria-label="side-missions counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase side-missions counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="machines">
-<summary>Machine kills <small>9 achievements · <span class="sec-progress" data-section="machines"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-machines" data-cat="machines">
+<h2 class="accordion-header" id="heading-machines">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-machines" aria-expanded="false" aria-controls="collapse-machines"><span class="guide-section-title">Machine kills</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="machines"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-machines" class="accordion-collapse collapse" aria-labelledby="heading-machines">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="First Blood Destroy your first machine. Destroy your first machine — the intro missions give you plenty of chances."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-first-blood" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">First Blood</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-first-blood" title="Notes for First Blood" aria-label="Notes for First Blood"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Destroy your first machine.</p><p class="how">Destroy your first machine — the intro missions give you plenty of chances.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You&#x27;re A Disease And I&#x27;m The Cure Destroy 20 Ticks. Destroy 20 Ticks. Ticks fill the bunkers — they come in swarms."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-disease" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">You&#x27;re A Disease And I&#x27;m The Cure</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-disease" title="Notes for You&#x27;re A Disease And I&#x27;m The Cure" aria-label="Notes for You&#x27;re A Disease And I&#x27;m The Cure"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ticks" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Destroy 20 Ticks.</p><p class="how">Destroy 20 Ticks. Ticks fill the bunkers — they come in swarms.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ticks counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ticks" data-target="20" min="0" value="0" aria-label="ticks counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ticks counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -216,10 +256,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Say Hello To My Little Friend Destroy 15 Tanks. Destroy 15 Tanks. Like Harvesters, Tanks are slow to find — open fields and near churches."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-little-friend" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Say Hello To My Little Friend</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-little-friend" title="Notes for Say Hello To My Little Friend" aria-label="Notes for Say Hello To My Little Friend"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="tanks" data-target="15"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Destroy 15 Tanks.</p><p class="how">Destroy 15 Tanks. Like Harvesters, Tanks are slow to find — open fields and near churches.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease tanks counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="tanks" data-target="15" min="0" value="0" aria-label="tanks counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase tanks counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Decimation Destroy 500 machines. Destroy 500 machines in total. Track it in the journal stats tab; it climbs across the whole run."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-decimation" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Decimation</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-decimation" title="Notes for Decimation" aria-label="Notes for Decimation"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="machines" data-target="500"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Destroy 500 machines.</p><p class="how">Destroy 500 machines in total. Track it in the journal stats tab; it climbs across the whole run.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease machines counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="machines" data-target="500" min="0" value="0" aria-label="machines counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase machines counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Kill Switch Destroy 10 relay beacons. Destroy 10 relay beacons. Beacons appear on the map as you approach them — destroy them as you go."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-kill-switch" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Kill Switch</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-kill-switch" title="Notes for Kill Switch" aria-label="Notes for Kill Switch"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="relay-beacons" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Destroy 10 relay beacons.</p><p class="how">Destroy 10 relay beacons. Beacons appear on the map as you approach them — destroy them as you go.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease relay-beacons counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="relay-beacons" data-target="10" min="0" value="0" aria-label="relay-beacons counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase relay-beacons counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="weapons">
-<summary>Weapons &amp; feats <small>14 achievements · <span class="sec-progress" data-section="weapons"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-weapons" data-cat="weapons">
+<h2 class="accordion-header" id="heading-weapons">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-weapons" aria-expanded="false" aria-controls="collapse-weapons"><span class="guide-section-title">Weapons &amp; feats</span><span class="guide-section-meta">14 achievements · <span class="sec-progress" data-section="weapons"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-weapons" class="accordion-collapse collapse" aria-labelledby="heading-weapons">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Commando Use assault rifles to destroy 80 machines. Destroy 80 machines with assault rifles."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-commando" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Commando</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-commando" title="Notes for Commando" aria-label="Notes for Commando"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ar-kills" data-target="80"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Use assault rifles to destroy 80 machines.</p><p class="how">Destroy 80 machines with assault rifles.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ar-kills counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ar-kills" data-target="80" min="0" value="0" aria-label="ar-kills counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ar-kills counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Hunter Use hunting rifles to destroy 20 machines. Destroy 20 machines with hunting rifles. The PvG 90 from the top of Stenudden lighthouse counts here."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-hunter" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Hunter</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-hunter" title="Notes for Hunter" aria-label="Notes for Hunter"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="hr-kills" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Use hunting rifles to destroy 20 machines.</p><p class="how">Destroy 20 machines with hunting rifles. The PvG 90 from the top of Stenudden lighthouse counts here.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease hr-kills counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="hr-kills" data-target="20" min="0" value="0" aria-label="hr-kills counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase hr-kills counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -235,10 +278,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Siren Call Use a boombox to lure an enemy. Put a boombox in your quick wheel, place it near an unaware machine, and turn it on."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-siren-call" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Siren Call</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-siren-call" title="Notes for Siren Call" aria-label="Notes for Siren Call"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Use a boombox to lure an enemy.</p><p class="how">Put a boombox in your quick wheel, place it near an unaware machine, and turn it on.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Splash Damage Destroy more than one machine at the same time using the m/49 Granatgevär or a hand grenade. Destroy more than one machine at the same time with the m/49 or a hand grenade — bunker corridors full of Runners are ideal."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-splash" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Splash Damage</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-splash" title="Notes for Splash Damage" aria-label="Notes for Splash Damage"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Destroy more than one machine at the same time using the m/49 Granatgevär or a hand grenade.</p><p class="how">Destroy more than one machine at the same time with the m/49 or a hand grenade — bunker corridors full of Runners are ideal.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Offence Is The Best Defence Destroy 3 machines without taking damage. Destroy 3 machines without taking damage — snipe the gas tanks on three lethargic Runners in a bunker without taking a hit. A running total can&#x27;t track a no-damage streak, so no counter here."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-offence" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Offence Is The Best Defence</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-offence" title="Notes for Offence Is The Best Defence" aria-label="Notes for Offence Is The Best Defence"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Destroy 3 machines without taking damage.</p><p class="how">Destroy 3 machines without taking damage — snipe the gas tanks on three lethargic Runners in a bunker without taking a hit. A running total can&#x27;t track a no-damage streak, so no counter here.</p></div></article></div>
-</div></div></details>
-<details data-cat="explore">
-<summary>Exploration &amp; collectibles <small>13 achievements · <span class="sec-progress" data-section="explore"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-explore" data-cat="explore">
+<h2 class="accordion-header" id="heading-explore">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-explore" aria-expanded="false" aria-controls="collapse-explore"><span class="guide-section-title">Exploration &amp; collectibles</span><span class="guide-section-meta">13 achievements · <span class="sec-progress" data-section="explore"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-explore" class="accordion-collapse collapse" aria-labelledby="heading-explore">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Fika Club Unlock 5 safehouses. Unlock 5 safehouses. They come with the story — a full run can unlock 79."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fika" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Fika Club</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-fika" title="Notes for Fika Club" aria-label="Notes for Fika Club"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="safehouses" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Unlock 5 safehouses.</p><p class="how">Unlock 5 safehouses. They come with the story — a full run can unlock 79.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease safehouses counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="safehouses" data-target="5" min="0" value="0" aria-label="safehouses counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase safehouses counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Gustafsloppet Travel 90 km on foot. Travel 90 km on foot. A full run ends around 360 km — it climbs as the main missions send you across the map."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gustafsloppet" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Gustafsloppet</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-gustafsloppet" title="Notes for Gustafsloppet" aria-label="Notes for Gustafsloppet"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="km" data-target="90"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Travel 90 km on foot.</p><p class="how">Travel 90 km on foot. A full run ends around 360 km — it climbs as the main missions send you across the map.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease km counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="km" data-target="90" min="0" value="0" aria-label="km counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase km counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -253,10 +299,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Tunnel Rat Discover 5 bunkers. Discover 5 bunkers. One main mission sends you to seven control bunkers, so this comes with the story."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-tunnel-rat" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">Tunnel Rat</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-tunnel-rat" title="Notes for Tunnel Rat" aria-label="Notes for Tunnel Rat"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="bunkers" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Discover 5 bunkers.</p><p class="how">Discover 5 bunkers. One main mission sends you to seven control bunkers, so this comes with the story.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease bunkers counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="bunkers" data-target="5" min="0" value="0" aria-label="bunkers counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase bunkers counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Fashionista Collect 200 items of apparel. Collect 200 items of apparel. The game shows no total — check what you own in your profile by category. Color variants count separately; DLC clothing doesn&#x27;t count. Best farming: churches, large towns (search the cars), and military outposts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fashionista" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">Fashionista</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-fashionista" title="Notes for Fashionista" aria-label="Notes for Fashionista"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="apparel" data-target="200"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect 200 items of apparel.</p><p class="how">Collect 200 items of apparel. The game shows no total — check what you own in your profile by category. Color variants count separately; DLC clothing doesn&#x27;t count. Best farming: churches, large towns (search the cars), and military outposts.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease apparel counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="apparel" data-target="200" min="0" value="0" aria-label="apparel counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase apparel counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Just Called To Say I Love You Listen to the messages left on 5 different answering machines. Listen to the messages on 5 different answering machines — found in houses and churches as blue diamond side missions. Do them on your main character; they don&#x27;t count across characters."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-answering" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">I Just Called To Say I Love You</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-answering" title="Notes for I Just Called To Say I Love You" aria-label="Notes for I Just Called To Say I Love You"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="answering-machines" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Listen to the messages left on 5 different answering machines.</p><p class="how">Listen to the messages on 5 different answering machines — found in houses and churches as blue diamond side missions. Do them on your main character; they don&#x27;t count across characters.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease answering-machines counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="answering-machines" data-target="5" min="0" value="0" aria-label="answering-machines counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase answering-machines counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="gear">
-<summary>Gear &amp; characters <small>7 achievements · <span class="sec-progress" data-section="gear"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-gear" data-cat="gear">
+<h2 class="accordion-header" id="heading-gear">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-gear" aria-expanded="false" aria-controls="collapse-gear"><span class="guide-section-title">Gear &amp; characters</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="gear"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-gear" class="accordion-collapse collapse" aria-labelledby="heading-gear">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Spare Parts Scavenge a vision module from a machine. Scavenge a vision module from a machine. Vision modules are a common drop — loot every machine you destroy."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-spare-parts" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Spare Parts</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-spare-parts" title="Notes for Spare Parts" aria-label="Notes for Spare Parts"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Scavenge a vision module from a machine.</p><p class="how">Scavenge a vision module from a machine. Vision modules are a common drop — loot every machine you destroy.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Modder Attach a mod to a weapon. Attach a mod to a weapon."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-modder" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Modder</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-modder" title="Notes for Modder" aria-label="Notes for Modder"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Attach a mod to a weapon.</p><p class="how">Attach a mod to a weapon.</p></div></article></div>
@@ -265,7 +314,8 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Player Two Create a second character. Create a second character."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-player-two" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#48</span><span class="ach-name">Player Two</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-player-two" title="Notes for Player Two" aria-label="Notes for Player Two"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Create a second character.</p><p class="how">Create a second character.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Postgraduate Have two separate characters with different active specializations. Have two separate characters with different active specializations. Level the second character to 6 and pick a different specialization from your main."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-postgraduate" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#49</span><span class="ach-name">Postgraduate</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-postgraduate" title="Notes for Postgraduate" aria-label="Notes for Postgraduate"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Have two separate characters with different active specializations.</p><p class="how">Have two separate characters with different active specializations. Level the second character to 6 and pick a different specialization from your main.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Assist Deal more than 50% of the damage to an enemy killed by another player. Deal more than 50% of the damage to an enemy killed by another player. Needs an online session — local co-op doesn&#x27;t count. Join a game, damage a machine heavily without finishing it, and let your partner take the kill."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-assist" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#50</span><span class="ach-name">Assist</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-assist" title="Notes for Assist" aria-label="Notes for Assist"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Deal more than 50% of the damage to an enemy killed by another player.</p><p class="how">Deal more than 50% of the damage to an enemy killed by another player. Needs an online session — local co-op doesn&#x27;t count. Join a game, damage a machine heavily without finishing it, and let your partner take the kill.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -283,7 +333,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -336,6 +386,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -393,14 +444,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -431,15 +483,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -454,7 +547,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -480,7 +580,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -495,15 +595,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1109,7 +1244,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

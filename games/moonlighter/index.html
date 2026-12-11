@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Moonlighter: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 57 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,12 +206,16 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="golem">Golem</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="forest">Forest</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="desert">Desert</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="tech">Tech</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ngplus">NG+</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="golem" aria-pressed="false">Golem</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="forest" aria-pressed="false">Forest</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="desert" aria-pressed="false">Desert</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tech" aria-pressed="false">Tech</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ngplus" aria-pressed="false">NG+</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Sections run in walkthrough order — Golem, Forest, Desert, Tech, then the final boss and a New Game+ speedrun. Playthrough 1 is the careful run: under 40 deaths, no-hit boss kills, and the broom finish on every boss. The prologue is a survive-as-long-as-you-can tutorial — grab what you can before you die. Cumulative trackers (kills, floors, notebook, decorations) carry across the whole run.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> All 57 achievements / 1,000G — the full game, no DLC. The Between Dimensions DLC has its own achievements and is out of scope. Two playthroughs: a careful first run, then a New Game+ speedrun; 25–30 hours.</p>
@@ -191,9 +224,13 @@
 
 
 
-<details open data-cat="golem">
-<summary>Playthrough 1 · Golem Dungeon <small>20 achievements · <span class="sec-progress" data-section="golem"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-golem" data-cat="golem">
+<h2 class="accordion-header" id="heading-golem">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-golem" aria-expanded="true" aria-controls="collapse-golem"><span class="guide-section-title">Playthrough 1 · Golem Dungeon</span><span class="guide-section-meta">20 achievements · <span class="sec-progress" data-section="golem"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-golem" class="accordion-collapse collapse show" aria-labelledby="heading-golem">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Does It Grow on Trees?!? Get money from a tree After the prologue, hit the trees around town until one drops coins — try the main square and the lower edge of town."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-trees" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Does It Grow on Trees?!?</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-trees" title="Notes for Does It Grow on Trees?!?" aria-label="Notes for Does It Grow on Trees?!?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Get money from a tree</p><p class="how">After the prologue, hit the trees around town until one drops coins — try the main square and the lower edge of town.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Really?!? Earn money from trees 100 times Keep hitting town trees whenever you&#x27;re back from a dungeon. The counter is glitchy and can pop early or late."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-really" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Really?!?</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-really" title="Notes for Really?!?" aria-label="Notes for Really?!?"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="tree-money" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn money from trees 100 times</p><p class="how">Keep hitting town trees whenever you&#x27;re back from a dungeon. The counter is glitchy and can pop early or late.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease tree-money counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="tree-money" data-target="100" min="0" value="0" aria-label="tree-money counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase tree-money counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -215,10 +252,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Rage Against the Golems Kill 1000 golem enemies 1,000 Golem Dungeon kills — comes with the floor-3 repeats and material farming."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rage-golems" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Rage Against the Golems</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-rage-golems" title="Notes for Rage Against the Golems" aria-label="Notes for Rage Against the Golems"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="kills-golem" data-target="1000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Kill 1000 golem enemies</p><p class="how">1,000 Golem Dungeon kills — comes with the floor-3 repeats and material farming.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease kills-golem counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="kills-golem" data-target="1000" min="0" value="0" aria-label="kills-golem counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase kills-golem counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Overthrow the King! Defeat the Golem King Beat the Golem King. Three repeating phases: ground pound and shockwave, slime-fist swipe, then the falling fist — the shockwave after the rock-fall doesn&#x27;t count as a hit."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-overthrow" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Overthrow the King!</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-overthrow" title="Notes for Overthrow the King!" aria-label="Notes for Overthrow the King!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat the Golem King</p><p class="how">Beat the Golem King. Three repeating phases: ground pound and shockwave, slime-fist swipe, then the falling fist — the shockwave after the rock-fall doesn&#x27;t count as a hit.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Perfect Golem King Perfect Golem King Beat him without taking a single hit. Set a portal in the room before the boss, quit to the menu from town as a checkpoint, and retry from there — it doesn&#x27;t work if you die. Maxed armour and Giant Sword; time charged attacks to the falling-fist strikes for i-frames."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfect-golem" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Perfect Golem King</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-perfect-golem" title="Notes for Perfect Golem King" aria-label="Notes for Perfect Golem King"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Perfect Golem King</p><p class="how">Beat him without taking a single hit. Set a portal in the room before the boss, quit to the menu from town as a checkpoint, and retry from there — it doesn&#x27;t work if you die. Maxed armour and Giant Sword; time charged attacks to the falling-fist strikes for i-frames.</p></div></article></div>
-</div></div></details>
-<details data-cat="forest">
-<summary>Forest Dungeon <small>9 achievements · <span class="sec-progress" data-section="forest"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-forest" data-cat="forest">
+<h2 class="accordion-header" id="heading-forest">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-forest" aria-expanded="false" aria-controls="collapse-forest"><span class="guide-section-title">Forest Dungeon</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="forest"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-forest" class="accordion-collapse collapse" aria-labelledby="heading-forest">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Wasteful Merchant Buy more than 10 items at Le Retailer Buy 11 items from Le Retailer (daytime, north-west of town). TA says more than 10; the walkthrough&#x27;s &#x27;buy ten&#x27; may already do it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wasteful" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Wasteful Merchant</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-wasteful" title="Notes for Wasteful Merchant" aria-label="Notes for Wasteful Merchant"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="retailer-buys" data-target="11"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Buy more than 10 items at Le Retailer</p><p class="how">Buy 11 items from Le Retailer (daytime, north-west of town). TA says more than 10; the walkthrough&#x27;s &#x27;buy ten&#x27; may already do it.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease retailer-buys counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="retailer-buys" data-target="11" min="0" value="0" aria-label="retailer-buys counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase retailer-buys counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Expansion Purchase the third shop upgrade Buy the second shop upgrade — it adds customer requests, waiting at the right side of the shop. Check the calendar page in your notebook and only take requests you can fill easily."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-expansion" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Expansion</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-expansion" title="Notes for Expansion" aria-label="Notes for Expansion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Purchase the third shop upgrade</p><p class="how">Buy the second shop upgrade — it adds customer requests, waiting at the right side of the shop. Check the calendar page in your notebook and only take requests you can fill easily.</p></div></article></div>
@@ -229,10 +269,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Rage Against the Forest Kill 1000 forest enemies 1,000 Forest Dungeon kills."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rage-forest" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Rage Against the Forest</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-rage-forest" title="Notes for Rage Against the Forest" aria-label="Notes for Rage Against the Forest"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="kills-forest" data-target="1000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Kill 1000 forest enemies</p><p class="how">1,000 Forest Dungeon kills.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease kills-forest counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="kills-forest" data-target="1000" min="0" value="0" aria-label="kills-forest counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase kills-forest counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Prune the Plant! Defeat Carnivorous Mutae Beat Carnivorous Mutae. Gloves up close for phase 1; bow or quick combos later. Watch for the spiral seed shots in the final phase, and ignore the respawning minions — their shots don&#x27;t pass the bushes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-prune" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Prune the Plant!</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-prune" title="Notes for Prune the Plant!" aria-label="Notes for Prune the Plant!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat Carnivorous Mutae</p><p class="how">Beat Carnivorous Mutae. Gloves up close for phase 1; bow or quick combos later. Watch for the spiral seed shots in the final phase, and ignore the respawning minions — their shots don&#x27;t pass the bushes.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Perfect Carnivorous Mutae Perfect Carnivorous Mutae No-hit kill — the second hardest perfect. Same portal checkpoint trick. Its minions shoot from random angles; leave them alone and focus the boss."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfect-mutae" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Perfect Carnivorous Mutae</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-perfect-mutae" title="Notes for Perfect Carnivorous Mutae" aria-label="Notes for Perfect Carnivorous Mutae"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Perfect Carnivorous Mutae</p><p class="how">No-hit kill — the second hardest perfect. Same portal checkpoint trick. Its minions shoot from random angles; leave them alone and focus the boss.</p></div></article></div>
-</div></div></details>
-<details data-cat="desert">
-<summary>Desert Dungeon <small>7 achievements · <span class="sec-progress" data-section="desert"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-desert" data-cat="desert">
+<h2 class="accordion-header" id="heading-desert">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-desert" aria-expanded="false" aria-controls="collapse-desert"><span class="guide-section-title">Desert Dungeon</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="desert"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-desert" class="accordion-collapse collapse" aria-labelledby="heading-desert">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Greedy Collect more than 1,000,000 gold Hold 1,000,000 gold on you at once — this one is not cumulative. Don&#x27;t spend below it until it pops."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-greedy" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Greedy</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-greedy" title="Notes for Greedy" aria-label="Notes for Greedy"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Collect more than 1,000,000 gold</p><p class="how">Hold 1,000,000 gold on you at once — this one is not cumulative. Don&#x27;t spend below it until it pops.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="It Takes a Thief to Catch a Thief Earn money from the Banker 5 times Recruit the Banker (the last merchant), lend him gold, and collect a profit 5 times. Aim for +15% returns; he has a cooldown between payouts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-thief" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">It Takes a Thief to Catch a Thief</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-thief" title="Notes for It Takes a Thief to Catch a Thief" aria-label="Notes for It Takes a Thief to Catch a Thief"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="banker-payouts" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn money from the Banker 5 times</p><p class="how">Recruit the Banker (the last merchant), lend him gold, and collect a profit 5 times. Aim for +15% returns; he has a cooldown between payouts.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease banker-payouts counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="banker-payouts" data-target="5" min="0" value="0" aria-label="banker-payouts counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase banker-payouts counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -241,10 +284,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Rage Against the Desert Kill 1000 desert enemies 1,000 Desert Dungeon kills."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rage-desert" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">Rage Against the Desert</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-rage-desert" title="Notes for Rage Against the Desert" aria-label="Notes for Rage Against the Desert"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="kills-desert" data-target="1000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Kill 1000 desert enemies</p><p class="how">1,000 Desert Dungeon kills.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease kills-desert counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="kills-desert" data-target="1000" min="0" value="0" aria-label="kills-desert counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase kills-desert counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Behead the Snake! Defeat Naja Beat Naja. Destroy the body parts in order 3, 2, 1, 4 — top priority is the flame-spirit part — then the head, which only charges at that point."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-behead" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Behead the Snake!</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-behead" title="Notes for Behead the Snake!" aria-label="Notes for Behead the Snake!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat Naja</p><p class="how">Beat Naja. Destroy the body parts in order 3, 2, 1, 4 — top priority is the flame-spirit part — then the head, which only charges at that point.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Perfect Naja Perfect Naja No-hit kill, the hardest one — Naja&#x27;s attacks are pure RNG, so watch each body part&#x27;s tell and use the portal checkpoint. This is the rarest achievement in the game."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfect-naja" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">Perfect Naja</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-perfect-naja" title="Notes for Perfect Naja" aria-label="Notes for Perfect Naja"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Perfect Naja</p><p class="how">No-hit kill, the hardest one — Naja&#x27;s attacks are pure RNG, so watch each body part&#x27;s tell and use the portal checkpoint. This is the rarest achievement in the game.</p></div></article></div>
-</div></div></details>
-<details data-cat="tech">
-<summary>Tech Dungeon &amp; Finale <small>19 achievements · <span class="sec-progress" data-section="tech"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tech" data-cat="tech">
+<h2 class="accordion-header" id="heading-tech">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tech" aria-expanded="false" aria-controls="collapse-tech"><span class="guide-section-title">Tech Dungeon &amp; Finale</span><span class="guide-section-meta">19 achievements · <span class="sec-progress" data-section="tech"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tech" class="accordion-collapse collapse" aria-labelledby="heading-tech">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Heavy Warrior Craft all big swords Craft all 9 big swords, Training through Fusion and Storm. Check the merchant log — the tracker is glitchy; wait for each weapon to register before upgrading further."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-heavy" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">Heavy Warrior</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-heavy" title="Notes for Heavy Warrior" aria-label="Notes for Heavy Warrior"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-heavy"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft all big swords</p><p class="how">Craft all 9 big swords, Training through Fusion and Storm. Check the merchant log — the tracker is glitchy; wait for each weapon to register before upgrading further.</p><div class="steps"><label><input type="checkbox" class="step" id="step-heavy-training-big-sword" data-parent="ach-heavy"> Training Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-buster-big-sword" data-parent="ach-heavy"> Buster Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-rock-big-sword" data-parent="ach-heavy"> Rock Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-wild-big-sword" data-parent="ach-heavy"> Wild Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-toxic-big-sword" data-parent="ach-heavy"> Toxic Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-vulcan-big-sword" data-parent="ach-heavy"> Vulcan Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-blaze-big-sword" data-parent="ach-heavy"> Blaze Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-fusion-big-sword" data-parent="ach-heavy"> Fusion Big Sword</label><label><input type="checkbox" class="step" id="step-heavy-storm-big-sword" data-parent="ach-heavy"> Storm Big Sword</label></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Distant Warrior Craft all bows Craft all 9 bows, Training through Exeter and Lightning. Same glitch warning as the other weapon trees."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-distant" data-gs="12" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#38</span><span class="ach-name">Distant Warrior</span><span class="gs badge text-bg-warning ms-auto">12G</span></button><button type="button" class="note-btn" data-note-key="ach-distant" title="Notes for Distant Warrior" aria-label="Notes for Distant Warrior"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-distant"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft all bows</p><p class="how">Craft all 9 bows, Training through Exeter and Lightning. Same glitch warning as the other weapon trees.</p><div class="steps"><label><input type="checkbox" class="step" id="step-distant-training-bow" data-parent="ach-distant"> Training Bow</label><label><input type="checkbox" class="step" id="step-distant-hunter-bow" data-parent="ach-distant"> Hunter Bow</label><label><input type="checkbox" class="step" id="step-distant-catapult-bow" data-parent="ach-distant"> Catapult Bow</label><label><input type="checkbox" class="step" id="step-distant-natural-bow" data-parent="ach-distant"> Natural Bow</label><label><input type="checkbox" class="step" id="step-distant-poison-bow" data-parent="ach-distant"> Poison Bow</label><label><input type="checkbox" class="step" id="step-distant-soldier-bow" data-parent="ach-distant"> Soldier Bow</label><label><input type="checkbox" class="step" id="step-distant-flamethrower-bow" data-parent="ach-distant"> Flamethrower Bow</label><label><input type="checkbox" class="step" id="step-distant-exeter-bow" data-parent="ach-distant"> Exeter Bow</label><label><input type="checkbox" class="step" id="step-distant-lightning-bow" data-parent="ach-distant"> Lightning Bow</label></div></div></article></div>
@@ -265,14 +311,18 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Perfect Energy Flux Perfect Energy Flux No-hit kill. The shield blocks everything except the rush attack — face the boss behind the shield and strike between attacks."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-perfect-flux" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#53</span><span class="ach-name">Perfect Energy Flux</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-perfect-flux" title="Notes for Perfect Energy Flux" aria-label="Notes for Perfect Energy Flux"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Perfect Energy Flux</p><p class="how">No-hit kill. The shield blocks everything except the rush attack — face the boss behind the shield and strike between attacks.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Hero or Merchant? Finish the game Beat the final boss, the Space Pirate Captain — two phases, a sword alien then the big form. Tank it with hero potions and your best armour. Killing him ends the game, so finish everything else first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-hero" data-gs="44" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#54</span><span class="ach-name">Hero or Merchant?</span><span class="gs badge text-bg-warning ms-auto">44G</span></button><button type="button" class="note-btn" data-note-key="ach-hero" title="Notes for Hero or Merchant?" aria-label="Notes for Hero or Merchant?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finish the game</p><p class="how">Beat the final boss, the Space Pirate Captain — two phases, a sword alien then the big form. Tank it with hero potions and your best armour. Killing him ends the game, so finish everything else first.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Careful Merchant Complete the game with under 40 deaths Finish playthrough 1 with fewer than 40 deaths. Don&#x27;t risk cheap deaths — teleport out of bad rooms instead of pushing on."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-careful" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#55</span><span class="ach-name">Careful Merchant</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-careful" title="Notes for Careful Merchant" aria-label="Notes for Careful Merchant"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete the game with under 40 deaths</p><p class="how">Finish playthrough 1 with fewer than 40 deaths. Don&#x27;t risk cheap deaths — teleport out of bad rooms instead of pushing on.</p></div></article></div>
-</div></div></details>
-<details data-cat="ngplus">
-<summary>Second Playthrough · New Game+ <small>2 achievements · <span class="sec-progress" data-section="ngplus"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ngplus" data-cat="ngplus">
+<h2 class="accordion-header" id="heading-ngplus">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ngplus" aria-expanded="false" aria-controls="collapse-ngplus"><span class="guide-section-title">Second Playthrough · New Game+</span><span class="guide-section-meta">2 achievements · <span class="sec-progress" data-section="ngplus"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ngplus" class="accordion-collapse collapse" aria-labelledby="heading-ngplus">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Gotta Go fast! Beat the game in under 10 hours New Game+: beat the game in under 10 hours. Gold doubles, you keep your gear, and +1 items drop — about 3 hours if you rush and skip selling. Carry red crystals and map potions from the Witch."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gotta-go" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#56</span><span class="ach-name">Gotta Go fast!</span><span class="badge text-bg-danger-subtle text-danger-emphasis border border-danger-subtle ms-2" title="Missable: can be passed without popping">Missable</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-gotta-go" title="Notes for Gotta Go fast!" aria-label="Notes for Gotta Go fast!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Beat the game in under 10 hours</p><p class="how">New Game+: beat the game in under 10 hours. Gold doubles, you keep your gear, and +1 items drop — about 3 hours if you rush and skip selling. Carry red crystals and map potions from the Witch.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="100% Complete all achievements Pops when the last achievement does — after the New Game+ final boss."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-100" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#57</span><span class="ach-name">100%</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-100" title="Notes for 100%" aria-label="Notes for 100%"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all achievements</p><p class="how">Pops when the last achievement does — after the New Game+ final boss.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -290,7 +340,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -343,6 +393,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -400,14 +451,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -438,15 +490,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -461,7 +554,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -487,7 +587,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -502,15 +602,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1116,7 +1251,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

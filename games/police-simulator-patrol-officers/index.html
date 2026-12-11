@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Police Simulator: Patrol Officers: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 25 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,14 +206,18 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="first-shifts">First shifts</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="unlocks">Unlocks</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="arrests">Arrests</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="first-aid">First aid</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="towing">Towing</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="photography">Photography</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="speed-radar">Speed radar</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="first-shifts" aria-pressed="false">First shifts</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="unlocks" aria-pressed="false">Unlocks</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="arrests" aria-pressed="false">Arrests</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="first-aid" aria-pressed="false">First aid</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="towing" aria-pressed="false">Towing</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="photography" aria-pressed="false">Photography</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="speed-radar" aria-pressed="false">Speed radar</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Sections follow the Steam 100% guide&#x27;s grouping: the five first shifts in area order, then the Duty Star unlocks, then the four systems — arrests, first aid, towing, photography, and the radar. The cumulative totals build up across a single career; the two &#x27;in a single shift&#x27; achievements need a long shift. Only justified actions count — a random stop and search costs Citizen Points even if you find something.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> All 25 achievements / 1,000G — the full game, no DLC. No TrueAchievements walkthrough exists; route notes are paraphrased from the Steam 100% Achievement Guide (Blahaj.exe, 2026). About 12–15 hours.</p>
@@ -193,26 +226,36 @@
 
 
 
-<details open data-cat="first-shifts">
-<summary>First shifts <small>5 achievements · <span class="sec-progress" data-section="first-shifts"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-first-shifts" data-cat="first-shifts">
+<h2 class="accordion-header" id="heading-first-shifts">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-first-shifts" aria-expanded="true" aria-controls="collapse-first-shifts"><span class="guide-section-title">First shifts</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="first-shifts"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-first-shifts" class="accordion-collapse collapse show" aria-labelledby="heading-first-shifts">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To North Point Start your first shift in North Point. North Point is the first area, open from the start — just start a shift there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-north-point" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Welcome To North Point</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-north-point" title="Notes for Welcome To North Point" aria-label="Notes for Welcome To North Point"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start your first shift in North Point.</p><p class="how">North Point is the first area, open from the start — just start a shift there.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To Beaufort Landing Start your first shift in Beaufort Landing. Earn Duty Stars in the district to unlock Beaufort Landing, then start a shift there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-beaufort" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Welcome To Beaufort Landing</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-beaufort" title="Notes for Welcome To Beaufort Landing" aria-label="Notes for Welcome To Beaufort Landing"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start your first shift in Beaufort Landing.</p><p class="how">Earn Duty Stars in the district to unlock Beaufort Landing, then start a shift there.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To Chester Start your first shift in Chester. Earn Duty Stars in the district to unlock Chester, then start a shift there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-chester" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Welcome To Chester</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-chester" title="Notes for Welcome To Chester" aria-label="Notes for Welcome To Chester"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start your first shift in Chester.</p><p class="how">Earn Duty Stars in the district to unlock Chester, then start a shift there.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To Historic Downtown Start your first shift in Historic Downtown. Earn Duty Stars in the district to unlock Historic Downtown, then start a shift there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-downtown" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Welcome To Historic Downtown</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-downtown" title="Notes for Welcome To Historic Downtown" aria-label="Notes for Welcome To Historic Downtown"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start your first shift in Historic Downtown.</p><p class="how">Earn Duty Stars in the district to unlock Historic Downtown, then start a shift there.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Welcome To Alcombey Start your first shift in Alcombey. The last area to unlock — keep earning Duty Stars until Alcombey opens, then start a shift there."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-welcome-alcombey" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Welcome To Alcombey</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-welcome-alcombey" title="Notes for Welcome To Alcombey" aria-label="Notes for Welcome To Alcombey"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Start your first shift in Alcombey.</p><p class="how">The last area to unlock — keep earning Duty Stars until Alcombey opens, then start a shift there.</p></div></article></div>
-</div></div></details>
-<details data-cat="unlocks">
-<summary>Unlocks <small>2 achievements · <span class="sec-progress" data-section="unlocks"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-unlocks" data-cat="unlocks">
+<h2 class="accordion-header" id="heading-unlocks">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-unlocks" aria-expanded="false" aria-controls="collapse-unlocks"><span class="guide-section-title">Unlocks</span><span class="guide-section-meta">2 achievements · <span class="sec-progress" data-section="unlocks"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-unlocks" class="accordion-collapse collapse" aria-labelledby="heading-unlocks">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Star On The Rise Collect your first Duty Star. Earn 150 XP from callouts and interactions during shifts — that is your first Duty Star."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-star-rise" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">A Star On The Rise</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-star-rise" title="Notes for A Star On The Rise" aria-label="Notes for A Star On The Rise"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Collect your first Duty Star.</p><p class="how">Earn 150 XP from callouts and interactions during shifts — that is your first Duty Star.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Your First Car Unlock your first patrol car. Reach the 3rd Duty Star (650 XP) to unlock the Cruiser."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-first-car" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Your First Car</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-first-car" title="Notes for Your First Car" aria-label="Notes for Your First Car"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock your first patrol car.</p><p class="how">Reach the 3rd Duty Star (650 XP) to unlock the Cruiser.</p></div></article></div>
-</div></div></details>
-<details data-cat="arrests">
-<summary>Arrests <small>6 achievements · <span class="sec-progress" data-section="arrests"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-arrests" data-cat="arrests">
+<h2 class="accordion-header" id="heading-arrests">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-arrests" aria-expanded="false" aria-controls="collapse-arrests"><span class="guide-section-title">Arrests</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="arrests"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-arrests" class="accordion-collapse collapse" aria-labelledby="heading-arrests">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t Do Drugs Justifiably arrest a person for driving under the influence. Pull a vehicle over with cause, then run a drug or alcohol test — arrest them if it comes back positive."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dont-drugs" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Don&#x27;t Do Drugs</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-dont-drugs" title="Notes for Don&#x27;t Do Drugs" aria-label="Notes for Don&#x27;t Do Drugs"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dui-arrests" data-target="1"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably arrest a person for driving under the influence.</p><p class="how">Pull a vehicle over with cause, then run a drug or alcohol test — arrest them if it comes back positive.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dui-arrests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dui-arrests" data-target="1" min="0" value="0" aria-label="dui-arrests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dui-arrests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="An Impressive Cop Justifiably arrest 3 people in a single shift. Work a long shift and pull over everyone you can justify — three justified arrests before the shift ends."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-impressive" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">An Impressive Cop</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-impressive" title="Notes for An Impressive Cop" aria-label="Notes for An Impressive Cop"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Justifiably arrest 3 people in a single shift.</p><p class="how">Work a long shift and pull over everyone you can justify — three justified arrests before the shift ends.</p></div></article></div>
@@ -220,39 +263,52 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Remarkable Cop Justifiably arrest 30 people over multiple shifts in a single career. Arrest only when you have cause — DUI, illegal items, stolen or fake IDs, stolen vehicles, open warrants. A random stop and search costs Citizen Points even if you find something."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-remarkable" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">A Remarkable Cop</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-remarkable" title="Notes for A Remarkable Cop" aria-label="Notes for A Remarkable Cop"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="arrests" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably arrest 30 people over multiple shifts in a single career.</p><p class="how">Arrest only when you have cause — DUI, illegal items, stolen or fake IDs, stolen vehicles, open warrants. A random stop and search costs Citizen Points even if you find something.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease arrests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="arrests" data-target="30" min="0" value="0" aria-label="arrests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase arrests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Don&#x27;t Ever Drink And Drive! Justifiably arrest 40 people for driving under the influence over multiple shifts in a single career Drug, amphetamine, and alcohol DUIs all count — test everyone you justifiably pull over. The legal alcohol limit is 0.08%; anything above it is arrestable."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dont-drink" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Don&#x27;t Ever Drink And Drive!</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-dont-drink" title="Notes for Don&#x27;t Ever Drink And Drive!" aria-label="Notes for Don&#x27;t Ever Drink And Drive!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dui-arrests" data-target="40"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably arrest 40 people for driving under the influence over multiple shifts in a single career</p><p class="how">Drug, amphetamine, and alcohol DUIs all count — test everyone you justifiably pull over. The legal alcohol limit is 0.08%; anything above it is arrestable.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dui-arrests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dui-arrests" data-target="40" min="0" value="0" aria-label="dui-arrests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dui-arrests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Citizens Hero Justifiably arrest 50 people over multiple shifts in a single career. The career arrest total — keep working justified arrests and it comes with the rest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-citizens-hero" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Citizens Hero</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-citizens-hero" title="Notes for Citizens Hero" aria-label="Notes for Citizens Hero"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="arrests" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably arrest 50 people over multiple shifts in a single career.</p><p class="how">The career arrest total — keep working justified arrests and it comes with the rest.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease arrests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="arrests" data-target="50" min="0" value="0" aria-label="arrests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase arrests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="first-aid">
-<summary>First aid <small>3 achievements · <span class="sec-progress" data-section="first-aid"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-first-aid" data-cat="first-aid">
+<h2 class="accordion-header" id="heading-first-aid">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-first-aid" aria-expanded="false" aria-controls="collapse-first-aid"><span class="guide-section-title">First aid</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="first-aid"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-first-aid" class="accordion-collapse collapse" aria-labelledby="heading-first-aid">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="First Aid Justifiably call for an ambulance. At a major accident, go to a person on the ground, interact, and choose &#x27;Release to Ambulance&#x27; then &#x27;Dismiss and call Medic&#x27;."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-first-aid" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">First Aid</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-first-aid" title="Notes for First Aid" aria-label="Notes for First Aid"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ambulances" data-target="1"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably call for an ambulance.</p><p class="how">At a major accident, go to a person on the ground, interact, and choose &#x27;Release to Ambulance&#x27; then &#x27;Dismiss and call Medic&#x27;.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ambulances counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ambulances" data-target="1" min="0" value="0" aria-label="ambulances counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ambulances counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Call me Ambulance Justifiable call for an ambulance 20 times over multiple shifts in a single career. Twenty justified ambulance calls across your career."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-call-ambulance" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Call me Ambulance</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-call-ambulance" title="Notes for Call me Ambulance" aria-label="Notes for Call me Ambulance"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ambulances" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiable call for an ambulance 20 times over multiple shifts in a single career.</p><p class="how">Twenty justified ambulance calls across your career.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ambulances counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ambulances" data-target="20" min="0" value="0" aria-label="ambulances counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ambulances counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Saving Lives! Justifiably call for an ambulance 30 times over multiple shifts in a single career. Run long shifts so more accidents come in. Once the injured person is in the ambulance you can leave the scene without finishing it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-saving-lives" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Saving Lives!</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-saving-lives" title="Notes for Saving Lives!" aria-label="Notes for Saving Lives!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="ambulances" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably call for an ambulance 30 times over multiple shifts in a single career.</p><p class="how">Run long shifts so more accidents come in. Once the injured person is in the ambulance you can leave the scene without finishing it.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease ambulances counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="ambulances" data-target="30" min="0" value="0" aria-label="ambulances counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase ambulances counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="towing">
-<summary>Towing <small>3 achievements · <span class="sec-progress" data-section="towing"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-towing" data-cat="towing">
+<h2 class="accordion-header" id="heading-towing">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-towing" aria-expanded="false" aria-controls="collapse-towing"><span class="guide-section-title">Towing</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="towing"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-towing" class="accordion-collapse collapse" aria-labelledby="heading-towing">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Wrecker Checker Justifiably order a car towed. Order a tow with cause — a parking violation (blocking a fire hydrant or handicap spot), an undrivable car after an accident, or a driver who was arrested."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wrecker" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Wrecker Checker</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-wrecker" title="Notes for Wrecker Checker" aria-label="Notes for Wrecker Checker"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="towed" data-target="1"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably order a car towed.</p><p class="how">Order a tow with cause — a parking violation (blocking a fire hydrant or handicap spot), an undrivable car after an accident, or a driver who was arrested.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease towed counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="towed" data-target="1" min="0" value="0" aria-label="towed counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase towed counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Elite Hauler Justifiably order 30 cars towed over multiple shifts in a single career. Thirty justified tows across your career. Towing for invalid insurance or registration needs a traffic stop or an active violation — not just a parked car with expired tags."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-elite-hauler" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Elite Hauler</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-elite-hauler" title="Notes for Elite Hauler" aria-label="Notes for Elite Hauler"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="towed" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably order 30 cars towed over multiple shifts in a single career.</p><p class="how">Thirty justified tows across your career. Towing for invalid insurance or registration needs a traffic stop or an active violation — not just a parked car with expired tags.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease towed counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="towed" data-target="30" min="0" value="0" aria-label="towed counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase towed counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="No More Cars Justifiably order 50 cars towed over multiple shifts in a single career. Fifty justified tows across your career."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-no-more-cars" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">No More Cars</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-no-more-cars" title="Notes for No More Cars" aria-label="Notes for No More Cars"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="towed" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably order 50 cars towed over multiple shifts in a single career.</p><p class="how">Fifty justified tows across your career.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease towed counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="towed" data-target="50" min="0" value="0" aria-label="towed counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase towed counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="photography">
-<summary>Photography <small>3 achievements · <span class="sec-progress" data-section="photography"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-photography" data-cat="photography">
+<h2 class="accordion-header" id="heading-photography">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-photography" aria-expanded="false" aria-controls="collapse-photography"><span class="guide-section-title">Photography</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="photography"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-photography" class="accordion-collapse collapse" aria-labelledby="heading-photography">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Good Eye Photograph your first piece of evidence. At a crime scene, take an evidence marker from your car&#x27;s trunk, place it by a piece of evidence, then photograph it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-good-eye" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">A Good Eye</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-good-eye" title="Notes for A Good Eye" aria-label="Notes for A Good Eye"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="evidence" data-target="1"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Photograph your first piece of evidence.</p><p class="how">At a crime scene, take an evidence marker from your car&#x27;s trunk, place it by a piece of evidence, then photograph it.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease evidence counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="evidence" data-target="1" min="0" value="0" aria-label="evidence counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase evidence counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Mr. Evidence Photograph 50 pieces of evidence over multiple shifts in a single career. Evidence is anything from a crime left in the world — guns, knives, bumpers, plates, mirrors. Mark each piece first, then snap the photo."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mr-evidence" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Mr. Evidence</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-mr-evidence" title="Notes for Mr. Evidence" aria-label="Notes for Mr. Evidence"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="evidence" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Photograph 50 pieces of evidence over multiple shifts in a single career.</p><p class="how">Evidence is anything from a crime left in the world — guns, knives, bumpers, plates, mirrors. Mark each piece first, then snap the photo.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease evidence counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="evidence" data-target="50" min="0" value="0" aria-label="evidence counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase evidence counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Real Paparazzi Photograph 120 pieces of evidence over multiple shifts in a single career. The career photo total — mark and photograph evidence at every scene you work."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-paparazzi" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Real Paparazzi</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-paparazzi" title="Notes for Real Paparazzi" aria-label="Notes for Real Paparazzi"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="evidence" data-target="120"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Photograph 120 pieces of evidence over multiple shifts in a single career.</p><p class="how">The career photo total — mark and photograph evidence at every scene you work.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease evidence counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="evidence" data-target="120" min="0" value="0" aria-label="evidence counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase evidence counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="speed-radar">
-<summary>Speed radar <small>3 achievements · <span class="sec-progress" data-section="speed-radar"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-speed-radar" data-cat="speed-radar">
+<h2 class="accordion-header" id="heading-speed-radar">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-speed-radar" aria-expanded="false" aria-controls="collapse-speed-radar"><span class="guide-section-title">Speed radar</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="speed-radar"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-speed-radar" class="accordion-collapse collapse" aria-labelledby="heading-speed-radar">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Drive Safe Justifiably report 10 speeders in a single shift. Report ten speeders before the shift ends — use the handheld radar gun or pace them in your car. A long shift gives you more chances."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-drive-safe" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Drive Safe</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-drive-safe" title="Notes for Drive Safe" aria-label="Notes for Drive Safe"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Justifiably report 10 speeders in a single shift.</p><p class="how">Report ten speeders before the shift ends — use the handheld radar gun or pace them in your car. A long shift gives you more chances.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Flash the Furious Justifiable report 40 speeders over multiple shifts in a single career. Forty reported speeders across your career."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-flash-furious" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Flash the Furious</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-flash-furious" title="Notes for Flash the Furious" aria-label="Notes for Flash the Furious"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="speeders" data-target="40"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiable report 40 speeders over multiple shifts in a single career.</p><p class="how">Forty reported speeders across your career.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease speeders counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="speeders" data-target="40" min="0" value="0" aria-label="speeders counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase speeders counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="It&#x27;s Not A Race! Justifiably report 100 speeders over multiple shifts in a single career. Aim the radar gun at a vehicle and fire, or pace it and watch your dash speed against the limit — then use the Blip button (Y / Triangle) to record the offense."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-not-race" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">It&#x27;s Not A Race!</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-not-race" title="Notes for It&#x27;s Not A Race!" aria-label="Notes for It&#x27;s Not A Race!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="speeders" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Justifiably report 100 speeders over multiple shifts in a single career.</p><p class="how">Aim the radar gun at a vehicle and fire, or pace it and watch your dash speed against the limit — then use the Blip button (Y / Triangle) to record the offense.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease speeders counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="speeders" data-target="100" min="0" value="0" aria-label="speeders counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase speeders counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -270,7 +326,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -323,6 +379,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -380,14 +437,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -418,15 +476,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -441,7 +540,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -467,7 +573,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -482,15 +588,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1096,7 +1237,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

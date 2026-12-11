@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Gabby&#x27;s Dollhouse: Ready to Party: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 16 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,15 +206,19 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="crafts">Crafts Room</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="kitchen">Kitchen</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="music">Music Room</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="bathroom">Bathroom</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="bedroom">Bedroom</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="fairy-garden">Fairy Garden</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="playroom">Playroom</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="party">Party</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="crafts" aria-pressed="false">Crafts Room</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="music" aria-pressed="false">Music Room</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="bathroom" aria-pressed="false">Bathroom</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="bedroom" aria-pressed="false">Bedroom</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="fairy-garden" aria-pressed="false">Fairy Garden</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="playroom" aria-pressed="false">Playroom</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="party" aria-pressed="false">Party</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Do the Crafts Room first — it gives you the crown, the dance, a hat, and an outfit — then work through the other rooms in any order, doing the side quests as you go. Talk to Marty on the top floor last.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> All 16 achievements / 1,000G — the full game, no DLC. No missables; about 1–2 hours in a single playthrough. Route notes paraphrased from the TrueAchievements walkthrough draft (Enonymous1, 2026), cross-checked against TrueTrophies, Knoef, and ScorpioOfShadows.</p>
@@ -194,62 +227,88 @@
 
 
 
-<details open data-cat="crafts">
-<summary>Crafts Room <small>4 achievements · <span class="sec-progress" data-section="crafts"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-crafts" data-cat="crafts">
+<h2 class="accordion-header" id="heading-crafts">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-crafts" aria-expanded="true" aria-controls="collapse-crafts"><span class="guide-section-title">Crafts Room</span><span class="guide-section-meta">4 achievements · <span class="sec-progress" data-section="crafts"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-crafts" class="accordion-collapse collapse show" aria-labelledby="heading-crafts">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Thinking Outside the Box Finished Mama Box and Baby Box&#x27;s level Finish the Crafts Room level — work through the papercraft world to Mama Box, ride the rainbow back to Baby Box, collect the three hot-air-balloon pieces, and ride the balloon to get the big crown."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-thinking-box" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Thinking Outside the Box</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-thinking-box" title="Notes for Thinking Outside the Box" aria-label="Notes for Thinking Outside the Box"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished Mama Box and Baby Box&#x27;s level</p><p class="how">Finish the Crafts Room level — work through the papercraft world to Mama Box, ride the rainbow back to Baby Box, collect the three hot-air-balloon pieces, and ride the balloon to get the big crown.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Kitten Steps First minigame unlocked In the Crafts world, find Cakey under the big green cardboard dragon and pay 15 coins to unlock the dance area — your first minigame."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-kitten-steps" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Kitten Steps</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-kitten-steps" title="Notes for Kitten Steps" aria-label="Notes for Kitten Steps"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">First minigame unlocked</p><p class="how">In the Crafts world, find Cakey under the big green cardboard dragon and pay 15 coins to unlock the dance area — your first minigame.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Dance Paw-ty Dance mini game completed Play the dance minigame in the Crafts world through to the end."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dance-pawty" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Dance Paw-ty</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-dance-pawty" title="Notes for Dance Paw-ty" aria-label="Notes for Dance Paw-ty"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Dance mini game completed</p><p class="how">Play the dance minigame in the Crafts world through to the end.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Royal Delivery The new king / deliver the crown to Marty Bring the crown home after the Crafts Room level — it should pop on the return to the dollhouse."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-royal-delivery" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Royal Delivery</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-royal-delivery" title="Notes for Royal Delivery" aria-label="Notes for Royal Delivery"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">The new king / deliver the crown to Marty</p><p class="how">Bring the crown home after the Crafts Room level — it should pop on the return to the dollhouse.</p></div></article></div>
-</div></div></details>
-<details data-cat="kitchen">
-<summary>Kitchen <small>2 achievements · <span class="sec-progress" data-section="kitchen"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-kitchen" data-cat="kitchen">
+<h2 class="accordion-header" id="heading-kitchen">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-kitchen" aria-expanded="false" aria-controls="collapse-kitchen"><span class="guide-section-title">Kitchen</span><span class="guide-section-meta">2 achievements · <span class="sec-progress" data-section="kitchen"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-kitchen" class="accordion-collapse collapse" aria-labelledby="heading-kitchen">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Batter Up! Finished Cakey&#x27;s level In the Kitchen, follow the exclamation mark into the cupboard to Cakey&#x27;s world, knock the decorations off three cupcakes to reveal the chocolate bars, and play the cake-making minigame."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-batter-up" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Batter Up!</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-batter-up" title="Notes for Batter Up!" aria-label="Notes for Batter Up!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished Cakey&#x27;s level</p><p class="how">In the Kitchen, follow the exclamation mark into the cupboard to Cakey&#x27;s world, knock the decorations off three cupcakes to reveal the chocolate bars, and play the cake-making minigame.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Meowster Chef First meal prepared Still in the Kitchen, interact with the table in the middle of the room and bake cupcakes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-meowster-chef" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Meowster Chef</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-meowster-chef" title="Notes for Meowster Chef" aria-label="Notes for Meowster Chef"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">First meal prepared</p><p class="how">Still in the Kitchen, interact with the table in the middle of the room and bake cupcakes.</p></div></article></div>
-</div></div></details>
-<details data-cat="music">
-<summary>Music Room <small>3 achievements · <span class="sec-progress" data-section="music"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-music" data-cat="music">
+<h2 class="accordion-header" id="heading-music">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-music" aria-expanded="false" aria-controls="collapse-music"><span class="guide-section-title">Music Room</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="music"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-music" class="accordion-collapse collapse" aria-labelledby="heading-music">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Paws for Applause My first piano song In the Music Room, play the piano on the left side of the room and follow the short musical piece. Do this before DJ Catnip&#x27;s level, while you&#x27;re here."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-paws-applause" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Paws for Applause</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-paws-applause" title="Notes for Paws for Applause" aria-label="Notes for Paws for Applause"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">My first piano song</p><p class="how">In the Music Room, play the piano on the left side of the room and follow the short musical piece. Do this before DJ Catnip&#x27;s level, while you&#x27;re here.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Groovy Beats on Caturn Finished DJ Catnip&#x27;s level Bounce on the cushion in the middle of the Music Room to reach DJ Catnip&#x27;s world, Caturn, and finish the level — use the switch at the base of the Catellite to solve his problem."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-groovy-beats" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Groovy Beats on Caturn</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-groovy-beats" title="Notes for Groovy Beats on Caturn" aria-label="Notes for Groovy Beats on Caturn"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished DJ Catnip&#x27;s level</p><p class="how">Bounce on the cushion in the middle of the Music Room to reach DJ Catnip&#x27;s world, Caturn, and finish the level — use the switch at the base of the Catellite to solve his problem.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Cosmic Kitties Hamster Kitties returned to space! Side quest inside DJ Catnip&#x27;s world — do it before you leave: from the stage, go south, then left to the billboard with Mama Box and Baby Box, find the three rocket parts in the platforming course, and use the crane to stack them."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cosmic-kitties" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Cosmic Kitties</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-cosmic-kitties" title="Notes for Cosmic Kitties" aria-label="Notes for Cosmic Kitties"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Hamster Kitties returned to space!</p><p class="how">Side quest inside DJ Catnip&#x27;s world — do it before you leave: from the stage, go south, then left to the billboard with Mama Box and Baby Box, find the three rocket parts in the platforming course, and use the crane to stack them.</p></div></article></div>
-</div></div></details>
-<details data-cat="bathroom">
-<summary>Bathroom <small>1 achievements · <span class="sec-progress" data-section="bathroom"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-bathroom" data-cat="bathroom">
+<h2 class="accordion-header" id="heading-bathroom">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-bathroom" aria-expanded="false" aria-controls="collapse-bathroom"><span class="guide-section-title">Bathroom</span><span class="guide-section-meta">1 achievements · <span class="sec-progress" data-section="bathroom"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-bathroom" class="accordion-collapse collapse" aria-labelledby="heading-bathroom">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Shell-ebration Finished MerCat&#x27;s level In the Bathroom, enter MerCat&#x27;s world, talk to MerCat in the pool, put the map together, and point out the island with the giant treasure chest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-shell-ebration" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Shell-ebration</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-shell-ebration" title="Notes for Shell-ebration" aria-label="Notes for Shell-ebration"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished MerCat&#x27;s level</p><p class="how">In the Bathroom, enter MerCat&#x27;s world, talk to MerCat in the pool, put the map together, and point out the island with the giant treasure chest.</p></div></article></div>
-</div></div></details>
-<details data-cat="bedroom">
-<summary>Bedroom <small>2 achievements · <span class="sec-progress" data-section="bedroom"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-bedroom" data-cat="bedroom">
+<h2 class="accordion-header" id="heading-bedroom">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-bedroom" aria-expanded="false" aria-controls="collapse-bedroom"><span class="guide-section-title">Bedroom</span><span class="guide-section-meta">2 achievements · <span class="sec-progress" data-section="bedroom"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-bedroom" class="accordion-collapse collapse" aria-labelledby="heading-bedroom">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Top Cat Wore a hat In the Bedroom wardrobe (far right of the room, teal-and-purple), equip a hat. The hat comes from a chest in the Crafts world — if the slot is empty, play another minigame or open another chest first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-top-cat" data-gs="25" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Top Cat</span><span class="gs badge text-bg-warning ms-auto">25G</span></button><button type="button" class="note-btn" data-note-key="ach-top-cat" title="Notes for Top Cat" aria-label="Notes for Top Cat"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Wore a hat</p><p class="how">In the Bedroom wardrobe (far right of the room, teal-and-purple), equip a hat. The hat comes from a chest in the Crafts world — if the slot is empty, play another minigame or open another chest first.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Fashion Forward Outfit changed for the first time In the Bedroom wardrobe, change Gabby&#x27;s outfit. The outfit comes from the Crafts Room dance — if the slot is empty, play another minigame or open another chest first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fashion-forward" data-gs="75" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Fashion Forward</span><span class="gs badge text-bg-warning ms-auto">75G</span></button><button type="button" class="note-btn" data-note-key="ach-fashion-forward" title="Notes for Fashion Forward" aria-label="Notes for Fashion Forward"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Outfit changed for the first time</p><p class="how">In the Bedroom wardrobe, change Gabby&#x27;s outfit. The outfit comes from the Crafts Room dance — if the slot is empty, play another minigame or open another chest first.</p></div></article></div>
-</div></div></details>
-<details data-cat="fairy-garden">
-<summary>Fairy Garden <small>2 achievements · <span class="sec-progress" data-section="fairy-garden"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-fairy-garden" data-cat="fairy-garden">
+<h2 class="accordion-header" id="heading-fairy-garden">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-fairy-garden" aria-expanded="false" aria-controls="collapse-fairy-garden"><span class="guide-section-title">Fairy Garden</span><span class="guide-section-meta">2 achievements · <span class="sec-progress" data-section="fairy-garden"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-fairy-garden" class="accordion-collapse collapse" aria-labelledby="heading-fairy-garden">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Garden Guardian Carlita&#x27;s secondary quest completed In the Fairy Garden (basement), walk left to Carlita and solve her pattern puzzle — the star is the answer. Then ride with her, platform right past the jumping chinchillas, and throw balls at the log blocking the Hamster Kitties."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-garden-guardian" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Garden Guardian</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-garden-guardian" title="Notes for Garden Guardian" aria-label="Notes for Garden Guardian"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Carlita&#x27;s secondary quest completed</p><p class="how">In the Fairy Garden (basement), walk left to Carlita and solve her pattern puzzle — the star is the answer. Then ride with her, platform right past the jumping chinchillas, and throw balls at the log blocking the Hamster Kitties.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Purrfect Fairy-Tale Finished Fairy Cat&#x27;s level Continue left and up to Fairy Cat, open the big chest by the sleeping cat in the blue tent with the matching puzzle, ride the cloud cart, and climb to the top of the big tree."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-purrfect-fairytale" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">A Purrfect Fairy-Tale</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-purrfect-fairytale" title="Notes for A Purrfect Fairy-Tale" aria-label="Notes for A Purrfect Fairy-Tale"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished Fairy Cat&#x27;s level</p><p class="how">Continue left and up to Fairy Cat, open the big chest by the sleeping cat in the blue tent with the matching puzzle, ride the cloud cart, and climb to the top of the big tree.</p></div></article></div>
-</div></div></details>
-<details data-cat="playroom">
-<summary>Playroom <small>1 achievements · <span class="sec-progress" data-section="playroom"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-playroom" data-cat="playroom">
+<h2 class="accordion-header" id="heading-playroom">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-playroom" aria-expanded="false" aria-controls="collapse-playroom"><span class="guide-section-title">Playroom</span><span class="guide-section-meta">1 achievements · <span class="sec-progress" data-section="playroom"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-playroom" class="accordion-collapse collapse" aria-labelledby="heading-playroom">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Vroom and Meow Finished Carlita&#x27;s level In the Playroom, travel away from the camera to reach Carlita and help her through the platforming obstacle course — for the timed sections, waiting the timer out works."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vroom-meow" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Vroom and Meow</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-vroom-meow" title="Notes for Vroom and Meow" aria-label="Notes for Vroom and Meow"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Finished Carlita&#x27;s level</p><p class="how">In the Playroom, travel away from the camera to reach Carlita and help her through the platforming obstacle course — for the timed sections, waiting the timer out works.</p></div></article></div>
-</div></div></details>
-<details data-cat="party">
-<summary>Party <small>1 achievements · <span class="sec-progress" data-section="party"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-party" data-cat="party">
+<h2 class="accordion-header" id="heading-party">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-party" aria-expanded="false" aria-controls="collapse-party"><span class="guide-section-title">Party</span><span class="guide-section-meta">1 achievements · <span class="sec-progress" data-section="party"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-party" class="accordion-collapse collapse" aria-labelledby="heading-party">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="The Ultimate Catventure Game Completed With all six worlds done and all the party items collected, go to the top floor and talk to Marty to start the party — it pops as the credits roll."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-ultimate-catventure" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">The Ultimate Catventure</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-ultimate-catventure" title="Notes for The Ultimate Catventure" aria-label="Notes for The Ultimate Catventure"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Game Completed</p><p class="how">With all six worlds done and all the party items collected, go to the top floor and talk to Marty to start the party — it pops as the credits roll.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -267,7 +326,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -320,6 +379,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -377,14 +437,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -415,15 +476,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -438,7 +540,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -464,7 +573,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -479,15 +588,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1093,7 +1237,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

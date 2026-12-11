@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Dragon Ball Xenoverse 2: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 50 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,13 +206,17 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="story">Story</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="tests">Tests</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="quests">Quests</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="online">Online</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="city">Conton City</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="completion">Completion</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="story" aria-pressed="false">Story</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="tests" aria-pressed="false">Tests</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="quests" aria-pressed="false">Quests</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="online" aria-pressed="false">Online</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="city" aria-pressed="false">Conton City</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="completion" aria-pressed="false">Completion</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Story sagas first, then class tests, Parallel Quests and Expert Missions, online, and the Conton City cleanup. Instructors&#x27; lessons mean earning their skills, not maxing friendship. The four Shenron wishes for new characters double as progress toward the character collection.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Base game only: 50 achievements / 1,000G. The 11 DLC achievements (300G across 4 packs, including level 99 and the Hero Colosseum) are out of scope. No TrueAchievements walkthrough exists (it needs a new owner); route notes are paraphrased from the GameFAQs trophy guide. About 60–80 hours.</p>
@@ -192,9 +225,13 @@
 
 
 
-<details open data-cat="story">
-<summary>Story <small>12 achievements · <span class="sec-progress" data-section="story"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-story" data-cat="story">
+<h2 class="accordion-header" id="heading-story">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-story" aria-expanded="true" aria-controls="collapse-story"><span class="guide-section-title">Story</span><span class="guide-section-meta">12 achievements · <span class="sec-progress" data-section="story"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-story" class="accordion-collapse collapse show" aria-labelledby="heading-story">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Prologue to Battle! Complete “Raditz&#x27;s Attack.” Complete “Raditz&#x27;s Attack.”"><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-raditz" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Prologue to Battle!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-raditz" title="Notes for Prologue to Battle!" aria-label="Notes for Prologue to Battle!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete “Raditz&#x27;s Attack.”</p><p class="how">Complete “Raditz&#x27;s Attack.”</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="The Saiyan Legend Reborn! Complete “The Saiyan Threat.” Complete “The Saiyan Threat.”"><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-saiyan" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">The Saiyan Legend Reborn!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-saiyan" title="Notes for The Saiyan Legend Reborn!" aria-label="Notes for The Saiyan Legend Reborn!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete “The Saiyan Threat.”</p><p class="how">Complete “The Saiyan Threat.”</p></div></article></div>
@@ -208,36 +245,48 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Despair Once More! Complete “The Emperor&#x27;s Return.” Complete “The Emperor&#x27;s Return.”"><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-emperor" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Despair Once More!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-emperor" title="Notes for Despair Once More!" aria-label="Notes for Despair Once More!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete “The Emperor&#x27;s Return.”</p><p class="how">Complete “The Emperor&#x27;s Return.”</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Goku&#x27;s Dream is Super-Huge! Watch the ending sequence. Watch the ending sequence after finishing the story."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-ending" data-gs="70" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Goku&#x27;s Dream is Super-Huge!</span><span class="gs badge text-bg-warning ms-auto">70G</span></button><button type="button" class="note-btn" data-note-key="ach-ending" title="Notes for Goku&#x27;s Dream is Super-Huge!" aria-label="Notes for Goku&#x27;s Dream is Super-Huge!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Watch the ending sequence.</p><p class="how">Watch the ending sequence after finishing the story.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Defiance in the Face of Despair!! Complete “Unknown History.” Complete “Unknown History,” the hidden story chapter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-unknown" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Defiance in the Face of Despair!!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-unknown" title="Notes for Defiance in the Face of Despair!!" aria-label="Notes for Defiance in the Face of Despair!!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete “Unknown History.”</p><p class="how">Complete “Unknown History,” the hidden story chapter.</p></div></article></div>
-</div></div></details>
-<details data-cat="tests">
-<summary>Class tests <small>3 achievements · <span class="sec-progress" data-section="tests"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-tests" data-cat="tests">
+<h2 class="accordion-header" id="heading-tests">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tests" aria-expanded="false" aria-controls="collapse-tests"><span class="guide-section-title">Class tests</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="tests"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-tests" class="accordion-collapse collapse" aria-labelledby="heading-tests">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Prepare to Die! Pass the Easy Class test. Pass the Easy Class test."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-easy" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Prepare to Die!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-easy" title="Notes for Prepare to Die!" aria-label="Notes for Prepare to Die!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Pass the Easy Class test.</p><p class="how">Pass the Easy Class test.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="It Won&#x27;t Be Enough to Kill Me! Pass the Kai Class test. Pass the Kai Class test."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-kai" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">It Won&#x27;t Be Enough to Kill Me!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-kai" title="Notes for It Won&#x27;t Be Enough to Kill Me!" aria-label="Notes for It Won&#x27;t Be Enough to Kill Me!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Pass the Kai Class test.</p><p class="how">Pass the Kai Class test.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Want to Be the Next God of Destruction? Pass the Super Class test. Pass the Super Class test."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-super" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Want to Be the Next God of Destruction?</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-super" title="Notes for Want to Be the Next God of Destruction?" aria-label="Notes for Want to Be the Next God of Destruction?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Pass the Super Class test.</p><p class="how">Pass the Super Class test.</p></div></article></div>
-</div></div></details>
-<details data-cat="quests">
-<summary>Parallel Quests &amp; Expert Missions <small>5 achievements · <span class="sec-progress" data-section="quests"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-quests" data-cat="quests">
+<h2 class="accordion-header" id="heading-quests">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-quests" aria-expanded="false" aria-controls="collapse-quests"><span class="guide-section-title">Parallel Quests &amp; Expert Missions</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="quests"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-quests" class="accordion-collapse collapse" aria-labelledby="heading-quests">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="You&#x27;re Not Worthy of Fighting Me! Parallel Quest completion rate is over 50%! Push your Parallel Quest completion rate over 50%."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pq50" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">You&#x27;re Not Worthy of Fighting Me!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-pq50" title="Notes for You&#x27;re Not Worthy of Fighting Me!" aria-label="Notes for You&#x27;re Not Worthy of Fighting Me!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="pq-percent" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Parallel Quest completion rate is over 50%!</p><p class="how">Push your Parallel Quest completion rate over 50%.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease pq-percent counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="pq-percent" data-target="50" min="0" value="0" aria-label="pq-percent counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase pq-percent counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You&#x27;re the Second Foe to Push Me This Far! Cleared all Parallel Quests! Clear all Parallel Quests."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pqall" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">You&#x27;re the Second Foe to Push Me This Far!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-pqall" title="Notes for You&#x27;re the Second Foe to Push Me This Far!" aria-label="Notes for You&#x27;re the Second Foe to Push Me This Far!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Cleared all Parallel Quests!</p><p class="how">Clear all Parallel Quests.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="If I Don&#x27;t Do It, Who Will? Complete 7 Expert Missions. Complete 7 Expert Missions."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-expert7" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">If I Don&#x27;t Do It, Who Will?</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-expert7" title="Notes for If I Don&#x27;t Do It, Who Will?" aria-label="Notes for If I Don&#x27;t Do It, Who Will?"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="expert" data-target="7"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete 7 Expert Missions.</p><p class="how">Complete 7 Expert Missions.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease expert counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="expert" data-target="7" min="0" value="0" aria-label="expert counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase expert counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You Really Are a Hero! Complete all Expert Missions. Complete all Expert Missions."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-expertall" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">You Really Are a Hero!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-expertall" title="Notes for You Really Are a Hero!" aria-label="Notes for You Really Are a Hero!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Expert Missions.</p><p class="how">Complete all Expert Missions.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="We Better Use the Hyperbolic Time Chamber... Complete all Challenge Quests. Complete all Challenge Quests."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-challenge" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">We Better Use the Hyperbolic Time Chamber...</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-challenge" title="Notes for We Better Use the Hyperbolic Time Chamber..." aria-label="Notes for We Better Use the Hyperbolic Time Chamber..."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Challenge Quests.</p><p class="how">Complete all Challenge Quests.</p></div></article></div>
-</div></div></details>
-<details data-cat="online">
-<summary>Online <small>3 achievements · <span class="sec-progress" data-section="online"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-online" data-cat="online">
+<h2 class="accordion-header" id="heading-online">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-online" aria-expanded="false" aria-controls="collapse-online"><span class="guide-section-title">Online</span><span class="guide-section-meta">3 achievements · <span class="sec-progress" data-section="online"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-online" class="accordion-collapse collapse" aria-labelledby="heading-online">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="How About a Little Warm-up? Played Online Battles for the first time! Play Online Battles for the first time."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-online1" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">How About a Little Warm-up?</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-online1" title="Notes for How About a Little Warm-up?" aria-label="Notes for How About a Little Warm-up?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Played Online Battles for the first time!</p><p class="how">Play Online Battles for the first time.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Victory is Mine! Won online 7 times! Win online 7 times — fight a friend in Endless and take turns winning, which also covers the endless wins below."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-online7" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Victory is Mine!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-online7" title="Notes for Victory is Mine!" aria-label="Notes for Victory is Mine!"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="online-wins" data-target="7"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Won online 7 times!</p><p class="how">Win online 7 times — fight a friend in Endless and take turns winning, which also covers the endless wins below.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease online-wins counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="online-wins" data-target="7" min="0" value="0" aria-label="online-wins counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase online-wins counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Of All My Fights You&#x27;re My 2nd Strongest Foe Won endless battle 7 times! Win endless battle 7 times — a friend taking turns with you knocks this out alongside the online wins."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-endless7" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Of All My Fights You&#x27;re My 2nd Strongest Foe</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-endless7" title="Notes for Of All My Fights You&#x27;re My 2nd Strongest Foe" aria-label="Notes for Of All My Fights You&#x27;re My 2nd Strongest Foe"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="endless-wins" data-target="7"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Won endless battle 7 times!</p><p class="how">Win endless battle 7 times — a friend taking turns with you knocks this out alongside the online wins.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease endless-wins counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="endless-wins" data-target="7" min="0" value="0" aria-label="endless-wins counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase endless-wins counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="city">
-<summary>Conton City <small>26 achievements · <span class="sec-progress" data-section="city"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-city" data-cat="city">
+<h2 class="accordion-header" id="heading-city">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-city" aria-expanded="false" aria-controls="collapse-city"><span class="guide-section-title">Conton City</span><span class="guide-section-meta">26 achievements · <span class="sec-progress" data-section="city"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-city" class="accordion-collapse collapse" aria-labelledby="heading-city">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="I Summon You Forth: Shenron! Gathered 7 Dragon Balls and summoned Shenron! Gather all 7 Dragon Balls (they drop in Parallel Quests) and summon Shenron at the Dragon Ball Pedestal."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-shenron" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">I Summon You Forth: Shenron!</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-shenron" title="Notes for I Summon You Forth: Shenron!" aria-label="Notes for I Summon You Forth: Shenron!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Gathered 7 Dragon Balls and summoned Shenron!</p><p class="how">Gather all 7 Dragon Balls (they drop in Parallel Quests) and summon Shenron at the Dragon Ball Pedestal.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="I&#x27;ve Come for You! Unlocked all characters and variations! Unlock all characters and variations — most come from story and Parallel Quests, and the last few need Shenron wishes: wish for a new playable character four times in total."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-chars" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">I&#x27;ve Come for You!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-chars" title="Notes for I&#x27;ve Come for You!" aria-label="Notes for I&#x27;ve Come for You!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlocked all characters and variations!</p><p class="how">Unlock all characters and variations — most come from story and Parallel Quests, and the last few need Shenron wishes: wish for a new playable character four times in total.</p></div></article></div>
@@ -265,13 +314,17 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="In a Rocket Built For One Person? Ride a vehicle. Ride a vehicle in Conton City."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vehicle" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#47</span><span class="ach-name">In a Rocket Built For One Person?</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-vehicle" title="Notes for In a Rocket Built For One Person?" aria-label="Notes for In a Rocket Built For One Person?"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Ride a vehicle.</p><p class="how">Ride a vehicle in Conton City.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Super Saiyan God Super Saiyan Reach level 80. Reach level 80."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-level80" data-gs="15" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#48</span><span class="ach-name">Super Saiyan God Super Saiyan</span><span class="gs badge text-bg-warning ms-auto">15G</span></button><button type="button" class="note-btn" data-note-key="ach-level80" title="Notes for Super Saiyan God Super Saiyan" aria-label="Notes for Super Saiyan God Super Saiyan"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="level" data-target="80"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach level 80.</p><p class="how">Reach level 80.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease level counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="level" data-target="80" min="0" value="0" aria-label="level counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase level counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="You&#x27;re Like the Son I Never Had... Complete all the instructors&#x27; lessons. Complete all the instructors&#x27; lessons — you need to earn their skills, not max out their friendship gauges."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-instructors" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#49</span><span class="ach-name">You&#x27;re Like the Son I Never Had...</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-instructors" title="Notes for You&#x27;re Like the Son I Never Had..." aria-label="Notes for You&#x27;re Like the Son I Never Had..."><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all the instructors&#x27; lessons.</p><p class="how">Complete all the instructors&#x27; lessons — you need to earn their skills, not max out their friendship gauges.</p></div></article></div>
-</div></div></details>
-<details data-cat="completion">
-<summary>Completion <small>1 achievement · <span class="sec-progress" data-section="completion"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-completion" data-cat="completion">
+<h2 class="accordion-header" id="heading-completion">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-completion" aria-expanded="false" aria-controls="collapse-completion"><span class="guide-section-title">Completion</span><span class="guide-section-meta">1 achievement · <span class="sec-progress" data-section="completion"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-completion" class="accordion-collapse collapse" aria-labelledby="heading-completion">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Bye Bye, Xenoverse Complete all the achievements! Complete every other base-game achievement on this page. This one is worth 0G and pops with the last of them."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bye" data-gs="0" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#50</span><span class="ach-name">Bye Bye, Xenoverse</span><span class="gs badge text-bg-warning ms-auto">0G</span></button><button type="button" class="note-btn" data-note-key="ach-bye" title="Notes for Bye Bye, Xenoverse" aria-label="Notes for Bye Bye, Xenoverse"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all the achievements!</p><p class="how">Complete every other base-game achievement on this page. This one is worth 0G and pops with the last of them.</p></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -289,7 +342,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -342,6 +395,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -399,14 +453,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -437,15 +492,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -460,7 +556,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -486,7 +589,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -501,15 +604,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1115,7 +1253,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

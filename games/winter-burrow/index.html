@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Winter Burrow: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 32 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,12 +206,16 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="beginning">Beginning</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="owl">Owl</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="recovery">Recovery</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="rebuilding">Rebuilding</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="furnishings">Furnishings</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="beginning" aria-pressed="false">Beginning</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="owl" aria-pressed="false">Owl</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="recovery" aria-pressed="false">Recovery</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="rebuilding" aria-pressed="false">Rebuilding</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="furnishings" aria-pressed="false">Furnishings</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> In walkthrough order, following the story pages: the beginning, following the owl, Aunty&#x27;s recovery, rebuilding the burrow, then the furnishing cleanup. Cumulative achievements (wood, kills, cooking, furniture) pop whenever their totals land, so they may arrive earlier or later than listed.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 32 achievements / 1,000G. No missables; about 8–10 hours in a single playthrough.</p>
@@ -191,28 +224,38 @@
 
 
 
-<details open data-cat="beginning">
-<summary>The Beginning <small>5 achievements · <span class="sec-progress" data-section="beginning"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-beginning" data-cat="beginning">
+<h2 class="accordion-header" id="heading-beginning">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-beginning" aria-expanded="true" aria-controls="collapse-beginning"><span class="guide-section-title">The Beginning</span><span class="guide-section-meta">5 achievements · <span class="sec-progress" data-section="beginning"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-beginning" class="accordion-collapse collapse show" aria-labelledby="heading-beginning">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Protector of Dreams Place a bed in the burrow Craft a Simple Bed at the woodworking table (4 twigs, 3 flax fiber, 2 beech wood) and place it in your home."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dreams" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Protector of Dreams</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-dreams" title="Notes for Protector of Dreams" aria-label="Notes for Protector of Dreams"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Place a bed in the burrow</p><p class="how">Craft a Simple Bed at the woodworking table (4 twigs, 3 flax fiber, 2 beech wood) and place it in your home.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Knitting Advocate Repair the armchair Repair the Dusty Armchair (2 beech planks, 4 twigs, 10 flax fiber) — this also unlocks the knitting recipes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-knitting" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Knitting Advocate</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-knitting" title="Notes for Knitting Advocate" aria-label="Notes for Knitting Advocate"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Repair the armchair</p><p class="how">Repair the Dusty Armchair (2 beech planks, 4 twigs, 10 flax fiber) — this also unlocks the knitting recipes.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Keen on Cooking Repair the stove in the burrow Repair the stove with 8 pebbles gathered outside the house."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cooking" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Keen on Cooking</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-cooking" title="Notes for Keen on Cooking" aria-label="Notes for Keen on Cooking"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Repair the stove in the burrow</p><p class="how">Repair the stove with 8 pebbles gathered outside the house.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Bridge of Reunion Repair the bridge to Aunty Repair the broken bridge south-east of your house (5 beech planks, 5 flax rope), then cross to Aunty."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bridge" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Bridge of Reunion</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-bridge" title="Notes for Bridge of Reunion" aria-label="Notes for Bridge of Reunion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Repair the bridge to Aunty</p><p class="how">Repair the broken bridge south-east of your house (5 beech planks, 5 flax rope), then cross to Aunty.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Basement Dweller Unlock the door to the basement Use the Basement Key from Aunty on the basement door to the left of the house."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-basement" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Basement Dweller</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-basement" title="Notes for Basement Dweller" aria-label="Notes for Basement Dweller"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock the door to the basement</p><p class="how">Use the Basement Key from Aunty on the basement door to the left of the house.</p></div></article></div>
-</div></div></details>
-<details data-cat="owl">
-<summary>Follow the Owl <small>4 achievements · <span class="sec-progress" data-section="owl"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-owl" data-cat="owl">
+<h2 class="accordion-header" id="heading-owl">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-owl" aria-expanded="false" aria-controls="collapse-owl"><span class="guide-section-title">Follow the Owl</span><span class="guide-section-meta">4 achievements · <span class="sec-progress" data-section="owl"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-owl" class="accordion-collapse collapse" aria-labelledby="heading-owl">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Gnarled Discoveries Discover the Gnarled Oaks Cross the bridge past Aunty&#x27;s collapsed home into the new area to discover the Gnarled Oaks."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gnarled" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Gnarled Discoveries</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-gnarled" title="Notes for Gnarled Discoveries" aria-label="Notes for Gnarled Discoveries"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Discover the Gnarled Oaks</p><p class="how">Cross the bridge past Aunty&#x27;s collapsed home into the new area to discover the Gnarled Oaks.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Gloomy Adventures Discover the Shadow Pines Head north past Bufo into the next area to discover the Shadow Pines."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gloomy" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Gloomy Adventures</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-gloomy" title="Notes for Gloomy Adventures" aria-label="Notes for Gloomy Adventures"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Discover the Shadow Pines</p><p class="how">Head north past Bufo into the next area to discover the Shadow Pines.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Mouse of the Wild Build a campfire in the wilderness Use a campfire kit from a backpack north-east of Gnawtusk&#x27;s area to build a campfire in the wilderness."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-campfire" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Mouse of the Wild</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-campfire" title="Notes for Mouse of the Wild" aria-label="Notes for Mouse of the Wild"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Build a campfire in the wilderness</p><p class="how">Use a campfire kit from a backpack north-east of Gnawtusk&#x27;s area to build a campfire in the wilderness.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Aunty&#x27;s Saviour Bring Aunty back home Finish Gnawtusk&#x27;s herb stashes (by the pine tree, by the shell, by the funny-looking rock), then talk to Aunty back home."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-aunty" data-gs="60" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Aunty&#x27;s Saviour</span><span class="gs badge text-bg-warning ms-auto">60G</span></button><button type="button" class="note-btn" data-note-key="ach-aunty" title="Notes for Aunty&#x27;s Saviour" aria-label="Notes for Aunty&#x27;s Saviour"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Bring Aunty back home</p><p class="how">Finish Gnawtusk&#x27;s herb stashes (by the pine tree, by the shell, by the funny-looking rock), then talk to Aunty back home.</p></div></article></div>
-</div></div></details>
-<details data-cat="recovery">
-<summary>Aunty&#x27;s Recovery <small>8 achievements · <span class="sec-progress" data-section="recovery"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-recovery" data-cat="recovery">
+<h2 class="accordion-header" id="heading-recovery">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-recovery" aria-expanded="false" aria-controls="collapse-recovery"><span class="guide-section-title">Aunty&#x27;s Recovery</span><span class="guide-section-meta">8 achievements · <span class="sec-progress" data-section="recovery"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-recovery" class="accordion-collapse collapse" aria-labelledby="heading-recovery">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Full Basket Collect 100 pieces of wood Collect 100 pieces of wood — it comes naturally while gathering for the planter boxes and repairs."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-basket" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">A Full Basket</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-basket" title="Notes for A Full Basket" aria-label="Notes for A Full Basket"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="wood" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect 100 pieces of wood</p><p class="how">Collect 100 pieces of wood — it comes naturally while gathering for the planter boxes and repairs.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease wood counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="wood" data-target="100" min="0" value="0" aria-label="wood counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase wood counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Reach for the Stars! Unlock first floor in the burrow Repair the stairs to the first floor (15 oak planks, 5 pine planks)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-stars" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Reach for the Stars!</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-stars" title="Notes for Reach for the Stars!" aria-label="Notes for Reach for the Stars!"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Unlock first floor in the burrow</p><p class="how">Repair the stairs to the first floor (15 oak planks, 5 pine planks).</p></div></article></div>
@@ -222,10 +265,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pickaxe Champion Craft all pickaxes Craft all pickaxes, ending with the Flint Pickaxe once Willow&#x27;s area gives you birch wood."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pickaxe" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Pickaxe Champion</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-pickaxe" title="Notes for Pickaxe Champion" aria-label="Notes for Pickaxe Champion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Craft all pickaxes</p><p class="how">Craft all pickaxes, ending with the Flint Pickaxe once Willow&#x27;s area gives you birch wood.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Axe Master Craft all axes Craft all axes, ending with the Flint Axe."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-axe" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Axe Master</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-axe" title="Notes for Axe Master" aria-label="Notes for Axe Master"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Craft all axes</p><p class="how">Craft all axes, ending with the Flint Axe.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Willow&#x27;s Epiphany Complete Willow&#x27;s quests Finish Willow&#x27;s quests: return their notebook (found outside your house), find the tunnel entrance north-east of home with the Flint Shovel, recover the helmet artifact, and hand over hazelnuts."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-willow" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Willow&#x27;s Epiphany</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-willow" title="Notes for Willow&#x27;s Epiphany" aria-label="Notes for Willow&#x27;s Epiphany"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Willow&#x27;s quests</p><p class="how">Finish Willow&#x27;s quests: return their notebook (found outside your house), find the tunnel entrance north-east of home with the Flint Shovel, recover the helmet artifact, and hand over hazelnuts.</p></div></article></div>
-</div></div></details>
-<details data-cat="rebuilding">
-<summary>Rebuilding the Burrow <small>6 achievements · <span class="sec-progress" data-section="rebuilding"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-rebuilding" data-cat="rebuilding">
+<h2 class="accordion-header" id="heading-rebuilding">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-rebuilding" aria-expanded="false" aria-controls="collapse-rebuilding"><span class="guide-section-title">Rebuilding the Burrow</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="rebuilding"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-rebuilding" class="accordion-collapse collapse" aria-labelledby="heading-rebuilding">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pest Control Kill 100 creatures Kill 100 creatures — beetles, ants, and spiders as you travel; it usually pops while gathering for Aunty&#x27;s burrow."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pest" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Pest Control</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-pest" title="Notes for Pest Control" aria-label="Notes for Pest Control"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="creatures" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Kill 100 creatures</p><p class="how">Kill 100 creatures — beetles, ants, and spiders as you travel; it usually pops while gathering for Aunty&#x27;s burrow.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease creatures counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="creatures" data-target="100" min="0" value="0" aria-label="creatures counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase creatures counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Let&#x27;s Start Over Repair Aunty&#x27;s broken house Rebuild Aunty&#x27;s burrow: 10 birch planks, 20 oak planks, 20 granite, 10 silk yarn (spiders drop silk — cut their webs if you&#x27;d rather not fight them)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-startover" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Let&#x27;s Start Over</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-startover" title="Notes for Let&#x27;s Start Over" aria-label="Notes for Let&#x27;s Start Over"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Repair Aunty&#x27;s broken house</p><p class="how">Rebuild Aunty&#x27;s burrow: 10 birch planks, 20 oak planks, 20 granite, 10 silk yarn (spiders drop silk — cut their webs if you&#x27;d rather not fight them).</p></div></article></div>
@@ -233,10 +279,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Yearning for Yarn Spin 50 balls of yarn Spin 50 balls of yarn at the armchair — it builds up naturally while knitting clothes and the Warm Shoes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-yarn" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Yearning for Yarn</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-yarn" title="Notes for Yearning for Yarn" aria-label="Notes for Yearning for Yarn"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="yarn" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Spin 50 balls of yarn</p><p class="how">Spin 50 balls of yarn at the armchair — it builds up naturally while knitting clothes and the Warm Shoes.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease yarn counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="yarn" data-target="50" min="0" value="0" aria-label="yarn counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase yarn counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Moss Moves On Complete Moss quests Finish Moss&#x27;s quests: bring the white fox fur tufts, find his missing key, show him Aunty&#x27;s Old Shawl, then bring back Pinesap&#x27;s pendant from the dark area west of the hood."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-moss" data-gs="40" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Moss Moves On</span><span class="gs badge text-bg-warning ms-auto">40G</span></button><button type="button" class="note-btn" data-note-key="ach-moss" title="Notes for Moss Moves On" aria-label="Notes for Moss Moves On"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Moss quests</p><p class="how">Finish Moss&#x27;s quests: bring the white fox fur tufts, find his missing key, show him Aunty&#x27;s Old Shawl, then bring back Pinesap&#x27;s pendant from the dark area west of the hood.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="A Well-Earned Feast Have a big dinner at Aunty&#x27;s Invite everyone — Gnawtusk, Bufo, Willow, and Moss — then return to Aunty to trigger the feast and the story ending."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-feast" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">A Well-Earned Feast</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-feast" title="Notes for A Well-Earned Feast" aria-label="Notes for A Well-Earned Feast"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Have a big dinner at Aunty&#x27;s</p><p class="how">Invite everyone — Gnawtusk, Bufo, Willow, and Moss — then return to Aunty to trigger the feast and the story ending.</p></div></article></div>
-</div></div></details>
-<details data-cat="furnishings">
-<summary>Furnishings for a Mouse <small>9 achievements · <span class="sec-progress" data-section="furnishings"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-furnishings" data-cat="furnishings">
+<h2 class="accordion-header" id="heading-furnishings">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-furnishings" aria-expanded="false" aria-controls="collapse-furnishings"><span class="guide-section-title">Furnishings for a Mouse</span><span class="guide-section-meta">9 achievements · <span class="sec-progress" data-section="furnishings"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-furnishings" class="accordion-collapse collapse" aria-labelledby="heading-furnishings">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Culinary Completionist Cook 100 recipes Cook 100 recipes — Roasted Chanterelle and Blue Tea are the cheapest to spam, and &#x27;Craft All&#x27; speeds it up."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-culinary" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Culinary Completionist</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-culinary" title="Notes for Culinary Completionist" aria-label="Notes for Culinary Completionist"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="recipes" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Cook 100 recipes</p><p class="how">Cook 100 recipes — Roasted Chanterelle and Blue Tea are the cheapest to spam, and &#x27;Craft All&#x27; speeds it up.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease recipes counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="recipes" data-target="100" min="0" value="0" aria-label="recipes counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase recipes counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Twig House Craft 8 pieces of the twig furniture set Craft 8 twig furniture pieces — Twig Side Tables use the least materials."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-twig" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Twig House</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-twig" title="Notes for Twig House" aria-label="Notes for Twig House"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="twig" data-target="8"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft 8 pieces of the twig furniture set</p><p class="how">Craft 8 twig furniture pieces — Twig Side Tables use the least materials.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease twig counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="twig" data-target="8" min="0" value="0" aria-label="twig counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase twig counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -247,7 +296,8 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Full House Craft 30 furniture pieces Craft 30 furniture pieces in total — it pops while working through the sets."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fullhouse" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Full House</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-fullhouse" title="Notes for Full House" aria-label="Notes for Full House"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="furniture" data-target="30"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft 30 furniture pieces</p><p class="how">Craft 30 furniture pieces in total — it pops while working through the sets.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease furniture counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="furniture" data-target="30" min="0" value="0" aria-label="furniture counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase furniture counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pebble House Craft 9 pieces of the pebble furniture set Craft 9 pebble pieces — Pebble Stools are the easiest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pebble" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Pebble House</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-pebble" title="Notes for Pebble House" aria-label="Notes for Pebble House"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="pebble" data-target="9"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft 9 pieces of the pebble furniture set</p><p class="how">Craft 9 pebble pieces — Pebble Stools are the easiest.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease pebble counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="pebble" data-target="9" min="0" value="0" aria-label="pebble counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase pebble counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Oak House Craft 9 pieces of the oak furniture set Craft 9 oak pieces — Oak Tables are the easiest."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-oak" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">Oak House</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-oak" title="Notes for Oak House" aria-label="Notes for Oak House"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="oak" data-target="9"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Craft 9 pieces of the oak furniture set</p><p class="how">Craft 9 oak pieces — Oak Tables are the easiest.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease oak counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="oak" data-target="9" min="0" value="0" aria-label="oak counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase oak counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -265,7 +315,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -318,6 +368,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -375,14 +426,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -413,15 +465,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -436,7 +529,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -462,7 +562,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -477,15 +577,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1091,7 +1226,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

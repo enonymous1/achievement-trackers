@@ -9,17 +9,30 @@
 <meta property="og:description" content="Achievement-first tracker for Wreckfest: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta name="color-scheme" content="light dark">
 <script>
-  /* Theme before first paint: saved choice wins, otherwise follow the
-     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  /* Theme before first paint. The stored value is the mode
+     (light, dark or auto), never the OS-resolved theme: Auto is
+     the default, follows the system live in theme-picker.js, and
+     an existing light/dark value from the old binary toggle reads
+     as an explicit pick. AdminLTE/Bootstrap read data-bs-theme;
+     data-theme-mode drives the picker icon. */
   (function () {
+    var mode = "auto";
     try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var stored = localStorage.getItem("at-theme");
+      if (stored === "light" || stored === "dark" || stored === "auto") {
+        mode = stored;
       }
-      document.documentElement.setAttribute("data-bs-theme", theme);
     } catch (e) {}
+    var resolved = mode;
+    if (mode === "auto") {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme-mode", mode);
+    document.documentElement.setAttribute("data-bs-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
   })();
 </script>
 <link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
@@ -50,13 +63,22 @@
      the page rely on. (Added for the old sticky progress card;
      the card is gone, but the scrolling behaviour stays.) */
   .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
-  /* Sections read as a group again (v2's card background), not as a
-     bare bordered box on the page background. */
-  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
-  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
-  details summary::marker{color:var(--bs-secondary-color)}
-  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  /* Guide sections are an AdminLTE/Bootstrap accordion, but
+     independent: no data-bs-parent, so opening one section never
+     closes another. Separate rounded items keep the old section
+     cards' scanability instead of one joined block. */
+  .guide-accordion{margin-bottom:1rem}
+  .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:1rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
+  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:1rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
+  .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
+  .guide-section-title{flex:1 1 auto;min-width:12rem}
+  .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .guide-section-check{display:none;color:var(--at-green)}
+  .guide-section.is-complete .guide-section-check{display:inline-block}
   .section-body{padding:0 1rem 1rem}
+  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
   #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
@@ -69,7 +91,7 @@
   .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
   [data-bs-theme="dark"] .filter.active{color:#12140f !important}
   .hidden{display:none !important}
-  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}.guide-section .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.guide-section-button::after{display:none}.ach{break-inside:avoid}}
 </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg">
@@ -87,7 +109,14 @@
       </ul>
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 20 · 0G</span></li>
-        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        <li class="nav-item ms-2 dropdown theme-picker">
+  <button type="button" id="theme-picker" class="btn btn-sm btn-outline-secondary theme-picker-button" aria-haspopup="menu" aria-expanded="false" aria-label="Theme: Auto" title="Theme: Auto"><i class="bi bi-circle-half" data-theme-icon aria-hidden="true"></i></button>
+  <ul class="theme-menu" role="menu" aria-label="Theme">
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="light"><i class="bi bi-sun-fill" aria-hidden="true"></i><span>Light</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="false" data-theme-mode="dark"><i class="bi bi-moon-fill" aria-hidden="true"></i><span>Dark</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+    <li><button type="button" class="dropdown-item theme-option" role="menuitemradio" aria-checked="true" data-theme-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Auto</span><i class="bi bi-check-lg theme-check" aria-hidden="true"></i></button></li>
+  </ul>
+</li>
       </ul>
     </div>
     <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
@@ -177,11 +206,15 @@
               <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
             </div>
             <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
-              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="career">Career</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="ranks">Ranks &amp; garage</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="wrecking">Wrecking &amp; stunts</button>
-      <button type="button" class="filter btn btn-outline-success" data-filter="multiplayer">Multiplayer</button>
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="career" aria-pressed="false">Career</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="ranks" aria-pressed="false">Ranks &amp; garage</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="wrecking" aria-pressed="false">Wrecking &amp; stunts</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="multiplayer" aria-pressed="false">Multiplayer</button>
+              <span class="ms-auto d-flex gap-2">
+                <button type="button" id="expandAllBtn" class="btn btn-outline-secondary btn-sm">Expand all</button>
+                <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary btn-sm">Collapse all</button>
+              </span>
             </div>
             <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Career first, in championship order — the rank, vehicle, and wrecking totals build up as you go, and the rank-50 grind is the cleanup after the campaign (expect to finish the story around rank 30–35). Multiplayer wins need human opponents; wins against AI don&#x27;t count.</p>
             <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 20 achievements / 1,000G — the Windows (PC Game Pass) version. No TrueAchievements walkthrough exists; route notes are paraphrased from the Knoef and Fuzionbyte trophy guides, which cover the same achievements. About 15–20 hours.</p>
@@ -190,9 +223,13 @@
 
 
 
-<details open data-cat="career">
-<summary>Career <small>7 achievements · <span class="sec-progress" data-section="career"></span></small></summary>
-<div class="section-body">
+<div class="accordion guide-accordion" id="guide-accordion">
+<section class="accordion-item guide-section" id="section-career" data-cat="career">
+<h2 class="accordion-header" id="heading-career">
+<button class="accordion-button guide-section-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-career" aria-expanded="true" aria-controls="collapse-career"><span class="guide-section-title">Career</span><span class="guide-section-meta">7 achievements · <span class="sec-progress" data-section="career"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-career" class="accordion-collapse collapse show" aria-labelledby="heading-career">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Storm Warning Win Your First Career Race. Win your first career race — it pops during the Regional Juniors championship."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-storm" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Storm Warning</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-storm" title="Notes for Storm Warning" aria-label="Notes for Storm Warning"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Win Your First Career Race.</p><p class="how">Win your first career race — it pops during the Regional Juniors championship.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Regional Juniors Champion Complete Regional Juniors Championship. Complete the Regional Juniors championship, the first of the five career championships."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-regional" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Regional Juniors Champion</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-regional" title="Notes for Regional Juniors Champion" aria-label="Notes for Regional Juniors Champion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Regional Juniors Championship.</p><p class="how">Complete the Regional Juniors championship, the first of the five career championships.</p></div></article></div>
@@ -201,10 +238,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Pro Internationals Champion Complete Pro Internationals Championship. Complete the Pro Internationals championship."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-pro" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Pro Internationals Champion</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-pro" title="Notes for Pro Internationals Champion" aria-label="Notes for Pro Internationals Champion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Pro Internationals Championship.</p><p class="how">Complete the Pro Internationals championship.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="World Masters Champion Complete World Masters Championship. Complete the World Masters championship, the last of the five."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-world" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">World Masters Champion</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-world" title="Notes for World Masters Champion" aria-label="Notes for World Masters Champion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete World Masters Championship.</p><p class="how">Complete the World Masters championship, the last of the five.</p></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Highballer Complete All Career Challenges. Complete all career challenges — the special challenge events also unlock the special vehicles (Lawn Mower from Eat Dirt!, School Bus from the Oval Challenge, and more)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-highballer" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Highballer</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-highballer" title="Notes for Highballer" aria-label="Notes for Highballer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete All Career Challenges.</p><p class="how">Complete all career challenges — the special challenge events also unlock the special vehicles (Lawn Mower from Eat Dirt!, School Bus from the Oval Challenge, and more).</p></div></article></div>
-</div></div></details>
-<details data-cat="ranks">
-<summary>Ranks &amp; garage <small>6 achievements · <span class="sec-progress" data-section="ranks"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-ranks" data-cat="ranks">
+<h2 class="accordion-header" id="heading-ranks">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ranks" aria-expanded="false" aria-controls="collapse-ranks"><span class="guide-section-title">Ranks &amp; garage</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="ranks"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-ranks" class="accordion-collapse collapse" aria-labelledby="heading-ranks">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Dirty Roller Reach Player Rank 10. Reach player rank 10."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rank10" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Dirty Roller</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-rank10" title="Notes for Dirty Roller" aria-label="Notes for Dirty Roller"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="rank" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach Player Rank 10.</p><p class="how">Reach player rank 10.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease rank counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="rank" data-target="10" min="0" value="0" aria-label="rank counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase rank counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Trashing Around Reach Player Rank 25. Reach player rank 25."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rank25" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">Trashing Around</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-rank25" title="Notes for Trashing Around" aria-label="Notes for Trashing Around"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="rank" data-target="25"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Reach Player Rank 25.</p><p class="how">Reach player rank 25.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease rank counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="rank" data-target="25" min="0" value="0" aria-label="rank counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase rank counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -212,10 +252,13 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Wheeler Dealer Collect 10 Vehicles. Collect 10 vehicles — buy from the Market and collect the career-reward vehicles."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vehicles10" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Wheeler Dealer</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-vehicles10" title="Notes for Wheeler Dealer" aria-label="Notes for Wheeler Dealer"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="vehicles" data-target="10"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect 10 Vehicles.</p><p class="how">Collect 10 vehicles — buy from the Market and collect the career-reward vehicles.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease vehicles counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="vehicles" data-target="10" min="0" value="0" aria-label="vehicles counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase vehicles counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Junk Collector Collect 20 Vehicles. Collect 20 vehicles."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-vehicles20" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Junk Collector</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-vehicles20" title="Notes for Junk Collector" aria-label="Notes for Junk Collector"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="vehicles" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect 20 Vehicles.</p><p class="how">Collect 20 vehicles.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease vehicles counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="vehicles" data-target="20" min="0" value="0" aria-label="vehicles counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase vehicles counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Cash For Crashes Earn 50 000 Credits. Earn 50,000 credits across career, multiplayer, and custom events."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cash" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Cash For Crashes</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-cash" title="Notes for Cash For Crashes" aria-label="Notes for Cash For Crashes"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="credits" data-target="50000"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Earn 50 000 Credits.</p><p class="how">Earn 50,000 credits across career, multiplayer, and custom events.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease credits counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="credits" data-target="50000" min="0" value="0" aria-label="credits counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase credits counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
-<details data-cat="wrecking">
-<summary>Wrecking &amp; stunts <small>6 achievements · <span class="sec-progress" data-section="wrecking"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-wrecking" data-cat="wrecking">
+<h2 class="accordion-header" id="heading-wrecking">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-wrecking" aria-expanded="false" aria-controls="collapse-wrecking"><span class="guide-section-title">Wrecking &amp; stunts</span><span class="guide-section-meta">6 achievements · <span class="sec-progress" data-section="wrecking"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-wrecking" class="accordion-collapse collapse" aria-labelledby="heading-wrecking">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Hating Them Tin Cans Wreck 100 Opponents. Wreck 100 opponents — only the final hit counts, so an assist on a 90%-damaged car doesn&#x27;t. A big tough vehicle against AI lawnmowers in a custom deathmatch is the fastest farm."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wreck100" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">Hating Them Tin Cans</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-wreck100" title="Notes for Hating Them Tin Cans" aria-label="Notes for Hating Them Tin Cans"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="wrecks" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Wreck 100 Opponents.</p><p class="how">Wreck 100 opponents — only the final hit counts, so an assist on a 90%-damaged car doesn&#x27;t. A big tough vehicle against AI lawnmowers in a custom deathmatch is the fastest farm.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease wrecks counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="wrecks" data-target="100" min="0" value="0" aria-label="wrecks counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase wrecks counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Glutton For Punishment Get Wrecked 100 Times. Get wrecked 100 times — it builds up through the campaign and multiplayer; if you&#x27;re short, grab a lawnmower and get yourself killed."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-wrecked100" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Glutton For Punishment</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-wrecked100" title="Notes for Glutton For Punishment" aria-label="Notes for Glutton For Punishment"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="wrecked" data-target="100"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Get Wrecked 100 Times.</p><p class="how">Get wrecked 100 times — it builds up through the campaign and multiplayer; if you&#x27;re short, grab a lawnmower and get yourself killed.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease wrecked counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="wrecked" data-target="100" min="0" value="0" aria-label="wrecked counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase wrecked counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
@@ -223,13 +266,17 @@
 <div class="item col-12 col-md-6 col-xl-4" data-name="Look Mom, I Can Fly Spend 5 Minutes In Air. Spend 5 minutes total in the air — Bone Breaker Valley has two good air spots per lap."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-fly" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Look Mom, I Can Fly</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-fly" title="Notes for Look Mom, I Can Fly" aria-label="Notes for Look Mom, I Can Fly"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="air-minutes" data-target="5"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Spend 5 Minutes In Air.</p><p class="how">Spend 5 minutes total in the air — Bone Breaker Valley has two good air spots per lap.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease air-minutes counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="air-minutes" data-target="5" min="0" value="0" aria-label="air-minutes counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase air-minutes counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Garden Variety Drive 1 Hour With Lawn Mower. Drive 1 hour with the Lawn Mower — it unlocks from the Eat Dirt! challenge. Custom event, no AI opponents, nudge it forward, then idle for an hour (keep the controller awake)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mower" data-gs="20" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Garden Variety</span><span class="gs badge text-bg-warning ms-auto">20G</span></button><button type="button" class="note-btn" data-note-key="ach-mower" title="Notes for Garden Variety" aria-label="Notes for Garden Variety"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="mower-minutes" data-target="60"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Drive 1 Hour With Lawn Mower.</p><p class="how">Drive 1 hour with the Lawn Mower — it unlocks from the Eat Dirt! challenge. Custom event, no AI opponents, nudge it forward, then idle for an hour (keep the controller awake).</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease mower-minutes counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="mower-minutes" data-target="60" min="0" value="0" aria-label="mower-minutes counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase mower-minutes counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
 <div class="item col-12 col-md-6 col-xl-4" data-name="Rocketeer Reach 210 Km/h (130 Mph) With Rocket. Reach 210 km/h (130 mph) with the Rocket, the starter car — find a long straight or downhill stretch."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-rocket" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">Rocketeer</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-rocket" title="Notes for Rocketeer" aria-label="Notes for Rocketeer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Reach 210 Km/h (130 Mph) With Rocket.</p><p class="how">Reach 210 km/h (130 mph) with the Rocket, the starter car — find a long straight or downhill stretch.</p></div></article></div>
-</div></div></details>
-<details data-cat="multiplayer">
-<summary>Multiplayer <small>1 achievement · <span class="sec-progress" data-section="multiplayer"></span></small></summary>
-<div class="section-body">
+</div></div></div></section>
+<section class="accordion-item guide-section" id="section-multiplayer" data-cat="multiplayer">
+<h2 class="accordion-header" id="heading-multiplayer">
+<button class="accordion-button guide-section-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-multiplayer" aria-expanded="false" aria-controls="collapse-multiplayer"><span class="guide-section-title">Multiplayer</span><span class="guide-section-meta">1 achievement · <span class="sec-progress" data-section="multiplayer"></span></span><i class="bi bi-check-circle-fill guide-section-check" aria-hidden="true"></i></button>
+</h2>
+<div id="collapse-multiplayer" class="accordion-collapse collapse" aria-labelledby="heading-multiplayer">
+<div class="accordion-body section-body">
 <div class="row g-3">
 <div class="item col-12 col-md-6 col-xl-4" data-name="Human Lover Win 20 Events In Multiplayer. Win 20 multiplayer events — boostable in a private lobby with a friend, taking turns winning. Wins against AI opponents do not count."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-human" data-gs="90" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Human Lover</span><span class="gs badge text-bg-warning ms-auto">90G</span></button><button type="button" class="note-btn" data-note-key="ach-human" title="Notes for Human Lover" aria-label="Notes for Human Lover"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="mp-wins" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Win 20 Events In Multiplayer.</p><p class="how">Win 20 multiplayer events — boostable in a private lobby with a friend, taking turns winning. Wins against AI opponents do not count.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease mp-wins counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="mp-wins" data-target="20" min="0" value="0" aria-label="mp-wins counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase mp-wins counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
-</div></div></details>
+</div></div></div></section>
+</div>
 
         <div class="card">
           <div class="card-body text-secondary">
@@ -247,7 +294,7 @@
 </div>
 <script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
 <script src="../../assets/vendor/adminlte.min.js"></script>
-<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/theme-picker.js"></script>
 <script src="../../assets/js/sidebar-state.js"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
@@ -300,6 +347,7 @@
   var overallTextNav=document.getElementById('overallTextNav');
   var overallBar=document.getElementById('overallBar');
   var overallBarNav=document.getElementById('overallBarNav');
+  var sections=[].slice.call(document.querySelectorAll('.guide-section'));
 
   /* Save dedupes shared counters: several achievements render an input
      for the same group, but localStorage stores one value per group. */
@@ -357,14 +405,15 @@
     if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
     overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
     if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    sections.forEach(function(sec){
       var box=sec.querySelectorAll('button.task');
       if(!box.length) return;
       var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
       var d=[].slice.call(box).filter(pressed).length;
       var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
       var el=sec.querySelector('.sec-progress');
-      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+      if(el) el.textContent=d+' / '+box.length+' · '+g.toLocaleString('en-US')+'G';
+      sec.classList.toggle('is-complete', d===box.length);
     });
     counts.forEach(function(c){
       var target=parseInt(c.getAttribute('data-target'),10)||0;
@@ -395,15 +444,56 @@
       if(bar) bar.style.width=pct+'%';
     });
   }
+  /* Accordion state. Sections are independent (no data-bs-parent):
+     opening one never closes another. Programmatic changes set the
+     Bootstrap classes directly instead of animating every section,
+     which keeps search typing and Expand all from thrashing layout;
+     a direct header click still gets Bootstrap's collapse motion. */
+  function setSectionOpen(sec, open){
+    var collapse=sec.querySelector('.accordion-collapse');
+    var button=sec.querySelector('.guide-section-button');
+    if(!collapse||!button) return;
+    collapse.classList.toggle('show', open);
+    collapse.classList.remove('collapsing');
+    collapse.style.height='';
+    button.classList.toggle('collapsed', !open);
+    button.setAttribute('aria-expanded', open?'true':'false');
+  }
+  function isSectionOpen(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    return !!(collapse&&collapse.classList.contains('show'));
+  }
+  function openFirstIncompleteSection(){
+    var target=sections.filter(function(sec){
+      var box=[].slice.call(sec.querySelectorAll('button.task'));
+      if(box.length) return box.some(function(t){
+        return t.getAttribute('aria-pressed')!=='true';
+      });
+      var secSteps=[].slice.call(sec.querySelectorAll('input.step'));
+      return secSteps.some(function(step){ return !step.checked; });
+    })[0]||sections[0];
+    sections.forEach(function(sec){ setSectionOpen(sec, sec===target); });
+  }
   /* applyFilters hides whole sections, not just cards: a section with
      no visible cards after filtering must not leave an empty heading
-     and an empty bordered box behind. */
+     and an empty bordered box behind. While a search/filter is
+     active, sections containing matches open so results are never
+     stranded behind a closed header; clearing it restores the open
+     sections from before the filter started. */
+  var preFilterOpen=null;
   function applyFilters(){
     var q=(search.value||'').toLowerCase().trim();
     var active=document.querySelector('.filter.active');
     var cat=active?active.getAttribute('data-filter'):'all';
     var inc=incompleteOnly.checked;
-    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+    var filtering=!!q||cat!=='all'||inc;
+    if(filtering&&preFilterOpen===null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    sections.forEach(function(sec){
       var secCat=sec.getAttribute('data-cat');
       var catMatch=(cat==='all'||cat===secCat);
       var visibleItems=0;
@@ -418,7 +508,14 @@
       });
       var hasItems=sec.querySelectorAll('.item').length>0;
       sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+      if(filtering&&catMatch&&visibleItems>0) setSectionOpen(sec,true);
     });
+    if(!filtering&&preFilterOpen!==null){
+      sections.forEach(function(sec){
+        setSectionOpen(sec, !!preFilterOpen[sec.getAttribute('data-cat')]);
+      });
+      preFilterOpen=null;
+    }
     fitHeaders();
   }
   /* Header normalisation: long names shrink toward a floor
@@ -444,7 +541,7 @@
       if(item.classList.contains('hidden') || !item.offsetParent) return;
       var head = item.querySelector('.ach-head');
       if(!head) return;
-      var sec = item.closest('details');
+      var sec = item.closest('.guide-section');
       var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
       (rows[key] = rows[key] || []).push(head);
     });
@@ -459,15 +556,50 @@
     if(fitTimer) clearTimeout(fitTimer);
     fitTimer = setTimeout(fitHeaders, 150);
   });
-  document.querySelectorAll('details[data-cat]').forEach(function(d){
-    d.addEventListener('toggle', fitHeaders);
+  sections.forEach(function(sec){
+    var collapse=sec.querySelector('.accordion-collapse');
+    if(!collapse) return;
+    collapse.addEventListener('shown.bs.collapse', fitHeaders);
+    collapse.addEventListener('hidden.bs.collapse', fitHeaders);
   });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
   document.querySelectorAll('.filter').forEach(function(btn){
     btn.addEventListener('click',function(){
-      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active'); applyFilters();
+      document.querySelectorAll('.filter').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilters();
+      var cat=btn.getAttribute('data-filter');
+      if(cat!=='all'){
+        var sec=document.querySelector('.guide-section[data-cat="'+cat+'"]');
+        if(sec) sec.scrollIntoView({
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto' : 'smooth',
+          block:'start'
+        });
+      }
     });
+  });
+  function setAllVisibleSections(open){
+    sections.forEach(function(sec){
+      if(!sec.classList.contains('hidden')) setSectionOpen(sec,open);
+    });
+    if(preFilterOpen!==null){
+      preFilterOpen={};
+      sections.forEach(function(sec){
+        if(isSectionOpen(sec)) preFilterOpen[sec.getAttribute('data-cat')]=true;
+      });
+    }
+    fitHeaders();
+  }
+  document.getElementById('expandAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click',function(){
+    setAllVisibleSections(false);
   });
   /* Header toggle: clicking anywhere in the header flips aria-pressed.
      Steps still use the change handler below; a button does not fire
@@ -1073,7 +1205,7 @@
     next.addEventListener('click', function(){ show(cur + 1); });
     show(0);
   });
-  load(); updateProgress(); applyFilters();
+  load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
 </script>
 </body>

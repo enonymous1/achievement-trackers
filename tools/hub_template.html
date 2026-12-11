@@ -9,17 +9,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="@@ASSET_PREFIX@@favicon.svg">
 <meta name="description" content="Interactive achievement trackers: every card is an achievement, grouped and ordered by how it typically unlocks, with Gamerscore progress saved in your browser.">
-<script>
-  (function () {
-    try {
-      var theme = localStorage.getItem("at-theme");
-      if (!theme) {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.setAttribute("data-bs-theme", theme);
-    } catch (e) {}
-  })();
-</script>
+@@THEME_HEAD@@
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/adminlte.min.css">
@@ -57,7 +47,7 @@
         <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
       </ul>
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+        @@THEME_PICKER@@
       </ul>
     </div>
   </nav>
@@ -116,7 +106,7 @@
 </div>
 <script src="@@ASSET_PREFIX@@vendor/bootstrap.bundle.min.js"></script>
 <script src="@@ASSET_PREFIX@@vendor/adminlte.min.js"></script>
-<script src="@@ASSET_PREFIX@@js/theme-toggle.js"></script>
+<script src="@@ASSET_PREFIX@@js/theme-picker.js"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js"></script>
 <script>
 /* Hub progress summary. Read-only: it reads each game's localStorage
