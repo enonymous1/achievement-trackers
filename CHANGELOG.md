@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-11 — Game #17: FINAL FANTASY VII REMAKE INTERGRADE
+
+### Added
+
+- **FINAL FANTASY VII REMAKE INTERGRADE** — full game:
+  all 63 achievements / 1,000G, with INTERmission's
+  nine inside the core Xbox list. Route order in seven
+  sections: a thorough first run (Chapters 1–9, then
+  10–18), post-game prep, Hard mode and the simulator,
+  the final dress/quest replays, INTERmission, and
+  completion. Checklists carry the verified sets (31
+  music discs, 26 quests, 9 dresses, 20 battle intel
+  reports, 24 weapon abilities, 18 Hard chapters, 6
+  Happy Turtle flyers). Nothing is permanently
+  missable thanks to Chapter Select; Easy, Head Start
+  and Streamlined Progression do not block
+  achievements. About 50–60 hours.
+
 ## 2026-11-24 — README: sync setup moved aside, games list is a table
 
 ### Changed

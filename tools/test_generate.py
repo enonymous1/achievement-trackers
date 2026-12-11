@@ -476,6 +476,53 @@ class TestXboxValidation(unittest.TestCase):
                                  "cobigail-boo.jpg"])
         self.assertIn("full", cobi["slideshow"][-1])
 
+    def test_ffvii_remake_intergrade_full_game(self):
+        # Game #17: full game, 63 / 1,000G — INTERmission's
+        # nine are inside the core Xbox list, unlike PS5.
+        # Nothing is permanently missable (Chapter Select),
+        # so no missable pills. The shared counters carry
+        # the verified totals (31 discs, 9 dresses, 26
+        # quests, 20 reports, 24 weapon abilities), and
+        # the Hard achievements sit after the first clear.
+        game = next(
+            g for g in load_games()
+            if g["slug"] == "final-fantasy-vii-remake-intergrade"
+        )
+        self.assertEqual(game["_total_count"], 63)
+        self.assertEqual(game["_total_gs"], 1000)
+        achs = {a["id"]: a for s in game["sections"]
+                for a in s["achievements"]}
+        self.assertEqual(len(achs), 63)
+        self.assertEqual(
+            [c["target"] for c in achs["ach-disc-jockey"]["counters"]],
+            [31])
+        self.assertEqual(len(achs["ach-disc-jockey"]["steps"]), 31)
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-dressed-to-the-nines"]["counters"]],
+            [9])
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-best-in-the-business"]["counters"]],
+            [26])
+        self.assertEqual(len(achs["ach-best-in-the-business"]["steps"]),
+                         26)
+        self.assertEqual(
+            [c["target"]
+             for c in achs["ach-intelligence-agent"]["counters"]],
+            [20])
+        self.assertEqual(
+            [c["target"] for c in achs["ach-weapons-expert"]["counters"]],
+            [24])
+        self.assertEqual(len(achs["ach-hardened-veteran"]["steps"]), 18)
+        self.assertEqual(achs["ach-master-of-fate"]["gs"], 80)
+        self.assertFalse(any(a.get("missable") for a in achs.values()))
+        self.assertEqual(
+            [s["id"] for s in game["sections"]],
+            ["first-run-1", "first-run-2", "post-game-prep",
+             "hard-mode", "dress-replays", "intermission",
+             "completion"])
+
     def test_generation_zero_base_game_only(self):
         # Game #16: base game only, 50 / 1,000G — the full TA
         # list is 72 / 1,390G with 3 DLC packs, which are out

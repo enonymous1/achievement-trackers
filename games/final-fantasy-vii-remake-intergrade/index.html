@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINAL FANTASY VII REMAKE INTERGRADE — Achievement Tracker</title>
+<meta name="description" content="Achievement-first tracker for FINAL FANTASY VII REMAKE INTERGRADE: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:title" content="FINAL FANTASY VII REMAKE INTERGRADE — Achievement Tracker">
+<meta property="og:description" content="Achievement-first tracker for FINAL FANTASY VII REMAKE INTERGRADE: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>
+  /* Theme before first paint: saved choice wins, otherwise follow the
+     system. AdminLTE 4 / Bootstrap 5.3 read data-bs-theme. */
+  (function () {
+    try {
+      var theme = localStorage.getItem("at-theme");
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-bs-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../assets/vendor/adminlte.min.css">
+<link rel="stylesheet" href="../../assets/css/sidebar.css">
+<link rel="stylesheet" href="../../assets/css/tracker-cards.css">
+<style>
+  /* Page rules only: the card language itself lives in
+     assets/css/tracker-cards.css, shared with the How page demos. */
+  /* v2's contained column, not AdminLTE's full-width fluid layout. */
+  .app-main .container-fluid{max-width:1100px;margin-left:auto;margin-right:auto}
+  /* The top bar is frozen, and it carries the compact progress:
+     the text was already in the navbar, and the thin bar along
+     its bottom edge mirrors the card's bar. The big progress
+     card below is not pinned — it scrolls away with the rest of
+     the page. Search, filters and the Order/Scope text live in
+     the card below it and scroll away too. */
+  .app-header{position:sticky;top:0;z-index:1030}
+  .nav-progress{position:absolute;left:0;right:0;bottom:0;height:3px}
+  #overallBarNav{height:100%;width:0%;background:linear-gradient(90deg,var(--at-green),#a8e07a)}
+  .progress-card{margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* AdminLTE's layout-fixed sets .app-main to overflow:auto (via
+     .sidebar-expand-lg.layout-fixed .app-main), which would make
+     it its own scroll container. Keep visible overflow at the
+     same specificity, so the page keeps scrolling on the
+     viewport — the behaviour the frozen header and the rest of
+     the page rely on. (Added for the old sticky progress card;
+     the card is gone, but the scrolling behaviour stays.) */
+  .sidebar-expand-lg.layout-fixed .app-main{overflow:visible}
+  /* Sections read as a group again (v2's card background), not as a
+     bare bordered box on the page background. */
+  details{background:var(--bs-card-bg);border:1px solid var(--bs-border-color);border-radius:12px;margin-bottom:1rem;overflow:hidden}
+  details summary{cursor:pointer;padding:1rem;font-weight:700;font-size:1.1rem}
+  details summary::marker{color:var(--bs-secondary-color)}
+  details summary small{display:block;font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;margin-top:2px}
+  .section-body{padding:0 1rem 1rem}
+  /* Overall progress bar: v2's rounded gradient pill, not the flat
+     Bootstrap bar. The counter bars keep Bootstrap's flat bar. */
+  #overallBar{background:linear-gradient(90deg,var(--at-green),#a8e07a);border-radius:99px}
+  .progress:has(#overallBar){height:14px;border-radius:99px;overflow:hidden}
+  /* Phase filters are separate pills (v2), not a joined button group;
+     the active pill is solid green with dark text, as in v2. */
+  /* Phase pills read as normal text (v2), not Bootstrap's dark-green
+     outline-success text, which is near-illegible on a dark card. */
+  .filter{--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-color:var(--bs-body-color);--bs-btn-hover-border-color:var(--at-green);--bs-btn-active-color:var(--bs-body-color)}
+  .filter.active{background:var(--at-green) !important;border-color:var(--at-green) !important;font-weight:700}
+  [data-bs-theme="dark"] .filter.active{color:#12140f !important}
+  .hidden{display:none !important}
+  @media print{.app-header,.controls,#xbox-sync{display:none !important}details{break-inside:avoid}}
+</style>
+</head>
+<body class="layout-fixed sidebar-expand-lg">
+<script>
+  /* Restore the sidebar's collapsed/open state before AdminLTE's
+     own init runs, so the drawer does not flash open on every page.
+     The observer in assets/js/sidebar-state.js saves each change. */
+  (function(){try{var s=localStorage.getItem('at-sidebar');if(s==='collapsed')document.body.classList.add('sidebar-collapse');if(s==='open')document.body.classList.add('sidebar-open');}catch(e){}})();
+</script>
+<div class="app-wrapper">
+  <nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar"><i class="bi bi-list"></i></a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><span class="nav-link" id="overallTextNav">0 / 63 · 0G</span></li>
+        <li class="nav-item ms-2"><button type="button" id="theme-toggle" class="btn btn-sm btn-outline-secondary" aria-label="Toggle dark mode"><i class="bi bi-moon-fill" aria-hidden="true"></i></button></li>
+      </ul>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><div id="overallBarNav"></div></div>
+  </nav>
+  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+      <a href="../../" class="brand-link"><span class="brand-text fw-light">🏆 Achievement Trackers</span></a>
+    </div>
+    <div class="sidebar-wrapper">
+      <nav class="mt-2">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+              <li class="nav-item"><a href="../../" class="nav-link"><i class="nav-icon bi bi-house"></i><p>Home</p></a></li>
+              <li class="nav-header">Games</li>
+              <li class="nav-header">#</li>
+              <li class="nav-item"><a href="../../games/1000xresist/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>1000xRESIST</p></a></li>
+              <li class="nav-header">B</li>
+              <li class="nav-item"><a href="../../games/barbie-horse-trails/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Barbie Horse Trails</p></a></li>
+              <li class="nav-header">D</li>
+              <li class="nav-item"><a href="../../games/dragon-ball-xenoverse-2/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Dragon Ball Xenoverse 2</p></a></li>
+              <li class="nav-header">F</li>
+              <li class="nav-item"><a href="../../games/final-fantasy-vii-remake-intergrade/" class="nav-link active"><i class="nav-icon bi bi-controller"></i><p>FINAL FANTASY VII REMAKE INTERGRADE</p></a></li>
+              <li class="nav-item"><a href="../../games/firefighting-simulator-the-squad/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Firefighting Simulator: The Squad</p></a></li>
+              <li class="nav-header">G</li>
+              <li class="nav-item"><a href="../../games/gabbys-dollhouse-ready-to-party/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Gabby&#x27;s Dollhouse: Ready to Party</p></a></li>
+              <li class="nav-item"><a href="../../games/generation-zero/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Generation Zero</p></a></li>
+              <li class="nav-item"><a href="../../games/goldeneye-007/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>GoldenEye 007</p></a></li>
+              <li class="nav-item"><a href="../../games/great-god-grove/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Great God Grove</p></a></li>
+              <li class="nav-header">M</li>
+              <li class="nav-item"><a href="../../games/minecraft-dungeons/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Minecraft Dungeons</p></a></li>
+              <li class="nav-item"><a href="../../games/moonlighter/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Moonlighter</p></a></li>
+              <li class="nav-header">P</li>
+              <li class="nav-item"><a href="../../games/pigeon-simulator/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Pigeon Simulator</p></a></li>
+              <li class="nav-item"><a href="../../games/police-simulator-patrol-officers/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Police Simulator: Patrol Officers</p></a></li>
+              <li class="nav-header">R</li>
+              <li class="nav-item"><a href="../../games/relic-hunters-legend/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Relic Hunters Legend</p></a></li>
+              <li class="nav-header">T</li>
+              <li class="nav-item"><a href="../../games/total-chaos/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Total Chaos</p></a></li>
+              <li class="nav-header">W</li>
+              <li class="nav-item"><a href="../../games/winter-burrow/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Winter Burrow</p></a></li>
+              <li class="nav-item"><a href="../../games/wreckfest/" class="nav-link"><i class="nav-icon bi bi-controller"></i><p>Wreckfest</p></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-bottom">
+        <ul class="nav sidebar-menu flex-column" role="menu">
+          <li class="nav-item"><a href="../../how-it-works/" class="nav-link"><i class="nav-icon bi bi-question-circle"></i><p>How it works</p></a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-12">
+            <h3 class="mb-0">FINAL FANTASY VII REMAKE INTERGRADE <small class="text-secondary">— Achievement Tracker</small></h3>
+            <p class="text-secondary mb-0">Midgar, twice — a thorough first run, a Hard run, three dress sets, and Yuffie&#x27;s INTERmission.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-content">
+      <div class="container-fluid">
+
+        <div class="card progress-card">
+          <div class="card-header d-flex justify-content-between flex-wrap gap-2">
+            <h3 class="card-title">Gamerscore progress</h3>
+            <span id="overallText">0 / 63 achievements · 0 / 1000G</span>
+          </div>
+          <div class="card-body">
+            <div class="progress" role="progressbar" aria-label="Gamerscore progress">
+              <div class="progress-bar bg-success" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="controls d-flex flex-wrap gap-2 align-items-center">
+              <input type="search" id="search" class="form-control flex-grow-1" style="min-width:220px" placeholder="Search achievements, missions, gear…" aria-label="Search tracker">
+              <label class="form-check-label"><input type="checkbox" id="incompleteOnly" class="form-check-input me-1"> Incomplete only</label>
+              <button type="button" id="exportBtn" class="btn btn-outline-secondary btn-sm">Export progress</button>
+              <label class="btn btn-outline-secondary btn-sm mb-0" for="importFile">Import progress</label>
+              <input type="file" id="importFile" accept=".json,application/json" class="d-none">
+              <button type="button" id="resetBtn" class="btn btn-outline-danger btn-sm">Reset all</button>
+              <button type="button" class="note-btn" data-note-key="game" title="Game notes" aria-label="Game notes"><i class="bi bi-journal-text"></i></button>
+            </div>
+            <div class="controls d-flex flex-wrap gap-2 mt-2" role="group" aria-label="Filter by phase">
+              <button type="button" class="filter btn btn-outline-success active" data-filter="all">All</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="first-run-1">Ch. 1–9</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="first-run-2">Ch. 10–18</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="post-game-prep">Post-game prep</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="hard-mode">Hard mode</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="dress-replays">Dress replays</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="intermission">INTERmission</button>
+      <button type="button" class="filter btn btn-outline-success" data-filter="completion">Completion</button>
+            </div>
+            <p class="text-secondary mt-3 mb-0"><strong>Order:</strong> Start on Easy (Classic if you like) — Head Start is safe too and does not disable achievements. Hard only unlocks after the first clear, so the first run is for quests, discs, weapons and the first dress set: all six Chapter 3 and Chapter 8 quests, choose Sporty for Tifa, and take Sam&#x27;s Chapter 9 quest line (it carries a Johnny incident). The Hard run doubles as the default dress set if you skip the Chapter 3/8/9 quests there; one final Chapter 3/8/9 replay (Exotic, exactly three Chapter 8 quests, Madam M&#x27;s line) finishes the dresses and quests. Streamlined Progression toggles do not block achievements, even on Hard — but leave Max Materia Levels off until Materia for Beginners pops. Nothing is permanently missable: Chapter Select replays any chapter with your progress, and a replay only counts once you finish that chapter.</p>
+            <p class="text-secondary mb-0"><strong>Scope:</strong> Full game: all 63 achievements / 1,000G, with INTERmission&#x27;s nine inside the core list (unlike PS5, where they were DLC). About 50–60 hours; Head Start and Streamlined Progression cut that down a lot. Route notes paraphrased from the sources below.</p>
+          </div>
+        </div>
+
+
+
+<details open data-cat="first-run-1">
+<summary>First run · Chapters 1–9 <small>29 achievements · <span class="sec-progress" data-section="first-run-1"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">The thorough run: every quest, disc and weapon as it appears. In Chapter 9, steer toward Sam&#x27;s quest line — describe Tifa as in great shape, answer Yeah to Johnny, ask the hotel tout How much and tell reception Yes, refuse Sam&#x27;s coin flip, take the Poor Man&#x27;s Course, and call Aerith&#x27;s outfit alright.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Warming Up Win a battle. The first two Security Officers in Chapter 1."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-warming-up" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#1</span><span class="ach-name">Warming Up</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-warming-up" title="Notes for Warming Up" aria-label="Notes for Warming Up"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Win a battle.</p><p class="how">The first two Security Officers in Chapter 1.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Staggering Start Stagger an enemy. Pressure the Guard Dog in Chapter 1 and fill its stagger gauge; Focused Thrust speeds it up."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-staggering-start" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#2</span><span class="ach-name">Staggering Start</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-staggering-start" title="Notes for Staggering Start" aria-label="Notes for Staggering Start"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Stagger an enemy.</p><p class="how">Pressure the Guard Dog in Chapter 1 and fill its stagger gauge; Focused Thrust speeds it up.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Weakened Resolve Exploit an enemy&#x27;s weakness. Hit the Scorpion Sentinel with Barret&#x27;s Thunder in Chapter 1."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-weakened-resolve" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#3</span><span class="ach-name">Weakened Resolve</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-weakened-resolve" title="Notes for Weakened Resolve" aria-label="Notes for Weakened Resolve"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Exploit an enemy&#x27;s weakness.</p><p class="how">Hit the Scorpion Sentinel with Barret&#x27;s Thunder in Chapter 1.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Bonds of Friendship Free a bound ally. When the Scorpion Sentinel grabs someone, switch to the free ally and attack the arm until they drop."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-bonds-of-friendship" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#4</span><span class="ach-name">Bonds of Friendship</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-bonds-of-friendship" title="Notes for Bonds of Friendship" aria-label="Notes for Bonds of Friendship"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Free a bound ally.</p><p class="how">When the Scorpion Sentinel grabs someone, switch to the free ally and attack the arm until they drop.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Onetime Gig Complete Chapter 1. Beat the Scorpion Sentinel and escape before the timer runs out."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-onetime-gig" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#5</span><span class="ach-name">Onetime Gig</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-onetime-gig" title="Notes for Onetime Gig" aria-label="Notes for Onetime Gig"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 1.</p><p class="how">Beat the Scorpion Sentinel and escape before the timer runs out.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Escape Artist Complete Chapter 2. Story. Beat the Huntsman and reach the Sector 7 train."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-escape-artist" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#6</span><span class="ach-name">Escape Artist</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-escape-artist" title="Notes for Escape Artist" aria-label="Notes for Escape Artist"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 2.</p><p class="how">Story. Beat the Huntsman and reach the Sector 7 train.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Music Collector Collect 3 music discs. Chapter 3 has four: Tifa&#x27;s Theme from the Seventh Heaven jukebox, Hip Hop de Chocobo from the man by the radio near the bar, The Prelude from the Item Shop, Barret&#x27;s Theme from the station food stall. The counter feeds Disc Jockey."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-music-collector" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#7</span><span class="ach-name">Music Collector</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-music-collector" title="Notes for Music Collector" aria-label="Notes for Music Collector"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="music-discs" data-target="3"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect 3 music discs.</p><p class="how">Chapter 3 has four: Tifa&#x27;s Theme from the Seventh Heaven jukebox, Hip Hop de Chocobo from the man by the radio near the bar, The Prelude from the Item Shop, Barret&#x27;s Theme from the station food stall. The counter feeds Disc Jockey.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease music-discs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="music-discs" data-target="3" min="0" value="0" aria-label="music-discs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase music-discs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Materia for Beginners Level up an orb of materia. Keep materia equipped through Chapter 3 fights until one levels. Do this before ever enabling the Streamlined Max Materia Levels toggle — maxed materia cannot level, and that toggle is permanent."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-materia-for-beginners" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#8</span><span class="ach-name">Materia for Beginners</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-materia-for-beginners" title="Notes for Materia for Beginners" aria-label="Notes for Materia for Beginners"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Level up an orb of materia.</p><p class="how">Keep materia equipped through Chapter 3 fights until one levels. Do this before ever enabling the Streamlined Max Materia Levels toggle — maxed materia cannot level, and that toggle is permanent.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="My First Ability Max out a weapon&#x27;s proficiency. Use a weapon&#x27;s unique ability until its proficiency hits 100% — the Iron Blade&#x27;s Triple Slash, earned in Chapter 3, is the usual first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-my-first-ability" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#9</span><span class="ach-name">My First Ability</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-my-first-ability" title="Notes for My First Ability" aria-label="Notes for My First Ability"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Max out a weapon&#x27;s proficiency.</p><p class="how">Use a weapon&#x27;s unique ability until its proficiency hits 100% — the Iron Blade&#x27;s Triple Slash, earned in Chapter 3, is the usual first.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Gotta Start Somewhere Complete a quest. Any Chapter 3 Odd Job. Do all six: they unlock the Alone at Last discovery, where you choose Sporty for Tifa&#x27;s first dress."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-gotta-start-somewhere" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#10</span><span class="ach-name">Gotta Start Somewhere</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-gotta-start-somewhere" title="Notes for Gotta Start Somewhere" aria-label="Notes for Gotta Start Somewhere"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete a quest.</p><p class="how">Any Chapter 3 Odd Job. Do all six: they unlock the Alone at Last discovery, where you choose Sporty for Tifa&#x27;s first dress.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Heavenly Dart Player Rise to the top of the Seventh Heaven darts leaderboard. Chapter 3, during Talking Strategy: clear 301 Countdown in seven darts or fewer. Five bullseyes and a triple-17 does it in six."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-heavenly-dart-player" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#11</span><span class="ach-name">Heavenly Dart Player</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-heavenly-dart-player" title="Notes for Heavenly Dart Player" aria-label="Notes for Heavenly Dart Player"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Rise to the top of the Seventh Heaven darts leaderboard.</p><p class="how">Chapter 3, during Talking Strategy: clear 301 Countdown in seven darts or fewer. Five bullseyes and a triple-17 does it in six.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Mercenary Endeavors Complete Chapter 3. Story. Johnny incident 1 of 5 is the crowd outside Seventh Heaven near the end; Ifrit arrives after the Hoodlums fight."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-mercenary-endeavors" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#12</span><span class="ach-name">Mercenary Endeavors</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-mercenary-endeavors" title="Notes for Mercenary Endeavors" aria-label="Notes for Mercenary Endeavors"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 3.</p><p class="how">Story. Johnny incident 1 of 5 is the crowd outside Seventh Heaven near the end; Ifrit arrives after the Hoodlums fight.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Biker Boy Get praised by Jessie at the end of the motorcycle mini-game. Chapter 4&#x27;s bike sequence: finish with most of your health left (about 80% is safe). Drop to Easy for this stretch if needed; Chapter Select can retry it later."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-biker-boy" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#13</span><span class="ach-name">Biker Boy</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-biker-boy" title="Notes for Biker Boy" aria-label="Notes for Biker Boy"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Get praised by Jessie at the end of the motorcycle mini-game.</p><p class="how">Chapter 4&#x27;s bike sequence: finish with most of your health left (about 80% is safe). Drop to Easy for this stretch if needed; Chapter Select can retry it later.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="My First Summon Invoke a summon. Summon Ifrit when the purple gauge fills during the Chapter 4 Sweeper fight."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-my-first-summon" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#14</span><span class="ach-name">My First Summon</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-my-first-summon" title="Notes for My First Summon" aria-label="Notes for My First Summon"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Invoke a summon.</p><p class="how">Summon Ifrit when the purple gauge fills during the Chapter 4 Sweeper fight.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Night on the Town Complete Chapter 4. Story. Finish Jessie&#x27;s job."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-night-on-the-town" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#15</span><span class="ach-name">Night on the Town</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-night-on-the-town" title="Notes for Night on the Town" aria-label="Notes for Night on the Town"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 4.</p><p class="how">Story. Finish Jessie&#x27;s job.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Plan E Complete Chapter 5. Story. Grab the Stamp disc from the vending machine in the Corkscrew Tunnel side room; Crab Warden drops Tifa&#x27;s Metal Knuckles."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-plan-e" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#16</span><span class="ach-name">Plan E</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-plan-e" title="Notes for Plan E" aria-label="Notes for Plan E"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 5.</p><p class="how">Story. Grab the Stamp disc from the vending machine in the Corkscrew Tunnel side room; Crab Warden drops Tifa&#x27;s Metal Knuckles.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Cleanup Crew Obtain the Chocobo &amp; Moogle materia. Chapter 6: after the sun lamps and cargo elevator, take the small elevator back to the ventilation fans instead of boarding. Clear the control-room fight within a minute, open the fan chamber, and take the red materia behind the fan."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-cleanup-crew" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#17</span><span class="ach-name">Cleanup Crew</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-cleanup-crew" title="Notes for Cleanup Crew" aria-label="Notes for Cleanup Crew"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Obtain the Chocobo &amp; Moogle materia.</p><p class="how">Chapter 6: after the sun lamps and cargo elevator, take the small elevator back to the ventilation fans instead of boarding. Clear the control-room fight within a minute, open the fan chamber, and take the red materia behind the fan.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Lights Out Complete Chapter 6. Story. Clearing it also awards Barret&#x27;s Light Machine Gun."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-lights-out" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#18</span><span class="ach-name">Lights Out</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-lights-out" title="Notes for Lights Out" aria-label="Notes for Lights Out"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 6.</p><p class="how">Story. Clearing it also awards Barret&#x27;s Light Machine Gun.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="In Lockstep Bypass the delta-level security lock in Mako Reactor 5. Chapter 7, at Front Gate — Security Ops: after the mandatory three-lever sync, use the terminal at the Waste Recovery marker and sync all three levers four more times to open the disposal room."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-in-lockstep" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#19</span><span class="ach-name">In Lockstep</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-in-lockstep" title="Notes for In Lockstep" aria-label="Notes for In Lockstep"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Bypass the delta-level security lock in Mako Reactor 5.</p><p class="how">Chapter 7, at Front Gate — Security Ops: after the mandatory three-lever sync, use the terminal at the Waste Recovery marker and sync all three levers four more times to open the disposal room.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Trapped like Sewer Rats Complete Chapter 7. Story. Sonic Strikers sit in a purple chest in the B5 passage; the Bombing Mission disc is in the Gate Office vending machine."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-trapped-like-sewer-rats" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#20</span><span class="ach-name">Trapped like Sewer Rats</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-trapped-like-sewer-rats" title="Notes for Trapped like Sewer Rats" aria-label="Notes for Trapped like Sewer Rats"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 7.</p><p class="how">Story. Sonic Strikers sit in a purple chest in the B5 passage; the Bombing Mission disc is in the Gate Office vending machine.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Summon Slayer Defeat a summon in battle. Chapter 8: finish Chadley&#x27;s Battle Intel reports 1–4, then beat Shiva in his VR mission beside the Sector 5 Item Shop."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-summon-slayer" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#21</span><span class="ach-name">Summon Slayer</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-summon-slayer" title="Notes for Summon Slayer" aria-label="Notes for Summon Slayer"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat a summon in battle.</p><p class="how">Chapter 8: finish Chadley&#x27;s Battle Intel reports 1–4, then beat Shiva in his VR mission beside the Sector 5 Item Shop.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Crate Annihilator Complete all Normal difficulty Whack-a-Box challenges. Chapter 8&#x27;s A Verified Hero quest: score 30,000 in Normal Whack-a-Box at the Children&#x27;s Secret Hideout. Chase every red time box; sweep small boxes, Triple Slash only the big blue ones blocking the route."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-crate-annihilator" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#22</span><span class="ach-name">Crate Annihilator</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-crate-annihilator" title="Notes for Crate Annihilator" aria-label="Notes for Crate Annihilator"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Normal difficulty Whack-a-Box challenges.</p><p class="how">Chapter 8&#x27;s A Verified Hero quest: score 30,000 in Normal Whack-a-Box at the Children&#x27;s Secret Hideout. Chase every red time box; sweep small boxes, Triple Slash only the big blue ones blocking the route.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Say It with Flowers Decorate the Leaf House with a floral arrangement. Chapter 8: finish the Odd Jobs, then head back toward Aerith&#x27;s house — the woman outside the Leaf House stops you by the finished flower mural."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-say-it-with-flowers" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#23</span><span class="ach-name">Say It with Flowers</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-say-it-with-flowers" title="Notes for Say It with Flowers" aria-label="Notes for Say It with Flowers"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Decorate the Leaf House with a floral arrangement.</p><p class="how">Chapter 8: finish the Odd Jobs, then head back toward Aerith&#x27;s house — the woman outside the Leaf House stops you by the finished flower mural.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Reunited Complete Chapter 8. Story. All six Chapter 8 quests record Aerith&#x27;s long red dress for Chapter 9."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-reunited" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#24</span><span class="ach-name">Reunited</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-reunited" title="Notes for Reunited" aria-label="Notes for Reunited"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 8.</p><p class="how">Story. All six Chapter 8 quests record Aerith&#x27;s long red dress for Chapter 9.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Returning Champion Emerge victorious from a colosseum sparring session. Chapter 9: after the tournament, return to the Colosseum basement and clear any one-star sparring match. Clear Aerith&#x27;s solo challenge before she leaves, too — Top Secrets needs every Colosseum match."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-returning-champion" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#25</span><span class="ach-name">Returning Champion</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-returning-champion" title="Notes for Returning Champion" aria-label="Notes for Returning Champion"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Emerge victorious from a colosseum sparring session.</p><p class="how">Chapter 9: after the tournament, return to the Colosseum basement and clear any one-star sparring match. Clear Aerith&#x27;s solo challenge before she leaves, too — Top Secrets needs every Colosseum match.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Sultan of Squat Complete all squat challenges. Chapter 9&#x27;s Burning Thighs quest at the gym: beat Ronnie&#x27;s Trainee, then Jay (Amateur) and Jules (Pro)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-sultan-of-squat" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#26</span><span class="ach-name">Sultan of Squat</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-sultan-of-squat" title="Notes for Sultan of Squat" aria-label="Notes for Sultan of Squat"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all squat challenges.</p><p class="how">Chapter 9&#x27;s Burning Thighs quest at the gym: beat Ronnie&#x27;s Trainee, then Jay (Amateur) and Jules (Pro).</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dancing Queen Received a gift from Andrea for being a dance superstar. Chapter 9 Honeybee Inn: save first, then land nearly all Great ratings in Andrea&#x27;s dance so he awards the earrings. All-Great in the tutorial dance also earns a music disc."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dancing-queen" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#27</span><span class="ach-name">Dancing Queen</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-dancing-queen" title="Notes for Dancing Queen" aria-label="Notes for Dancing Queen"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Received a gift from Andrea for being a dance superstar.</p><p class="how">Chapter 9 Honeybee Inn: save first, then land nearly all Great ratings in Andrea&#x27;s dance so he awards the earrings. All-Great in the tutorial dance also earns a music disc.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Snappy Dresser Obtain three bridal candidate outfits. The first dress set appears at Corneo&#x27;s Mansion in Chapter 9: Sporty Tifa (all Chapter 3 quests), red Aerith (all Chapter 8 quests), Sam-route Cloud (Sam&#x27;s quest line). The counter feeds Dressed to the Nines."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-snappy-dresser" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#28</span><span class="ach-name">Snappy Dresser</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-snappy-dresser" title="Notes for Snappy Dresser" aria-label="Notes for Snappy Dresser"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dresses" data-target="3"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Obtain three bridal candidate outfits.</p><p class="how">The first dress set appears at Corneo&#x27;s Mansion in Chapter 9: Sporty Tifa (all Chapter 3 quests), red Aerith (all Chapter 8 quests), Sam-route Cloud (Sam&#x27;s quest line). The counter feeds Dressed to the Nines.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dresses counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dresses" data-target="3" min="0" value="0" aria-label="dresses counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dresses counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Never the Bride Complete Chapter 9. Story. Sam&#x27;s line (The Party Never Stops, A Dynamite Body) also carries Johnny incident 3 and Aerith&#x27;s Arcane Scepter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-never-the-bride" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#29</span><span class="ach-name">Never the Bride</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-never-the-bride" title="Notes for Never the Bride" aria-label="Notes for Never the Bride"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 9.</p><p class="how">Story. Sam&#x27;s line (The Party Never Stops, A Dynamite Body) also carries Johnny incident 3 and Aerith&#x27;s Arcane Scepter.</p></div></article></div>
+</div></div></details>
+<details data-cat="first-run-2">
+<summary>First run · Chapters 10–18 <small>14 achievements · <span class="sec-progress" data-section="first-run-2"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">Chapter 14 is the second quest hub — clear all nine Odd Jobs there before the sewer story section. That plus everything before it is 24 of 26 quests, which is what makes the Guardian Angel&#x27;s letter appear.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Sewer Survivor Complete Chapter 10. Story. Feathered Gloves hide in a purple chest past the first sluice; The Oppressed disc is in the next room&#x27;s vending machine."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-sewer-survivor" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#30</span><span class="ach-name">Sewer Survivor</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-sewer-survivor" title="Notes for Sewer Survivor" aria-label="Notes for Sewer Survivor"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 10.</p><p class="how">Story. Feathered Gloves hide in a purple chest past the first sluice; The Oppressed disc is in the next room&#x27;s vending machine.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Paranormal Investigator Complete Chapter 11. Story. Mythril Rod is in a purple chest in Switchyard 2; steal Aerith&#x27;s Bladed Staff from Eligor — it has no other source."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-paranormal-investigator" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#31</span><span class="ach-name">Paranormal Investigator</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-paranormal-investigator" title="Notes for Paranormal Investigator" aria-label="Notes for Paranormal Investigator"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 11.</p><p class="how">Story. Mythril Rod is in a purple chest in Switchyard 2; steal Aerith&#x27;s Bladed Staff from Eligor — it has no other source.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Collapse Complete Chapter 12. Story. No achievement collectibles in this chapter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-collapse" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#32</span><span class="ach-name">The Collapse</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-collapse" title="Notes for The Collapse" aria-label="Notes for The Collapse"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 12.</p><p class="how">Story. No achievement collectibles in this chapter.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Broken Dreams Complete Chapter 13. Story. Big Bertha is in the Evergreen Park Weapons Shop; Failed Experiment drops Mythril Claws."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-broken-dreams" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#33</span><span class="ach-name">Broken Dreams</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-broken-dreams" title="Notes for Broken Dreams" aria-label="Notes for Broken Dreams"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 13.</p><p class="how">Story. Big Bertha is in the Evergreen Park Weapons Shop; Failed Experiment drops Mythril Claws.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Johnny Experience Witness all Johnny-related incidents. Five incidents across Chapters 3, 9 and 14. The Chapter 9 pair is why Sam&#x27;s quest line comes first."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-johnny-experience" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#34</span><span class="ach-name">The Johnny Experience</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-johnny-experience" title="Notes for The Johnny Experience" aria-label="Notes for The Johnny Experience"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-the-johnny-experience"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Witness all Johnny-related incidents.</p><p class="how">Five incidents across Chapters 3, 9 and 14. The Chapter 9 pair is why Sam&#x27;s quest line comes first.</p><div class="steps"><label><input type="checkbox" class="step" id="johnny-1" data-parent="ach-the-johnny-experience"> Ch. 3 — the crowd outside Seventh Heaven</label><label><input type="checkbox" class="step" id="johnny-2" data-parent="ach-the-johnny-experience"> Ch. 9 — Vagabond Johnny discovery; answer Yeah</label><label><input type="checkbox" class="step" id="johnny-3" data-parent="ach-the-johnny-experience"> Ch. 9 — The Party Never Stops (Sam&#x27;s quest line)</label><label><input type="checkbox" class="step" id="johnny-4" data-parent="ach-the-johnny-experience"> Ch. 14 — accept Tomboy Bandit from Johnny at the station</label><label><input type="checkbox" class="step" id="johnny-5" data-parent="ach-the-johnny-experience"> Ch. 14 — return Johnny&#x27;s wallet after Tomboy Bandit</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Peeress of Pull-Ups Complete all pull-up challenges. Chapter 14&#x27;s Wavering Heart quest at the Wall Market gym: beat Andrea&#x27;s Trainee as Tifa, then Jay (Amateur) and Jules (Pro)."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-peeress-of-pull-ups" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#35</span><span class="ach-name">Peeress of Pull-Ups</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-peeress-of-pull-ups" title="Notes for Peeress of Pull-Ups" aria-label="Notes for Peeress of Pull-Ups"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all pull-up challenges.</p><p class="how">Chapter 14&#x27;s Wavering Heart quest at the Wall Market gym: beat Andrea&#x27;s Trainee as Tifa, then Jay (Amateur) and Jules (Pro).</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Whack-a-Box Wunderkind Complete all Hard difficulty Whack-a-Box challenges. Chapter 14, back at the Children&#x27;s Secret Hideout: score 30,000 in Hard Whack-a-Box. Same route discipline as Normal — red time boxes first, Triple Slash only on route-blocking 1,500-point boxes."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-whack-a-box-wunderkind" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#36</span><span class="ach-name">Whack-a-Box Wunderkind</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-whack-a-box-wunderkind" title="Notes for Whack-a-Box Wunderkind" aria-label="Notes for Whack-a-Box Wunderkind"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete all Hard difficulty Whack-a-Box challenges.</p><p class="how">Chapter 14, back at the Children&#x27;s Secret Hideout: score 30,000 in Hard Whack-a-Box. Same route discipline as Normal — red time boxes first, Triple Slash only on route-blocking 1,500-point boxes.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Divine Gratitude Receive a letter from an angel. Chapter 14: with every quest available on the run done (24 of 26), the Letter from the Guardian Angel glows on the narrow path before the AVALANCHE wall after the sewers. Pick it up — it carries an Elemental materia too."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-divine-gratitude" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#37</span><span class="ach-name">Divine Gratitude</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-divine-gratitude" title="Notes for Divine Gratitude" aria-label="Notes for Divine Gratitude"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Receive a letter from an angel.</p><p class="how">Chapter 14: with every quest available on the run done (24 of 26), the Letter from the Guardian Angel glows on the narrow path before the AVALANCHE wall after the sewers. Pick it up — it carries an Elemental materia too.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Picking Up the Pieces Complete Chapter 14. Story. Turn in the three tiaras to Marle to close Corneo&#x27;s Secret Stash before climbing the wall."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-picking-up-the-pieces" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#38</span><span class="ach-name">Picking Up the Pieces</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-picking-up-the-pieces" title="Notes for Picking Up the Pieces" aria-label="Notes for Picking Up the Pieces"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 14.</p><p class="how">Story. Turn in the three tiaras to Marle to close Corneo&#x27;s Secret Stash before climbing the wall.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Pizza in the Sky Complete Chapter 15. Story. Lurking in the Darkness is in the first vending machine on the climb; stand in a Cerulean Drake&#x27;s icy field with Enemy Skill equipped to learn Algid Aura."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-pizza-in-the-sky" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#39</span><span class="ach-name">The Pizza in the Sky</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-the-pizza-in-the-sky" title="Notes for The Pizza in the Sky" aria-label="Notes for The Pizza in the Sky"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 15.</p><p class="how">Story. Lurking in the Darkness is in the first vending machine on the climb; stand in a Cerulean Drake&#x27;s icy field with Enemy Skill equipped to learn Algid Aura.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Disc Jockey Collect all music discs. 31 discs, mostly shops, vending machines and jukeboxes; the Play Log tracks the count after the first clear. The last on this route is Scarlet&#x27;s Theme on the 63F jukebox in Chapter 16."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-disc-jockey" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#40</span><span class="ach-name">Disc Jockey</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-disc-jockey" title="Notes for Disc Jockey" aria-label="Notes for Disc Jockey"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="music-discs" data-target="31"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-disc-jockey"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect all music discs.</p><p class="how">31 discs, mostly shops, vending machines and jukeboxes; the Play Log tracks the count after the first clear. The last on this route is Scarlet&#x27;s Theme on the 63F jukebox in Chapter 16.</p><div class="steps"><label><input type="checkbox" class="step" id="disc-01" data-parent="ach-disc-jockey"> 01 The Prelude — Ch. 3 Item Shop</label><label><input type="checkbox" class="step" id="disc-02" data-parent="ach-disc-jockey"> 02 Bombing Mission — Ch. 7 Gate Office vending machine</label><label><input type="checkbox" class="step" id="disc-03" data-parent="ach-disc-jockey"> 03 Tifa&#x27;s Theme — Ch. 3 Seventh Heaven jukebox</label><label><input type="checkbox" class="step" id="disc-04" data-parent="ach-disc-jockey"> 04 Barret&#x27;s Theme — Ch. 3 station food stall</label><label><input type="checkbox" class="step" id="disc-05" data-parent="ach-disc-jockey"> 05 Lurking in the Darkness — Ch. 15 vending machine</label><label><input type="checkbox" class="step" id="disc-06" data-parent="ach-disc-jockey"> 06 Let the Battles Begin! — Ch. 11 Maintenance Hall vending machine</label><label><input type="checkbox" class="step" id="disc-07" data-parent="ach-disc-jockey"> 07 Turk&#x27;s Theme — Ch. 14 woman on S6-5 Road</label><label><input type="checkbox" class="step" id="disc-08" data-parent="ach-disc-jockey"> 08 Under the Rotting Pizza — Ch. 9 jukebox south of the hotel</label><label><input type="checkbox" class="step" id="disc-09" data-parent="ach-disc-jockey"> 09 The Oppressed — Ch. 10 vending machine</label><label><input type="checkbox" class="step" id="disc-10" data-parent="ach-disc-jockey"> 10 Honeybee Inn — Ch. 9 Item Shop</label><label><input type="checkbox" class="step" id="disc-11" data-parent="ach-disc-jockey"> 11 Don of the Slums — Ch. 9 Corneo&#x27;s Mansion vending machine</label><label><input type="checkbox" class="step" id="disc-12" data-parent="ach-disc-jockey"> 12 Fight On! — Ch. 14 Colosseum Souvenir Shop</label><label><input type="checkbox" class="step" id="disc-13" data-parent="ach-disc-jockey"> 13 The Case — Ch. 14 sewer vending machine</label><label><input type="checkbox" class="step" id="disc-14" data-parent="ach-disc-jockey"> 14 Main Theme of FFVII — Ch. 13 vending machine</label><label><input type="checkbox" class="step" id="disc-15" data-parent="ach-disc-jockey"> 15 On Our Way — Ch. 13 Evergreen Park Item Shop</label><label><input type="checkbox" class="step" id="disc-16" data-parent="ach-disc-jockey"> 16 Good Night, Until Tomorrow — Ch. 14 man in the hotel</label><label><input type="checkbox" class="step" id="disc-17" data-parent="ach-disc-jockey"> 17 Farm Boy — Ch. 9 cowgirl on the stairs</label><label><input type="checkbox" class="step" id="disc-18" data-parent="ach-disc-jockey"> 18 Electric de Chocobo — Ch. 6 vending machine by the fan panel</label><label><input type="checkbox" class="step" id="disc-19" data-parent="ach-disc-jockey"> 19 Costa del Sol — Ch. 8 Materia Shop</label><label><input type="checkbox" class="step" id="disc-20" data-parent="ach-disc-jockey"> 20 Gold Saucer — Ch. 8 Moggie&#x27;s Moogle Emporium</label><label><input type="checkbox" class="step" id="disc-21" data-parent="ach-disc-jockey"> 21 Cait Sith&#x27;s Theme — Ch. 8 station vending machine</label><label><input type="checkbox" class="step" id="disc-22" data-parent="ach-disc-jockey"> 22 Cosmo Canyon — Ch. 9 Collapsed Expressway vending machine</label><label><input type="checkbox" class="step" id="disc-23" data-parent="ach-disc-jockey"> 23 Descendant of Shinobi — Ch. 8 man by the gramophone</label><label><input type="checkbox" class="step" id="disc-24" data-parent="ach-disc-jockey"> 24 Wutai — Ch. 14 man by the gramophone, Urban Advancement District</label><label><input type="checkbox" class="step" id="disc-25" data-parent="ach-disc-jockey"> 25 Tango of Tears — Ch. 8 community center jukebox</label><label><input type="checkbox" class="step" id="disc-26" data-parent="ach-disc-jockey"> 26 Let the Battles Begin! -REMAKE- — Ch. 9 all-Great tutorial dance</label><label><input type="checkbox" class="step" id="disc-27" data-parent="ach-disc-jockey"> 27 Hip Hop de Chocobo — Ch. 3 man by the radio</label><label><input type="checkbox" class="step" id="disc-28" data-parent="ach-disc-jockey"> 28 Stamp — Ch. 5 Corkscrew Tunnel vending machine</label><label><input type="checkbox" class="step" id="disc-29" data-parent="ach-disc-jockey"> 29 The Midgar Blues — Ch. 9 karaoke singer opposite the gym</label><label><input type="checkbox" class="step" id="disc-30" data-parent="ach-disc-jockey"> 30 Stand Up — Ch. 14 woman in the alley left of Honeybee Inn</label><label><input type="checkbox" class="step" id="disc-31" data-parent="ach-disc-jockey"> 31 Scarlet&#x27;s Theme — Ch. 16, 63F jukebox</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease music-discs counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="music-discs" data-target="31" min="0" value="0" aria-label="music-discs counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase music-discs counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="No Appointment Needed Complete Chapter 16. Story. Purple Pain is across the lobby monkey bars; Hart sells the EKG Cannon for 10,000 gil outside Mayor Domino&#x27;s office. Clear the 63F simulator matches before moving on."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-no-appointment-needed" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#41</span><span class="ach-name">No Appointment Needed</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-no-appointment-needed" title="Notes for No Appointment Needed" aria-label="Notes for No Appointment Needed"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 16.</p><p class="how">Story. Purple Pain is across the lobby monkey bars; Hart sells the EKG Cannon for 10,000 gil outside Mayor Domino&#x27;s office. Clear the 63F simulator matches before moving on.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Emerging from Chaos Complete Chapter 17. Story. Reinforced Staff is in the starting room&#x27;s purple chest; Twin Stinger is left of the story stairs in The Drum Level 3."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-emerging-from-chaos" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#42</span><span class="ach-name">Emerging from Chaos</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-emerging-from-chaos" title="Notes for Emerging from Chaos" aria-label="Notes for Emerging from Chaos"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 17.</p><p class="how">Story. Reinforced Staff is in the starting room&#x27;s purple chest; Twin Stinger is left of the story stairs in The Drum Level 3.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Destiny&#x27;s Crossroads Complete Chapter 18. Story. The clear unlocks Chapter Select, Hard difficulty, double EXP, triple AP and the Play Log — check it for 31/31 discs, 24/26 quests, 3/9 dresses."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-destinys-crossroads" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#43</span><span class="ach-name">Destiny&#x27;s Crossroads</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-destinys-crossroads" title="Notes for Destiny&#x27;s Crossroads" aria-label="Notes for Destiny&#x27;s Crossroads"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 18.</p><p class="how">Story. The clear unlocks Chapter Select, Hard difficulty, double EXP, triple AP and the Play Log — check it for 31/31 discs, 24/26 quests, 3/9 dresses.</p></div></article></div>
+</div></div></details>
+<details data-cat="post-game-prep">
+<summary>Post-game prep <small>4 achievements · <span class="sec-progress" data-section="post-game-prep"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">Level, reports and weapon abilities before Hard — the simulator fights at the end of the Hard run want a finished party.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Building Character Attain level 50 with a character. Head Start begins at 45, so this is close either way. Post-game double EXP plus the EXP Up materia from the Chapter 16 simulator finishes it quickly."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-building-character" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#44</span><span class="ach-name">Building Character</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-building-character" title="Notes for Building Character" aria-label="Notes for Building Character"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="level" data-target="50"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Attain level 50 with a character.</p><p class="how">Head Start begins at 45, so this is close either way. Post-game double EXP plus the EXP Up materia from the Chapter 16 simulator finishes it quickly.</p><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease level counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="level" data-target="50" min="0" value="0" aria-label="level counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase level counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Staggering Feat Deal 300% damage to a staggered enemy. Chadley&#x27;s Fat Chocobo VR mission: bring Tifa with Purple Pain, two ATB bars and Unbridled Strength stacked twice. On stagger, chain Rise and Fall, Omnistrike and True Strikes until the bonus hits 300%."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-staggering-feat" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#45</span><span class="ach-name">Staggering Feat</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-staggering-feat" title="Notes for Staggering Feat" aria-label="Notes for Staggering Feat"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Deal 300% damage to a staggered enemy.</p><p class="how">Chadley&#x27;s Fat Chocobo VR mission: bring Tifa with Purple Pain, two ATB bars and Unbridled Strength stacked twice. On stagger, chain Rise and Fall, Omnistrike and True Strikes until the bonus hits 300%.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Intelligence Agent Complete all battle intel reports. Chadley&#x27;s twenty reports. Most complete themselves on a thorough run; report 18 (master all 12 green magic materia types) is the long one — post-game triple AP is the time to grind it. Report 20 unlocks after 1–19."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-intelligence-agent" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#46</span><span class="ach-name">Intelligence Agent</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-intelligence-agent" title="Notes for Intelligence Agent" aria-label="Notes for Intelligence Agent"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="battle-intel" data-target="20"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-intelligence-agent"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete all battle intel reports.</p><p class="how">Chadley&#x27;s twenty reports. Most complete themselves on a thorough run; report 18 (master all 12 green magic materia types) is the long one — post-game triple AP is the time to grind it. Report 20 unlocks after 1–19.</p><div class="steps"><label><input type="checkbox" class="step" id="intel-01" data-parent="ach-intelligence-agent"> 01 Monster Bio Pt. 1 — Assess 2 enemy types</label><label><input type="checkbox" class="step" id="intel-02" data-parent="ach-intelligence-agent"> 02 Magic Elements Pt. 1 — hit fire/ice/lightning weaknesses</label><label><input type="checkbox" class="step" id="intel-03" data-parent="ach-intelligence-agent"> 03 The Stagger Effect Pt. 1 — fill ATB 10x on staggered enemies</label><label><input type="checkbox" class="step" id="intel-04" data-parent="ach-intelligence-agent"> 04 The Stagger Effect Pt. 2 — stagger 15 enemy types</label><label><input type="checkbox" class="step" id="intel-05" data-parent="ach-intelligence-agent"> 05 Combat Simulation: Shiva</label><label><input type="checkbox" class="step" id="intel-06" data-parent="ach-intelligence-agent"> 06 Monster Bio Pt. 2 — Assess 10 enemy types</label><label><input type="checkbox" class="step" id="intel-07" data-parent="ach-intelligence-agent"> 07 Magic Elements Pt. 2 — exploit 15 weaknesses</label><label><input type="checkbox" class="step" id="intel-08" data-parent="ach-intelligence-agent"> 08 The Manipulation Technique — defeat 2+ enemies with one attack</label><label><input type="checkbox" class="step" id="intel-09" data-parent="ach-intelligence-agent"> 09 Monster Variants Pt. 1 — defeat 3 variants</label><label><input type="checkbox" class="step" id="intel-10" data-parent="ach-intelligence-agent"> 10 Combat Simulation: Fat Chocobo</label><label><input type="checkbox" class="step" id="intel-11" data-parent="ach-intelligence-agent"> 11 Monster Bio Pt. 3 — Assess 20 enemy types</label><label><input type="checkbox" class="step" id="intel-12" data-parent="ach-intelligence-agent"> 12 The Stagger Effect Pt. 3 — 200% stagger bonus</label><label><input type="checkbox" class="step" id="intel-13" data-parent="ach-intelligence-agent"> 13 Refocus Analysis — invoke Refocus twice</label><label><input type="checkbox" class="step" id="intel-14" data-parent="ach-intelligence-agent"> 14 The Stagger Effect Pt. 4 — stagger 40 enemy types</label><label><input type="checkbox" class="step" id="intel-15" data-parent="ach-intelligence-agent"> 15 Combat Simulation: Leviathan</label><label><input type="checkbox" class="step" id="intel-16" data-parent="ach-intelligence-agent"> 16 Monster Bio Pt. 4 — Assess 30 types; buy Enemy Skill</label><label><input type="checkbox" class="step" id="intel-17" data-parent="ach-intelligence-agent"> 17 Weapon Abilities — learn 16 weapon abilities</label><label><input type="checkbox" class="step" id="intel-18" data-parent="ach-intelligence-agent"> 18 MP Consumption — master all 12 green magic materia</label><label><input type="checkbox" class="step" id="intel-19" data-parent="ach-intelligence-agent"> 19 Monster Variants Pt. 2 — defeat 10 variants</label><label><input type="checkbox" class="step" id="intel-20" data-parent="ach-intelligence-agent"> 20 Combat Simulation: Bahamut</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease battle-intel counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="battle-intel" data-target="20" min="0" value="0" aria-label="battle-intel counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase battle-intel counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Weapons Expert Learn all weapon abilities for Cloud, Barret, Tifa, and Aerith. 24 weapons, six per character; use each weapon&#x27;s named ability until proficiency reaches 100% (the listed bonus condition speeds it up). Yuffie and Sonon do not count. Aerith&#x27;s Arcane Scepter comes from Sam&#x27;s Chapter 9 line, so it is already in hand on this route."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-weapons-expert" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#47</span><span class="ach-name">Weapons Expert</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-weapons-expert" title="Notes for Weapons Expert" aria-label="Notes for Weapons Expert"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="weapon-abilities" data-target="24"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-weapons-expert"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Learn all weapon abilities for Cloud, Barret, Tifa, and Aerith.</p><p class="how">24 weapons, six per character; use each weapon&#x27;s named ability until proficiency reaches 100% (the listed bonus condition speeds it up). Yuffie and Sonon do not count. Aerith&#x27;s Arcane Scepter comes from Sam&#x27;s Chapter 9 line, so it is already in hand on this route.</p><div class="steps"><label><input type="checkbox" class="step" id="weapon-buster-sword" data-parent="ach-weapons-expert"> Cloud — Buster Sword / Focused Thrust (starting weapon)</label><label><input type="checkbox" class="step" id="weapon-iron-blade" data-parent="ach-weapons-expert"> Cloud — Iron Blade / Triple Slash (Ch. 3)</label><label><input type="checkbox" class="step" id="weapon-nail-bat" data-parent="ach-weapons-expert"> Cloud — Nail Bat / Disorder (Ch. 8, Kids on Patrol)</label><label><input type="checkbox" class="step" id="weapon-hardedge" data-parent="ach-weapons-expert"> Cloud — Hardedge / Infinity&#x27;s End (Ch. 9 Weapons Store)</label><label><input type="checkbox" class="step" id="weapon-mythril-saber" data-parent="ach-weapons-expert"> Cloud — Mythril Saber / Blade Burst (Ch. 14 Weapons Store)</label><label><input type="checkbox" class="step" id="weapon-twin-stinger" data-parent="ach-weapons-expert"> Cloud — Twin Stinger / Counterstance (Ch. 17 chest)</label><label><input type="checkbox" class="step" id="weapon-gatling-gun" data-parent="ach-weapons-expert"> Barret — Gatling Gun / Focused Shot (starting weapon)</label><label><input type="checkbox" class="step" id="weapon-light-machine-gun" data-parent="ach-weapons-expert"> Barret — Light Machine Gun / Lifesaver (clear Ch. 6)</label><label><input type="checkbox" class="step" id="weapon-big-bertha" data-parent="ach-weapons-expert"> Barret — Big Bertha / Maximum Fury (Ch. 13 Weapons Shop)</label><label><input type="checkbox" class="step" id="weapon-steel-pincers" data-parent="ach-weapons-expert"> Barret — Steel Pincers / Charging Uppercut (Ch. 14, Moggie)</label><label><input type="checkbox" class="step" id="weapon-wrecking-ball" data-parent="ach-weapons-expert"> Barret — Wrecking Ball / Smackdown (Ch. 14, Subterranean Menace)</label><label><input type="checkbox" class="step" id="weapon-ekg-cannon" data-parent="ach-weapons-expert"> Barret — EKG Cannon / Point Blank (Ch. 16, Hart, 10,000 gil)</label><label><input type="checkbox" class="step" id="weapon-leather-gloves" data-parent="ach-weapons-expert"> Tifa — Leather Gloves / Divekick (starting weapon)</label><label><input type="checkbox" class="step" id="weapon-metal-knuckles" data-parent="ach-weapons-expert"> Tifa — Metal Knuckles / Overpower (Ch. 5, Crab Warden)</label><label><input type="checkbox" class="step" id="weapon-sonic-strikers" data-parent="ach-weapons-expert"> Tifa — Sonic Strikers / Focused Strike (Ch. 7 chest)</label><label><input type="checkbox" class="step" id="weapon-feathered-gloves" data-parent="ach-weapons-expert"> Tifa — Feathered Gloves / Starshower (Ch. 10 chest)</label><label><input type="checkbox" class="step" id="weapon-mythril-claws" data-parent="ach-weapons-expert"> Tifa — Mythril Claws / Chi Trap (Ch. 13, Failed Experiment)</label><label><input type="checkbox" class="step" id="weapon-purple-pain" data-parent="ach-weapons-expert"> Tifa — Purple Pain / True Strike (Ch. 16 lobby chest)</label><label><input type="checkbox" class="step" id="weapon-guard-stick" data-parent="ach-weapons-expert"> Aerith — Guard Stick / Arcane Ward (joins with it, Ch. 8)</label><label><input type="checkbox" class="step" id="weapon-silver-staff" data-parent="ach-weapons-expert"> Aerith — Silver Staff / Sorcerous Storm (Ch. 8, Moggie)</label><label><input type="checkbox" class="step" id="weapon-arcane-scepter" data-parent="ach-weapons-expert"> Aerith — Arcane Scepter / Fleeting Familiar (Ch. 9, A Dynamite Body)</label><label><input type="checkbox" class="step" id="weapon-mythril-rod" data-parent="ach-weapons-expert"> Aerith — Mythril Rod / Ray of Judgment (Ch. 11 chest)</label><label><input type="checkbox" class="step" id="weapon-bladed-staff" data-parent="ach-weapons-expert"> Aerith — Bladed Staff / Lustrous Shield (steal from Eligor, Ch. 11)</label><label><input type="checkbox" class="step" id="weapon-reinforced-staff" data-parent="ach-weapons-expert"> Aerith — Reinforced Staff / ATB Ward (Ch. 17 chest)</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease weapon-abilities counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="weapon-abilities" data-target="24" min="0" value="0" aria-label="weapon-abilities counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase weapon-abilities counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></details>
+<details data-cat="hard-mode">
+<summary>Hard mode &amp; the simulator <small>4 achievements · <span class="sec-progress" data-section="hard-mode"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">Chapter Select on Hard, every chapter. Items are disabled and benches restore HP only, so Chakra and Prayer carry the healing and MP is for bosses — or switch on Streamlined Progression, which unlocks these just the same. Skip the Chapter 3/8/9 quests on this run to record the default dress set.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Master of Mimicry Learn all enemy skills. Enemy Skill materia comes from Chadley after Battle Intel 16. Equip it on the character you control and get hit by each skill; Bad Breath only exists in the Hard simulator."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-master-of-mimicry" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#48</span><span class="ach-name">Master of Mimicry</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-master-of-mimicry" title="Notes for Master of Mimicry" aria-label="Notes for Master of Mimicry"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-master-of-mimicry"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Learn all enemy skills.</p><p class="how">Enemy Skill materia comes from Chadley after Battle Intel 16. Equip it on the character you control and get hit by each skill; Bad Breath only exists in the Hard simulator.</p><div class="steps"><label><input type="checkbox" class="step" id="skill-spirit-siphon" data-parent="ach-master-of-mimicry"> Spirit Siphon — Phantoms, Ch. 14 Missing Children</label><label><input type="checkbox" class="step" id="skill-self-destruct" data-parent="ach-master-of-mimicry"> Self-Destruct — stand by a destroyed Smogger&#x27;s blast, Ch. 14</label><label><input type="checkbox" class="step" id="skill-algid-aura" data-parent="ach-master-of-mimicry"> Algid Aura — Cerulean Drake&#x27;s icy field, Ch. 15</label><label><input type="checkbox" class="step" id="skill-bad-breath" data-parent="ach-master-of-mimicry"> Bad Breath — Malboro, Monsters of Legend (Ch. 17 Hard simulator)</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="That&#x27;s the Smell Defeat a malboro. The only Malboro is in Three-Person Team vs. Monsters of Legend, in Chadley&#x27;s Chapter 17 simulator on Hard. Learn Bad Breath from it first, then finish it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-thats-the-smell" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#49</span><span class="ach-name">That&#x27;s the Smell</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-thats-the-smell" title="Notes for That&#x27;s the Smell" aria-label="Notes for That&#x27;s the Smell"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat a malboro.</p><p class="how">The only Malboro is in Three-Person Team vs. Monsters of Legend, in Chadley&#x27;s Chapter 17 simulator on Hard. Learn Bad Breath from it first, then finish it.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Ultimate Weapon Defeat the Pride and Joy prototype. Three-Person Team vs. Top Secrets (Chapter 17 simulator, Hard) unlocks after every Chapter 9/14 Colosseum match and the first 13 Shinra simulator challenges. The gauntlet runs Shiva, Fat Chocobo, Leviathan, Bahamut with Ifrit, then Pride and Joy."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-ultimate-weapon" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#50</span><span class="ach-name">Ultimate Weapon</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-ultimate-weapon" title="Notes for Ultimate Weapon" aria-label="Notes for Ultimate Weapon"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat the Pride and Joy prototype.</p><p class="how">Three-Person Team vs. Top Secrets (Chapter 17 simulator, Hard) unlocks after every Chapter 9/14 Colosseum match and the first 13 Shinra simulator challenges. The gauntlet runs Shiva, Fat Chocobo, Leviathan, Bahamut with Ifrit, then Pride and Joy.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Hardened Veteran Complete all chapters of the main story on Hard difficulty. All 18 chapters via Chapter Select on Hard; the chapter-results screen confirms each Hard clear. The Chapter 4 motorcycle section can be skipped from the pause menu on Hard without voiding the clear."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-hardened-veteran" data-gs="50" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#51</span><span class="ach-name">Hardened Veteran</span><span class="gs badge text-bg-warning ms-auto">50G</span></button><button type="button" class="note-btn" data-note-key="ach-hardened-veteran" title="Notes for Hardened Veteran" aria-label="Notes for Hardened Veteran"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-hardened-veteran"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete all chapters of the main story on Hard difficulty.</p><p class="how">All 18 chapters via Chapter Select on Hard; the chapter-results screen confirms each Hard clear. The Chapter 4 motorcycle section can be skipped from the pause menu on Hard without voiding the clear.</p><div class="steps"><label><input type="checkbox" class="step" id="hard-ch01" data-parent="ach-hardened-veteran"> Chapter 1 on Hard</label><label><input type="checkbox" class="step" id="hard-ch02" data-parent="ach-hardened-veteran"> Chapter 2 on Hard</label><label><input type="checkbox" class="step" id="hard-ch03" data-parent="ach-hardened-veteran"> Chapter 3 on Hard (minimum quests — default Tifa dress)</label><label><input type="checkbox" class="step" id="hard-ch04" data-parent="ach-hardened-veteran"> Chapter 4 on Hard</label><label><input type="checkbox" class="step" id="hard-ch05" data-parent="ach-hardened-veteran"> Chapter 5 on Hard</label><label><input type="checkbox" class="step" id="hard-ch06" data-parent="ach-hardened-veteran"> Chapter 6 on Hard</label><label><input type="checkbox" class="step" id="hard-ch07" data-parent="ach-hardened-veteran"> Chapter 7 on Hard</label><label><input type="checkbox" class="step" id="hard-ch08" data-parent="ach-hardened-veteran"> Chapter 8 on Hard (zero quests — basic Aerith dress)</label><label><input type="checkbox" class="step" id="hard-ch09" data-parent="ach-hardened-veteran"> Chapter 9 on Hard (zero quests — simple Cloud dress)</label><label><input type="checkbox" class="step" id="hard-ch10" data-parent="ach-hardened-veteran"> Chapter 10 on Hard</label><label><input type="checkbox" class="step" id="hard-ch11" data-parent="ach-hardened-veteran"> Chapter 11 on Hard</label><label><input type="checkbox" class="step" id="hard-ch12" data-parent="ach-hardened-veteran"> Chapter 12 on Hard</label><label><input type="checkbox" class="step" id="hard-ch13" data-parent="ach-hardened-veteran"> Chapter 13 on Hard</label><label><input type="checkbox" class="step" id="hard-ch14" data-parent="ach-hardened-veteran"> Chapter 14 on Hard</label><label><input type="checkbox" class="step" id="hard-ch15" data-parent="ach-hardened-veteran"> Chapter 15 on Hard</label><label><input type="checkbox" class="step" id="hard-ch16" data-parent="ach-hardened-veteran"> Chapter 16 on Hard</label><label><input type="checkbox" class="step" id="hard-ch17" data-parent="ach-hardened-veteran"> Chapter 17 on Hard (clear the Hard simulations here)</label><label><input type="checkbox" class="step" id="hard-ch18" data-parent="ach-hardened-veteran"> Chapter 18 on Hard</label></div></div></article></div>
+</div></div></details>
+<details data-cat="dress-replays">
+<summary>Final replays · quests &amp; dresses <small>2 achievements · <span class="sec-progress" data-section="dress-replays"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">One last pass through Chapters 3, 8 and 9 on Easy: all six Chapter 3 quests and choose Exotic, exactly three Chapter 8 quests, then Madam M&#x27;s Chapter 9 line — describe Tifa as great at handling the books, ignore Johnny and the hotel, call Heads, take the Luxury Course, and say Aerith looks comfortable. Finish each chapter or the choices do not count.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Best in the Business Complete all quests. 26 Odd Jobs: six each in Chapters 3 and 8, five in Chapter 9 (Burning Thighs plus two mutually exclusive pairs), nine in Chapter 14. Sam&#x27;s pair comes on the first run; Madam M&#x27;s pair on the final replay closes it."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-best-in-the-business" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#52</span><span class="ach-name">Best in the Business</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-best-in-the-business" title="Notes for Best in the Business" aria-label="Notes for Best in the Business"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="quests" data-target="26"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-best-in-the-business"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete all quests.</p><p class="how">26 Odd Jobs: six each in Chapters 3 and 8, five in Chapter 9 (Burning Thighs plus two mutually exclusive pairs), nine in Chapter 14. Sam&#x27;s pair comes on the first run; Madam M&#x27;s pair on the final replay closes it.</p><div class="steps"><label><input type="checkbox" class="step" id="quest-lost-friends" data-parent="ach-best-in-the-business"> Ch. 3 — Lost Friends</label><label><input type="checkbox" class="step" id="quest-rat-problem" data-parent="ach-best-in-the-business"> Ch. 3 — Rat Problem</label><label><input type="checkbox" class="step" id="quest-on-the-prowl" data-parent="ach-best-in-the-business"> Ch. 3 — On the Prowl</label><label><input type="checkbox" class="step" id="quest-chadleys-report" data-parent="ach-best-in-the-business"> Ch. 3 — Chadley&#x27;s Report</label><label><input type="checkbox" class="step" id="quest-nuisance-in-the-factory" data-parent="ach-best-in-the-business"> Ch. 3 — Nuisance in the Factory</label><label><input type="checkbox" class="step" id="quest-just-flew-in" data-parent="ach-best-in-the-business"> Ch. 3 — Just Flew In from the Graveyard</label><label><input type="checkbox" class="step" id="quest-moogle-merchant" data-parent="ach-best-in-the-business"> Ch. 8 — The Mysterious Moogle Merchant</label><label><input type="checkbox" class="step" id="quest-weapons-on-a-rampage" data-parent="ach-best-in-the-business"> Ch. 8 — Weapons on a Rampage</label><label><input type="checkbox" class="step" id="quest-paying-respects" data-parent="ach-best-in-the-business"> Ch. 8 — Paying Respects</label><label><input type="checkbox" class="step" id="quest-kids-on-patrol" data-parent="ach-best-in-the-business"> Ch. 8 — Kids on Patrol</label><label><input type="checkbox" class="step" id="quest-a-verified-hero" data-parent="ach-best-in-the-business"> Ch. 8 — A Verified Hero</label><label><input type="checkbox" class="step" id="quest-angel-of-the-slums" data-parent="ach-best-in-the-business"> Ch. 8 — The Angel of the Slums</label><label><input type="checkbox" class="step" id="quest-burning-thighs" data-parent="ach-best-in-the-business"> Ch. 9 — Burning Thighs</label><label><input type="checkbox" class="step" id="quest-party-never-stops" data-parent="ach-best-in-the-business"> Ch. 9 — The Party Never Stops (Sam&#x27;s line)</label><label><input type="checkbox" class="step" id="quest-a-dynamite-body" data-parent="ach-best-in-the-business"> Ch. 9 — A Dynamite Body (Sam&#x27;s line)</label><label><input type="checkbox" class="step" id="quest-price-of-thievery" data-parent="ach-best-in-the-business"> Ch. 9 — The Price of Thievery (Madam M&#x27;s line)</label><label><input type="checkbox" class="step" id="quest-shears-counterattack" data-parent="ach-best-in-the-business"> Ch. 9 — Shears&#x27; Counterattack (Madam M&#x27;s line)</label><label><input type="checkbox" class="step" id="quest-chocobo-search" data-parent="ach-best-in-the-business"> Ch. 14 — Chocobo Search</label><label><input type="checkbox" class="step" id="quest-missing-children" data-parent="ach-best-in-the-business"> Ch. 14 — Missing Children</label><label><input type="checkbox" class="step" id="quest-tomboy-bandit" data-parent="ach-best-in-the-business"> Ch. 14 — Tomboy Bandit</label><label><input type="checkbox" class="step" id="quest-corneos-secret-stash" data-parent="ach-best-in-the-business"> Ch. 14 — Corneo&#x27;s Secret Stash</label><label><input type="checkbox" class="step" id="quest-secret-medicine" data-parent="ach-best-in-the-business"> Ch. 14 — Secret Medicine</label><label><input type="checkbox" class="step" id="quest-subterranean-menace" data-parent="ach-best-in-the-business"> Ch. 14 — Subterranean Menace</label><label><input type="checkbox" class="step" id="quest-power-of-music" data-parent="ach-best-in-the-business"> Ch. 14 — The Power of Music</label><label><input type="checkbox" class="step" id="quest-malicious-goons" data-parent="ach-best-in-the-business"> Ch. 14 — Malicious Goons</label><label><input type="checkbox" class="step" id="quest-wavering-heart" data-parent="ach-best-in-the-business"> Ch. 14 — Wavering Heart</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease quests counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="quests" data-target="26" min="0" value="0" aria-label="quests counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase quests counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Dressed to the Nines Obtain all nine bridal candidate outfits. Three sets of three, one set per pass through Chapters 3, 8 and 9: the thorough first run, the quest-skipping Hard run, and the final replay. An outfit only records once its chapter is finished and all three candidates have appeared in Chapter 9."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-dressed-to-the-nines" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#53</span><span class="ach-name">Dressed to the Nines</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-dressed-to-the-nines" title="Notes for Dressed to the Nines" aria-label="Notes for Dressed to the Nines"><i class="bi bi-journal-text"></i></button></div><div class="progress counter-bar mx-3 mt-2" style="height:10px" data-counter="dresses" data-target="9"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-dressed-to-the-nines"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Obtain all nine bridal candidate outfits.</p><p class="how">Three sets of three, one set per pass through Chapters 3, 8 and 9: the thorough first run, the quest-skipping Hard run, and the final replay. An outfit only records once its chapter is finished and all three candidates have appeared in Chapter 9.</p><div class="steps"><label><input type="checkbox" class="step" id="dress-tifa-sporty" data-parent="ach-dressed-to-the-nines"> Tifa, Chinese dress — all Ch. 3 quests, choose Sporty</label><label><input type="checkbox" class="step" id="dress-aerith-red" data-parent="ach-dressed-to-the-nines"> Aerith, long red dress — all six Ch. 8 quests</label><label><input type="checkbox" class="step" id="dress-cloud-sam" data-parent="ach-dressed-to-the-nines"> Cloud, Sam-route dress — complete Sam&#x27;s Ch. 9 quest line</label><label><input type="checkbox" class="step" id="dress-tifa-mature" data-parent="ach-dressed-to-the-nines"> Tifa, mature blue dress — skip Alone at Last in Ch. 3</label><label><input type="checkbox" class="step" id="dress-aerith-basic" data-parent="ach-dressed-to-the-nines"> Aerith, basic pink dress — zero Ch. 8 quests</label><label><input type="checkbox" class="step" id="dress-cloud-simple" data-parent="ach-dressed-to-the-nines"> Cloud, simple black dress — zero Ch. 9 quests</label><label><input type="checkbox" class="step" id="dress-tifa-exotic" data-parent="ach-dressed-to-the-nines"> Tifa, kimono — all Ch. 3 quests, choose Exotic</label><label><input type="checkbox" class="step" id="dress-aerith-pink" data-parent="ach-dressed-to-the-nines"> Aerith, standard pink dress — exactly three Ch. 8 quests</label><label><input type="checkbox" class="step" id="dress-cloud-madam-m" data-parent="ach-dressed-to-the-nines"> Cloud, white dress — complete Madam M&#x27;s Ch. 9 quest line</label></div><div class="counter mt-2"><div class="counter-row d-flex flex-wrap align-items-center gap-2"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="-1" aria-label="Decrease dresses counter">−</button><input type="number" class="count form-control d-inline-block" style="width:110px" data-counter="dresses" data-target="9" min="0" value="0" aria-label="dresses counter"><button type="button" class="counter-btn btn btn-outline-secondary btn-sm" data-step="1" aria-label="Increase dresses counter">+</button><span class="count-text text-secondary"></span></div></div></div></article></div>
+</div></div></details>
+<details data-cat="intermission">
+<summary>EPISODE INTERmission <small>9 achievements · <span class="sec-progress" data-section="intermission"></span></small></summary>
+<div class="section-body">
+<p class="text-secondary">Yuffie&#x27;s two chapters, selected from the title screen. Same shape as the main game: a thorough first clear (flyers, Fort Condor, Box Buster), then both chapters and Fort Condor again on Hard. Head Start and Streamlined Progression apply here too.</p>
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Turtle-tastic Collect all the Happy Turtle flyers. INTERmission Chapter 1: speak to Old Snapper outside Avalanche&#x27;s Base first — the six flyers only appear after The Happy Envoy starts. A jingle plays near each one."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-turtle-tastic" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#54</span><span class="ach-name">Turtle-tastic</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-turtle-tastic" title="Notes for Turtle-tastic" aria-label="Notes for Turtle-tastic"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-turtle-tastic"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Collect all the Happy Turtle flyers.</p><p class="how">INTERmission Chapter 1: speak to Old Snapper outside Avalanche&#x27;s Base first — the six flyers only appear after The Happy Envoy starts. A jingle plays near each one.</p><div class="steps"><label><input type="checkbox" class="step" id="flyer-1" data-parent="ach-turtle-tastic"> Playground — behind the stacked boxes, south Residential Area</label><label><input type="checkbox" class="step" id="flyer-2" data-parent="ach-turtle-tastic"> Southeast dead end — pop the turtle balloon with the shuriken</label><label><input type="checkbox" class="step" id="flyer-3" data-parent="ach-turtle-tastic"> Stargazer Heights balcony — move crates while the dog sleeps</label><label><input type="checkbox" class="step" id="flyer-4" data-parent="ach-turtle-tastic"> Culvert Street alley — follow the cat to the oil barrels</label><label><input type="checkbox" class="step" id="flyer-5" data-parent="ach-turtle-tastic"> Bulletin board outside the Abandoned Talagger Factory</label><label><input type="checkbox" class="step" id="flyer-6" data-parent="ach-turtle-tastic"> Inside the factory — behind crates in the northeast chamber</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Game, Set, Master Become the Fort Condor grandmaster. INTERmission Chapter 1: Polk&#x27;s tutorial in Avalanche&#x27;s Base, then seven opponents in rank order. Before Chadley, buy a three-charge board from Old Snapper and spend attack materia on the enemy headquarters."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-game-set-master" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#55</span><span class="ach-name">Game, Set, Master</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-game-set-master" title="Notes for Game, Set, Master" aria-label="Notes for Game, Set, Master"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-game-set-master"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Become the Fort Condor grandmaster.</p><p class="how">INTERmission Chapter 1: Polk&#x27;s tutorial in Avalanche&#x27;s Base, then seven opponents in rank order. Before Chadley, buy a three-charge board from Old Snapper and spend attack materia on the enemy headquarters.</p><div class="steps"><label><input type="checkbox" class="step" id="condor-kyrie" data-parent="ach-game-set-master"> Rank 1 — Kyrie, northwest Residential Area</label><label><input type="checkbox" class="step" id="condor-johnny" data-parent="ach-game-set-master"> Rank 1 — Johnny, alley south of the Item Shop</label><label><input type="checkbox" class="step" id="condor-manager" data-parent="ach-game-set-master"> Rank 1 — Shinra Middle Manager, east of Seventh Heaven</label><label><input type="checkbox" class="step" id="condor-jessie" data-parent="ach-game-set-master"> Rank 2 — Jessie, Seventh Heaven patio</label><label><input type="checkbox" class="step" id="condor-roche" data-parent="ach-game-set-master"> Rank 2 — Roche, Pillar Plaza</label><label><input type="checkbox" class="step" id="condor-wedge" data-parent="ach-game-set-master"> Rank 3 — Wedge, outside his house</label><label><input type="checkbox" class="step" id="condor-chadley" data-parent="ach-game-set-master"> Rank 4 — Chadley, beside the Weapons Store</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Takes Two IDs to Tango Complete Chapter 1 of INTERmission. Story. Beat Ramuh in Chadley&#x27;s VR mission before leaving Sector 7; Gigantipede ends the chapter."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-takes-two-ids-to-tango" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#56</span><span class="ach-name">Takes Two IDs to Tango</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-takes-two-ids-to-tango" title="Notes for Takes Two IDs to Tango" aria-label="Notes for Takes Two IDs to Tango"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 1 of INTERmission.</p><p class="how">Story. Beat Ramuh in Chadley&#x27;s VR mission before leaving Sector 7; Gigantipede ends the chapter.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Materia Maven Obtain all materia available from Shinra Box Buster challenges. INTERmission Chapter 2, B14: the Box Buster console is through the door opposite the power terminal. Six score rewards across Basic and SOLDIER Training; the last needs the complete course destroyed."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-materia-maven" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#57</span><span class="ach-name">Materia Maven</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-materia-maven" title="Notes for Materia Maven" aria-label="Notes for Materia Maven"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-materia-maven"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Obtain all materia available from Shinra Box Buster challenges.</p><p class="how">INTERmission Chapter 2, B14: the Box Buster console is through the door opposite the power terminal. Six score rewards across Basic and SOLDIER Training; the last needs the complete course destroyed.</p><div class="steps"><label><input type="checkbox" class="step" id="box-atb-assist" data-parent="ach-materia-maven"> ATB Assist — Basic Training, 5,000 points</label><label><input type="checkbox" class="step" id="box-atb-boost" data-parent="ach-materia-maven"> ATB Boost — Basic Training, 10,000 points</label><label><input type="checkbox" class="step" id="box-atb-stagger" data-parent="ach-materia-maven"> ATB Stagger — Basic Training, 20,000 points</label><label><input type="checkbox" class="step" id="box-magnify" data-parent="ach-materia-maven"> Magnify — SOLDIER Training, 10,000 points</label><label><input type="checkbox" class="step" id="box-gil-up" data-parent="ach-materia-maven"> Gil Up — SOLDIER Training, 30,000 points</label><label><input type="checkbox" class="step" id="box-exp-up" data-parent="ach-materia-maven"> EXP Up — SOLDIER Training, 50,000 points</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Out of Darkness&#x27;s Clutches Complete Chapter 2 of INTERmission. Story. The clear unlocks INTERmission Hard, Fort Condor Hard, and the post-game simulator."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-out-of-darknesss-clutches" data-gs="10" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#58</span><span class="ach-name">Out of Darkness&#x27;s Clutches</span><span class="gs badge text-bg-warning ms-auto">10G</span></button><button type="button" class="note-btn" data-note-key="ach-out-of-darknesss-clutches" title="Notes for Out of Darkness&#x27;s Clutches" aria-label="Notes for Out of Darkness&#x27;s Clutches"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Complete Chapter 2 of INTERmission.</p><p class="how">Story. The clear unlocks INTERmission Hard, Fort Condor Hard, and the post-game simulator.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Condor Queen Become the Fort Condor grandmaster on Hard difficulty. Chapter 1 on Hard: the same seven opponents, now Rank 5 in the same spots. Hard matches cannot be won on timeout — destroy the headquarters before sudden death ends. Buy the Grandmaster Board from Old Snapper."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-condor-queen" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#59</span><span class="ach-name">Condor Queen</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-condor-queen" title="Notes for Condor Queen" aria-label="Notes for Condor Queen"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-condor-queen"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Become the Fort Condor grandmaster on Hard difficulty.</p><p class="how">Chapter 1 on Hard: the same seven opponents, now Rank 5 in the same spots. Hard matches cannot be won on timeout — destroy the headquarters before sudden death ends. Buy the Grandmaster Board from Old Snapper.</p><div class="steps"><label><input type="checkbox" class="step" id="condor-hard-kyrie" data-parent="ach-condor-queen"> Kyrie on Hard</label><label><input type="checkbox" class="step" id="condor-hard-johnny" data-parent="ach-condor-queen"> Johnny on Hard</label><label><input type="checkbox" class="step" id="condor-hard-manager" data-parent="ach-condor-queen"> Shinra Middle Manager on Hard</label><label><input type="checkbox" class="step" id="condor-hard-jessie" data-parent="ach-condor-queen"> Jessie on Hard</label><label><input type="checkbox" class="step" id="condor-hard-roche" data-parent="ach-condor-queen"> Roche on Hard</label><label><input type="checkbox" class="step" id="condor-hard-wedge" data-parent="ach-condor-queen"> Wedge on Hard</label><label><input type="checkbox" class="step" id="condor-hard-chadley" data-parent="ach-condor-queen"> Chadley on Hard</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="The Road to Revenge Complete both chapters of INTERmission on Hard difficulty. Both chapters via Chapter Select on Hard. Benches do not restore MP; Chakra and Prayer between fights, MP saved for Gigantipede, Crimson Mare, Scarlet and Nero — or use Streamlined Progression."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-the-road-to-revenge" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#60</span><span class="ach-name">The Road to Revenge</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-the-road-to-revenge" title="Notes for The Road to Revenge" aria-label="Notes for The Road to Revenge"><i class="bi bi-journal-text"></i></button></div><div class="progress step-bar mx-3 mt-2" style="height:10px" data-step-parent="ach-the-road-to-revenge"><div class="progress-bar bg-success" style="width:0%"></div></div><div class="card-body"><p class="req text-secondary">Complete both chapters of INTERmission on Hard difficulty.</p><p class="how">Both chapters via Chapter Select on Hard. Benches do not restore MP; Chakra and Prayer between fights, MP saved for Gigantipede, Crimson Mare, Scarlet and Nero — or use Streamlined Progression.</p><div class="steps"><label><input type="checkbox" class="step" id="intermission-hard-ch1" data-parent="ach-the-road-to-revenge"> INTERmission Chapter 1 on Hard</label><label><input type="checkbox" class="step" id="intermission-hard-ch2" data-parent="ach-the-road-to-revenge"> INTERmission Chapter 2 on Hard</label></div></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Ultimate Weapon 2.0 Defeat the Pride and Joy Mk 0.5. The INTERmission simulator at the Chapter 2 opening: clear its first two post-game challenges to unlock Yuffie &amp; Sonon vs. Top Secrets — Bahamut with Ifrit, Ramuh, then Pride and Joy Mk 0.5."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-ultimate-weapon-2" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#61</span><span class="ach-name">Ultimate Weapon 2.0</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-ultimate-weapon-2" title="Notes for Ultimate Weapon 2.0" aria-label="Notes for Ultimate Weapon 2.0"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat the Pride and Joy Mk 0.5.</p><p class="how">The INTERmission simulator at the Chapter 2 opening: clear its first two post-game challenges to unlock Yuffie &amp; Sonon vs. Top Secrets — Bahamut with Ifrit, Ramuh, then Pride and Joy Mk 0.5.</p></div></article></div>
+<div class="item col-12 col-md-6 col-xl-4" data-name="Corrupter of the Immaculate Defeat Weiss. The odd one out: it counts toward INTERmission but the fight is in the main game. After clearing INTERmission, select main-game Chapter 17 and choose Three-Person Team vs. The Immaculate One in Chadley&#x27;s simulator."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-corrupter-of-the-immaculate" data-gs="30" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#62</span><span class="ach-name">Corrupter of the Immaculate</span><span class="gs badge text-bg-warning ms-auto">30G</span></button><button type="button" class="note-btn" data-note-key="ach-corrupter-of-the-immaculate" title="Notes for Corrupter of the Immaculate" aria-label="Notes for Corrupter of the Immaculate"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Defeat Weiss.</p><p class="how">The odd one out: it counts toward INTERmission but the fight is in the main game. After clearing INTERmission, select main-game Chapter 17 and choose Three-Person Team vs. The Immaculate One in Chadley&#x27;s simulator.</p></div></article></div>
+</div></div></details>
+<details data-cat="completion">
+<summary>Completion <small>1 achievement · <span class="sec-progress" data-section="completion"></span></small></summary>
+<div class="section-body">
+<div class="row g-3">
+<div class="item col-12 col-md-6 col-xl-4" data-name="Master of Fate Earn all FINAL FANTASY VII REMAKE achievements. Unlocks with the other 62, INTERmission included. If it does not pop on the last unlock, restart the game and load the cleared save."><article class="ach card h-100"><div class="card-header ach-head"><button type="button" class="task" id="ach-master-of-fate" data-gs="80" aria-pressed="false"><span class="task-state" aria-hidden="true"></span><span class="num text-secondary small fw-semibold">#63</span><span class="ach-name">Master of Fate</span><span class="gs badge text-bg-warning ms-auto">80G</span></button><button type="button" class="note-btn" data-note-key="ach-master-of-fate" title="Notes for Master of Fate" aria-label="Notes for Master of Fate"><i class="bi bi-journal-text"></i></button></div><div class="card-body"><p class="req text-secondary">Earn all FINAL FANTASY VII REMAKE achievements.</p><p class="how">Unlocks with the other 62, INTERmission included. If it does not pop on the last unlock, restart the game and load the cleared save.</p></div></article></div>
+</div></div></details>
+
+        <div class="card">
+          <div class="card-body text-secondary">
+            <p class="mb-1"><strong>Sources:</strong> achievement names, requirements and Gamerscore from the achievement list linked below; route notes are short paraphrases of the linked walkthrough — the full guide text is not reproduced here. <a href="https://www.trueachievements.com/game/FINAL-FANTASY-VII-REMAKE-INTERGRADE/achievements">TrueAchievements — Achievements</a> · <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779436151">Steam Community — 100% Achievement Guide</a> · <a href="https://www.powerpyx.com/final-fantasy-vii-remake-trophy-guide-roadmap">PowerPyx — Trophy Guide &amp; Roadmap</a> · <a href="https://www.rpgsite.net/guide/19392-final-fantasy-vii-remake-streamlined-progression-head-start-achievements-trophies-block-setting">RPG Site — Streamlined Progression &amp; Head Start vs achievements</a></p>
+            <p class="mb-0">Unofficial fan tracker, not affiliated with the achievement site, the walkthrough author, or the game's publisher. Shell: AdminLTE 4.10.0 + Bootstrap 5.3.8 + Bootstrap Icons 1.11.3, vendored under <code>assets/vendor/</code> (see <code>THIRD_PARTY_NOTICES.md</code>).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <strong>Achievement Trackers</strong> — <a href="../../">back to all games</a>
+  </footer>
+</div>
+<script src="../../assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="../../assets/vendor/adminlte.min.js"></script>
+<script src="../../assets/js/theme-toggle.js"></script>
+<script src="../../assets/js/sidebar-state.js"></script>
+<dialog id="media-modal" aria-label="Image viewer">
+  <div class="media-modal-inner">
+    <button type="button" class="media-modal-close" aria-label="Close image viewer">×</button>
+    <img id="media-modal-img" alt="">
+    <p id="media-modal-caption" class="media-modal-caption"></p>
+    <div id="media-modal-nav" class="media-modal-nav" style="display:none">
+      <button type="button" class="media-modal-prev btn btn-outline-light btn-sm">← Previous</button>
+      <span id="media-modal-count" class="media-modal-count"></span>
+      <button type="button" class="media-modal-next btn btn-outline-light btn-sm">Next →</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="notes-modal" aria-label="Notes">
+  <div class="notes-modal-inner">
+    <div class="d-flex justify-content-between align-items-center gap-3">
+      <h3 id="notes-modal-title" class="mb-0 fs-5">Notes</h3>
+      <button type="button" class="notes-modal-close" aria-label="Close notes">×</button>
+    </div>
+    <textarea id="notes-modal-text" class="form-control mt-2" rows="5" placeholder="Anything you want to remember for this one…"></textarea>
+    <p class="text-secondary mt-2 mb-0">Saved in this browser only, alongside your progress.</p>
+  </div>
+</dialog>
+<script>
+/* Tracker progress. The hub never writes progress, only reads it;
+   this script is the single writer for a game page. */
+(function(){
+  var KEY='ff7ri-tracker-v1';
+  var OLD='';
+  var MIGRATION={};
+  var TOTAL_GS=1000;
+  /* Tasks are now header toggle buttons, not checkboxes: the pressed
+     state lives in aria-pressed, and the id / data-gs contract with
+     save, export and the step auto-tick code is unchanged. */
+  var tasks=[].slice.call(document.querySelectorAll('button.task'));
+  var steps=[].slice.call(document.querySelectorAll('input.step'));
+  var counts=[].slice.call(document.querySelectorAll('input.count'));
+  var notesModal=document.getElementById('notes-modal');
+  var notesModalTitle=document.getElementById('notes-modal-title');
+  var notesModalText=document.getElementById('notes-modal-text');
+  /* Notes are one object, not one string: the game-wide note
+     lives under 'game', each achievement's under its card id.
+     Old saves and exports stored a single string — that was
+     the game-wide note, so it migrates to the 'game' key. */
+  var notesData={};
+  var notesKey=null;
+  var search=document.getElementById('search');
+  var incompleteOnly=document.getElementById('incompleteOnly');
+  var overallText=document.getElementById('overallText');
+  var overallTextNav=document.getElementById('overallTextNav');
+  var overallBar=document.getElementById('overallBar');
+  var overallBarNav=document.getElementById('overallBarNav');
+
+  /* Save dedupes shared counters: several achievements render an input
+     for the same group, but localStorage stores one value per group. */
+  function save(){
+    var data={checked:{},steps:{},counters:{},notes:notesData};
+    tasks.forEach(function(t){ if(t.getAttribute('aria-pressed')==='true') data.checked[t.id]=true; });
+    steps.forEach(function(s){ if(s.checked) data.steps[s.id]=true; });
+    var seen={};
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(!seen[g]){ data.counters[g]=c.value; seen[g]=true; } });
+    try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+  }
+  function applyData(data){
+    tasks.forEach(function(t){ t.setAttribute('aria-pressed', (data.checked&&data.checked[t.id]) ? 'true' : 'false'); });
+    steps.forEach(function(s){ s.checked=!!(data.steps&&data.steps[s.id]); });
+    counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(data.counters&&data.counters[g]!==undefined) c.value=data.counters[g]; });
+    var n=data.notes;
+    if(typeof n==='string'){ notesData=n?{game:n}:{}; }
+    else if(n&&typeof n==='object'){ notesData=n; }
+    else { notesData={}; }
+    refreshNoteIcons();
+  }
+  /* Migration runs ONLY when no new-format progress exists. If a player
+     already has new progress, legacy data must not overwrite it; the
+     old key is left alone rather than deleted. */
+  function migrateLegacy(){
+    var raw; try{ raw=localStorage.getItem(OLD); }catch(e){ return; }
+    if(!raw||!MIGRATION) return;
+    try{
+      var d=JSON.parse(raw), checked=d.checked||{}, cnts=d.counts||{};
+      var out={checked:{},steps:{},counters:{},notes:{}};
+      Object.keys(MIGRATION.checked_map||{}).forEach(function(k){ if(checked[k]) MIGRATION.checked_map[k].forEach(function(a){ out.checked[a]=true; }); });
+      Object.keys(MIGRATION.step_map||{}).forEach(function(k){ if(checked[k]) out.steps[MIGRATION.step_map[k]]=true; });
+      Object.keys(MIGRATION.counter_map||{}).forEach(function(k){ if(cnts[k]) out.counters[MIGRATION.counter_map[k]]=cnts[k]; });
+      if(Object.keys(out.checked).length||Object.keys(out.steps).length||Object.keys(out.counters).length){
+        try{ localStorage.setItem(KEY,JSON.stringify(out)); }catch(e){}
+        applyData(out);
+      }
+    }catch(e){}
+  }
+  function load(){
+    var raw; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+    if(!raw){ migrateLegacy(); return; }
+    try{ applyData(JSON.parse(raw)); }catch(e){}
+  }
+  function syncCounters(source){
+    if(!source) return;
+    var g=source.getAttribute('data-counter');
+    counts.forEach(function(c){ if(c.getAttribute('data-counter')===g) c.value=source.value; });
+  }
+  function updateProgress(){
+    var done=tasks.filter(function(t){return t.getAttribute('aria-pressed')==='true';});
+    var gs=done.reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+    var text=done.length+' / '+tasks.length+' achievements · '+gs.toLocaleString('en-US')+' / '+TOTAL_GS.toLocaleString('en-US')+'G';
+    overallText.textContent=text;
+    if(overallTextNav) overallTextNav.textContent=done.length+' / '+tasks.length+' · '+gs.toLocaleString('en-US')+'G';
+    overallBar.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    if(overallBarNav) overallBarNav.style.width=Math.round(gs/TOTAL_GS*100)+'%';
+    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+      var box=sec.querySelectorAll('button.task');
+      if(!box.length) return;
+      var pressed=function(t){return t.getAttribute('aria-pressed')==='true';};
+      var d=[].slice.call(box).filter(pressed).length;
+      var g=[].slice.call(box).filter(pressed).reduce(function(s,t){ return s+(parseInt(t.getAttribute('data-gs'),10)||0); },0);
+      var el=sec.querySelector('.sec-progress');
+      if(el) el.textContent=d+' / '+box.length+' · '+g+'G';
+    });
+    counts.forEach(function(c){
+      var target=parseInt(c.getAttribute('data-target'),10)||0;
+      var val=parseInt(c.value,10)||0;
+      var pct=target?Math.min(100,Math.round(val/target*100)):0;
+      var wrap=c.closest('.counter');
+      var txt=wrap?wrap.querySelector('.count-text'):null;
+      if(txt) txt.textContent=' '+val.toLocaleString('en-US')+' / '+target.toLocaleString('en-US')+' ('+pct+'%)';
+      /* Bars live under the card header, not next to the input, and
+         are matched by group AND target: a shared group can feed
+         several thresholds, and each bar must show its own target. */
+      var g=c.getAttribute('data-counter');
+      document.querySelectorAll('.counter-bar[data-counter="'+g+'"][data-target="'+target+'"]').forEach(function(barEl){
+        var bar=barEl.querySelector('.progress-bar');
+        if(bar) bar.style.width=pct+'%';
+      });
+    });
+    /* Step progress bars under the headers of multi-step
+       achievements: the bar shows how many of that achievement's
+       sub-steps are ticked. Step cards have no parent, so they
+       carry no bar — this is only for achievement cards. */
+    document.querySelectorAll('.step-bar').forEach(function(barEl){
+      var parent=barEl.getAttribute('data-step-parent');
+      var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+parent+'"]'));
+      var done=sibs.filter(function(s){return s.checked;}).length;
+      var pct=sibs.length?Math.round(done/sibs.length*100):0;
+      var bar=barEl.querySelector('.progress-bar');
+      if(bar) bar.style.width=pct+'%';
+    });
+  }
+  /* applyFilters hides whole sections, not just cards: a section with
+     no visible cards after filtering must not leave an empty heading
+     and an empty bordered box behind. */
+  function applyFilters(){
+    var q=(search.value||'').toLowerCase().trim();
+    var active=document.querySelector('.filter.active');
+    var cat=active?active.getAttribute('data-filter'):'all';
+    var inc=incompleteOnly.checked;
+    document.querySelectorAll('details[data-cat]').forEach(function(sec){
+      var secCat=sec.getAttribute('data-cat');
+      var catMatch=(cat==='all'||cat===secCat);
+      var visibleItems=0;
+      sec.querySelectorAll('.item').forEach(function(item){
+        var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+        var qMatch=!q||name.indexOf(q)>-1;
+        var task=item.querySelector('button.task');
+        var incMatch=!inc||!task||task.getAttribute('aria-pressed')!=='true';
+        var show=catMatch&&qMatch&&incMatch;
+        item.classList.toggle('hidden',!show);
+        if(show) visibleItems++;
+      });
+      var hasItems=sec.querySelectorAll('.item').length>0;
+      sec.classList.toggle('hidden',!catMatch||(hasItems&&visibleItems===0));
+    });
+    fitHeaders();
+  }
+  /* Header normalisation: long names shrink toward a floor
+     (1.05rem to 0.85rem) before they are allowed to wrap, and
+     headers in the same visible row are then equalised to the
+     row's tallest, so card bodies start on one line instead of
+     staggering. Runs after every filter pass (which is also
+     every search, reset and import path), on resize, when a
+     section opens or closes, and once fonts arrive. */
+  function fitHeaders(){
+    document.querySelectorAll('.ach-head').forEach(function(h){ h.style.minHeight = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){ n.style.fontSize = ''; });
+    document.querySelectorAll('.ach-name').forEach(function(n){
+      var floors = ['0.95rem', '0.85rem'];
+      for(var i = 0; i < floors.length; i++){
+        var line = parseFloat(getComputedStyle(n).lineHeight);
+        if(n.offsetHeight <= line + 1) break;
+        n.style.fontSize = floors[i];
+      }
+    });
+    var rows = {};
+    document.querySelectorAll('.item').forEach(function(item){
+      if(item.classList.contains('hidden') || !item.offsetParent) return;
+      var head = item.querySelector('.ach-head');
+      if(!head) return;
+      var sec = item.closest('details');
+      var key = (sec ? sec.getAttribute('data-cat') : '') + ':' + item.offsetTop;
+      (rows[key] = rows[key] || []).push(head);
+    });
+    Object.keys(rows).forEach(function(key){
+      var max = 0;
+      rows[key].forEach(function(h){ max = Math.max(max, h.offsetHeight); });
+      rows[key].forEach(function(h){ h.style.minHeight = max + 'px'; });
+    });
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function(){
+    if(fitTimer) clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHeaders, 150);
+  });
+  document.querySelectorAll('details[data-cat]').forEach(function(d){
+    d.addEventListener('toggle', fitHeaders);
+  });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeaders);
+  document.querySelectorAll('.filter').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active'); applyFilters();
+    });
+  });
+  /* Header toggle: clicking anywhere in the header flips aria-pressed.
+     Steps still use the change handler below; a button does not fire
+     change, so this click handler is the task toggle. */
+  /* Ticking an achievement fills its sub-requirements, unticking
+     clears them: every step is checked/unchecked, and each
+     counter is raised to at least its target on tick, or dropped
+     on untick to the highest target still needed by a ticked
+     sibling sharing the counter group (or 0). Ticking never
+     lowers a counter that already sits above the target, and
+     unticking never raises one — the shared value only ever
+     reflects what ticked achievements still need, or the higher
+     count already entered by hand. Programmatic fills never
+     fire the max gate: the target is allowed by definition. */
+  function syncSubRequirements(task, pressed){
+    var id=task.getAttribute('id');
+    document.querySelectorAll('.step[data-parent="'+id+'"]').forEach(function(s){ s.checked=pressed; });
+    var card=task.closest('article');
+    if(!card) return;
+    card.querySelectorAll('input.count').forEach(function(input){
+      var g=input.getAttribute('data-counter');
+      var target=parseInt(input.getAttribute('data-target'),10)||0;
+      var val=parseInt(input.value,10)||0;
+      if(pressed){
+        if(val<target){ input.value=target; syncCounters(input); }
+      }else{
+        var keep=0;
+        document.querySelectorAll('input.count[data-counter="'+g+'"]').forEach(function(other){
+          if(other===input) return;
+          var otherCard=other.closest('article');
+          var otherTask=otherCard?otherCard.querySelector('button.task'):null;
+          if(otherTask&&otherTask.getAttribute('aria-pressed')==='true'){
+            keep=Math.max(keep,parseInt(other.getAttribute('data-target'),10)||0);
+          }
+        });
+        if(val>keep){ input.value=keep; syncCounters(input); }
+      }
+    });
+  }
+  tasks.forEach(function(t){
+    t.addEventListener('click',function(){
+      var pressed=t.getAttribute('aria-pressed')!=='true';
+      t.setAttribute('aria-pressed', pressed?'true':'false');
+      syncSubRequirements(t, pressed);
+      save(); updateProgress(); applyFilters();
+    });
+  });
+  /* Counter maximum: a counter stops at its own card's target.
+     Pushing past it pops a yes/no gate ("Max reached — no need
+     to add more. Add anyway?"). Yes lets that card keep counting
+     for this visit — the shared value feeds sibling achievements
+     with higher targets — and No leaves the value where it was.
+     The override lives in memory only; it never reaches the
+     saved progress, so the gate asks again after a reload. */
+  var overMax={};
+  function counterTarget(input){
+    return parseInt(input.getAttribute('data-target'),10)||0;
+  }
+  function counterKey(input){
+    return (input.getAttribute('data-counter')||'')+':'+counterTarget(input);
+  }
+  function counterName(input){
+    var card=input.closest('article');
+    var n=card?card.querySelector('.ach-name'):null;
+    return n?n.textContent.trim():'this achievement';
+  }
+  function allowOverMax(input,next){
+    var target=counterTarget(input);
+    if(next<=target) return true;
+    if(overMax[counterKey(input)]) return true;
+    if(confirm('Max reached — '+counterName(input)+' needs '+target+'. No need to add more. Add anyway?')){
+      overMax[counterKey(input)]=true;
+      return true;
+    }
+    return false;
+  }
+  /* Counter steppers: -/+ buttons beside the input, clamped at 0
+     below and at the card's target above (via the gate above).
+     A programmatic value change fires no input event, so sync, save
+     and progress are called explicitly here. */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest ? e.target.closest('.counter-btn') : null;
+    if(!btn) return;
+    var wrap=btn.closest('.counter');
+    var input=wrap?wrap.querySelector('input.count'):null;
+    if(!input) return;
+    var val=parseInt(input.value,10)||0;
+    var next=Math.max(0, val + (parseInt(btn.getAttribute('data-step'),10)||0));
+    if(next>val && !allowOverMax(input,next)) return;
+    input.value=next;
+    syncCounters(input); save(); updateProgress();
+  });
+  /* Typed values are gated on change (blur/Enter), not on input:
+     prompting mid-keystroke would fire while the number is still
+     being typed. Declining reverts to the value the field had
+     when it was focused, not to the target — the count may
+     already sit above it from a sibling card. */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(t.classList && t.classList.contains('count')) t._prev=t.value;
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.classList.contains('step')&&t.getAttribute('data-parent')){
+      var parent=document.getElementById(t.getAttribute('data-parent'));
+      if(parent){
+        var sibs=[].slice.call(document.querySelectorAll('.step[data-parent="'+t.getAttribute('data-parent')+'"]'));
+        if(sibs.length&&sibs.every(function(s){return s.checked;})) parent.setAttribute('aria-pressed','true');
+      }
+    }
+    if(t.classList.contains('count')){
+      var v=parseInt(t.value,10)||0;
+      var prev=parseInt(t._prev,10);
+      if(isNaN(prev)) prev=counterTarget(t);
+      if(v>counterTarget(t) && v>prev && !allowOverMax(t,v)){ t.value=prev; syncCounters(t); }
+    }
+    save(); updateProgress(); applyFilters();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target===search){ applyFilters(); return; }
+    if(e.target===incompleteOnly){ applyFilters(); return; }
+    if(e.target.classList.contains('count')) syncCounters(e.target);
+    save(); updateProgress();
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Reset all achievements, steps, counters and notes?')) return;
+    tasks.forEach(function(t){t.setAttribute('aria-pressed','false');});
+    steps.forEach(function(s){s.checked=false;});
+    counts.forEach(function(c){c.value=0;});
+    notesData={}; refreshNoteIcons();
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    updateProgress(); applyFilters();
+  });
+  document.getElementById('exportBtn').addEventListener('click',function(){
+    save();
+    var raw; try{ raw=localStorage.getItem(KEY)||'{}'; }catch(e){ raw='{}'; }
+    var blob=new Blob([raw],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='final-fantasy-vii-remake-intergrade-progress.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  document.getElementById('importFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=JSON.parse(r.result);
+        try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(err){}
+        applyData(data); updateProgress(); applyFilters();
+      }catch(err){ alert('That file did not look like a tracker export.'); }
+    };
+    r.readAsText(f);
+  });
+  /* Shared import preview/apply machinery, used by the Xbox sync
+     card. Only one import preview is live at a time, and Confirm
+     applies whichever is pending. Sync is additive only — it ticks
+     newly unlocked achievements and their sub-steps, and never
+     unticks, never touches notes or counters. */
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function achName(achId){ var b=document.getElementById(achId); var n=b?b.querySelector('.ach-name'):null; return n?n.textContent.trim():achId; }
+  function achHasCounter(achId){ var b=document.getElementById(achId); var it=b?b.closest('.item'):null; return !!(it&&it.querySelector('input.count')); }
+  /* planFor splits a candidate set into what is new, what is
+     already ticked, and the sub-steps/counters that go with the new
+     ones. matchedIds is the wider matched set (for the "left as
+     they are" count); appliedIds is the subset the preview will
+     actually tick. */
+  function planFor(appliedIds, matchedIds){
+    var isPressed=function(achId){ var b=document.getElementById(achId); return b&&b.getAttribute('aria-pressed')==='true'; };
+    var newAch=[], already=0;
+    appliedIds.forEach(function(achId){ if(isPressed(achId)) already++; else newAch.push(achId); });
+    var stepIds=[], stepNames=[];
+    newAch.forEach(function(achId){
+      [].slice.call(document.querySelectorAll('.step[data-parent="'+achId+'"]')).forEach(function(s){
+        if(!s.checked){ stepIds.push(s.id); stepNames.push((s.parentNode?s.parentNode.textContent:'').trim()); }
+      });
+    });
+    var counterNames=[];
+    newAch.forEach(function(achId){ if(achHasCounter(achId)) counterNames.push(achName(achId)); });
+    var matchedSet={};
+    matchedIds.forEach(function(id){ matchedSet[id]=true; });
+    var lockedCount=tasks.filter(function(t){ return !matchedSet[t.id]; }).length;
+    return {newAch:newAch, already:already, stepIds:stepIds, stepNames:stepNames, counterNames:counterNames, lockedCount:lockedCount};
+  }
+  var importPending=null;
+  function hideImportPreviews(){
+    document.querySelectorAll('.import-preview').forEach(function(el){ el.classList.add('hidden'); });
+    importPending=null;
+  }
+  /* opts: bodyEl, previewEl, confirmBtn, plan (from planFor),
+     warnings (strings), dates (achId -> date string), statsHtml
+     (an already rendered stats paragraph, or ''). */
+  function showImportPreview(opts){
+    hideImportPreviews();
+    var plan=opts.plan, html='';
+    (opts.warnings||[]).forEach(function(w){ html+='<p class="text-warning mb-2">'+escHtml(w)+'</p>'; });
+    if(plan.newAch.length){
+      html+='<p><strong>'+plan.newAch.length+' new achievement'+(plan.newAch.length===1?'':'s')+' will be ticked:</strong></p><ul>';
+      plan.newAch.forEach(function(achId){
+        html+='<li>'+escHtml(achName(achId));
+        if(opts.dates&&opts.dates[achId]) html+=' <span class="text-secondary">— unlocked '+escHtml(opts.dates[achId])+'</span>';
+        html+='</li>';
+      });
+      html+='</ul>';
+    } else {
+      html+='<p>Nothing new — every matched achievement is already ticked here.</p>';
+    }
+    if(plan.stepNames.length){
+      html+='<p><strong>'+plan.stepNames.length+' sub-step'+(plan.stepNames.length===1?'':'s')+' will also be ticked</strong> (they are the route to the achievements above):</p><ul>';
+      plan.stepNames.forEach(function(n){ html+='<li>'+escHtml(n)+'</li>'; });
+      html+='</ul>';
+    }
+    if(plan.counterNames.length){
+      html+='<p class="text-secondary">Counters stay manual: the source does not report raw counts, so the counters for '+plan.counterNames.map(escHtml).join(', ')+' are left as they are.</p>';
+    }
+    if(opts.statsHtml) html+=opts.statsHtml;
+    opts.bodyEl.innerHTML=html;
+    opts.previewEl.classList.remove('hidden');
+    opts.confirmBtn.style.display=plan.newAch.length?'':'none';
+    importPending={achIds:plan.newAch, stepIds:plan.stepIds};
+  }
+  /* Applies the pending import through the normal save path and
+     returns how many achievements were ticked (0 if none pending). */
+  function applyImportPending(){
+    if(!importPending) return 0;
+    var n=importPending.achIds.length;
+    importPending.achIds.forEach(function(achId){
+      var b=document.getElementById(achId);
+      if(b) b.setAttribute('aria-pressed','true');
+    });
+    importPending.stepIds.forEach(function(stepId){
+      var s=document.getElementById(stepId);
+      if(s) s.checked=true;
+    });
+    importPending=null;
+    save(); updateProgress(); applyFilters();
+    return n;
+  }
+  /* Xbox sync via OpenXBL (user-supplied key). The sync card is only
+     rendered for games whose JSON carries xbox_title_id and an
+     xbox_id per achievement; without the card this block is a no-op.
+     Sync is additive and previewed: it ticks newly unlocked
+     achievements (and their sub-steps) and never unticks, never
+     touches notes or counters. The key and gamertag live under the
+     separate 'at-xbox' localStorage key, so Export/Import — which
+     only read and write the progress key above — can never leak
+     them. Response shapes are handled tolerantly (see the extract
+     helpers): OpenXBL's published spec documents endpoints but no
+     response schema, so the first live response may still refine
+     these, and anything unrecognised fails loudly instead of
+     guessing a tick. */
+  var syncCard=document.getElementById('xbox-sync');
+  if(syncCard){
+    var XBOX_API='https://api.xbl.io/api/v2';
+    var XBOX_META_KEY='at-xbox';
+    var syncMap={};
+    try{ syncMap=JSON.parse(syncCard.getAttribute('data-xbox-map')||'{}'); }catch(e){ syncMap={}; }
+    var syncTitleId=syncCard.getAttribute('data-xbox-title-id')||'';
+    var gtInput=document.getElementById('xbox-gamertag');
+    var keyInput=document.getElementById('xbox-key');
+    var syncBtn=document.getElementById('xbox-sync-btn');
+    var clearKeyBtn=document.getElementById('xbox-clear-key');
+    var statusEl=document.getElementById('xbox-status');
+    var previewEl=document.getElementById('xbox-preview');
+    var previewBody=document.getElementById('xbox-preview-body');
+    var confirmBtn=document.getElementById('xbox-confirm');
+    var cancelBtn=document.getElementById('xbox-cancel');
+    var pasteInput=document.getElementById('xbox-paste');
+    var pasteBtn=document.getElementById('xbox-paste-btn');
+    function metaLoad(){ try{ return JSON.parse(localStorage.getItem(XBOX_META_KEY)||'{}'); }catch(e){ return {}; } }
+    function metaSave(m){ try{ localStorage.setItem(XBOX_META_KEY,JSON.stringify(m)); }catch(e){} }
+    var xboxMeta=metaLoad();
+    if(xboxMeta.gamertag) gtInput.value=xboxMeta.gamertag;
+    if(xboxMeta.key) keyInput.value=xboxMeta.key;
+    function setStatus(msg){ statusEl.textContent=msg; }
+    function persistInputs(){
+      var m=metaLoad();
+      var gt=gtInput.value.trim();
+      if(m.gamertag!==gt) m.xuid='';
+      m.gamertag=gt; m.key=keyInput.value.trim(); metaSave(m); xboxMeta=m;
+    }
+    gtInput.addEventListener('change',persistInputs);
+    keyInput.addEventListener('change',persistInputs);
+    function xboxFetch(path,key){
+      return fetch(XBOX_API+path,{headers:{'X-Authorization':key,'Accept':'application/json'}}).then(function(r){
+        if(!r.ok){ var err=new Error('HTTP '+r.status); err.status=r.status; throw err; }
+        return r.json();
+      });
+    }
+    /* Shape tolerance: the gamertag endpoint documents a flat
+       {xuid, gamertag, gamerscore} body, while profile endpoints
+       return profileUsers[0].id. Accept both, plus a bare array. */
+    function extractXuid(data){
+      if(!data) return null;
+      if(typeof data==='string') return data;
+      if(data.xuid) return String(data.xuid);
+      if(data.profileUsers&&data.profileUsers[0]&&data.profileUsers[0].id) return String(data.profileUsers[0].id);
+      if(Array.isArray(data)&&data[0]) return extractXuid(data[0]);
+      return null;
+    }
+    function extractAchievements(data){
+      if(!data) return null;
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data.achievements)) return data.achievements;
+      return null;
+    }
+    function isUnlocked(a){
+      return a.progressState==='Achieved'||!!(a.progression&&a.progression.timeUnlocked);
+    }
+    function fetchTitlePages(xuid,key){
+      var entries=[], token='', prevToken=null, pages=0;
+      function next(){
+        if(pages>=5) return Promise.reject(new Error('too many pages'));
+        pages++;
+        var url='/achievements/player/'+encodeURIComponent(xuid)+'/title/'+encodeURIComponent(syncTitleId);
+        if(token) url+='?continuationToken='+encodeURIComponent(token);
+        return xboxFetch(url,key).then(function(data){
+          var list=extractAchievements(data);
+          if(!list) throw new Error('unexpected response shape');
+          entries=entries.concat(list);
+          var t=(data.pagingInfo&&data.pagingInfo.continuationToken)||data.continuationToken||'';
+          if(!t) return entries;
+          if(t===prevToken) throw new Error('pagination loop');
+          prevToken=token; token=t; return next();
+        });
+      }
+      return next();
+    }
+    function buildPreview(entries,warnings){
+      var unlocked=[], skipped=0, seenIds={};
+      entries.forEach(function(a){
+        var id=(a&&a.id!==undefined)?String(a.id):null;
+        if(id===null){ skipped++; return; }
+        if(seenIds[id]) return; seenIds[id]=true;
+        if(isUnlocked(a)) unlocked.push(id);
+      });
+      var mapped=[], unmapped=0;
+      unlocked.forEach(function(id){
+        if(syncMap[id]) mapped.push(syncMap[id]); else unmapped++;
+      });
+      var plan=planFor(mapped,mapped);
+      showImportPreview({
+        bodyEl:previewBody, previewEl:previewEl, confirmBtn:confirmBtn,
+        warnings:warnings, plan:plan,
+        statsHtml:'<p class="text-secondary mb-0">Already ticked: '+plan.already+' · Xbox achievements not in this tracker: '+unmapped+' · Tracker achievements Xbox does not report unlocked (left exactly as they are, including manual ticks from other platforms): '+plan.lockedCount+(skipped?' · Entries without an id, ignored: '+skipped:'')+'.</p>'
+      });
+      setStatus('Preview ready — nothing has changed yet. Confirm to apply, or Cancel.');
+    }
+    function syncError(e){
+      hideImportPreviews();
+      if(e&&e.status===401) setStatus('That key was rejected — check it at xbl.io, or create a new one.');
+      else if(e&&e.status===429) setStatus('OpenXBL rate limit — wait a while and try again.');
+      else if(e&&e.status===403) setStatus('Xbox returned no data for this title — check your Xbox privacy settings (achievement history) or that you have played this game on Xbox.');
+      else if(e&&e.status===404) setStatus('No Xbox profile or title data found — check the gamertag spelling and that you have played this game on Xbox.');
+      else if(e&&e.message==='gamertag not found') setStatus('No Xbox profile found for that gamertag — check the spelling.');
+      else if(e&&e.message==='too many pages') setStatus('OpenXBL paginated this title beyond what this page follows — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='pagination loop') setStatus('OpenXBL returned the same page twice — sync stopped rather than applying a partial result.');
+      else if(e&&e.message==='unexpected response shape') setStatus('OpenXBL returned a response this page does not recognise — sync stopped, nothing changed.');
+      else if(e instanceof TypeError) setStatus('The browser could not reach OpenXBL — check your connection, or use the paste-JSON option below.');
+      else setStatus('Sync failed — nothing changed. ('+(e&&e.message?e.message:'unknown error')+')');
+    }
+    syncBtn.addEventListener('click',function(){
+      var key=keyInput.value.trim(), gt=gtInput.value.trim();
+      if(!gt){ setStatus('Enter a gamertag first.'); return; }
+      if(!key){ setStatus('Paste your OpenXBL API key first.'); return; }
+      persistInputs();
+      hideImportPreviews();
+      setStatus('Fetching…');
+      syncBtn.disabled=true;
+      var warnings=[];
+      var xuidPromise;
+      if(xboxMeta.xuid&&xboxMeta.gamertag===gt){
+        xuidPromise=Promise.resolve(xboxMeta.xuid);
+      } else {
+        xuidPromise=xboxFetch('/player/gamertag/'+encodeURIComponent(gt),key).then(function(prof){
+          var xuid=extractXuid(prof);
+          if(!xuid) throw new Error('gamertag not found');
+          return xboxFetch('/account',key).then(function(acct){
+            var acctXuid=extractXuid(acct);
+            if(acctXuid&&acctXuid!==xuid) warnings.push('This key belongs to a different gamertag — sync may return public-only data.');
+            xboxMeta.xuid=xuid; metaSave(xboxMeta);
+            return xuid;
+          });
+        });
+      }
+      xuidPromise.then(function(xuid){
+        return fetchTitlePages(xuid,key);
+      }).then(function(entries){
+        buildPreview(entries,warnings);
+      }).catch(syncError).then(function(){ syncBtn.disabled=false; });
+    });
+    pasteBtn.addEventListener('click',function(){
+      var text=pasteInput.value.trim();
+      if(!text){ setStatus('Paste an OpenXBL JSON response first.'); return; }
+      hideImportPreviews();
+      try{
+        var entries=extractAchievements(JSON.parse(text));
+        if(!entries) throw new Error('shape');
+        buildPreview(entries,['Pasted JSON — no gamertag or key was used.']);
+      }catch(e){
+        hideImportPreviews();
+        setStatus('That text did not look like an OpenXBL achievements response.');
+      }
+    });
+    confirmBtn.addEventListener('click',function(){
+      var n=applyImportPending();
+      hideImportPreviews();
+      var m=metaLoad(); m.lastSyncAt=new Date().toISOString(); metaSave(m); xboxMeta=m;
+      setStatus('Synced '+n+' new achievement'+(n===1?'':'s')+' from Xbox at '+new Date().toLocaleString()+'.');
+    });
+    cancelBtn.addEventListener('click',function(){
+      hideImportPreviews();
+      setStatus('Sync cancelled — nothing changed.');
+    });
+    clearKeyBtn.addEventListener('click',function(){
+      keyInput.value='';
+      var m=metaLoad(); m.key=''; metaSave(m); xboxMeta=m;
+      setStatus('Key cleared from this browser.');
+    });
+  }
+  /* Guide images that fail to load (moved, or the host blocks
+     loading them here) are swapped for a placeholder that says
+     why, instead of a broken-image icon. Images already broken
+     when this runs are swapped immediately. */
+  document.querySelectorAll('.ach-media img').forEach(function(img){
+    function swap(){
+      var fig = img.closest('figure');
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var cred = fig ? fig.querySelector('.media-credit') : null;
+      var capText = cap ? cap.textContent : '';
+      var credText = cred ? cred.textContent : '';
+      var extra = capText + (capText && credText ? ' ' : '') + credText;
+      var d = document.createElement('div');
+      d.className = 'ach-media-fallback';
+      d.textContent = 'Guide image unavailable — it may have moved, or the host may block loading it here. The walkthrough linked in the sources below has the original.'
+        + (extra ? ' (' + extra + ')' : '');
+      img.replaceWith(d);
+    }
+    if(img.complete && img.naturalWidth === 0) swap();
+    else img.addEventListener('error', swap);
+  });
+  /* Walkthrough shots open their full-size version in an
+     on-page viewer instead of a new tab. The link's href is
+     kept, so without scripts (or on a browser too old for
+     <dialog>) the click still opens the image in a new tab,
+     per target=_blank. Escape and tapping outside close it;
+     the close event clears the image so it stops loading.
+     The viewer caption carries the image credit, since the
+     card itself now shows it only on hover. For slideshow
+     shots the viewer also gains Previous/Next: they drive
+     the card's own slideshow buttons, so the card and the
+     viewer never disagree about which slide is current, and
+     arrow keys work too. */
+  var modal = document.getElementById('media-modal');
+  var modalImg = document.getElementById('media-modal-img');
+  var modalCap = document.getElementById('media-modal-caption');
+  var modalNav = document.getElementById('media-modal-nav');
+  var modalCount = document.getElementById('media-modal-count');
+  var modalPrev = modal ? modal.querySelector('.media-modal-prev') : null;
+  var modalNext = modal ? modal.querySelector('.media-modal-next') : null;
+  var modalShow = null;
+  function modalCaption(fig){
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    var cred = fig ? fig.querySelector('.media-credit') : null;
+    var capText = cap ? cap.textContent : '';
+    var credText = cred ? cred.textContent : '';
+    return (capText + (capText && credText ? ' ' : '') + credText).trim();
+  }
+  function modalFromLink(a){
+    var img = a.querySelector('img');
+    var fig = a.closest('figure');
+    modalImg.src = a.getAttribute('href');
+    modalImg.alt = img ? img.alt : '';
+    var text = modalCaption(fig);
+    modalCap.textContent = text;
+    modalCap.style.display = text ? '' : 'none';
+  }
+  function modalSync(){
+    if(!modalShow) return;
+    var ss = modalShow.ss;
+    var active = ss.querySelector('.slideshow-slide.active');
+    var link = active ? active.querySelector('a') : null;
+    if(link) modalFromLink(link);
+    var idx = modalShow.links.indexOf(link);
+    modalCount.textContent = (idx + 1) + ' of ' + modalShow.links.length;
+    modalPrev.disabled = ss.querySelector('.slideshow-prev').disabled;
+    modalNext.disabled = ss.querySelector('.slideshow-next').disabled;
+  }
+  function modalStep(dir){
+    if(!modalShow) return;
+    var btn = modalShow.ss.querySelector(dir < 0 ? '.slideshow-prev' : '.slideshow-next');
+    if(btn) btn.click();
+    modalSync();
+  }
+  if(modal){
+    modal.addEventListener('close', function(){
+      modalImg.removeAttribute('src'); modalShow = null;
+      modal.classList.remove('media-modal-slideshow');
+    });
+    modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
+    var modalClose = modal.querySelector('.media-modal-close');
+    if(modalClose) modalClose.addEventListener('click', function(){ modal.close(); });
+    if(modalPrev) modalPrev.addEventListener('click', function(){ modalStep(-1); });
+    if(modalNext) modalNext.addEventListener('click', function(){ modalStep(1); });
+    modal.addEventListener('keydown', function(e){
+      if(!modalShow) return;
+      if(e.key === 'ArrowLeft') modalStep(-1);
+      else if(e.key === 'ArrowRight') modalStep(1);
+    });
+    /* Tapping the left or right side of a slideshow image steps
+       it too: the buttons underneath stay the discoverable
+       control, this is the faster path for repeat viewing. */
+    modalImg.addEventListener('click', function(e){
+      if(!modalShow) return;
+      var r = modalImg.getBoundingClientRect();
+      if(!r.width) return;
+      modalStep(e.clientX - r.left < r.width / 2 ? -1 : 1);
+    });
+    document.querySelectorAll('.ach-media a, .slideshow a').forEach(function(a){
+      a.addEventListener('click', function(e){
+        if(!modal.showModal) return;
+        e.preventDefault();
+        var ss = a.closest('.slideshow');
+        if(ss){
+          modalShow = {ss: ss, links: [].slice.call(ss.querySelectorAll('a'))};
+          modalNav.style.display = '';
+          modal.classList.add('media-modal-slideshow');
+          modalSync();
+        } else {
+          modalShow = null;
+          modalNav.style.display = 'none';
+          modal.classList.remove('media-modal-slideshow');
+          modalFromLink(a);
+        }
+        modal.showModal();
+      });
+    });
+  }
+  /* Notes live behind the note icons: one icon per card, one on
+     the filter card for game-wide notes. The popup saves as you
+     type, so closing it (button, Escape, outside tap) loses
+     nothing; the icon swaps to a check when its note is set. */
+  function refreshNoteIcons(){
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      var key=b.getAttribute('data-note-key');
+      var has=!!(notesData[key]||'').trim();
+      var icon=b.querySelector('i');
+      if(icon){
+        icon.classList.toggle('bi-journal-check', has);
+        icon.classList.toggle('bi-journal-text', !has);
+      }
+      b.classList.toggle('has-note', has);
+    });
+  }
+  function openNotes(key, title){
+    notesKey=key;
+    notesModalTitle.textContent=title;
+    notesModalText.value=notesData[key]||'';
+    if(notesModal.showModal) notesModal.showModal();
+  }
+  if(notesModal){
+    notesModalText.addEventListener('input', function(){
+      if(notesKey===null) return;
+      var v=notesModalText.value;
+      if(v) notesData[notesKey]=v; else delete notesData[notesKey];
+      save(); refreshNoteIcons();
+    });
+    var notesModalClose=notesModal.querySelector('.notes-modal-close');
+    if(notesModalClose) notesModalClose.addEventListener('click', function(){ notesModal.close(); });
+    notesModal.addEventListener('click', function(e){ if(e.target===notesModal) notesModal.close(); });
+    document.querySelectorAll('.note-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var art=b.closest('article');
+        var title=art ? 'Notes: '+art.querySelector('.ach-name').textContent : 'Game notes';
+        openNotes(b.getAttribute('data-note-key'), title);
+      });
+    });
+  }
+  /* Slideshow cards: Previous/Next walk through the guide
+     slides; only one slide shows at a time, and the ends
+     disable their button. Hidden slides are also pulled out
+     of tab order, since they are visibility-hidden, not gone. */
+  document.querySelectorAll('.slideshow').forEach(function(ss){
+    var slides = ss.querySelectorAll('.slideshow-slide');
+    var prev = ss.querySelector('.slideshow-prev');
+    var next = ss.querySelector('.slideshow-next');
+    var count = ss.querySelector('.slideshow-count');
+    var cur = 0;
+    function show(i){
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function(s, j){
+        var on = j === cur;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach(function(a){
+          if(on){ a.removeAttribute('tabindex'); } else { a.setAttribute('tabindex', '-1'); }
+        });
+      });
+      count.textContent = (cur + 1) + ' of ' + slides.length;
+      prev.disabled = cur === 0;
+      next.disabled = cur === slides.length - 1;
+    }
+    prev.addEventListener('click', function(){ show(cur - 1); });
+    next.addEventListener('click', function(){ show(cur + 1); });
+    show(0);
+  });
+  load(); updateProgress(); applyFilters();
+})();
+</script>
+</body>
+</html>
