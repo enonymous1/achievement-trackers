@@ -69,10 +69,12 @@
      cards' scanability instead of one joined block. */
   .guide-accordion{margin-bottom:1rem}
   .guide-section{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg);scroll-margin-top:4.5rem}
-  .guide-section-button{flex-wrap:wrap;gap:.25rem .75rem;padding:.75rem;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  /* Strict header grid, matching the hub: title column, right-
+     aligned meta column, fixed 1rem chevron column. */
+  .guide-section-button{display:grid;grid-template-columns:minmax(0,1fr) auto 1rem;align-items:center;column-gap:.75rem;padding:.75rem;text-align:left;font-weight:700;font-size:1.1rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .guide-section-button::after{width:1rem;height:1rem;background-size:1rem;margin:0;justify-self:end}
   .guide-section-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
   .guide-section-button:focus-visible{outline:2px solid var(--at-green);outline-offset:-2px;box-shadow:none}
-  .guide-section-title{flex:1 1 auto;min-width:12rem}
   .guide-section-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
   .guide-section-check{display:none;color:var(--at-green)}
   .guide-section.is-complete .guide-section-check{display:inline-block}
@@ -80,7 +82,7 @@
      including the top, so the first card row does not sit flush
      against the accordion header and lose its top border. */
   .section-body{padding:.75rem}
-  @media (max-width:575.98px){.guide-section-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (max-width:575.98px){.guide-section-button{grid-template-columns:minmax(0,1fr) 1rem}.guide-section-meta{grid-column:1;text-align:left}.guide-section-button::after{grid-row:1;grid-column:2}}
   @media (prefers-reduced-motion:reduce){.guide-section .accordion-collapse,.guide-section-button::after{transition:none}}
   /* Overall progress bar: v2's rounded gradient pill, not the flat
      Bootstrap bar. The counter bars keep Bootstrap's flat bar. */

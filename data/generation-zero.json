@@ -1,6 +1,11 @@
 {
   "slug": "generation-zero",
   "title": "Generation Zero",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/4b614442441630d9df7528a7a7af9315.jpg",
+    "credit": "yst",
+    "source": "SteamGridDB"
+  },
   "tagline": "1980s Sweden, overrun by machines — clear the story, hunt 80 collectibles, and grind 500 machines.",
   "order_note": "One playthrough, nothing missable, any order — but do the story first for the safehouses and gear, hunt collectibles region by region, and keep the second character for Player Two and Postgraduate only. Answering machines and side missions must be done on one character (your main).",
   "scope_note": "Base game only: all 50 achievements / 1,000G. The 3 DLC packs (22 achievements / 390G) are out of scope. No TrueAchievements walkthrough exists; route notes paraphrased from the Generation Zero platinum guide (messymoddingstore) and TA achievement solutions. About 40–50 hours.",

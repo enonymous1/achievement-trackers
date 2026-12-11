@@ -1,6 +1,11 @@
 {
   "slug": "moonlighter",
   "title": "Moonlighter",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/82048f6b375e2dd6f503cf4334c0d259.png",
+    "credit": "Morente",
+    "source": "SteamGridDB"
+  },
   "tagline": "Dungeon by night, shopkeeper by day — dive for loot, then haggle over it.",
   "order_note": "Sections run in walkthrough order — Golem, Forest, Desert, Tech, then the final boss and a New Game+ speedrun. Playthrough 1 is the careful run: under 40 deaths, no-hit boss kills, and the broom finish on every boss. The prologue is a survive-as-long-as-you-can tutorial — grab what you can before you die. Cumulative trackers (kills, floors, notebook, decorations) carry across the whole run.",
   "scope_note": "All 57 achievements / 1,000G — the full game, no DLC. The Between Dimensions DLC has its own achievements and is out of scope. Two playthroughs: a careful first run, then a New Game+ speedrun; 25–30 hours.",

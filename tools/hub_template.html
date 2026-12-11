@@ -27,18 +27,25 @@
      rounded items, tight .75rem inset, independent (several games
      can stay open at once). */
   .game{border:1px solid var(--bs-border-color);border-radius:12px !important;margin-bottom:.75rem;overflow:hidden;background:var(--bs-card-bg)}
-  .game-button{flex-wrap:wrap;gap:.25rem .75rem;padding:.75rem;font-weight:700;font-size:1.05rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  /* Strict header grid: fixed thumb column, title+meta stacked in
+     one left-aligned info column, fixed 1rem chevron column — the
+     Bootstrap chevron (1.25rem, auto-margin) dwarfed the meta text
+     and let title/meta drift with content width. */
+  .game-button{display:grid;grid-template-columns:112px minmax(0,1fr) 1rem;align-items:center;column-gap:.75rem;padding:.75rem;text-align:left;font-weight:700;font-size:1.05rem;background:var(--bs-card-bg);color:var(--bs-body-color);box-shadow:none !important}
+  .game-button::after{width:1rem;height:1rem;background-size:1rem;margin:0;justify-self:end}
   .game-button:not(.collapsed){background:var(--bs-tertiary-bg);color:var(--bs-body-color)}
   .game-button:focus-visible{outline:2px solid #7ac74f;outline-offset:-2px;box-shadow:none}
-  .game-title{flex:1 1 auto;min-width:12rem}
-  .game-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem;text-align:right}
+  .game-thumb{width:112px;height:63px;object-fit:cover;border-radius:8px;display:block}
+  .game-thumb-empty{display:flex;align-items:center;justify-content:center;background:var(--bs-tertiary-bg);color:var(--bs-secondary-color);font-size:1.5rem}
+  .game-info{min-width:0;display:flex;flex-direction:column;gap:.15rem}
+  .game-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem}
   .game-check{display:none;color:#7ac74f}
   .game.is-complete .game-check{display:inline-block}
   .game-body{padding:.75rem}
   .hub-controls{flex-wrap:wrap}
   .hub-controls #search{flex:1 1 12rem}
   .hidden{display:none !important}
-  @media (max-width:575.98px){.game-meta{order:3;flex-basis:100%;text-align:left}}
+  @media (max-width:575.98px){.game-button{grid-template-columns:80px minmax(0,1fr) 1rem}.game-thumb{width:80px;height:45px}}
   @media (prefers-reduced-motion:reduce){.game .accordion-collapse,.game-button::after{transition:none}}
   @media print{.app-header,.hub-controls{display:none !important}.game .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.game-button::after{display:none}}
 </style>
@@ -114,7 +121,7 @@
     </div>
   </main>
   <footer class="app-footer">
-    <strong>Achievement Trackers</strong> — @@FOOTER_TOTALS@@ · Unofficial fan trackers · progress saves in your browser only · <a href="@@REPO_URL@@">Source on GitHub</a>
+    <strong>Achievement Trackers</strong> — @@FOOTER_TOTALS@@ · Unofficial fan trackers · progress saves in your browser only · header art via <a href="https://www.steamgriddb.com/">SteamGridDB</a> (authors credited on each thumbnail) · <a href="@@REPO_URL@@">Source on GitHub</a>
   </footer>
 </div>
 <script src="@@ASSET_PREFIX@@vendor/bootstrap.bundle.min.js"></script>

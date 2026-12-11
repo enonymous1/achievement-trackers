@@ -1,6 +1,11 @@
 {
   "slug": "dragon-ball-xenoverse-2",
   "title": "Dragon Ball Xenoverse 2",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/63d9e8a72c3a2f029c635f9b194839d2.jpg",
+    "credit": "Monack",
+    "source": "SteamGridDB"
+  },
   "tagline": "Time Patroller duty — relive the sagas, master every instructor, and clean up Conton City.",
   "order_note": "Story sagas first, then class tests, Parallel Quests and Expert Missions, online, and the Conton City cleanup. Instructors' lessons mean earning their skills, not maxing friendship. The four Shenron wishes for new characters double as progress toward the character collection.",
   "scope_note": "Base game only: 50 achievements / 1,000G. The 11 DLC achievements (300G across 4 packs, including level 99 and the Hero Colosseum) are out of scope. No TrueAchievements walkthrough exists (it needs a new owner); route notes are paraphrased from the GameFAQs trophy guide. About 60–80 hours.",

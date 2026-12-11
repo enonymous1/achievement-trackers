@@ -701,6 +701,33 @@ class TestXboxValidation(unittest.TestCase):
                        ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
 
+    def test_hub_header_art_and_grid(self):
+        # SteamGridDB header art renders as a lazy 112x63 thumb with
+        # author credit; games without art get the controller
+        # placeholder. Header is a strict grid with a 1rem chevron.
+        game = make_game()
+        game["header_art"] = {
+            "src": "https://cdn2.steamgriddb.com/hero_thumb/abc.jpg",
+            "credit": "someone", "source": "SteamGridDB"}
+        html = render_hub([validate_game("test.json", game)])
+        self.assertIn('class="game-thumb"', html)
+        self.assertIn('loading="lazy"', html)
+        self.assertIn("Header art by someone via SteamGridDB", html)
+        self.assertIn("header art via", html)
+        plain = render_hub([validate_game("test.json", make_game())])
+        self.assertIn("game-thumb-empty", plain)
+        bad = make_game()
+        bad["header_art"] = {"src": "https://example.com/x.jpg",
+                             "credit": "x"}
+        with self.assertRaises(SystemExit):
+            validate_game("test.json", bad)
+        template = (Path(__file__).parent / "hub_template.html").read_text()
+        self.assertIn(
+            "grid-template-columns:112px minmax(0,1fr) 1rem", template)
+        self.assertIn(".game-button::after{width:1rem", template)
+        guide = (Path(__file__).parent / "template.html").read_text()
+        self.assertIn(".guide-section-button::after{width:1rem", guide)
+
     def test_hub_sort_control(self):
         # The hub carries a sort control (name / completion /
         # achievements / started), remembered across visits, and

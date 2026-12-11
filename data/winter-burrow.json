@@ -1,6 +1,11 @@
 {
   "slug": "winter-burrow",
   "title": "Winter Burrow",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/218c240b5eb7ca8e0001bc1c25ab1c3e.jpg",
+    "credit": "AlexPlum",
+    "source": "SteamGridDB"
+  },
   "tagline": "A little mouse rebuilds a burrow through a long winter — follow the owl, find Aunty, and furnish the house.",
   "order_note": "In walkthrough order, following the story pages: the beginning, following the owl, Aunty's recovery, rebuilding the burrow, then the furnishing cleanup. Cumulative achievements (wood, kills, cooking, furniture) pop whenever their totals land, so they may arrive earlier or later than listed.",
   "scope_note": "Full game: all 32 achievements / 1,000G. No missables; about 8–10 hours in a single playthrough.",

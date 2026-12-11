@@ -1,6 +1,11 @@
 {
   "slug": "goldeneye-007",
   "title": "GoldenEye 007",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/164f7441f18de0245255d25238462f8f.png",
+    "credit": "Onyx8011",
+    "source": "SteamGridDB"
+  },
   "tagline": "Bond, James Bond — 20 levels, three difficulties, 21 cheat times, and a split-screen cleanup.",
   "order_note": "In walkthrough order: story missions first, then the three difficulty completions, then the cheat time trials, then multiplayer. Play Agent first, then Secret Agent, then 00 Agent — difficulty does not stack, so each of the first 18 levels must be finished on each difficulty, and the level-select checkmarks alone don't prove a difficulty completion (check for a Best Time on the abort screen). Cheats can't be used to unlock other achievements. Multiplayer needs no online play and can be boosted split-screen with a single controller in about 45 minutes once single player is done.",
   "scope_note": "Full game: all 55 achievements / 1,000G — the Xbox re-release of the 1997 classic. No missables; about 15–20 hours across 3 playthroughs plus the multiplayer cleanup.",

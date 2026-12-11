@@ -1,6 +1,11 @@
 {
   "slug": "total-chaos",
   "title": "Total Chaos",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/c4859619006707776427e5e92561d2e1.jpg",
+    "credit": "Snakerov",
+    "source": "SteamGridDB"
+  },
   "tagline": "Washed ashore on Fort Oasis — survive the island, spare what you can, and find the way out.",
   "order_note": "Sections run in chapter order — Arrival through Resolve — then the merciful run (the five chapter variants plus the good ending), the endings, combat, crafting, and the collectibles. The good ending and the full journal can't be done in one playthrough: a journal in Forgotten sits behind the Protector fight, and killing her locks the good ending out. Plan on at least two runs — a merciful run for the good ending, and a journal run (which pairs well with Survivalist) for the rest.",
   "scope_note": "All 37 achievements / 1,000G — the full game, no DLC. No TrueAchievements walkthrough exists; route notes are paraphrased from the Twinfinite good-ending walkthrough (Serhii Patskan, Nov 2025) and TA achievement solutions. About 40–50 hours — and the Survivalist run is the hard part.",

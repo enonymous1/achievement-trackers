@@ -1,6 +1,11 @@
 {
   "slug": "police-simulator-patrol-officers",
   "title": "Police Simulator: Patrol Officers",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/9e1501393f80823c77d6209a4cca8178.jpg",
+    "credit": "yst",
+    "source": "SteamGridDB"
+  },
   "tagline": "Patrol Brighton's streets, earn Duty Stars, and keep the Melting Pot clean — one justified action at a time.",
   "order_note": "Sections follow the Steam 100% guide's grouping: the five first shifts in area order, then the Duty Star unlocks, then the four systems — arrests, first aid, towing, photography, and the radar. The cumulative totals build up across a single career; the two 'in a single shift' achievements need a long shift. Only justified actions count — a random stop and search costs Citizen Points even if you find something.",
   "scope_note": "All 25 achievements / 1,000G — the full game, no DLC. No TrueAchievements walkthrough exists; route notes are paraphrased from the Steam 100% Achievement Guide (Blahaj.exe, 2026). About 12–15 hours.",

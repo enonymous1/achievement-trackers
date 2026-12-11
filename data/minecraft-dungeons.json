@@ -1,6 +1,11 @@
 {
   "slug": "minecraft-dungeons",
   "title": "Minecraft Dungeons",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/a9d671a92095bb4bbd7ff64507e8f1e8.jpg",
+    "credit": "Maxine",
+    "source": "SteamGridDB"
+  },
   "tagline": "Every card is an achievement. Tick it when it pops in-game; the sub-steps and counters underneath are just the route to that one achievement.",
   "order_note": "Sections run in the order achievements typically unlock — first Default run, then secrets/runes (the steps that feed later achievements), then replay/mop-up, then Jungle Awakens, then Creeping Winter. Numbers are that typical order, not a strict rule: cumulative achievements pop whenever you hit the number.",
   "scope_note": "The 34 achievements from the linked walkthrough — base game (24, 1,000G) + Jungle Awakens (5, 130G) + Creeping Winter (5, 120G) = 1,250G. The full game now has 104 achievements / 3,000G; later DLC is not in this tracker.",

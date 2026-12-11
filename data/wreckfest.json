@@ -1,6 +1,11 @@
 {
   "slug": "wreckfest",
   "title": "Wreckfest",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/8272203bd76e337de9737329905060bf.jpg",
+    "credit": "Light_AleX",
+    "source": "SteamGridDB"
+  },
   "tagline": "Banger racing at its finest — five championships, a garage full of wrecks, and one very patient lawn mower.",
   "order_note": "Career first, in championship order — the rank, vehicle, and wrecking totals build up as you go, and the rank-50 grind is the cleanup after the campaign (expect to finish the story around rank 30–35). Multiplayer wins need human opponents; wins against AI don't count.",
   "scope_note": "Full game: all 20 achievements / 1,000G — the Windows (PC Game Pass) version. No TrueAchievements walkthrough exists; route notes are paraphrased from the Knoef and Fuzionbyte trophy guides, which cover the same achievements. About 15–20 hours.",

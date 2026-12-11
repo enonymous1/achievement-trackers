@@ -44,6 +44,13 @@ versioned; the git log is the release history.
   (header padding and section gap to match), so expanded
   sections carry no wide buffer and the first card row does
   not sit flush against the accordion header.
+- Hub headers carry SteamGridDB header-art thumbnails (112×63,
+  lazy-loaded, author credited on the thumbnail; 15 of 18 games —
+  Barbie Horse Trails, Great God Grove and Pigeon Simulator have
+  no SteamGridDB heroes and get a controller placeholder). Hub
+  and guide accordion headers are strict grids (fixed thumb /
+  title / meta columns) with a 1rem chevron sized to the meta
+  text instead of Bootstrap's 1.25rem.
 - README badges, recaptured screenshots, and How-it-works text
   for the picker and accordion. Sidebar gets a thin themed
   scrollbar with a stable gutter.

@@ -1,6 +1,11 @@
 {
   "slug": "1000xresist",
   "title": "1000xRESIST",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/b7d3430639f49285fd745d2abf7a376e.jpg",
+    "credit": "ffrasisti",
+    "source": "SteamGridDB"
+  },
   "tagline": "A story of sisters, shells, and the Orchard — talk to everyone before the scene moves on, then choose the future.",
   "order_note": "In story order, with each chapter's talk-to-everyone achievement placed in its chapter and the Orchard landmarks grouped with Chapters 2–4 (they're explorable from Chapter 2). The talk achievements must be done before each section's confirmation interaction — most characters can't be spoken to twice, so sweep with the compass before confirming. Endings are all chosen in the epilogue: view the five An Endings first, then the two Epitaphs; Chapter 10 via chapter select cleans up the rest.",
   "scope_note": "Full game: all 32 achievements / 1,000G. No TrueAchievements walkthrough exists, so route notes are paraphrased from the Steam 100% guide; about 12–15 hours.",

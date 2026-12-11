@@ -1,6 +1,11 @@
 {
   "slug": "relic-hunters-legend",
   "title": "Relic Hunters Legend",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero/9809dbbb12ece8e06e3c948bff65e587.webp",
+    "credit": "Three",
+    "source": "SteamGridDB"
+  },
   "tagline": "A looter-shooter legend in the making — run the story, raise a Hunter to 30, and craft your first Relic.",
   "order_note": "Chapters in story order, following one full playthrough's unlock sequence; the progression achievements pop whenever their totals land, so they may arrive earlier or later than listed.",
   "scope_note": "Full game: all 18 achievements / 1,000G. No TrueAchievements walkthrough exists; chapter order follows a completed playthrough's unlock sequence. About 40–50 hours.",

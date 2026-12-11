@@ -29,7 +29,9 @@ through a game in order instead of hunting through a flat list.
 The hub is the landing page: a welcome line, a search box with a
 sort control beside it (name, completion, achievements, started)
 and expand/collapse-all, and one independent accordion item per
-game — header showing its achievement count, Gamerscore total, and
+game — header showing a SteamGridDB header-art thumbnail (author
+credited on the thumbnail; games without art get a controller
+placeholder), its achievement count, Gamerscore total, and
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer

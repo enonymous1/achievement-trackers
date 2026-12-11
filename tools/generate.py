@@ -140,6 +140,14 @@ def validate_game(filename, game):
           f"slug {game['slug']!r} does not match filename {filename!r}")
     check(re.fullmatch(r"[a-z0-9][a-z0-9-]*", game["slug"]),
           f"slug {game['slug']!r} is not URL-safe")
+    if "header_art" in game:
+        art = game["header_art"]
+        check(isinstance(art, dict)
+              and isinstance(art.get("src"), str)
+              and art["src"].startswith(
+                  "https://cdn2.steamgriddb.com/")
+              and isinstance(art.get("credit"), str) and art["credit"],
+              f"bad header_art entry: {art!r}")
     check(isinstance(game["sources"], list) and game["sources"],
           "sources must list at least one source")
     for source in game["sources"]:
@@ -736,6 +744,18 @@ def render_hub(games):
         # so several games can stay open): the header carries title,
         # totals and saved progress; the scope note and Open tracker
         # live in the body. Started games open on load (hub JS).
+        art = game.get("header_art")
+        if art:
+            thumb = (
+                f'<img class="game-thumb" src="{esc(art["src"])}" '
+                f'alt="" loading="lazy" width="112" height="63" '
+                f'title="Header art by {esc(art["credit"])} '
+                f'via SteamGridDB">'
+            )
+        else:
+            thumb = ('<span class="game-thumb game-thumb-empty" '
+                     'aria-hidden="true">'
+                     '<i class="bi bi-controller"></i></span>')
         items.append(
             f'<section class="game accordion-item" '
             f'data-name="{esc(game["title"])}" data-slug="{slug}" '
@@ -745,13 +765,15 @@ def render_hub(games):
             f'type="button" data-bs-toggle="collapse" '
             f'data-bs-target="#collapse-game-{slug}" '
             f'aria-expanded="false" aria-controls="collapse-game-{slug}">'
+            f'{thumb}'
+            f'<span class="game-info">'
             f'<span class="game-title">{esc(game["title"])}</span>'
             f'<span class="game-meta">'
             f'<strong>{total_count} achievements · {total_gs:,}G</strong> · '
             f'<span class="game-progress" data-slug="{slug}">'
             f'Not started yet</span> '
             f'<i class="bi bi-check-circle-fill game-check" '
-            f'aria-hidden="true"></i></span>'
+            f'aria-hidden="true"></i></span></span>'
             f'</button></h3>'
             f'<div id="collapse-game-{slug}" '
             f'class="accordion-collapse collapse" '

@@ -1,6 +1,11 @@
 {
   "slug": "firefighting-simulator-the-squad",
   "title": "Firefighting Simulator: The Squad",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/a1556de466ecd65a7961698fcf6c9823.jpg",
+    "credit": "yst",
+    "source": "SteamGridDB"
+  },
   "tagline": "Four firefighters, one squad — grind missions, water, and kilometres until the whole list is done.",
   "order_note": "Sections follow the walkthrough's route: tutorials, then the mission grind (Burning News, Explosive Hot Dogs, Inflaming of a Dumpster, Red-Hot Party!), multiplayer and victims alongside, the five trucks and the ladder tools, then the two big grinds — water and driving — last. Co-op makes both grinds far faster: water is shared between human players (30 hours solo, 7.5 with a full squad of four), and passengers earn driving kilometres too.",
   "scope_note": "All 30 achievements / 1,000G — the full game, no DLC. Route notes are paraphrased from the TrueAchievements walkthrough (single-page version). About 50–60 hours.",
