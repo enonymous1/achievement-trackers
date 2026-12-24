@@ -39,8 +39,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 31 games · 1,244 achievements ·
-36,295G) and links to this repo.
+totals the whole library (currently: 32 games · 1,274 achievements ·
+37,295G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -118,7 +118,8 @@ committed rather than built on deploy.
 | Visions of Mana | 45 | 1,000G | Full game; post-game Chapter 10 |
 | Trials of Mana | 44 | 1,000G | Full game; three NG+ routes |
 | For The King II | 144 | 2,495G | Full list incl. 8 update packs; snapshot Dec 2026 |
-| **Total** | **1,244** | **36,295G** | |
+| Batman: The Enemy Within | 30 | 1,000G | Full game, five episodes; story-only, nothing missable |
+| **Total** | **1,274** | **37,295G** | |
 
 ## Prerequisites
 

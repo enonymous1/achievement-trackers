@@ -4,6 +4,20 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-24: Game #32: Batman: The Enemy Within
+
+### Added
+
+- **Batman: The Enemy Within** (30 / 1,000G): all five
+  Telltale episodes, one section per episode (The Enigma,
+  The Pact, Fractured Mask, What Ails You, Same Stitch),
+  six chapter achievements each (20G per chapter, 100G on
+  each finale). Story-only list: choices, QTE outcomes, and
+  Episode 5's two finales do not change the Gamerscore, so
+  one playthrough earns the full 1,000G and nothing is
+  missable. Library now 32 games · 1,274 achievements ·
+  37,295G.
+
 ## 2026-12-11 — Header art on game pages
 
 ### Added

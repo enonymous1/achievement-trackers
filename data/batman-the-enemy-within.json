@@ -1,0 +1,282 @@
+{
+  "slug": "batman-the-enemy-within",
+  "title": "Batman: The Enemy Within",
+  "tagline": "Telltale's second Batman season: the Riddler, the Pact, and a John Doe you shape yourself.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/5b954adab1ac7a7ad71eb0095623abf2.jpg",
+    "credit": "CluckenDip",
+    "source": "SteamGridDB"
+  },
+  "order_note": "One playthrough, in episode order, is the whole route: all 30 achievements are chapter completions, so choices, QTE outcomes, and the Bruce-or-Batman picks never block Gamerscore. Season 1 choices can be imported, rebuilt from prompts, or left at the default. Episode 5 has two finales depending on how John Doe was treated; either one earns the same six achievements, so a second run is only for the other story.",
+  "scope_note": "Full Xbox list: all 30 achievements / 1,000G across the five episodes. On Xbox, Episode 1 is the base game (6 / 200G) and Episodes 2 to 5 are DLC packs (6 / 200G each), so the full 1,000G needs the season pass or complete season. About 5 to 10 hours. Nothing is missable. Route notes paraphrased from the sources below.",
+  "total_count": 30,
+  "total_gs": 1000,
+  "storage_key": "batman-enemy-within-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Batman-The-Enemy-Within-The-Telltale-Series/achievements"
+    },
+    {
+      "label": "XCT.live: Xbox achievements",
+      "url": "https://xct.live/game/338995079/batman-the-enemy-within-episode-1"
+    }
+  ],
+  "sections": [
+    {
+      "id": "episode-1",
+      "filter_label": "Episode 1",
+      "title": "Episode 1: The Enigma",
+      "subtitle": "6 achievements, 200G",
+      "intro": "The Riddler returns to Gotham. Import a Season 1 save, build one from the choice prompts, or take the default: none of it changes the achievements. Six chapters, 200G, and the 100G sits on the episode finale.",
+      "achievements": [
+        {
+          "id": "ach-all-in-a-day-s-work",
+          "name": "All in a Day's Work",
+          "gs": 20,
+          "req": "Complete Chapter 1 of Episode 1.",
+          "how": "Opening chapter. Play through the first scenes; dialogue picks and QTE outcomes do not affect the pop."
+        },
+        {
+          "id": "ach-new-game-in-town",
+          "name": "New Game in Town",
+          "gs": 20,
+          "req": "Complete Chapter 2 of Episode 1.",
+          "how": "Story chapter. Keep following the investigation prompts; there is nothing optional to collect."
+        },
+        {
+          "id": "ach-goodbye-old-friend",
+          "name": "Goodbye, Old Friend",
+          "gs": 20,
+          "req": "Complete Chapter 3 of Episode 1.",
+          "how": "Story chapter. Choices here shape relationships, not Gamerscore."
+        },
+        {
+          "id": "ach-a-friend-in-need",
+          "name": "A Friend In Need",
+          "gs": 20,
+          "req": "Complete Chapter 4 of Episode 1.",
+          "how": "Story chapter. If a QTE sequence fails, retry it in place and keep going."
+        },
+        {
+          "id": "ach-made-of-madness",
+          "name": "Made of Madness",
+          "gs": 20,
+          "req": "Complete Chapter 5 of Episode 1.",
+          "how": "Story chapter. The detective link-ups must be solved to advance, so the achievement cannot be skipped."
+        },
+        {
+          "id": "ach-riddle-me-this",
+          "name": "Riddle Me This",
+          "gs": 100,
+          "req": "Complete Chapter 6 of Episode 1.",
+          "how": "Episode 1 finale and its 100G. Finish the closing confrontation and let the episode end screen play out."
+        }
+      ]
+    },
+    {
+      "id": "episode-2",
+      "filter_label": "Episode 2",
+      "title": "Episode 2: The Pact",
+      "subtitle": "6 achievements, 200G",
+      "intro": "Bruce goes undercover with a criminal alliance. How much trust you earn, and how, is story only: every chapter pays out the same either way.",
+      "achievements": [
+        {
+          "id": "ach-a-threat-rises",
+          "name": "A Threat Rises",
+          "gs": 20,
+          "req": "Complete Chapter 1 of Episode 2.",
+          "how": "Opening chapter of Episode 2. Story only, no optional objectives tied to Gamerscore."
+        },
+        {
+          "id": "ach-strange-bedfellows",
+          "name": "Strange Bedfellows",
+          "gs": 20,
+          "req": "Complete Chapter 2 of Episode 2.",
+          "how": "Story chapter. Pick whichever approach you prefer when Bruce or Batman is offered; both routes pop it."
+        },
+        {
+          "id": "ach-unsure-footing",
+          "name": "Unsure Footing",
+          "gs": 20,
+          "req": "Complete Chapter 3 of Episode 2.",
+          "how": "Story chapter. Dialogue choices change scenes, not achievements."
+        },
+        {
+          "id": "ach-a-family-affair",
+          "name": "A Family Affair",
+          "gs": 20,
+          "req": "Complete Chapter 4 of Episode 2.",
+          "how": "Story chapter. Complete the investigation links to move the chapter forward."
+        },
+        {
+          "id": "ach-behind-enemy-lines",
+          "name": "Behind Enemy Lines",
+          "gs": 20,
+          "req": "Complete Chapter 5 of Episode 2.",
+          "how": "Story chapter. QTE failures retry in place; nothing here is missable."
+        },
+        {
+          "id": "ach-whirlwind",
+          "name": "Whirlwind",
+          "gs": 100,
+          "req": "Complete Chapter 6 of Episode 2.",
+          "how": "Episode 2 finale and its 100G. Finish the episode and let the end screen play out."
+        }
+      ]
+    },
+    {
+      "id": "episode-3",
+      "filter_label": "Episode 3",
+      "title": "Episode 3: Fractured Mask",
+      "subtitle": "6 achievements, 200G",
+      "intro": "The undercover act gets harder to hold. The big end-of-episode choice changes Episode 4 scenes, not which achievements you earn.",
+      "achievements": [
+        {
+          "id": "ach-unexpected-encounter",
+          "name": "Unexpected Encounter",
+          "gs": 20,
+          "req": "Complete Chapter 1 of Episode 3.",
+          "how": "Opening chapter of Episode 3. Story only."
+        },
+        {
+          "id": "ach-shot-in-the-dark",
+          "name": "Shot in the Dark",
+          "gs": 20,
+          "req": "Complete Chapter 2 of Episode 3.",
+          "how": "Story chapter. Investigation prompts are required to advance, so this cannot be missed."
+        },
+        {
+          "id": "ach-motley-crew",
+          "name": "Motley Crew",
+          "gs": 20,
+          "req": "Complete Chapter 3 of Episode 3.",
+          "how": "Story chapter. Choices shape alliances, not Gamerscore."
+        },
+        {
+          "id": "ach-hive-of-villainy",
+          "name": "Hive of Villainy",
+          "gs": 20,
+          "req": "Complete Chapter 4 of Episode 3.",
+          "how": "Story chapter. Bruce-or-Batman approaches both count the same."
+        },
+        {
+          "id": "ach-in-the-line-of-duty",
+          "name": "In the Line of Duty",
+          "gs": 20,
+          "req": "Complete Chapter 5 of Episode 3.",
+          "how": "Story chapter. Retry any failed QTE in place and continue."
+        },
+        {
+          "id": "ach-descent-into-darkness",
+          "name": "Descent Into Darkness",
+          "gs": 100,
+          "req": "Complete Chapter 6 of Episode 3.",
+          "how": "Episode 3 finale and its 100G. Whichever way the closing choice goes, the achievement pops."
+        }
+      ]
+    },
+    {
+      "id": "episode-4",
+      "filter_label": "Episode 4",
+      "title": "Episode 4: What Ails You",
+      "subtitle": "6 achievements, 200G",
+      "intro": "Covers start to slip. How you treat John Doe across the season decides which finale Episode 5 serves up, but both finales carry the same six achievements.",
+      "achievements": [
+        {
+          "id": "ach-breach-of-darkness",
+          "name": "Breach of Darkness",
+          "gs": 20,
+          "req": "Complete Chapter 1 of Episode 4.",
+          "how": "Opening chapter of Episode 4. Story only, nothing optional to collect."
+        },
+        {
+          "id": "ach-darkest-night",
+          "name": "Darkest Night",
+          "gs": 20,
+          "req": "Complete Chapter 2 of Episode 4.",
+          "how": "Story chapter. Dialogue picks change the scene, not the payout."
+        },
+        {
+          "id": "ach-fortune-reversed",
+          "name": "Fortune Reversed",
+          "gs": 20,
+          "req": "Complete Chapter 3 of Episode 4.",
+          "how": "Story chapter. Complete the detective links to advance."
+        },
+        {
+          "id": "ach-what-had-to-be-done",
+          "name": "What Had To Be Done",
+          "gs": 20,
+          "req": "Complete Chapter 4 of Episode 4.",
+          "how": "Story chapter. QTE outcomes do not block the pop."
+        },
+        {
+          "id": "ach-zero-sum-game",
+          "name": "Zero Sum Game",
+          "gs": 20,
+          "req": "Complete Chapter 5 of Episode 4.",
+          "how": "Story chapter. Nothing here can be permanently missed."
+        },
+        {
+          "id": "ach-the-punchline",
+          "name": "The Punchline",
+          "gs": 100,
+          "req": "Complete Chapter 6 of Episode 4.",
+          "how": "Episode 4 finale and its 100G. Finish the episode and let the end screen play out."
+        }
+      ]
+    },
+    {
+      "id": "episode-5",
+      "filter_label": "Episode 5",
+      "title": "Episode 5: Same Stitch",
+      "subtitle": "6 achievements, 200G",
+      "intro": "Two different finales in one episode, set by how John Doe was treated earlier. One playthrough of either version earns all six achievements; the other version is only for seeing the other story.",
+      "achievements": [
+        {
+          "id": "ach-funny-or-die",
+          "name": "Funny or Die",
+          "gs": 20,
+          "req": "Complete Chapter 1 of Episode 5.",
+          "how": "Opening chapter of Episode 5, in whichever finale your choices produced. Story only."
+        },
+        {
+          "id": "ach-defender",
+          "name": "Defender",
+          "gs": 20,
+          "req": "Complete Chapter 2 of Episode 5.",
+          "how": "Story chapter. Both Joker paths pay the same 20G here."
+        },
+        {
+          "id": "ach-a-shadow-falls",
+          "name": "A Shadow Falls",
+          "gs": 20,
+          "req": "Complete Chapter 3 of Episode 5.",
+          "how": "Story chapter. Choices change scenes, not Gamerscore."
+        },
+        {
+          "id": "ach-fractured",
+          "name": "Fractured",
+          "gs": 20,
+          "req": "Complete Chapter 4 of Episode 5.",
+          "how": "Story chapter. Retry failed QTEs in place and keep going."
+        },
+        {
+          "id": "ach-darkest-before-the-dawn",
+          "name": "Darkest Before the Dawn",
+          "gs": 20,
+          "req": "Complete Chapter 5 of Episode 5.",
+          "how": "Story chapter. Nothing optional stands between you and the finale."
+        },
+        {
+          "id": "ach-the-last-laugh",
+          "name": "The Last Laugh",
+          "gs": 100,
+          "req": "Complete Chapter 6 of Episode 5.",
+          "how": "Final chapter and the last 100G. Finish the episode; the season ends at 1,000G on a single playthrough."
+        }
+      ]
+    }
+  ]
+}

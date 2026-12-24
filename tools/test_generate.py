@@ -727,6 +727,25 @@ class TestXboxValidation(unittest.TestCase):
                 self.assertEqual(game["_total_gs"], gs)
                 self.assertIn("header_art", game)
 
+    def test_batman_enemy_within_full_game(self):
+        # Game #32: 30 / 1,000G, five episode sections of six
+        # chapter achievements (20G chapters, 100G finales).
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "batman-the-enemy-within.json")
+                          .read_text())
+        validate_game("batman-the-enemy-within.json", game)
+        self.assertEqual(game["_total_count"], 30)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [len(s["achievements"]) for s in game["sections"]],
+            [6, 6, 6, 6, 6])
+        self.assertEqual(
+            [a["gs"] for s in game["sections"]
+             for a in s["achievements"]],
+            [20, 20, 20, 20, 20, 100] * 5)
+        self.assertIn("header_art", game)
+
     def test_digging_a_hole_full_game(self):
         # Game #20: 10 / 1,000G, three sections, counters present.
         root = Path(__file__).parent.parent
