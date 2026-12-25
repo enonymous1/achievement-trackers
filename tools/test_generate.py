@@ -727,6 +727,27 @@ class TestXboxValidation(unittest.TestCase):
                 self.assertEqual(game["_total_gs"], gs)
                 self.assertIn("header_art", game)
 
+    def test_minecraft_dungeons_full_list(self):
+        # Game #1 completed 2026-12-25: full Xbox list, base +
+        # all DLC/seasonal updates, 104 / 3,000G in 13 sections
+        # (one is the non-achievement secrets/runes step card).
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "minecraft-dungeons.json").read_text())
+        validate_game("minecraft-dungeons.json", game)
+        self.assertEqual(game["_total_count"], 104)
+        self.assertEqual(game["_total_gs"], 3000)
+        self.assertEqual(
+            [(len(s.get("achievements", [])),
+              sum(a["gs"] for a in s.get("achievements", [])))
+             for s in game["sections"]],
+            [(11, 350), (0, 0), (13, 650), (5, 130), (5, 120),
+             (10, 250), (4, 90), (6, 160), (10, 250), (10, 250),
+             (10, 220), (10, 280), (10, 250)])
+        # Saved progress must survive the expansion.
+        self.assertEqual(game["storage_key"],
+                         "md-dungeons-tracker-v2")
+
     def test_batman_enemy_within_full_game(self):
         # Game #32: 30 / 1,000G, five episode sections of six
         # chapter achievements (20G chapters, 100G finales).

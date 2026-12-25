@@ -4,6 +4,24 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-25: Minecraft Dungeons completed to the full list
+
+### Added
+
+- **Minecraft Dungeons is no longer partial:** the 70
+  achievements past Jungle Awakens and Creeping Winter are in,
+  taking the tracker from 34 / 1,250G to the full Xbox list at
+  **104 / 3,000G**. Eight new sections in release order:
+  Howling Peaks (10 / 250G), Flames of the Nether (4 / 90G),
+  Ancient Hunts (6 / 160G), Hidden Depths (10 / 250G), Echoing
+  Void (10 / 250G), Cloudy Climb (10 / 220G), Luminous Night
+  (10 / 280G), and Fauna Faire (10 / 250G), with counters on
+  the cumulative grinds and sub-steps on the checklists
+  (Homecoming, Back to Back, Locally Sourced, Trial by Fire).
+  Existing achievement ids and the storage key are unchanged,
+  so saved progress carries over. Library now 32 games ·
+  1,344 achievements · 39,045G.
+
 ## 2026-12-24: Game #32: Batman: The Enemy Within
 
 ### Added

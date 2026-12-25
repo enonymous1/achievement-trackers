@@ -7,23 +7,42 @@
     "source": "SteamGridDB"
   },
   "tagline": "Every card is an achievement. Tick it when it pops in-game; the sub-steps and counters underneath are just the route to that one achievement.",
-  "order_note": "Sections run in the order achievements typically unlock — first Default run, then secrets/runes (the steps that feed later achievements), then replay/mop-up, then Jungle Awakens, then Creeping Winter. Numbers are that typical order, not a strict rule: cumulative achievements pop whenever you hit the number.",
-  "scope_note": "The 34 achievements from the linked walkthrough — base game (24, 1,000G) + Jungle Awakens (5, 130G) + Creeping Winter (5, 120G) = 1,250G. The full game now has 104 achievements / 3,000G; later DLC is not in this tracker.",
-  "total_gs": 1250,
-  "total_count": 34,
+  "order_note": "Sections run in the order achievements typically unlock: first Default run, secrets/runes, replay/mop-up, then the add-ons in release order (Jungle Awakens through Fauna Faire). Numbers are that typical order, not a strict rule: cumulative achievements pop whenever you hit the number, and several later achievements are easier once your gear outgrows them.",
+  "scope_note": "Full Xbox list: all 104 achievements / 3,000G. Base game (24, 1,000G) plus every add-on: Jungle Awakens, Creeping Winter, Howling Peaks, Flames of the Nether, Hidden Depths, and Echoing Void DLC, the Ancient Hunts and title-update achievements, and the three free seasonal updates (Cloudy Climb, Luminous Night, Fauna Faire). The paid DLC is in the Season Pass and Ultimate DLC bundle; the seasonal updates are free. Back to Back is date-gated (two-player co-op on the 2nd of the month) and Goal-Driven needs ten weekly challenges, so the full list cannot be rushed in one sitting.",
+  "total_gs": 3000,
+  "total_count": 104,
   "storage_key": "md-dungeons-tracker-v2",
   "legacy_key": "md-dungeons-tracker-v1",
   "legacy_migration": {
     "checked_map": {
-      "story-squid-default": ["ach-happy", "ach-fancy"],
-      "story-creeper-default": ["ach-out"],
-      "story-obsidian-default": ["ach-saved"],
-      "story-obsidian-apocalypse": ["ach-treason"],
-      "secret-panda-done": ["ach-pandamonium"],
-      "secret-lost-done": ["ach-lost"],
-      "mopup-blast": ["ach-blast"],
-      "mopup-maxed": ["ach-maxed"],
-      "mopup-fancy": ["ach-fancy"]
+      "story-squid-default": [
+        "ach-happy",
+        "ach-fancy"
+      ],
+      "story-creeper-default": [
+        "ach-out"
+      ],
+      "story-obsidian-default": [
+        "ach-saved"
+      ],
+      "story-obsidian-apocalypse": [
+        "ach-treason"
+      ],
+      "secret-panda-done": [
+        "ach-pandamonium"
+      ],
+      "secret-lost-done": [
+        "ach-lost"
+      ],
+      "mopup-blast": [
+        "ach-blast"
+      ],
+      "mopup-maxed": [
+        "ach-maxed"
+      ],
+      "mopup-fancy": [
+        "ach-fancy"
+      ]
     },
     "step_map": {
       "story-pumpkin-default": "step-plot-pumpkin",
@@ -47,8 +66,18 @@
     }
   },
   "sources": [
-    {"label": "TrueAchievements — Achievements", "url": "https://www.trueachievements.com/game/Minecraft-Dungeons/achievements"},
-    {"label": "TrueAchievements — Walkthrough", "url": "https://www.trueachievements.com/game/Minecraft-Dungeons/walkthrough"}
+    {
+      "label": "TrueAchievements — Achievements",
+      "url": "https://www.trueachievements.com/game/Minecraft-Dungeons/achievements"
+    },
+    {
+      "label": "TrueAchievements — Walkthrough",
+      "url": "https://www.trueachievements.com/game/Minecraft-Dungeons/walkthrough"
+    },
+    {
+      "label": "Minecraft Wiki: Achievements",
+      "url": "https://minecraft.wiki/w/Dungeons:Achievement"
+    }
   ],
   "sections": [
     {
@@ -57,17 +86,135 @@
       "title": "Phase 1 · First run — Default difficulty",
       "subtitle": "11 achievements",
       "achievements": [
-        {"id": "ach-happy", "name": "Happy Camper", "gs": 10, "req": "Complete Squid Coast and set up camp.", "how": "Finish the tutorial mission. Camp unlocks after it — this is the first achievement most players pop."},
-        {"id": "ach-fancy", "name": "Fancy That!", "gs": 10, "req": "Find and open your first “fancy” treasure chest.", "how": "In Squid Coast, head south-east at the start, roll across the water gap, and follow the small island to a golden chest."},
-        {"id": "ach-wooden", "name": "Wooden Sword", "gs": 10, "req": "Defeat 50 mobs.", "how": "Comes naturally in the first couple of missions. This counter is shared with Diamond Sword below — update it once and both track.", "counters": [{"group": "mobs", "target": 50}]},
-        {"id": "ach-out", "name": "Out of the Woods", "gs": 10, "req": "Complete Creeper Woods.", "how": "Trigger Creepers, then roll away — their blast damages nearby mobs. Also the densest early run for passive mobs (see #14)."},
-        {"id": "ach-scrappy", "name": "Scrappy Scout", "gs": 10, "req": "Reach Level 10.", "how": "Level comes from XP for defeating enemies. This level box is shared with #12 and #22 — enter your current level once.", "counters": [{"group": "level", "target": 10}]},
-        {"id": "ach-plot", "name": "The Plot Thickens", "gs": 20, "req": "Complete Pumpkin Pastures and Soggy Swamp.", "how": "Pops when the second of the two is finished. Pumpkin: prioritise Geomancers, then Enchanters. Soggy: do not roll into the swamp; boss is the Corrupted Cauldron — fight at range, clear of its pink fire.", "steps": [{"id": "step-plot-pumpkin", "label": "Pumpkin Pastures"}, {"id": "step-plot-soggy", "label": "Soggy Swamp"}]},
-        {"id": "ach-chaching", "name": "Cha-ching!", "gs": 30, "req": "Collect a total of 1,000 emeralds.", "how": "Total collected, not held — spending counts. Shared counter with #21 (5,000).", "counters": [{"group": "emeralds", "target": 1000}]},
-        {"id": "ach-worked", "name": "Worked like a Charm", "gs": 20, "req": "Enchant an item and upgrade the enchantment to Tier 3.", "how": "Level up for enchantment points, then put all three tiers into one enchantment on one item. Salvaging an item refunds its points if you change your mind."},
-        {"id": "ach-built", "name": "Built On Sand, Set in Stone", "gs": 50, "req": "Complete Redstone Mines and Cacti Canyon.", "how": "Pops at Cacti Canyon — you will have played Fiery Forge in between, but it is not part of this achievement. Redstone boss: Redstone Golem, attack when immobile after its slam. Cacti: keys are colour-matched; taking damage can make you drop a key.", "steps": [{"id": "step-built-redstone", "label": "Redstone Mines"}, {"id": "step-built-cacti", "label": "Cacti Canyon"}]},
-        {"id": "ach-highdry", "name": "High and Dry", "gs": 80, "req": "Complete Desert Temple, Fiery Forge and Highblock Halls.", "how": "Pops at Highblock Halls. Desert boss: The Nameless One, use columns for cover. Fiery boss: Redstone Monstrosity, lure it into a core-explosion channel. Highblock: do not run past the final Arch-Illager raid — the exit only opens after it is cleared.", "steps": [{"id": "step-highdry-desert", "label": "Desert Temple"}, {"id": "step-highdry-fiery", "label": "Fiery Forge"}, {"id": "step-highdry-highblock", "label": "Highblock Halls"}]},
-        {"id": "ach-saved", "name": "Saved the Overworld", "gs": 100, "req": "Defeat the Arch-Illager at the Obsidian Pinnacle.", "how": "Two stages: Arch-Illager, then the Heart of Ender. Run with its rotating beams, staying close to the boss, and shoot it when the beams stop. This completes Default — next up are Adventure, then Apocalypse (#23)."}
+        {
+          "id": "ach-happy",
+          "name": "Happy Camper",
+          "gs": 10,
+          "req": "Complete Squid Coast and set up camp.",
+          "how": "Finish the tutorial mission. Camp unlocks after it — this is the first achievement most players pop."
+        },
+        {
+          "id": "ach-fancy",
+          "name": "Fancy That!",
+          "gs": 10,
+          "req": "Find and open your first “fancy” treasure chest.",
+          "how": "In Squid Coast, head south-east at the start, roll across the water gap, and follow the small island to a golden chest."
+        },
+        {
+          "id": "ach-wooden",
+          "name": "Wooden Sword",
+          "gs": 10,
+          "req": "Defeat 50 mobs.",
+          "how": "Comes naturally in the first couple of missions. This counter is shared with Diamond Sword below — update it once and both track.",
+          "counters": [
+            {
+              "group": "mobs",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-out",
+          "name": "Out of the Woods",
+          "gs": 10,
+          "req": "Complete Creeper Woods.",
+          "how": "Trigger Creepers, then roll away — their blast damages nearby mobs. Also the densest early run for passive mobs (see #14)."
+        },
+        {
+          "id": "ach-scrappy",
+          "name": "Scrappy Scout",
+          "gs": 10,
+          "req": "Reach Level 10.",
+          "how": "Level comes from XP for defeating enemies. This level box is shared with #12 and #22 — enter your current level once.",
+          "counters": [
+            {
+              "group": "level",
+              "target": 10
+            }
+          ]
+        },
+        {
+          "id": "ach-plot",
+          "name": "The Plot Thickens",
+          "gs": 20,
+          "req": "Complete Pumpkin Pastures and Soggy Swamp.",
+          "how": "Pops when the second of the two is finished. Pumpkin: prioritise Geomancers, then Enchanters. Soggy: do not roll into the swamp; boss is the Corrupted Cauldron — fight at range, clear of its pink fire.",
+          "steps": [
+            {
+              "id": "step-plot-pumpkin",
+              "label": "Pumpkin Pastures"
+            },
+            {
+              "id": "step-plot-soggy",
+              "label": "Soggy Swamp"
+            }
+          ]
+        },
+        {
+          "id": "ach-chaching",
+          "name": "Cha-ching!",
+          "gs": 30,
+          "req": "Collect a total of 1,000 emeralds.",
+          "how": "Total collected, not held — spending counts. Shared counter with #21 (5,000).",
+          "counters": [
+            {
+              "group": "emeralds",
+              "target": 1000
+            }
+          ]
+        },
+        {
+          "id": "ach-worked",
+          "name": "Worked like a Charm",
+          "gs": 20,
+          "req": "Enchant an item and upgrade the enchantment to Tier 3.",
+          "how": "Level up for enchantment points, then put all three tiers into one enchantment on one item. Salvaging an item refunds its points if you change your mind."
+        },
+        {
+          "id": "ach-built",
+          "name": "Built On Sand, Set in Stone",
+          "gs": 50,
+          "req": "Complete Redstone Mines and Cacti Canyon.",
+          "how": "Pops at Cacti Canyon — you will have played Fiery Forge in between, but it is not part of this achievement. Redstone boss: Redstone Golem, attack when immobile after its slam. Cacti: keys are colour-matched; taking damage can make you drop a key.",
+          "steps": [
+            {
+              "id": "step-built-redstone",
+              "label": "Redstone Mines"
+            },
+            {
+              "id": "step-built-cacti",
+              "label": "Cacti Canyon"
+            }
+          ]
+        },
+        {
+          "id": "ach-highdry",
+          "name": "High and Dry",
+          "gs": 80,
+          "req": "Complete Desert Temple, Fiery Forge and Highblock Halls.",
+          "how": "Pops at Highblock Halls. Desert boss: The Nameless One, use columns for cover. Fiery boss: Redstone Monstrosity, lure it into a core-explosion channel. Highblock: do not run past the final Arch-Illager raid — the exit only opens after it is cleared.",
+          "steps": [
+            {
+              "id": "step-highdry-desert",
+              "label": "Desert Temple"
+            },
+            {
+              "id": "step-highdry-fiery",
+              "label": "Fiery Forge"
+            },
+            {
+              "id": "step-highdry-highblock",
+              "label": "Highblock Halls"
+            }
+          ]
+        },
+        {
+          "id": "ach-saved",
+          "name": "Saved the Overworld",
+          "gs": 100,
+          "req": "Defeat the Arch-Illager at the Obsidian Pinnacle.",
+          "how": "Two stages: Arch-Illager, then the Heart of Ender. Run with its rotating beams, staying close to the boss, and shoot it when the beams stop. This completes Default — next up are Adventure, then Apocalypse (#23)."
+        }
       ]
     },
     {
@@ -77,12 +224,126 @@
       "subtitle": "These unlock missions and feed the achievements in later phases",
       "intro": "None of the five base secret missions has its own base-game achievement, and the runes do not either — but you need them for grinding (Creepy Crypt), for Jungle Fungus (#29, via ???), and for the DLC secret achievements (#27, #32). For efficiency, use speed gear and the lowest difficulty for unlock runs. Once you interact with a “New Location” scroll, you can return to camp without finishing that secret mission.",
       "step_cards": [
-        {"title": "Creepy Crypt — secret mission", "how": "In Creeper Woods after rescuing the first villager: west path, stone structure, glowing red block / button, scroll on the plinth inside. Best emerald/chest farm in the guide.", "steps": [{"id": "step-secret-creepy-unlocked", "label": "Unlocked"}, {"id": "step-secret-creepy-done", "label": "Completed"}]},
-        {"title": "Soggy Cave — secret mission", "how": "RNG: reload Soggy Swamp until the map shows Secrets 0/1 (0/2 after Default completion / rune). Past the cave after destroying the brews, take the side route — switch, raid, bridge, scroll between two flames.", "steps": [{"id": "step-secret-soggy-unlocked", "label": "Unlocked"}, {"id": "step-secret-soggy-done", "label": "Completed"}]},
-        {"title": "Arch Haven — secret mission", "how": "RNG: in Pumpkin Pastures, look for a ship with an enterable door on its main deck (other ships are blocked). If you reach the two-switch drawbridge, restart and re-check the start.", "steps": [{"id": "step-secret-arch-unlocked", "label": "Unlocked"}, {"id": "step-secret-arch-done", "label": "Completed"}]},
-        {"title": "Underhalls — secret mission", "how": "In Highblock Halls' first area, interact with a shield beside the stairs; a door opens between the two wall shields.", "steps": [{"id": "step-secret-under-unlocked", "label": "Unlocked"}, {"id": "step-secret-under-done", "label": "Completed"}]},
-        {"title": "Lower Temple — secret mission", "how": "In Desert Temple, after the gold-key gate, turn left at the crossroads above water; activate the three switches in the four corners to raise the scroll platform.", "steps": [{"id": "step-secret-lower-unlocked", "label": "Unlocked"}, {"id": "step-secret-lower-done", "label": "Completed"}]},
-        {"title": "10 runes → ???", "how": "In each rune room, press the square's buttons, wait for the rune, interact with it, then you may leave. Camp rune first (after Default: pistons past the pig house, around the hill to the church, lower the bridge, wall button). Then: Creeper Woods (5-villager area, SW platform), Pumpkin Pastures (wall top, button behind boxes), Soggy Swamp (right of Cauldron exit, behind mushrooms), Redstone Mines (2nd rescue, behind glowing redstone), Fiery Forge (wall behind dead Redstone Golem), Cacti Canyon (behind palm SW of blue-key gate), Desert Temple (NW of gold key, behind palm), Highblock Halls (east courtyard wall, unlit torch), Obsidian Pinnacle (library bookshelf book). Then back to the church, press the button again, and use the map through the new door.", "steps": [{"id": "step-rune-camp", "label": "Camp"}, {"id": "step-rune-creeper", "label": "Creeper"}, {"id": "step-rune-pumpkin", "label": "Pumpkin"}, {"id": "step-rune-soggy", "label": "Soggy"}, {"id": "step-rune-redstone", "label": "Redstone"}, {"id": "step-rune-fiery", "label": "Fiery"}, {"id": "step-rune-cacti", "label": "Cacti"}, {"id": "step-rune-desert", "label": "Desert"}, {"id": "step-rune-highblock", "label": "Highblock"}, {"id": "step-rune-obsidian", "label": "Obsidian"}, {"id": "step-secret-qqq-done", "label": "??? completed"}]}
+        {
+          "title": "Creepy Crypt — secret mission",
+          "how": "In Creeper Woods after rescuing the first villager: west path, stone structure, glowing red block / button, scroll on the plinth inside. Best emerald/chest farm in the guide.",
+          "steps": [
+            {
+              "id": "step-secret-creepy-unlocked",
+              "label": "Unlocked"
+            },
+            {
+              "id": "step-secret-creepy-done",
+              "label": "Completed"
+            }
+          ]
+        },
+        {
+          "title": "Soggy Cave — secret mission",
+          "how": "RNG: reload Soggy Swamp until the map shows Secrets 0/1 (0/2 after Default completion / rune). Past the cave after destroying the brews, take the side route — switch, raid, bridge, scroll between two flames.",
+          "steps": [
+            {
+              "id": "step-secret-soggy-unlocked",
+              "label": "Unlocked"
+            },
+            {
+              "id": "step-secret-soggy-done",
+              "label": "Completed"
+            }
+          ]
+        },
+        {
+          "title": "Arch Haven — secret mission",
+          "how": "RNG: in Pumpkin Pastures, look for a ship with an enterable door on its main deck (other ships are blocked). If you reach the two-switch drawbridge, restart and re-check the start.",
+          "steps": [
+            {
+              "id": "step-secret-arch-unlocked",
+              "label": "Unlocked"
+            },
+            {
+              "id": "step-secret-arch-done",
+              "label": "Completed"
+            }
+          ]
+        },
+        {
+          "title": "Underhalls — secret mission",
+          "how": "In Highblock Halls' first area, interact with a shield beside the stairs; a door opens between the two wall shields.",
+          "steps": [
+            {
+              "id": "step-secret-under-unlocked",
+              "label": "Unlocked"
+            },
+            {
+              "id": "step-secret-under-done",
+              "label": "Completed"
+            }
+          ]
+        },
+        {
+          "title": "Lower Temple — secret mission",
+          "how": "In Desert Temple, after the gold-key gate, turn left at the crossroads above water; activate the three switches in the four corners to raise the scroll platform.",
+          "steps": [
+            {
+              "id": "step-secret-lower-unlocked",
+              "label": "Unlocked"
+            },
+            {
+              "id": "step-secret-lower-done",
+              "label": "Completed"
+            }
+          ]
+        },
+        {
+          "title": "10 runes → ???",
+          "how": "In each rune room, press the square's buttons, wait for the rune, interact with it, then you may leave. Camp rune first (after Default: pistons past the pig house, around the hill to the church, lower the bridge, wall button). Then: Creeper Woods (5-villager area, SW platform), Pumpkin Pastures (wall top, button behind boxes), Soggy Swamp (right of Cauldron exit, behind mushrooms), Redstone Mines (2nd rescue, behind glowing redstone), Fiery Forge (wall behind dead Redstone Golem), Cacti Canyon (behind palm SW of blue-key gate), Desert Temple (NW of gold key, behind palm), Highblock Halls (east courtyard wall, unlit torch), Obsidian Pinnacle (library bookshelf book). Then back to the church, press the button again, and use the map through the new door.",
+          "steps": [
+            {
+              "id": "step-rune-camp",
+              "label": "Camp"
+            },
+            {
+              "id": "step-rune-creeper",
+              "label": "Creeper"
+            },
+            {
+              "id": "step-rune-pumpkin",
+              "label": "Pumpkin"
+            },
+            {
+              "id": "step-rune-soggy",
+              "label": "Soggy"
+            },
+            {
+              "id": "step-rune-redstone",
+              "label": "Redstone"
+            },
+            {
+              "id": "step-rune-fiery",
+              "label": "Fiery"
+            },
+            {
+              "id": "step-rune-cacti",
+              "label": "Cacti"
+            },
+            {
+              "id": "step-rune-desert",
+              "label": "Desert"
+            },
+            {
+              "id": "step-rune-highblock",
+              "label": "Highblock"
+            },
+            {
+              "id": "step-rune-obsidian",
+              "label": "Obsidian"
+            },
+            {
+              "id": "step-secret-qqq-done",
+              "label": "??? completed"
+            }
+          ]
+        }
       ]
     },
     {
@@ -91,19 +352,179 @@
       "title": "Phase 3 · Replays & mop-up — Adventure, Apocalypse, grinding",
       "subtitle": "13 achievements",
       "achievements": [
-        {"id": "ach-apprentice", "name": "Apprentice Adventurer", "gs": 30, "req": "Reach Level 25.", "how": "Shared level box with #5 and #22. XP farm if needed: Redstone Mines spawner rooms — stand between spawners without destroying them and clear what spawns.", "counters": [{"group": "level", "target": 25}]},
-        {"id": "ach-more", "name": "More For Me", "gs": 30, "req": "Open 100 treasure chests.", "how": "Explore side routes before the waypoint, and run Creepy Crypt — dense with chests.", "counters": [{"group": "chests", "target": 100}]},
-        {"id": "ach-passive", "name": "Passive Aggressive", "gs": 10, "req": "Defeat 50 passive mobs.", "how": "Sheep, pigs and cows when you see them; Creeper Woods runs are the densest.", "counters": [{"group": "passive", "target": 50}]},
-        {"id": "ach-break", "name": "Break the Spell", "gs": 30, "req": "Defeat 50 enchanted mobs.", "how": "Look for the purple beam from an Enchanter to its target. Apocalypse can also roll enchanted enemies without an Enchanter present.", "counters": [{"group": "enchanted", "target": 50}]},
-        {"id": "ach-diamond", "name": "Diamond Sword", "gs": 30, "req": "Defeat 2,500 mobs.", "how": "Shared counter with #3 (Wooden Sword, 50). Redstone Mines spawner farming is the fastest route.", "counters": [{"group": "mobs", "target": 2500}]},
-        {"id": "ach-omnom", "name": "Om Nom Nom", "gs": 10, "req": "Eat 200 food items.", "how": "The guide notes tracking counts in batches of 20 per completed mission — eat 20+, then finish the mission. Pumpkin Pastures drops a lot of food; Highblock Halls table food also counts.", "counters": [{"group": "food", "target": 200}]},
-        {"id": "ach-blast", "name": "Blast Radius", "gs": 30, "req": "Kill any 10 mobs at once with TNT.", "how": "Creepy Crypt and ??? have tight rooms where enemies cluster. Hold TNT, throw with ranged attack, stay clear of the blast outline."},
-        {"id": "ach-friend", "name": "A Friend in Need", "gs": 30, "req": "Use artefacts to summon the Wolf, Llama and Iron Golem allies at least once each.", "how": "Not at the same time — once each across your playthrough counts. Check a mission's drop list above “Start Mission” before running it.", "steps": [{"id": "step-friend-wolf", "label": "Wolf — Tasty Bone (Creeper Woods / Creepy Crypt)"}, {"id": "step-friend-llama", "label": "Llama — Wonderful Wheat (Arch Haven / Cacti / Obsidian)"}, {"id": "step-friend-golem", "label": "Iron Golem — Golem Kit (Apocalypse; Pumpkin Pastures in guide)"}]},
-        {"id": "ach-life", "name": "Life of the Party", "gs": 50, "req": "Revive a downed friend 20 times.", "how": "The only co-op achievement in this scope. Guide method: second player stands on Redstone Mines tracks at the start, gets downed by a minecart, and is revived once the on-screen revive prompt appears — repeat 19 more times. Friends' kills do not count toward your kill achievements, but revives do.", "counters": [{"group": "revives", "target": 20}]},
-        {"id": "ach-oooh", "name": "Oooh! Shiny!", "gs": 100, "req": "Collect a total of 5,000 emeralds.", "how": "Shared counter with #7. Farm Creepy Crypt with a maxed Prospector weapon; salvage unwanted loot (undo is only immediate, before you click away).", "counters": [{"group": "emeralds", "target": 5000}]},
-        {"id": "ach-expert", "name": "Expert Explorer", "gs": 100, "req": "Reach Level 50.", "how": "Shared level box with #5 and #12. Redstone Mines spawner farming is the guide's XP route.", "counters": [{"group": "level", "target": 50}]},
-        {"id": "ach-treason", "name": "High Treason", "gs": 100, "req": "Defeat the Arch-Illager on Apocalypse difficulty.", "how": "Same two-stage fight as #11, at Apocalypse power. The guide author's loadout was an Exploding Crossbow, Totem of Regeneration, Deathcap Mushrooms and Potion Barrier — keep distance in stage two and chip away at range."},
-        {"id": "ach-maxed", "name": "Maxed Out and Geared Up", "gs": 100, "req": "Equip a gear set consisting of fully enchanted items (3 enchantment slots upgraded to Level 3).", "how": "Armour, melee and ranged each need 3 slots at level 3. Minimum character level 54 with Common enchantments only. Apocalypse drops the 3-slot gear; power level matters less than the slots here.", "steps": [{"id": "step-maxed-armor", "label": "Armour 3× Tier 3"}, {"id": "step-maxed-melee", "label": "Melee 3× Tier 3"}, {"id": "step-maxed-ranged", "label": "Ranged 3× Tier 3"}]}
+        {
+          "id": "ach-apprentice",
+          "name": "Apprentice Adventurer",
+          "gs": 30,
+          "req": "Reach Level 25.",
+          "how": "Shared level box with #5 and #22. XP farm if needed: Redstone Mines spawner rooms — stand between spawners without destroying them and clear what spawns.",
+          "counters": [
+            {
+              "group": "level",
+              "target": 25
+            }
+          ]
+        },
+        {
+          "id": "ach-more",
+          "name": "More For Me",
+          "gs": 30,
+          "req": "Open 100 treasure chests.",
+          "how": "Explore side routes before the waypoint, and run Creepy Crypt — dense with chests.",
+          "counters": [
+            {
+              "group": "chests",
+              "target": 100
+            }
+          ]
+        },
+        {
+          "id": "ach-passive",
+          "name": "Passive Aggressive",
+          "gs": 10,
+          "req": "Defeat 50 passive mobs.",
+          "how": "Sheep, pigs and cows when you see them; Creeper Woods runs are the densest.",
+          "counters": [
+            {
+              "group": "passive",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-break",
+          "name": "Break the Spell",
+          "gs": 30,
+          "req": "Defeat 50 enchanted mobs.",
+          "how": "Look for the purple beam from an Enchanter to its target. Apocalypse can also roll enchanted enemies without an Enchanter present.",
+          "counters": [
+            {
+              "group": "enchanted",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-diamond",
+          "name": "Diamond Sword",
+          "gs": 30,
+          "req": "Defeat 2,500 mobs.",
+          "how": "Shared counter with #3 (Wooden Sword, 50). Redstone Mines spawner farming is the fastest route.",
+          "counters": [
+            {
+              "group": "mobs",
+              "target": 2500
+            }
+          ]
+        },
+        {
+          "id": "ach-omnom",
+          "name": "Om Nom Nom",
+          "gs": 10,
+          "req": "Eat 200 food items.",
+          "how": "The guide notes tracking counts in batches of 20 per completed mission — eat 20+, then finish the mission. Pumpkin Pastures drops a lot of food; Highblock Halls table food also counts.",
+          "counters": [
+            {
+              "group": "food",
+              "target": 200
+            }
+          ]
+        },
+        {
+          "id": "ach-blast",
+          "name": "Blast Radius",
+          "gs": 30,
+          "req": "Kill any 10 mobs at once with TNT.",
+          "how": "Creepy Crypt and ??? have tight rooms where enemies cluster. Hold TNT, throw with ranged attack, stay clear of the blast outline."
+        },
+        {
+          "id": "ach-friend",
+          "name": "A Friend in Need",
+          "gs": 30,
+          "req": "Use artefacts to summon the Wolf, Llama and Iron Golem allies at least once each.",
+          "how": "Not at the same time — once each across your playthrough counts. Check a mission's drop list above “Start Mission” before running it.",
+          "steps": [
+            {
+              "id": "step-friend-wolf",
+              "label": "Wolf — Tasty Bone (Creeper Woods / Creepy Crypt)"
+            },
+            {
+              "id": "step-friend-llama",
+              "label": "Llama — Wonderful Wheat (Arch Haven / Cacti / Obsidian)"
+            },
+            {
+              "id": "step-friend-golem",
+              "label": "Iron Golem — Golem Kit (Apocalypse; Pumpkin Pastures in guide)"
+            }
+          ]
+        },
+        {
+          "id": "ach-life",
+          "name": "Life of the Party",
+          "gs": 50,
+          "req": "Revive a downed friend 20 times.",
+          "how": "The only co-op achievement in this scope. Guide method: second player stands on Redstone Mines tracks at the start, gets downed by a minecart, and is revived once the on-screen revive prompt appears — repeat 19 more times. Friends' kills do not count toward your kill achievements, but revives do.",
+          "counters": [
+            {
+              "group": "revives",
+              "target": 20
+            }
+          ]
+        },
+        {
+          "id": "ach-oooh",
+          "name": "Oooh! Shiny!",
+          "gs": 100,
+          "req": "Collect a total of 5,000 emeralds.",
+          "how": "Shared counter with #7. Farm Creepy Crypt with a maxed Prospector weapon; salvage unwanted loot (undo is only immediate, before you click away).",
+          "counters": [
+            {
+              "group": "emeralds",
+              "target": 5000
+            }
+          ]
+        },
+        {
+          "id": "ach-expert",
+          "name": "Expert Explorer",
+          "gs": 100,
+          "req": "Reach Level 50.",
+          "how": "Shared level box with #5 and #12. Redstone Mines spawner farming is the guide's XP route.",
+          "counters": [
+            {
+              "group": "level",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-treason",
+          "name": "High Treason",
+          "gs": 100,
+          "req": "Defeat the Arch-Illager on Apocalypse difficulty.",
+          "how": "Same two-stage fight as #11, at Apocalypse power. The guide author's loadout was an Exploding Crossbow, Totem of Regeneration, Deathcap Mushrooms and Potion Barrier — keep distance in stage two and chip away at range."
+        },
+        {
+          "id": "ach-maxed",
+          "name": "Maxed Out and Geared Up",
+          "gs": 100,
+          "req": "Equip a gear set consisting of fully enchanted items (3 enchantment slots upgraded to Level 3).",
+          "how": "Armour, melee and ranged each need 3 slots at level 3. Minimum character level 54 with Common enchantments only. Apocalypse drops the 3-slot gear; power level matters less than the slots here.",
+          "steps": [
+            {
+              "id": "step-maxed-armor",
+              "label": "Armour 3× Tier 3"
+            },
+            {
+              "id": "step-maxed-melee",
+              "label": "Melee 3× Tier 3"
+            },
+            {
+              "id": "step-maxed-ranged",
+              "label": "Ranged 3× Tier 3"
+            }
+          ]
+        }
       ]
     },
     {
@@ -112,11 +533,57 @@
       "title": "Phase 4 · Jungle Awakens DLC",
       "subtitle": "5 achievements, 130G",
       "achievements": [
-        {"id": "ach-survival", "name": "Survival Skills", "gs": 20, "req": "Complete Dingy Jungle without using a healing potion or losing a life.", "how": "First Jungle mission, Default, lowest difficulty, speed-run it. Picking up healing items / artefact healing is the guide's allowance — just do not press the potion or die."},
-        {"id": "ach-abomination", "name": "Abomination Domination", "gs": 50, "req": "Complete Overgrown Temple on Adventure or Apocalypse difficulty.", "how": "If Adventure feels too hard, farm earlier missions for power level first and come back."},
-        {"id": "ach-pandamonium", "name": "Pandamonium", "gs": 20, "req": "Complete the Panda Plateau secret mission.", "how": "Unlock: in Dingy Jungle, before “Survive the Gauntlet”, explore the side alleys around “Cross the Canyon” for a doorway; in the lava area, activate the west, north-west and north-east switches to open the bamboo gates to the scroll.", "steps": [{"id": "step-panda-unlocked", "label": "Panda Plateau unlocked"}]},
-        {"id": "ach-leader", "name": "Leader of the Pack", "gs": 10, "req": "Wear the Ocelot Armour and complete any mission featuring Ocelots without killing any of them.", "how": "Dingy Jungle, Panda Plateau or Overgrown Temple. Do not unequip/swap the armour mid-mission, and avoid explosive / area-of-effect gear so a stray blast does not hit an Ocelot. Lowest difficulty, run past most enemies."},
-        {"id": "ach-fungus", "name": "Jungle Fungus", "gs": 30, "req": "Defeat the Mooshroom Monstrosity using only gear unique to the jungle.", "how": "In ???, on the lowest difficulty. Unequip your ranged weapon entirely or it will not count. Jungle-only gear in the guide: Ocelot / Shadow Walker armour, Battlestaff / Growing Staff, Whip / Vine Whip, Corrupted Seeds and Jungle Fungus artefacts.", "steps": [{"id": "step-fungus-gear", "label": "Full Jungle-only set farmed"}, {"id": "step-fungus-ranged", "label": "Ranged weapon unequipped"}]}
+        {
+          "id": "ach-survival",
+          "name": "Survival Skills",
+          "gs": 20,
+          "req": "Complete Dingy Jungle without using a healing potion or losing a life.",
+          "how": "First Jungle mission, Default, lowest difficulty, speed-run it. Picking up healing items / artefact healing is the guide's allowance — just do not press the potion or die."
+        },
+        {
+          "id": "ach-abomination",
+          "name": "Abomination Domination",
+          "gs": 50,
+          "req": "Complete Overgrown Temple on Adventure or Apocalypse difficulty.",
+          "how": "If Adventure feels too hard, farm earlier missions for power level first and come back."
+        },
+        {
+          "id": "ach-pandamonium",
+          "name": "Pandamonium",
+          "gs": 20,
+          "req": "Complete the Panda Plateau secret mission.",
+          "how": "Unlock: in Dingy Jungle, before “Survive the Gauntlet”, explore the side alleys around “Cross the Canyon” for a doorway; in the lava area, activate the west, north-west and north-east switches to open the bamboo gates to the scroll.",
+          "steps": [
+            {
+              "id": "step-panda-unlocked",
+              "label": "Panda Plateau unlocked"
+            }
+          ]
+        },
+        {
+          "id": "ach-leader",
+          "name": "Leader of the Pack",
+          "gs": 10,
+          "req": "Wear the Ocelot Armour and complete any mission featuring Ocelots without killing any of them.",
+          "how": "Dingy Jungle, Panda Plateau or Overgrown Temple. Do not unequip/swap the armour mid-mission, and avoid explosive / area-of-effect gear so a stray blast does not hit an Ocelot. Lowest difficulty, run past most enemies."
+        },
+        {
+          "id": "ach-fungus",
+          "name": "Jungle Fungus",
+          "gs": 30,
+          "req": "Defeat the Mooshroom Monstrosity using only gear unique to the jungle.",
+          "how": "In ???, on the lowest difficulty. Unequip your ranged weapon entirely or it will not count. Jungle-only gear in the guide: Ocelot / Shadow Walker armour, Battlestaff / Growing Staff, Whip / Vine Whip, Corrupted Seeds and Jungle Fungus artefacts.",
+          "steps": [
+            {
+              "id": "step-fungus-gear",
+              "label": "Full Jungle-only set farmed"
+            },
+            {
+              "id": "step-fungus-ranged",
+              "label": "Ranged weapon unequipped"
+            }
+          ]
+        }
       ]
     },
     {
@@ -125,11 +592,791 @@
       "title": "Phase 5 · Creeping Winter DLC",
       "subtitle": "5 achievements, 120G",
       "achievements": [
-        {"id": "ach-frozen", "name": "Frozen Fists", "gs": 30, "req": "Complete Frosted Fjord without having a melee or ranged weapon equipped at any time.", "how": "Safe route from the guide: unequip both before starting, lowest difficulty, speed-run it. Artefacts do the damage."},
-        {"id": "ach-lone", "name": "Lone Champion", "gs": 50, "req": "Complete Lone Fortress on Adventure or Apocalypse difficulty.", "how": "The Winter equivalent of #26 — same “come back stronger if it feels too hard” rule applies."},
-        {"id": "ach-lost", "name": "Lost in the Snow", "gs": 20, "req": "Complete the Lost Settlement secret mission.", "how": "Unlock: in Frosted Fjord, after the three-button door, take the non-waypoint path at the pillared statue square, then waterfall opening → purple gate / water wheel → stone platform switch → bounce pads to the blue button → water drops → pirate ship door to the scroll. RNG-gated and not shown in the map Secrets count, so expect repeat runs to that point.", "steps": [{"id": "step-lost-unlocked", "label": "Lost Settlement unlocked"}]},
-        {"id": "ach-smooth", "name": "Smooth Operator", "gs": 10, "req": "Slide a total distance of 500 blocks on ice.", "how": "Usually comes naturally across Winter missions. To force it, find an open ice patch and run in circles for a couple of minutes.", "counters": [{"group": "ice", "target": 500}]},
-        {"id": "ach-chill", "name": "Chill Out", "gs": 10, "req": "Defeat 5 mobs with a single Ice Wand attack.", "how": "Ice Wand drops in Frosted Fjord and Lone Fortress. Play normally until one drops, then restart a mission on the lowest difficulty for a crowded group — ??? is the guide's pick for enemies huddled together."}
+        {
+          "id": "ach-frozen",
+          "name": "Frozen Fists",
+          "gs": 30,
+          "req": "Complete Frosted Fjord without having a melee or ranged weapon equipped at any time.",
+          "how": "Safe route from the guide: unequip both before starting, lowest difficulty, speed-run it. Artefacts do the damage."
+        },
+        {
+          "id": "ach-lone",
+          "name": "Lone Champion",
+          "gs": 50,
+          "req": "Complete Lone Fortress on Adventure or Apocalypse difficulty.",
+          "how": "The Winter equivalent of #26 — same “come back stronger if it feels too hard” rule applies."
+        },
+        {
+          "id": "ach-lost",
+          "name": "Lost in the Snow",
+          "gs": 20,
+          "req": "Complete the Lost Settlement secret mission.",
+          "how": "Unlock: in Frosted Fjord, after the three-button door, take the non-waypoint path at the pillared statue square, then waterfall opening → purple gate / water wheel → stone platform switch → bounce pads to the blue button → water drops → pirate ship door to the scroll. RNG-gated and not shown in the map Secrets count, so expect repeat runs to that point.",
+          "steps": [
+            {
+              "id": "step-lost-unlocked",
+              "label": "Lost Settlement unlocked"
+            }
+          ]
+        },
+        {
+          "id": "ach-smooth",
+          "name": "Smooth Operator",
+          "gs": 10,
+          "req": "Slide a total distance of 500 blocks on ice.",
+          "how": "Usually comes naturally across Winter missions. To force it, find an open ice patch and run in circles for a couple of minutes.",
+          "counters": [
+            {
+              "group": "ice",
+              "target": 500
+            }
+          ]
+        },
+        {
+          "id": "ach-chill",
+          "name": "Chill Out",
+          "gs": 10,
+          "req": "Defeat 5 mobs with a single Ice Wand attack.",
+          "how": "Ice Wand drops in Frosted Fjord and Lone Fortress. Play normally until one drops, then restart a mission on the lowest difficulty for a crowded group — ??? is the guide's pick for enemies huddled together."
+        }
+      ]
+    },
+    {
+      "id": "howling",
+      "filter_label": "Howling Peaks",
+      "title": "Phase 6 · Howling Peaks DLC and title update",
+      "subtitle": "10 achievements, 250G",
+      "intro": "The mountain DLC plus its free title update (Apocalypse Plus and Death Barter). Gale Sanctum is the main mission; Colossal Rampart is the secret one. Post Post-Apocalypse is the gear check of this phase, so leave it until your build handles Apocalypse Plus comfortably.",
+      "achievements": [
+        {
+          "id": "ach-taming-the-storm",
+          "name": "Taming the Storm",
+          "gs": 50,
+          "req": "Complete Gale Sanctum on Adventure or Apocalypse difficulty.",
+          "how": "Story mission of the DLC. Adventure counts, so clear it there first and come back on Apocalypse for loot."
+        },
+        {
+          "id": "ach-rampart-rampage",
+          "name": "Rampart Rampage",
+          "gs": 20,
+          "req": "Complete the Colossal Rampart secret mission.",
+          "how": "Secret mission off the Howling Peaks map. Unlock it from its scroll in Gale Sanctum, then finish it on any difficulty."
+        },
+        {
+          "id": "ach-woolly-wisdom",
+          "name": "Woolly Wisdom",
+          "gs": 10,
+          "req": "Find the chamber dedicated to the humble Llama and make an offering.",
+          "how": "The Llama Lock-in inside Gale Sanctum: find the hidden chamber and complete the wind puzzle to make the offering."
+        },
+        {
+          "id": "ach-whirlwind-warrior",
+          "name": "Whirlwind Warrior",
+          "gs": 10,
+          "req": "Using the Tempest Knife, defeat 10 Mountaineer mobs within 10 seconds.",
+          "how": "Only the plain Tempest Knife counts, not the Resolute or Chill Gale variants. Herd a pack of Mountaineers together, soften them up, then finish with the knife."
+        },
+        {
+          "id": "ach-a-taste-of-their-own-medicine",
+          "name": "A Taste of Their Own Medicine",
+          "gs": 10,
+          "req": "Using the Updraft Tome, cast Updraft on three Wind Callers at once.",
+          "how": "Wait for a group of three Wind Callers to bunch up in Gale Sanctum or the Rampart, then cast once so all three are caught."
+        },
+        {
+          "id": "ach-giant-slayer",
+          "name": "Giant Slayer",
+          "gs": 20,
+          "req": "Defeat a Ravager and a Squall Golem within 5 seconds of each other.",
+          "how": "Bring both down to low health first, then finish them back to back. Co-op makes the timing far easier."
+        },
+        {
+          "id": "ach-herd-mentality",
+          "name": "Herd Mentality",
+          "gs": 20,
+          "req": "Defeat the Tempest Golem while four pets are active.",
+          "how": "Four summoned allies, not cosmetic pets: stack summon artifacts and enchantments so four are alive when the golem dies. Co-op summons help fill the count."
+        },
+        {
+          "id": "ach-dress-for-success",
+          "name": "Dress for Success",
+          "gs": 50,
+          "req": "Complete a Daily Trial with a level III challenge while wearing Emerald Gear.",
+          "how": "Emerald Gear, Opulent Armor, or Gilded Glory all count. Pick a tier III daily trial your build can clear and wear the set for the whole mission."
+        },
+        {
+          "id": "ach-repeat-customer",
+          "name": "Repeat Customer",
+          "gs": 10,
+          "req": "Save yourself by using the Death Barter enchantment twice in a single mission.",
+          "how": "Death Barter spends emeralds instead of a life. Carry plenty of emeralds and let it trigger twice in one mission; a low difficulty with deliberate deaths is the controlled way."
+        },
+        {
+          "id": "ach-post-post-apocalypse",
+          "name": "Post Post-Apocalypse",
+          "gs": 50,
+          "req": "Complete Obsidian Pinnacle on Apocalypse Plus 5 difficulty.",
+          "how": "The endgame gear check. Apocalypse Plus 6 also counts. Bring your best gilded build, or a co-op partner, and expect the Arch-Illager fight to be the wall."
+        }
+      ]
+    },
+    {
+      "id": "flames",
+      "filter_label": "Flames of the Nether",
+      "title": "Phase 7 · Flames of the Nether DLC",
+      "subtitle": "4 achievements, 90G",
+      "intro": "The Nether DLC: Nether Wastes is the main mission and the three secret levels are Nether Fortress, Crimson Forest, and Soul Sand Valley. Small section; the Ancient Hunts that arrived with this update get their own phase next.",
+      "achievements": [
+        {
+          "id": "ach-nether-been-better",
+          "name": "Nether Been Better",
+          "gs": 20,
+          "req": "Complete Nether Wastes on Apocalypse difficulty.",
+          "how": "Main Nether mission on Apocalypse. Clear it on a lower difficulty first to learn the layout and unlock the secret levels."
+        },
+        {
+          "id": "ach-trial-by-fire",
+          "name": "Trial by Fire",
+          "gs": 50,
+          "req": "Complete all secret Nether levels on any Apocalypse Plus difficulty.",
+          "how": "Nether Fortress, Crimson Forest, and Soul Sand Valley, each on Apocalypse Plus 1 or higher. Tick them off as you clear them.",
+          "steps": [
+            {
+              "id": "step-trial-by-fire-nether-fortress",
+              "label": "Nether Fortress"
+            },
+            {
+              "id": "step-trial-by-fire-crimson-forest",
+              "label": "Crimson Forest"
+            },
+            {
+              "id": "step-trial-by-fire-soul-sand-valley",
+              "label": "Soul Sand Valley"
+            }
+          ]
+        },
+        {
+          "id": "ach-acclaimed-acrobat",
+          "name": "Acclaimed Acrobat",
+          "gs": 10,
+          "req": "Achieve 70 hits with a single activation of the Spinblade.",
+          "how": "One activation, 70 hits: spin into the densest pack you can find, ideally with attack-speed help. Crowded Nether fights are good hunting."
+        },
+        {
+          "id": "ach-ear-protection-recommended",
+          "name": "Ear Protection Recommended",
+          "gs": 10,
+          "req": "Activate the Gong of Weakening 6 times in 5 seconds.",
+          "how": "The gong needs souls, so arrive with a full soul bar and a soul-gathering build, then spam it six times inside five seconds."
+        }
+      ]
+    },
+    {
+      "id": "ancient-hunts",
+      "filter_label": "Ancient Hunts",
+      "title": "Phase 8 · Ancient Hunts and camp updates",
+      "subtitle": "6 achievements, 160G",
+      "intro": "Free-update achievements built around Ancient Hunts, gold, and camp merchants. Two warnings: Back to Back needs two-player co-op on the second day of the month, so it is date-gated, and Homecoming is a fiddly three-location checklist.",
+      "achievements": [
+        {
+          "id": "ach-ancient-hunter",
+          "name": "Ancient Hunter",
+          "gs": 50,
+          "req": "Defeat 15 different ancient mobs.",
+          "how": "Different ancients, not 15 kills of the same one. Keep running Ancient Hunts with varied offerings and tick the counter as new ancients fall.",
+          "counters": [
+            {
+              "group": "ancient-mobs",
+              "target": 15
+            }
+          ]
+        },
+        {
+          "id": "ach-a-piglin-s-best-friend",
+          "name": "A Piglin's Best Friend",
+          "gs": 20,
+          "req": "Collect 500 gold over time.",
+          "how": "Gold from Ancient Hunts, counted across all your heroes. Comes naturally while hunting ancients for the achievement above.",
+          "counters": [
+            {
+              "group": "gold",
+              "target": 500
+            }
+          ]
+        },
+        {
+          "id": "ach-seriously-overpowered",
+          "name": "Seriously Overpowered",
+          "gs": 20,
+          "req": "Equip a gilded, unique, fully enchanted weapon.",
+          "how": "A gilded unique from Ancient Hunts with all three enchantment slots at level 3. The hunts above are where the weapon comes from."
+        },
+        {
+          "id": "ach-locally-sourced",
+          "name": "Locally Sourced",
+          "gs": 10,
+          "req": "Have 6 merchants in your camp at once.",
+          "how": "Blacksmith, gift wrapper, village merchant, luxury merchant, mystery merchant, and piglin merchant, all present together. Unlock them through missions and hunts, then check camp.",
+          "steps": [
+            {
+              "id": "step-locally-sourced-blacksmith",
+              "label": "Blacksmith"
+            },
+            {
+              "id": "step-locally-sourced-gift-wrapper",
+              "label": "Gift wrapper"
+            },
+            {
+              "id": "step-locally-sourced-village-merchant",
+              "label": "Village merchant"
+            },
+            {
+              "id": "step-locally-sourced-luxury-merchant",
+              "label": "Luxury merchant"
+            },
+            {
+              "id": "step-locally-sourced-mystery-merchant",
+              "label": "Mystery merchant"
+            },
+            {
+              "id": "step-locally-sourced-piglin-merchant",
+              "label": "Piglin merchant"
+            }
+          ]
+        },
+        {
+          "id": "ach-homecoming",
+          "name": "Homecoming",
+          "gs": 10,
+          "req": "During Ancient Hunts, bring a wolf, a bat and a soul entity to visit familiar locations.",
+          "how": "Three specific trips inside Ancient Hunts: a Tasty Bone wolf to the wolf cave in the Creeper Woods sub-mission, a bat (Spelunker Armor, Cave Crawler, or Sweet Tooth) to Spider Cave, and a Soul Lantern entity to the soul-sand tile in the Soul Sand Valley sub-mission.",
+          "steps": [
+            {
+              "id": "step-homecoming-wolf-to-the-creeper-woods-wolf-cave",
+              "label": "Wolf to the Creeper Woods wolf cave"
+            },
+            {
+              "id": "step-homecoming-bat-to-spider-cave",
+              "label": "Bat to Spider Cave"
+            },
+            {
+              "id": "step-homecoming-soul-entity-to-soul-sand-valley",
+              "label": "Soul entity to Soul Sand Valley"
+            }
+          ]
+        },
+        {
+          "id": "ach-back-to-back",
+          "name": "Back to Back",
+          "gs": 50,
+          "req": "Complete two Ancient Hunts and two Daily Trials, in two-player co-op, on the second day of the month.",
+          "how": "Date-gated and co-op only: on the 2nd of any month, with exactly one partner, clear two Ancient Hunts and two Daily Trials. Plan it with your co-op partner in advance.",
+          "steps": [
+            {
+              "id": "step-back-to-back-ancient-hunt-1-2-player-on-the-2nd",
+              "label": "Ancient Hunt 1 (2-player, on the 2nd)"
+            },
+            {
+              "id": "step-back-to-back-ancient-hunt-2-2-player-on-the-2nd",
+              "label": "Ancient Hunt 2 (2-player, on the 2nd)"
+            },
+            {
+              "id": "step-back-to-back-daily-trial-1-2-player-on-the-2nd",
+              "label": "Daily Trial 1 (2-player, on the 2nd)"
+            },
+            {
+              "id": "step-back-to-back-daily-trial-2-2-player-on-the-2nd",
+              "label": "Daily Trial 2 (2-player, on the 2nd)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden-depths",
+      "filter_label": "Hidden Depths",
+      "title": "Phase 9 · Hidden Depths DLC and title update",
+      "subtitle": "10 achievements, 250G",
+      "intro": "The ocean DLC plus its title update. Abyssal Monument is the main mission, Radiant Ravine the secret one. Several of these are slow-down achievements (bubble column, oxygen), so do them on a low difficulty where nothing can interrupt you.",
+      "achievements": [
+        {
+          "id": "ach-turn-the-tide",
+          "name": "Turn the Tide",
+          "gs": 10,
+          "req": "Complete Abyssal Monument on Apocalypse difficulty.",
+          "how": "Main Hidden Depths mission on Apocalypse. Learn the swimming sections on a lower difficulty first."
+        },
+        {
+          "id": "ach-glow-and-behold",
+          "name": "Glow and Behold",
+          "gs": 50,
+          "req": "Complete the Radiant Ravine secret mission on any Apocalypse Plus difficulty.",
+          "how": "Secret mission, Apocalypse Plus 1 or higher. Unlock Radiant Ravine first, then clear it at the lowest Plus tier your build handles."
+        },
+        {
+          "id": "ach-lost-power",
+          "name": "Lost Power",
+          "gs": 20,
+          "req": "Return the lost conduit to its rightful place.",
+          "how": "In Radiant Ravine: pick up the conduit on the side path between the first and second points of no return and carry it to the volcanic side path near the middle of the Survive the Gauntlet section."
+        },
+        {
+          "id": "ach-iceologer-s-revenge",
+          "name": "Iceologer's Revenge",
+          "gs": 20,
+          "req": "Kill a Glow Squid using an Ice Wand.",
+          "how": "Bring an Ice Wand into the ocean missions and finish a Glow Squid with it. Soften it with other damage first if the wand is weak."
+        },
+        {
+          "id": "ach-gone-fishin",
+          "name": "Gone Fishin'",
+          "gs": 10,
+          "req": "Hit each type of underwater mob with the fishing rod.",
+          "how": "Every underwater mob type needs one fishing-rod hit. Work through the ocean missions rod-first before killing anything."
+        },
+        {
+          "id": "ach-bubble-trouble",
+          "name": "Bubble Trouble",
+          "gs": 10,
+          "req": "Using the Bubble Bow, have 10 mobs bubbled at the same time.",
+          "how": "Shoot into a dense pack until ten are bubbled at once. Low difficulty keeps them alive long enough to stack."
+        },
+        {
+          "id": "ach-seafood-skewer",
+          "name": "Seafood Skewer",
+          "gs": 20,
+          "req": "Defeat 10 mobs with a single Trident explosion.",
+          "how": "One explosion, ten kills: herd a pack together, weaken them, then detonate the trident in the middle."
+        },
+        {
+          "id": "ach-feeling-bubbly",
+          "name": "Feeling Bubbly",
+          "gs": 10,
+          "req": "Relax for 5 minutes in a bubble column.",
+          "how": "Find a bubble column in the ocean missions, clear the area, and sit in it for five minutes. Nothing else required."
+        },
+        {
+          "id": "ach-save-your-breath",
+          "name": "Save Your Breath",
+          "gs": 50,
+          "req": "Survive without oxygen for 60 seconds.",
+          "how": "Stay underwater a full minute without surfacing or using an air pocket. A healing build and low difficulty make the health drain manageable."
+        },
+        {
+          "id": "ach-bad-omen-good-loot",
+          "name": "Bad Omen, Good Loot",
+          "gs": 50,
+          "req": "Complete 10 missions where the difficulty has been modified by a Raid Captain's Banner.",
+          "how": "Ten banner-modified mission completions, any missions. Raid captains drop the banners; spend them on short missions you can clear quickly.",
+          "counters": [
+            {
+              "group": "banner-missions",
+              "target": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echoing-void",
+      "filter_label": "Echoing Void",
+      "title": "Phase 10 · Echoing Void DLC and title update",
+      "subtitle": "10 achievements, 250G",
+      "intro": "The End DLC plus its title update, and the last of the paid story DLC. I Need Them All is the long tail here: every mission item drop in the base game and all DLCs, so it finishes whenever your collection does.",
+      "achievements": [
+        {
+          "id": "ach-to-the-end",
+          "name": "To the End!",
+          "gs": 10,
+          "req": "Travel through the End Portal to the End Wilds.",
+          "how": "Story beat: reach and use the End Portal in the Echoing Void missions."
+        },
+        {
+          "id": "ach-treasure-trove",
+          "name": "Treasure Trove",
+          "gs": 50,
+          "req": "Enter the Stronghold Vault.",
+          "how": "Find and open the vault inside the Stronghold mission. Explore the side paths instead of rushing the objective."
+        },
+        {
+          "id": "ach-heartbreaker",
+          "name": "Heartbreaker",
+          "gs": 50,
+          "req": "Defeat the Vengeful Heart of Ender.",
+          "how": "The Echoing Void boss. Clear it on a comfortable difficulty first; there is no difficulty requirement."
+        },
+        {
+          "id": "ach-take-the-high-road",
+          "name": "Take the High Road",
+          "gs": 20,
+          "req": "Reach the top of the Broken Citadel without ever getting hit by a Shulker.",
+          "how": "A clean climb: dodge or block every Shulker bullet on the way up. Slow and careful beats fast; a hit means restarting the attempt."
+        },
+        {
+          "id": "ach-burning-up",
+          "name": "Burning Up",
+          "gs": 10,
+          "req": "After consuming a Burning Brew, defeat a Mob using a weapon with the Fire Aspect enchantment.",
+          "how": "Drink a Burning Brew, then get a kill with a Fire Aspect weapon while the brew is active. Set it up on a weak mob."
+        },
+        {
+          "id": "ach-diver-s-dozen",
+          "name": "Diver's Dozen",
+          "gs": 10,
+          "req": "Using the Elytra, dive attack 12 enemies at once.",
+          "how": "One dive, twelve enemies: wait for a dense pack in the End Wilds and dive into the middle of it."
+        },
+        {
+          "id": "ach-avoidable",
+          "name": "Avoidable",
+          "gs": 20,
+          "req": "Survive being afflicted by Voided x999.",
+          "how": "Let Voided stack to 999 in the End missions and live through it. Bring healing and do it where the incoming damage is otherwise low."
+        },
+        {
+          "id": "ach-end-run",
+          "name": "End Run",
+          "gs": 20,
+          "req": "Defeat a total of 1,000 Enderlings (Watchling, Blastling, Snareling) with an Obsidian Claymore.",
+          "how": "A straight grind with the Obsidian Claymore (The Starless Night also counts). Farm the End missions and tick the counter as you go.",
+          "counters": [
+            {
+              "group": "enderlings",
+              "target": 1000
+            }
+          ]
+        },
+        {
+          "id": "ach-the-eponymous-squid",
+          "name": "The Eponymous Squid",
+          "gs": 10,
+          "req": "That was strange...",
+          "how": "In Squid Coast, find and press the four buttons scattered next to sunflower patches to trigger the glow squid party."
+        },
+        {
+          "id": "ach-i-need-them-all",
+          "name": "I Need Them All",
+          "gs": 50,
+          "req": "Unlock all mission item drops in the base game and DLCs.",
+          "how": "The collection achievement: every mission's item drops unlocked across base game and DLC. It pops last, whenever the final drop unlocks, so check the mission select screens for what is still locked."
+        }
+      ]
+    },
+    {
+      "id": "cloudy-climb",
+      "filter_label": "Cloudy Climb",
+      "title": "Phase 11 · Cloudy Climb (Season 1 update)",
+      "subtitle": "10 achievements, 220G",
+      "intro": "The free Season 1 update: the Tower, seasonal adventure ranks, and camp secrets. Tower runs are the spine here, and the rank achievements ride along with them.",
+      "achievements": [
+        {
+          "id": "ach-pet-the-dog",
+          "name": "Pet the Dog",
+          "gs": 10,
+          "req": "\"Who's a good wolf? You are! Yes, you are.\"",
+          "how": "Interact with the wolf at camp. That is the whole achievement."
+        },
+        {
+          "id": "ach-staff-only",
+          "name": "Staff Only",
+          "gs": 10,
+          "req": "You aren't supposed to be here!",
+          "how": "In camp, use a Light Feather to jump the south-west rail toward the Tower, then drop down to the hidden entrance door of the Tower Secret."
+        },
+        {
+          "id": "ach-tower-power",
+          "name": "Tower Power",
+          "gs": 10,
+          "req": "Complete a tower run on Adventure difficulty.",
+          "how": "Finish a full Tower run on Adventure. Learn the vendor and floor rhythm here before the Apocalypse run."
+        },
+        {
+          "id": "ach-indomitable",
+          "name": "Indomitable",
+          "gs": 50,
+          "req": "Complete a tower run on Apocalypse difficulty.",
+          "how": "Full Tower run on Apocalypse. Build for sustain; the vendors between floors are there to patch holes in your gear."
+        },
+        {
+          "id": "ach-fashionable-climber",
+          "name": "Fashionable Climber",
+          "gs": 10,
+          "req": "Acquire a melee weapon, ranged weapon, armour and artefact while climbing the tower.",
+          "how": "Pick up all four gear types during a single Tower climb. Vendor purchases and floor drops both count."
+        },
+        {
+          "id": "ach-meet-and-greet",
+          "name": "Meet and Greet",
+          "gs": 10,
+          "req": "Make a purchase from each of the tower's vendors.",
+          "how": "Buy something from every Tower vendor type across your runs: Guildsmith, Enchantsmith, and Powersmith.",
+          "steps": [
+            {
+              "id": "step-meet-and-greet-guildsmith-purchase",
+              "label": "Guildsmith purchase"
+            },
+            {
+              "id": "step-meet-and-greet-enchantsmith-purchase",
+              "label": "Enchantsmith purchase"
+            },
+            {
+              "id": "step-meet-and-greet-powersmith-purchase",
+              "label": "Powersmith purchase"
+            }
+          ]
+        },
+        {
+          "id": "ach-golden-gauntlet",
+          "name": "Golden Gauntlet",
+          "gs": 50,
+          "req": "Complete Gauntlet of Gales on Apocalypse difficulty with the golden parrot as your companion.",
+          "how": "Gauntlet of Gales on Apocalypse with the golden parrot companion equipped for the mission."
+        },
+        {
+          "id": "ach-so-many-stairs",
+          "name": "So Many Stairs!",
+          "gs": 50,
+          "req": "Clear 100 Tower floors.",
+          "how": "Cumulative across all Tower runs. It arrives on its own while you chase the other Tower achievements.",
+          "counters": [
+            {
+              "group": "tower-floors",
+              "target": 100
+            }
+          ]
+        },
+        {
+          "id": "ach-well-seasoned",
+          "name": "Well-Seasoned",
+          "gs": 10,
+          "req": "Reach seasonal adventure rank 10.",
+          "how": "Seasonal adventure progress from Tower and seasonal play. This counter is shared with Trendsetter below.",
+          "counters": [
+            {
+              "group": "seasonal-rank",
+              "target": 10
+            }
+          ]
+        },
+        {
+          "id": "ach-trendsetter",
+          "name": "Trendsetter",
+          "gs": 10,
+          "req": "Reach seasonal adventure rank 25.",
+          "how": "Rank 25 in the seasonal adventure. Keep climbing; the counter above tracks both rank achievements.",
+          "counters": [
+            {
+              "group": "seasonal-rank",
+              "target": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luminous-night",
+      "filter_label": "Luminous Night",
+      "title": "Phase 12 · Luminous Night (Season 2 update)",
+      "subtitle": "10 achievements, 280G",
+      "intro": "The free Season 2 update: more Tower, weekly challenges, and cosmetic achievements. Goal-Driven needs ten weekly challenges, so it is time-gated by the calendar, and So Last Season needs a full Season 1 cosmetic set.",
+      "achievements": [
+        {
+          "id": "ach-tower-tourist",
+          "name": "Tower Tourist",
+          "gs": 20,
+          "req": "Encounter 15 different biomes in your Tower adventures.",
+          "how": "Different Tower biomes across runs. Keep climbing and the variety accumulates.",
+          "counters": [
+            {
+              "group": "tower-biomes",
+              "target": 15
+            }
+          ]
+        },
+        {
+          "id": "ach-goal-driven",
+          "name": "Goal-Driven",
+          "gs": 50,
+          "req": "Complete 10 Weekly Challenges.",
+          "how": "Ten weekly challenges, so at least ten weeks of checking in. Tick the counter each week you clear one.",
+          "counters": [
+            {
+              "group": "weekly-challenges",
+              "target": 10
+            }
+          ]
+        },
+        {
+          "id": "ach-daily-destroyer",
+          "name": "Daily Destroyer",
+          "gs": 10,
+          "req": "Complete 3 Daily Trials in 1 day.",
+          "how": "Three Daily Trial completions inside one calendar day. Set aside a day and run them back to back.",
+          "counters": [
+            {
+              "group": "daily-trials-day",
+              "target": 3
+            }
+          ]
+        },
+        {
+          "id": "ach-hot-footed-hero",
+          "name": "Hot-Footed Hero",
+          "gs": 50,
+          "req": "Complete Cacti Canyon in under 5 minutes.",
+          "how": "A speedrun: lowest difficulty, speed gear, skip optional fights and chests, straight to the boss."
+        },
+        {
+          "id": "ach-creeper-in-the-woods",
+          "name": "Creeper In The Woods",
+          "gs": 10,
+          "req": "Complete Creeper Woods on Apocalypse difficulty, without defeating any mobs.",
+          "how": "A pacifist run on Apocalypse: roll past everything, let summons stay home, and finish the mission with zero kills."
+        },
+        {
+          "id": "ach-how-does-it-all-fit",
+          "name": "How Does It All Fit?",
+          "gs": 10,
+          "req": "Store 50 items in the Storage Chest.",
+          "how": "Fill the camp Storage Chest with 50 items. Dump spare gear in instead of salvaging it until this pops.",
+          "counters": [
+            {
+              "group": "storage-items",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-back-from-whence-you-came",
+          "name": "Back From Whence You Came!",
+          "gs": 50,
+          "req": "Defeat 10 Wildfires.",
+          "how": "Ten Wildfire kills, found in the Nether missions. Farm Nether Wastes and the secret Nether levels.",
+          "counters": [
+            {
+              "group": "wildfires",
+              "target": 10
+            }
+          ]
+        },
+        {
+          "id": "ach-mine-is-cuter-than-yours",
+          "name": "Mine Is Cuter Than Yours!",
+          "gs": 10,
+          "req": "Defeat the Redstone Monstrosity with any Ministrosity Pet equipped.",
+          "how": "Equip a Ministrosity pet, then kill the Redstone Monstrosity in Redstone Mines. Any difficulty."
+        },
+        {
+          "id": "ach-same-to-you-buddy",
+          "name": "Same To You, Buddy!",
+          "gs": 20,
+          "req": "Use the Abomination Roar emote at the Jungle Abomination.",
+          "how": "During the Jungle Abomination fight in Overgrown Temple, use the Abomination Roar emote at it."
+        },
+        {
+          "id": "ach-so-last-season",
+          "name": "So Last Season",
+          "gs": 50,
+          "req": "Complete a mission with a full set of cosmetics (Cape, Pet, Emote, Flairs) from a previous season.",
+          "how": "A full Season 1 cosmetic set equipped at once: cape, pet, emote, and flairs, then complete any mission. If you missed Season 1, check the Tower vendors for the pieces."
+        }
+      ]
+    },
+    {
+      "id": "fauna-faire",
+      "filter_label": "Fauna Faire",
+      "title": "Phase 13 · Fauna Faire (Season 3 update)",
+      "subtitle": "10 achievements, 250G",
+      "intro": "The free Season 3 update and the last achievements added to the game. Treetop Tangle is the new mission; the rest is Tower, emotes, and one very committed bee build.",
+      "achievements": [
+        {
+          "id": "ach-treetop-trespasser",
+          "name": "Treetop Trespasser",
+          "gs": 10,
+          "req": "Complete Treetop Tangle wearing the Root Rot armour.",
+          "how": "Wear Root Rot armour (Black Spot Armor also counts) for the whole Treetop Tangle mission."
+        },
+        {
+          "id": "ach-treetop-untangled",
+          "name": "Treetop Untangled",
+          "gs": 20,
+          "req": "Complete Treetop Tangle on any Apocalypse Plus difficulty.",
+          "how": "Same mission on Apocalypse Plus 1 or higher. Can be combined with the armour run above if your build allows."
+        },
+        {
+          "id": "ach-desert-dynamo",
+          "name": "Desert Dynamo",
+          "gs": 50,
+          "req": "Complete Desert Temple in under 4 minutes.",
+          "how": "Speedrun rules: lowest difficulty, speed gear, no optional detours."
+        },
+        {
+          "id": "ach-adorable-explorer",
+          "name": "Adorable Explorer",
+          "gs": 10,
+          "req": "Complete Lower Temple on Apocalypse difficulty with the desert rabbit as your companion.",
+          "how": "Lower Temple on Apocalypse with the desert rabbit companion equipped."
+        },
+        {
+          "id": "ach-same-to-you-mate-2-0",
+          "name": "Same To You, Mate 2.0",
+          "gs": 20,
+          "req": "Use the Horse Ride emote at a Skeleton Horseman.",
+          "how": "Find a Skeleton Horseman and use the Horse Ride emote at it."
+        },
+        {
+          "id": "ach-customised-customer",
+          "name": "Customised Customer",
+          "gs": 10,
+          "req": "Make use of the Enchantsmith's services 3 times.",
+          "how": "Use the Tower Enchantsmith three times across your climbs.",
+          "counters": [
+            {
+              "group": "enchantsmith-uses",
+              "target": 3
+            }
+          ]
+        },
+        {
+          "id": "ach-thanks-but-no-thanks",
+          "name": "Thanks But No Thanks!",
+          "gs": 50,
+          "req": "Complete a tower without using the services of the Guildsmith, Enchantsmith or Powersmith.",
+          "how": "A full Tower run with no vendor services at all. Go in with a build that needs no patching, on the lowest difficulty that counts."
+        },
+        {
+          "id": "ach-alpha-centurion",
+          "name": "Alpha Centurion",
+          "gs": 20,
+          "req": "Defeat 100 Tower Guards.",
+          "how": "Cumulative Tower Guard kills across runs. Comes naturally while climbing.",
+          "counters": [
+            {
+              "group": "tower-guards",
+              "target": 100
+            }
+          ]
+        },
+        {
+          "id": "ach-soul-powered",
+          "name": "Soul Powered",
+          "gs": 10,
+          "req": "Use the Soul Totem of Casting 50 times.",
+          "how": "Fifty Soul Totem of Casting activations, cumulative. Equip it and spam it through easy missions.",
+          "counters": [
+            {
+              "group": "soul-totem-uses",
+              "target": 50
+            }
+          ]
+        },
+        {
+          "id": "ach-a-b-bee-bee-bee-bee-bee",
+          "name": "A, B, Bee, Bee, Bee, Bee, Bee",
+          "gs": 50,
+          "req": "Summon 15 Bees at once.",
+          "how": "Stack every bee source: Beehive or Beenest armor, Busy Bee on a melee weapon, Tumblebee on armor, and two Buzzy Nest artifacts, each summoning three bees. Trigger them together in a fight."
+        }
       ]
     }
   ]
