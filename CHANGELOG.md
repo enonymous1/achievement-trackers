@@ -8,6 +8,11 @@ versioned; the git log is the release history.
 
 ### Added
 
+- Heroes of Might and Magic: Olden Era (#35), a dated
+  snapshot of the Game Preview list: 22 achievements /
+  1,000G across tutorial, modes, the Act I campaign with
+  its Temple/Necropolis Mission 5 branch, and the finale.
+  Only Act I is released, so the list will grow.
 - **The Bard's Tale ARPG: Remastered and Resnarkled** as game
   #33: full list, 51 achievements / 1,000G, in five sections
   (Chapters I-IV, V-VIII, IX-XIII, collectibles, difficulty).
@@ -22,7 +27,7 @@ versioned; the git log is the release history.
   missable; counters for the 23 unique ornaments, 5,000
   decorations, and buried treasures, sub-steps for the three
   gadgets.
-- Library now 34 games · 1,418 achievements · 41,045G.
+- Library now 35 games · 1,440 achievements · 42,045G.
 - Grinch 2 header art from the Xbox store page (SuperHeroArt,
   CDN-resized to 850x478, credited to Outright Games Ltd.),
   since SteamGridDB and RAWG have no entry for the title yet;

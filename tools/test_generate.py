@@ -763,6 +763,27 @@ class TestXboxValidation(unittest.TestCase):
             "https://store-images.s-microsoft.com/"))
         self.assertEqual(game["header_art"]["source"], "Xbox store")
 
+    def test_olden_era_snapshot(self):
+        # Game #35 (2026-12-27): Game Preview snapshot, Act I only,
+        # 22 / 1,000G in six sections. The list will grow as later
+        # acts ship; extending it should update this test, not
+        # renumber existing cards.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "heroes-of-might-and-magic-olden-era.json"
+                           ).read_text())
+        validate_game("heroes-of-might-and-magic-olden-era.json",
+                      game)
+        self.assertEqual(game["_total_count"], 22)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in game["sections"]],
+            [(2, 175), (3, 150), (8, 325), (4, 125), (3, 100),
+             (2, 125)])
+        self.assertIn("snapshot", game["scope_note"].lower())
+
     def test_minecraft_dungeons_full_list(self):
         # Game #1 completed 2026-12-25: full Xbox list, base +
         # all DLC/seasonal updates, 104 / 3,000G in 13 sections

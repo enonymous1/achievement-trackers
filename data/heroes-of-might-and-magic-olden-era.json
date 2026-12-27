@@ -1,0 +1,263 @@
+{
+  "slug": "heroes-of-might-and-magic-olden-era",
+  "title": "Heroes of Might and Magic: Olden Era",
+  "tagline": "Game Preview snapshot: tutorial, three modes, and the Act I campaign with its Temple and Necropolis branch.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/63cc98ed634be08d47fd9a3c5f3b61e7.jpg",
+    "credit": "Yoshi Nakamoto",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Sections run in play order: tutorial and modes first, then Act I by mission, with the two Mission 5 branches side by side and the finale last.",
+  "scope_note": "Dated snapshot, December 27, 2026: the game is in Xbox Game Preview (since April 30, 2026) with only Act I of the campaign released, so this is the full current Xbox list, 22 achievements / 1,000G, and it will grow as later acts ship. Most campaign achievements are missable inside their mission, and the Mission 5 branch split means both routes must be played (keep a save before the end of Mission 4). A built-in developer cheat panel reportedly does not block achievements and can cut completion to under two hours; the route notes here assume honest play.",
+  "total_count": 22,
+  "total_gs": 1000,
+  "storage_key": "olden-era-tracker-v1",
+  "sources": [
+    {
+      "label": "XCT.live: Achievements and walkthrough",
+      "url": "https://xct.live/game/2026289722/heroes-of-might-and-magic-olden-era-game-preview"
+    },
+    {
+      "label": "Common Sense Gamer: 100% Achievement Guide",
+      "url": "https://commonsensegamer.com/olden-era-100-achievements-guide/"
+    },
+    {
+      "label": "Xbox store: Game Preview listing",
+      "url": "https://www.xbox.com/en-US/games/store/-/9P2TFCCRKMRD"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tutorial",
+      "filter_label": "Tutorial",
+      "title": "Tutorial and challenges",
+      "subtitle": "2 achievements, 175G",
+      "intro": "Start here. The main tutorial is two guided missions, and the eight Challenges live in their own main-menu entry, despite the achievement calling them tutorial challenges.",
+      "achievements": [
+        {
+          "id": "ach-basic-education",
+          "name": "Basic Education",
+          "gs": 75,
+          "req": "Complete the main tutorial.",
+          "how": "Finish both tutorial missions, Gameplay Basics and the Advanced Tutorial that unlocks after it. Worth doing even for series veterans to learn the new mechanics."
+        },
+        {
+          "id": "ach-bachelor-of-heroism",
+          "name": "Bachelor of Heroism",
+          "gs": 100,
+          "req": "Complete all tutorial challenges.",
+          "how": "Clear all eight maps in the Challenges entry on the main menu. There are no separate tutorial challenges; this is what the description means. A few are genuinely tricky, so treat them as lessons, not formalities.",
+          "counter": {
+            "group": "tutorial-challenges",
+            "label": "Challenges",
+            "target": 8,
+            "unit": "maps"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "filter_label": "Modes",
+      "title": "Game modes",
+      "subtitle": "3 achievements, 150G",
+      "intro": "One achievement per mode, and each only asks you to play a game, not finish or win it. Start one of each and they pop.",
+      "achievements": [
+        {
+          "id": "ach-just-one-more-turn",
+          "name": "Just One More Turn",
+          "gs": 50,
+          "req": "Play a Classic game.",
+          "how": "Quick Start from the menu, or set up a custom Classic game. Starting is enough; finishing is optional, though you will probably want to."
+        },
+        {
+          "id": "ach-duel-of-champions",
+          "name": "Duel of Champions",
+          "gs": 50,
+          "req": "Play a Single Hero game.",
+          "how": "Create a custom game and pick Single Hero instead of Classic."
+        },
+        {
+          "id": "ach-welcome-to-the-thunderdome",
+          "name": "Welcome to the Thunderdome!",
+          "gs": 50,
+          "req": "Play an Arena game.",
+          "how": "Start a custom Arena mode game."
+        }
+      ]
+    },
+    {
+      "id": "act-1",
+      "filter_label": "Act I",
+      "title": "Act I campaign, missions 1 to 4",
+      "subtitle": "8 achievements, 325G",
+      "intro": "Most of the list lives in the campaign, and most of it is missable inside its mission. Save often, and keep a save from before the end of Mission 4: the campaign branches there, and each branch carries achievements the other cannot earn.",
+      "achievements": [
+        {
+          "id": "ach-ariadnes-mercy",
+          "name": "Ariadne's Mercy",
+          "gs": 50,
+          "req": "Ensure at least one minotaur survives at the end of the Garner Hills mission.",
+          "how": "Mission 1. Keep at least one minotaur in your army alive through the final fight. Save before the mission's big battles so a bad trade does not cost you a replay."
+        },
+        {
+          "id": "ach-lernaean-solutions",
+          "name": "Lernaean Solutions",
+          "gs": 25,
+          "req": "Recruit Infernal Hydras during the Into the Woods mission.",
+          "how": "Mission 2. The hydras join for 30 crystals where they wait on the map. Recruit them before reaching the burning castle; after that point the chance is gone for this run."
+        },
+        {
+          "id": "ach-whimsical-entourage",
+          "name": "Whimsical Entourage",
+          "gs": 50,
+          "req": "Recruit all Kittenhorn squads during the Into the Woods mission.",
+          "how": "Mission 2, same deadline: recruit the first squad before the burning castle. There are five squads marked with red crystals, costing 15 crystals for the first and 10 each for the rest, 55 in total, so hoard crystals on this map.",
+          "counter": {
+            "group": "kittenhorn-squads",
+            "label": "Kittenhorns",
+            "target": 5,
+            "unit": "squads"
+          }
+        },
+        {
+          "id": "ach-double-trouble",
+          "name": "Double Trouble",
+          "gs": 25,
+          "req": "Recruit Lafiur.",
+          "how": "Automatic: Lafiur joins you when you finish Mission 2, Into the Woods."
+        },
+        {
+          "id": "ach-it-fills-you-with-determination",
+          "name": "It Fills You with Determination",
+          "gs": 50,
+          "req": "Pursue and catch up with the warlock during the Burning Hearts mission.",
+          "how": "Mission 3. Find the hero marked with a question mark in the area ringed by Infiltrators, beat the guards, then follow her through the portal and run her down through the second portal."
+        },
+        {
+          "id": "ach-might-over-right",
+          "name": "Might over Right",
+          "gs": 50,
+          "req": "Defeat Old Pilgrim during the Burning Hearts mission.",
+          "how": "Mission 3. Visit the Old Pilgrim in the bottom-left of the map before settling the Temple and Grove fight, refuse to aid him, and beat him. It is a hard battle, so come prepared rather than wandering in."
+        },
+        {
+          "id": "ach-patience-is-a-virtue",
+          "name": "Patience is a Virtue",
+          "gs": 50,
+          "req": "Solve the mystery of the Shard of Serenity during the Neverending Conflict mission.",
+          "how": "Mission 4. Take Klastor's quest by the armored corpse, sneak the reports out of Sunspire via the scout, then go through the purple portal east of the map center. The shard will not let you take it at first: end a full day standing next to it and pick it up the next day."
+        },
+        {
+          "id": "ach-achievement",
+          "name": "AcHiEvEmEnT!!!",
+          "gs": 25,
+          "req": "Use the pixies' scrolls like PROPERLY during the Neverending Conflict mission.",
+          "how": "Mission 4. The pixies hand you scrolls to test: equip each one before a battle and use it at least once, four scrolls across four separate fights. Do this early while enemies remain, and do not leave it until the map is cleared.",
+          "counter": {
+            "group": "pixie-scrolls",
+            "label": "Scrolls tested",
+            "target": 4,
+            "unit": "battles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "temple-branch",
+      "filter_label": "Temple branch",
+      "title": "Temple branch: Saving the Knight and Renegade",
+      "subtitle": "4 achievements, 125G",
+      "intro": "One of the two Mission 5 branches. Play this route, then reload your pre-branch save and play the Necropolis route for the rest. Valentina and Galthran both join on either route, just at different points.",
+      "achievements": [
+        {
+          "id": "ach-once-tempted-always-rebuked",
+          "name": "Once Tempted, Always Rebuked",
+          "gs": 50,
+          "req": "Resist the Dragonfly King's herald during the Saving the Knight mission.",
+          "how": "Mission 5A. When the Hive Waurm messenger makes the Dragonfly King's offer, refuse to pledge."
+        },
+        {
+          "id": "ach-something-lingers-unfinished",
+          "name": "Something lingers, unfinished",
+          "gs": 25,
+          "req": "Forget to fulfill your promise to the Troglodyte in the Saving the Knight mission.",
+          "how": "Mission 5A. Accept the Troglodyte's quest to defeat the hydras, park the Troglodyte in a Remote Foothold, then beat the hydras and enter the portal beside them without going back. Finishing the mission with the promise unkept pops it."
+        },
+        {
+          "id": "ach-lost-knight",
+          "name": "Lost Knight",
+          "gs": 25,
+          "req": "Recruit Valentina.",
+          "how": "Automatic on this route: Valentina joins at the end of Saving the Knight. On the Necropolis route she joins in Mission 6 instead."
+        },
+        {
+          "id": "ach-necronomino",
+          "name": "NecronomiNO!",
+          "gs": 25,
+          "req": "Destroy all the amplifiers in the Renegade mission.",
+          "how": "Mission 6 on the Temple branch. Destroy all three amplifiers that keep restoring the fog of war. If you promise Thant a favor, his item handles the first and you only fight for the last two.",
+          "counter": {
+            "group": "amplifiers",
+            "label": "Amplifiers",
+            "target": 3,
+            "unit": "destroyed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "necropolis-branch",
+      "filter_label": "Necropolis branch",
+      "title": "Necropolis branch: Deal with a Vampire and Corruption",
+      "subtitle": "3 achievements, 100G",
+      "intro": "The other Mission 5 branch, reached by reloading your save from before the end of Mission 4 (or an autosave) after finishing the Temple route, or the other way round.",
+      "achievements": [
+        {
+          "id": "ach-a-fiery-negotiation",
+          "name": "A Fiery Negotiation",
+          "gs": 50,
+          "req": "Resist the Dragonfly King's herald during the Deal with a Vampire mission.",
+          "how": "Mission 5B, the Necropolis-route mirror of Once Tempted, Always Rebuked: refuse the herald's offer."
+        },
+        {
+          "id": "ach-noble-assistance",
+          "name": "Noble Assistance",
+          "gs": 25,
+          "req": "Recruit lord Galthran.",
+          "how": "Automatic on this route, during Deal with a Vampire. On the Temple route Galthran joins in Mission 6 instead, so either way he is not missable."
+        },
+        {
+          "id": "ach-guarding-the-guardian",
+          "name": "Guarding the Guardian",
+          "gs": 25,
+          "req": "Save an angel during the Corruption mission.",
+          "how": "Mission 6 on the Necropolis branch. Defeat each Temple faction hero at least once to open the way to the caged angel, then go rescue it."
+        }
+      ]
+    },
+    {
+      "id": "finale",
+      "filter_label": "Finale",
+      "title": "Finale: Alvar Diruil and Act I",
+      "subtitle": "2 achievements, 125G",
+      "intro": "The branches reconverge for the act's closing missions. Blessed be the Meek is the list's hardest honest achievement; Act I itself is automatic.",
+      "achievements": [
+        {
+          "id": "ach-blessed-be-the-meek",
+          "name": "Blessed be the Meek",
+          "gs": 25,
+          "req": "Save all Alvarian peasants during the Alvar Diruil mission.",
+          "how": "The Dragonfly King attacks on Month 1, Week 4, Day 7. Before then, park a hero in front of each village, matching heroes to terrain so nobody eats a movement penalty (Gunnar for the Dungeon villages, Valentina on the right side, Galthran and Lafiur on theirs). When the choice of who to leave behind comes, visit the villages, run for the exit, and make sure the hero left behind is inside the castle when the King arrives. Movement artifacts and spells help. Expect a retry."
+        },
+        {
+          "id": "ach-act-i",
+          "name": "Act I",
+          "gs": 100,
+          "req": "Complete Act I of the campaign.",
+          "how": "Automatic when you finish the act's final mission, whichever branch you took."
+        }
+      ]
+    }
+  ]
+}

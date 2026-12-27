@@ -39,8 +39,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 34 games · 1,418 achievements ·
-41,045G) and links to this repo.
+totals the whole library (currently: 35 games · 1,440 achievements ·
+42,045G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -121,7 +121,8 @@ committed rather than built on deploy.
 | Batman: The Enemy Within | 30 | 1,000G | Full game, five episodes; story-only, nothing missable |
 | The Bard's Tale ARPG: Remastered and Resnarkled | 51 | 1,000G | Full game; one Olde School run, missables flagged |
 | The Grinch 2: Saving Christmas | 23 | 1,000G | Full game; nothing missable |
-| **Total** | **1,418** | **41,045G** | |
+| Heroes of Might and Magic: Olden Era | 22 | 1,000G | Game Preview snapshot (Dec 2026); Act I only, branch split |
+| **Total** | **1,440** | **42,045G** | |
 
 ## Prerequisites
 
