@@ -1,0 +1,242 @@
+{
+  "slug": "the-grinch-2-saving-christmas",
+  "title": "The Grinch 2: Saving Christmas",
+  "tagline": "Twenty-three levels, twenty-three ornaments, one very decorated tree. Nothing is missable, so sweep at your own pace.",
+  "order_note": "Sections follow the worlds in play order, with the hub unlocks last. Numbers are typical unlock order, not a strict rule.",
+  "scope_note": "Full Xbox list: 23 achievements / 1,000G, no DLC, nothing permanently missable. Complete all 23 levels (tutorial plus four worlds of five), hang the 23 unique ornaments found before each exit portal, and collect 5,000 decorations for Cindy-Lou's Who-ville Square enhancements. TrueAchievements estimates 4 to 5 hours.",
+  "total_count": 23,
+  "total_gs": 1000,
+  "storage_key": "grinch-2-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/The-Grinch-2-Saving-Christmas/achievements"
+    },
+    {
+      "label": "XboxDB: Achievements",
+      "url": "https://xboxdb.dev/en-us/games/the-grinch-2-saving-christmas-9NH5JM5SM6Z9/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tutorial-cave",
+      "filter_label": "Tutorial and Cave",
+      "title": "Tutorial and Grinch's Cave",
+      "subtitle": "8 achievements, 310G",
+      "intro": "The first world teaches the moves: Max buttons, locked doors, rolling snowballs, and the Jetpack. Nothing in this game is permanently missable; levels can be replayed.",
+      "achievements": [
+        {
+          "id": "ach-a-jumping-grump",
+          "name": "A Jumping Grump!",
+          "gs": 40,
+          "req": "Jump on a bed.",
+          "how": "Find a bed early on and jump on it. The Grinch's own cave quarters are the obvious spot."
+        },
+        {
+          "id": "ach-open-seussame",
+          "name": "Open Seussame!",
+          "gs": 40,
+          "req": "Open a locked door.",
+          "how": "Story progress: locked doors and their keys are part of the level flow, so this pops naturally."
+        },
+        {
+          "id": "ach-snowball-fall",
+          "name": "Snowball Fall!",
+          "gs": 10,
+          "req": "Get hit by a rolling snowball.",
+          "how": "Let a rolling snowball hit you instead of dodging it. Introduced in the tutorial levels."
+        },
+        {
+          "id": "ach-acts-of-max",
+          "name": "Acts of Max!",
+          "gs": 10,
+          "req": "Use Max to bop a button.",
+          "how": "Send Max onto a button when the level asks for it. Also the co-op partner's job, if you are playing together."
+        },
+        {
+          "id": "ach-cool-tool",
+          "name": "Cool Tool!",
+          "gs": 10,
+          "req": "Pick up your first gadget.",
+          "how": "The Jetpack in tutorial level 3 is the first gadget. Gadgets are picked up in-level, not permanent equipment."
+        },
+        {
+          "id": "ach-out-of-fuel",
+          "name": "Out of Fuel!",
+          "gs": 40,
+          "req": "Use up all of your Jetpack's fuel.",
+          "how": "Hold the Jetpack thrust until the tank is empty. Easy in the level where you first get it."
+        },
+        {
+          "id": "ach-classes-passed",
+          "name": "Classes Passed!",
+          "gs": 80,
+          "req": "Complete the tutorial levels.",
+          "how": "Three tutorial levels. Grab the gadget achievements above while you are in them."
+        },
+        {
+          "id": "ach-brave-the-cave",
+          "name": "Brave the Cave!",
+          "gs": 80,
+          "req": "Complete all Grinch's Cave levels.",
+          "how": "All five Cave levels. Each level's unique ornament sits just before the exit portal, so finishing a level and collecting its ornament are the same trip."
+        }
+      ]
+    },
+    {
+      "id": "crumpit-gadgets",
+      "filter_label": "Crumpit and Gadgets",
+      "title": "Mt. Crumpit and the gadget set",
+      "subtitle": "9 achievements, 350G",
+      "intro": "The remaining two gadgets arrive here, and most of the one-off stunts with them. Smash objects with the candy canes as you go: decorations are the currency for the hub unlocks in the final section.",
+      "achievements": [
+        {
+          "id": "ach-tool-tag",
+          "name": "Tool Tag!",
+          "gs": 80,
+          "req": "Pick up each gadget once.",
+          "how": "Three gadgets, introduced in order: Jetpack in level 3, Rocket Skates in level 5, Snowball Maker in level 7.",
+          "steps": [
+            {
+              "id": "step-tool-tag-jetpack-level-3",
+              "label": "Jetpack (level 3)"
+            },
+            {
+              "id": "step-tool-tag-rocket-skates-level-5",
+              "label": "Rocket Skates (level 5)"
+            },
+            {
+              "id": "step-tool-tag-snowball-maker-level-7",
+              "label": "Snowball Maker (level 7)"
+            }
+          ]
+        },
+        {
+          "id": "ach-nice-on-the-ice",
+          "name": "Nice on the Ice!",
+          "gs": 10,
+          "req": "Slide for at least 5 consecutive seconds on ice using Rocket Skates.",
+          "how": "Find a long ice stretch on Mt. Crumpit, build speed with the skates, and hold the slide for five seconds without crashing."
+        },
+        {
+          "id": "ach-a-dashing-crash",
+          "name": "A Dashing Crash!",
+          "gs": 10,
+          "req": "Crash while using the Rocket Skates.",
+          "how": "Skate straight into a wall or obstacle. The companion piece to the ice slide above."
+        },
+        {
+          "id": "ach-freeze-a-foe",
+          "name": "Freeze-A-Foe!",
+          "gs": 40,
+          "req": "Freeze a foe with a snowball.",
+          "how": "With the Snowball Maker from level 7, keep firing at one enemy until it freezes solid."
+        },
+        {
+          "id": "ach-big-bang-box",
+          "name": "Big-Bang Box!",
+          "gs": 10,
+          "req": "Activate an exploding box.",
+          "how": "Jump on an exploding box to set it off, then move clear."
+        },
+        {
+          "id": "ach-squeaky-thief",
+          "name": "Squeaky Thief!",
+          "gs": 40,
+          "req": "Recover a stolen item from a mouse.",
+          "how": "Carry a repeating ornament, let a mouse steal it, then chase the mouse down and hit it to recover the item. Level 1 works for this."
+        },
+        {
+          "id": "ach-treasure-s-a-pleasure",
+          "name": "Treasure's A Pleasure!",
+          "gs": 40,
+          "req": "Use Max to sniff out 5 buried treasures.",
+          "how": "When Max sniffs at a spot, dig there. Five buried treasures across the game; watch for his cues as you explore.",
+          "counters": [
+            {
+              "group": "buried-treasures",
+              "target": 5
+            }
+          ]
+        },
+        {
+          "id": "ach-decoration-celebration",
+          "name": "Decoration Celebration!",
+          "gs": 40,
+          "req": "Collect multiple decorations all at once, and jump for joy!",
+          "how": "Smash a stack of boxes with the candy canes so several decorations release together, collect them in one go, and jump repeatedly."
+        },
+        {
+          "id": "ach-jump-on-crumpit",
+          "name": "Jump on Crumpit!",
+          "gs": 80,
+          "req": "Complete all Mt. Crumpit levels.",
+          "how": "All five Mt. Crumpit levels, ornaments included."
+        }
+      ]
+    },
+    {
+      "id": "whoville-hub",
+      "filter_label": "Who-wood and Who-ville",
+      "title": "Who-wood, Who-ville, and the hub tree",
+      "subtitle": "6 achievements, 340G",
+      "intro": "The finish line is hub bookkeeping: hang the 23 ornaments, bank 5,000 decorations for Cindy-Lou's five enhancements, and read both books by the tree.",
+      "achievements": [
+        {
+          "id": "ach-out-of-the-woods",
+          "name": "Out of the Woods!",
+          "gs": 80,
+          "req": "Complete all Who-wood levels.",
+          "how": "All five Who-wood levels."
+        },
+        {
+          "id": "ach-who-ville-skill-thrill",
+          "name": "Who-ville Skill Thrill!",
+          "gs": 80,
+          "req": "Complete all Who-ville levels.",
+          "how": "All five Who-ville levels, which finishes the 23-level run with the tutorials and earlier worlds."
+        },
+        {
+          "id": "ach-christmas-tree-spree",
+          "name": "Christmas Tree Spree!",
+          "gs": 80,
+          "req": "Decorate your tree with all 23 unique ornaments.",
+          "how": "One unique ornament per level, each just before the exit portal and effectively unmissable. Hang them on the hub tree after each world; the achievement pops when all 23 are up.",
+          "counters": [
+            {
+              "group": "unique-ornaments",
+              "target": 23
+            }
+          ]
+        },
+        {
+          "id": "ach-cherry-on-top",
+          "name": "Cherry on Top!",
+          "gs": 80,
+          "req": "Unlock all visual enhancements for Who-ville Square.",
+          "how": "Collect 5,000 decorations in total, then speak with Cindy-Lou in Who-ville Square to unlock all five enhancements. Break everything with the candy canes; there are far more than 5,000 decorations in the game, so no perfect sweep is needed.",
+          "counters": [
+            {
+              "group": "decorations",
+              "target": 5000
+            }
+          ]
+        },
+        {
+          "id": "ach-storybook-look",
+          "name": "Storybook Look!",
+          "gs": 10,
+          "req": "Read through How The Grinch Stole Christmas! in Who-ville Square.",
+          "how": "The book sits beside the Christmas tree in the hub. Read it through to the end."
+        },
+        {
+          "id": "ach-more-grinch-lore",
+          "name": "More Grinch Lore!",
+          "gs": 10,
+          "req": "Read through How The Grinch Lost Christmas! in Who-ville Square.",
+          "how": "The second book beside the hub tree. Read it through to the end."
+        }
+      ]
+    }
+  ]
+}

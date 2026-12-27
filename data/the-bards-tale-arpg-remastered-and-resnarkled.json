@@ -1,0 +1,491 @@
+{
+  "slug": "the-bards-tale-arpg-remastered-and-resnarkled",
+  "title": "The Bard's Tale ARPG: Remastered and Resnarkled",
+  "tagline": "One Olde School playthrough, looted properly. Areas close behind you, so the chapter notes name every deadline before it bites.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/55b862c3a9ea11b9e98d92ccb12a9c20.jpg",
+    "credit": "ToxicRore",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Sections follow the chapters in play order, then collectibles, then the difficulty finishes that pop at the end. Numbers are typical unlock order, not a strict rule: counters pop whenever you hit the number.",
+  "scope_note": "Full Xbox list: 51 achievements / 1,000G, no DLC. Difficulty achievements stack, so one Olde School playthrough earns everything, but tunes, tokens, pub drinks, and the donation grind are missable behind chapter closures and choice deadlines. TrueAchievements puts the console-command route at 2 to 3 hours; an honest playthrough is a full-length RPG run.",
+  "total_count": 51,
+  "total_gs": 1000,
+  "storage_key": "bards-tale-arpg-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/The-Bards-Tale-ARPG-Remastered-and-Resnarkled/achievements"
+    },
+    {
+      "label": "XboxDB: Achievements",
+      "url": "https://xboxdb.dev/en-gb/games/the-bards-tale-arpg-remastered-and-resnarkled-9PN3VDFTB5HZ/achievements"
+    },
+    {
+      "label": "TrueAchievements forum: chapter-by-chapter guide",
+      "url": "https://www.trueachievements.com/forum/viewthread.aspx?tid=1246108"
+    }
+  ],
+  "sections": [
+    {
+      "id": "chapters-1-4",
+      "filter_label": "Chapters I-IV",
+      "title": "Chapters I to IV: Houton to Highland Park",
+      "subtitle": "17 achievements, 285G",
+      "intro": "Start on Olde School difficulty: the three difficulty achievements stack, and the main costs are lower starting attributes and fewer save points. Areas close behind you in this game, so each chapter note names what to finish before moving on. Save manually and often; there are no autosaves.",
+      "achievements": [
+        {
+          "id": "ach-rodent-s-bane",
+          "name": "Rodent's Bane",
+          "gs": 20,
+          "req": "Defeat the rats in the cellar.",
+          "how": "The opening job in The Drunken Rat. The first attempt goes badly by design; return to the cellar after the old man teaches you the Thunder Spider tune and finish the rats with it."
+        },
+        {
+          "id": "ach-thunder-spider-tune",
+          "name": "Thunder Spider Tune",
+          "gs": 10,
+          "req": "Learn the song of the Thunder Spider.",
+          "how": "Taught by the old man in Houton, unmissable. Your first summon."
+        },
+        {
+          "id": "ach-summon-caleigh",
+          "name": "Summon Caleigh",
+          "gs": 10,
+          "req": "Use Caleigh's Artifact to summon Caleigh.",
+          "how": "Caleigh's artifact is handed over in Houton, unmissable. Use it once from the summon menu; do the same for each of the four artifact summons as they arrive."
+        },
+        {
+          "id": "ach-dog-whisperer",
+          "name": "Dog Whisperer",
+          "gs": 15,
+          "req": "Talk to Roxy the dog.",
+          "how": "Talk to the dog in Houton and be nice to him. The kindness pays off much later; the achievement is just the conversation."
+        },
+        {
+          "id": "ach-chicken-slayer",
+          "name": "Chicken Slayer",
+          "gs": 20,
+          "req": "Kill 30 chickens.",
+          "how": "Chickens respawn as you move around Houton, so loop the town killing them until 30. A super chicken spawns at the end. Do it before Chapter VI closes the region.",
+          "counters": [
+            {
+              "group": "chickens",
+              "target": 30
+            }
+          ]
+        },
+        {
+          "id": "ach-cow-tipper",
+          "name": "Cow Tipper",
+          "gs": 20,
+          "req": "Tip 30 cows.",
+          "how": "Same loop as the chickens: tip cows around Houton, circle away so they get back up, repeat to 30. A super cow marks the finish.",
+          "counters": [
+            {
+              "group": "cows",
+              "target": 30
+            }
+          ]
+        },
+        {
+          "id": "ach-grouse-hunter",
+          "name": "Grouse Hunter",
+          "gs": 20,
+          "req": "Hunt 1 grouse.",
+          "how": "Buy the longbow from the Houton store, then hunt in the forest: follow the dog's growl, shoot the flushed grouse, and let the dog retrieve it. Grouse are plentiful, and more appear late in Chapter XIII."
+        },
+        {
+          "id": "ach-heroine-tune",
+          "name": "Heroine Tune",
+          "gs": 10,
+          "req": "Learn the song of the Heroine.",
+          "how": "Talk to Bannafeet the trow in Houton, free Ketill Swart from the jail, then return to Bannafeet for the tune."
+        },
+        {
+          "id": "ach-bugbear-slayer",
+          "name": "Bugbear Slayer",
+          "gs": 40,
+          "req": "Defeat the Bugbear of Houton.",
+          "how": "The Houton sidequest boss in the Bugbear's Cairn. Finish it before Chapter VI; grab the chest in the cairn's southeast corner while you are there."
+        },
+        {
+          "id": "ach-chapter-i",
+          "name": "Chapter I",
+          "gs": 20,
+          "req": "Finish Chapter 1: Houton.",
+          "how": "Wrap up Houton first: chickens, cows, grouse, the dog, the Heroine tune, and a drink at The Drunken Rat. The region closes once Chapter VI starts."
+        },
+        {
+          "id": "ach-crone-tune",
+          "name": "Crone Tune",
+          "gs": 10,
+          "req": "Learn the song of the Crone.",
+          "how": "In a chest in Ketill's Hideout during Chapter II. Check every chest and stump; tunes hide in both."
+        },
+        {
+          "id": "ach-chapter-ii",
+          "name": "Chapter II",
+          "gs": 20,
+          "req": "Finish Chapter 2: Neversdale Forest.",
+          "how": "Neversdale also closes at Chapter VI, so loot Ketill's Hideout and the chests south of it before moving on."
+        },
+        {
+          "id": "ach-light-fairy-tune",
+          "name": "Light Fairy Tune",
+          "gs": 10,
+          "req": "Learn the song of the Light Fairy.",
+          "how": "Talk to the Bodb in Kirkwall during the story, unmissable. The fairy lights dark areas, which the next tune needs."
+        },
+        {
+          "id": "ach-bodyguard-tune",
+          "name": "Bodyguard Tune",
+          "gs": 10,
+          "req": "Learn the song of the Bodyguard.",
+          "how": "In a chest in a Kirkwall storage room. Get the Light Fairy first so you can see in there. Kirkwall business must finish before Chapter V."
+        },
+        {
+          "id": "ach-chapter-iii",
+          "name": "Chapter III",
+          "gs": 20,
+          "req": "Finish Chapter 3: Kirkwall.",
+          "how": "Before the Forest Tower: drink at The Fat Lute, loot the storage rooms, and talk to the Kirkwall pair who unlock Finstown."
+        },
+        {
+          "id": "ach-mercenary-tune",
+          "name": "Mercenary Tune",
+          "gs": 10,
+          "req": "Learn the song of the Mercenary.",
+          "how": "After the Fnarf boss fight in Highland Park, unmissable."
+        },
+        {
+          "id": "ach-chapter-iv",
+          "name": "Chapter IV",
+          "gs": 20,
+          "req": "Finish Chapter 4: Highland Park.",
+          "how": "The long path closes permanently once the Fnarf fight starts, so explore it fully first."
+        }
+      ]
+    },
+    {
+      "id": "chapters-5-8",
+      "filter_label": "Chapters V-VIII",
+      "title": "Chapters V to VIII: Forest Tower to Dounby",
+      "subtitle": "12 achievements, 170G",
+      "intro": "Two towers and the Dounby hub. Towers are one-way: everything inside must be looted in a single pass, including the Explorer tune that the collectible hunt depends on.",
+      "achievements": [
+        {
+          "id": "ach-explorer-tune",
+          "name": "Explorer Tune",
+          "gs": 10,
+          "req": "Learn the song of the Explorer.",
+          "how": "First level of the Forest Tower, in a stump. Do not leave without it: the upgraded Explorer finds the secret doors that hide several tokens."
+        },
+        {
+          "id": "ach-summon-herne",
+          "name": "Summon Herne",
+          "gs": 10,
+          "req": "Use Herne's Artifact to summon Herne.",
+          "how": "Herne's artifact comes at the end of the Forest Tower, unmissable. Summon him once."
+        },
+        {
+          "id": "ach-chapter-v",
+          "name": "Chapter V",
+          "gs": 20,
+          "req": "Finish Chapter 5: The Forest Tower.",
+          "how": "The tower cannot be re-entered once you leave, and the whole region closes behind you. Loot every level on the way up and down; no save point before the boss on Olde School."
+        },
+        {
+          "id": "ach-elemental-tune",
+          "name": "Elemental Tune",
+          "gs": 10,
+          "req": "Learn the song of the Elemental.",
+          "how": "In the Frozen Tombs, be mean to the Viking Hrafn and let him kill 25 undead Vikings. Unmissable if you follow the quest."
+        },
+        {
+          "id": "ach-chapter-vi",
+          "name": "Chapter VI",
+          "gs": 20,
+          "req": "Finish Chapter 6: The Mountain Pass.",
+          "how": "Starting this chapter closes Houton and Neversdale for good, and parts of the pass close as you advance. Finish the Frozen Tombs choices (be nice to Dolyn and Gower) before pushing on."
+        },
+        {
+          "id": "ach-knight-tune",
+          "name": "Knight Tune",
+          "gs": 10,
+          "req": "Learn the song of the Knight.",
+          "how": "Defeat the Mountain Tower boss, unmissable."
+        },
+        {
+          "id": "ach-summon-lugh",
+          "name": "Summon Lugh",
+          "gs": 10,
+          "req": "Use Lugh's Artifact to summon Lugh.",
+          "how": "Lugh's artifact comes with the Mountain Tower boss, unmissable. Summon him once."
+        },
+        {
+          "id": "ach-chapter-vii",
+          "name": "Chapter VII",
+          "gs": 20,
+          "req": "Finish Chapter 7: The Mountain Tower.",
+          "how": "Same tower rules as Chapter V: loot on the way up, no re-entry after leaving, no save point before the boss on Olde School."
+        },
+        {
+          "id": "ach-knocker-tune",
+          "name": "Knocker Tune",
+          "gs": 10,
+          "req": "Learn the song of the Knocker.",
+          "how": "East Dounby: finish the brothers' sidequest in Chateau D'Renard."
+        },
+        {
+          "id": "ach-brute-tune",
+          "name": "Brute Tune",
+          "gs": 10,
+          "req": "Learn the song of the Brute.",
+          "how": "In a chest in the Old City Tunnels under Dounby. The upgraded Explorer opens the secret doors between East and West Dounby."
+        },
+        {
+          "id": "ach-crowd-pleaser",
+          "name": "Crowd Pleaser",
+          "gs": 20,
+          "req": "Participate in the talent show in Dounby.",
+          "how": "Enter the talent contest at The Tup in West Dounby. Winning also earns a token, and expect a surprise when you leave the bar."
+        },
+        {
+          "id": "ach-chapter-viii",
+          "name": "Chapter VIII",
+          "gs": 20,
+          "req": "Finish Chapter 8: Dounby.",
+          "how": "Drink at both Dounby bars (The Tup and The Aiken Drum) and finish the tunnels before Chapter XII's raft makes Dounby unreachable."
+        }
+      ]
+    },
+    {
+      "id": "chapters-9-13",
+      "filter_label": "Chapters IX-XIII",
+      "title": "Chapters IX to XIII: Finstown to the Island Tower",
+      "subtitle": "10 achievements, 150G",
+      "intro": "The last stretch before the final tower. Finstown bans you after its quest, the Firbolg raft cuts off Dounby, and Chapter XIV ends the game with no way back, so the collectible section below must be finished before that climb.",
+      "achievements": [
+        {
+          "id": "ach-rogue-tune",
+          "name": "Rogue Tune",
+          "gs": 10,
+          "req": "Learn the song of the Rogue.",
+          "how": "In a chest in the viking headquarters in Finstown, after angering the vikings."
+        },
+        {
+          "id": "ach-gouger-tune",
+          "name": "Gouger Tune",
+          "gs": 10,
+          "req": "Learn the song of the Gouger.",
+          "how": "Also in the Finstown headquarters. Loot the town fully before leaving: once the vikings are beaten and you leave, you are banned from re-entering."
+        },
+        {
+          "id": "ach-chapter-ix",
+          "name": "Chapter IX",
+          "gs": 20,
+          "req": "Finish Chapter 9: Finstown.",
+          "how": "Drink at Trowie's Pub and buy what you want from the shop before making enemies of the vikings; both close once you do."
+        },
+        {
+          "id": "ach-enchantress-tune",
+          "name": "Enchantress Tune",
+          "gs": 10,
+          "req": "Learn the song of the Enchantress.",
+          "how": "Macrath's Dungeon, Moon Portal area: light all the torches. Unmissable on the story path."
+        },
+        {
+          "id": "ach-behemoth-tune",
+          "name": "Behemoth Tune",
+          "gs": 10,
+          "req": "Learn the song of the Behemoth.",
+          "how": "Macrath's Dungeon, Sun Portal area, in the chest in the middle."
+        },
+        {
+          "id": "ach-chapter-x",
+          "name": "Chapter X",
+          "gs": 20,
+          "req": "Finish Chapter 10: Greenlands.",
+          "how": "Macrath's Dungeon can be re-entered until Chapter XIV, so missed chests here are recoverable. The upgraded Explorer opens its hidden doors."
+        },
+        {
+          "id": "ach-chapter-xi",
+          "name": "Chapter XI",
+          "gs": 20,
+          "req": "Finish Chapter 11: Stromness.",
+          "how": "Escort Hatcher successfully and buy the Ancient Flute from Crazy Thorvald. Do not pick up Ghnimb's Flute in the Ruins of Dun Ailinne before this purchase."
+        },
+        {
+          "id": "ach-chapter-xii",
+          "name": "Chapter XII",
+          "gs": 20,
+          "req": "Finish Chapter 12: The Firbolg Mines.",
+          "how": "Boarding the raft is the point of no return for Dounby, so finish the 20,000 silver donation first. Be nice to Olav in Finfolk Cavern and do not interrupt his story."
+        },
+        {
+          "id": "ach-summon-mannanan",
+          "name": "Summon Mannanan",
+          "gs": 10,
+          "req": "Use Mannanan's Artifact to summon Mannanan.",
+          "how": "Mannanan's artifact comes in the Island Tower, unmissable. Summon him once; that completes the four artifact summons."
+        },
+        {
+          "id": "ach-chapter-xiii",
+          "name": "Chapter XIII",
+          "gs": 20,
+          "req": "Finish Chapter 13: The Island Tower.",
+          "how": "Once inside, you cannot go back outside or down a level. After this chapter, buy any remaining treasure maps from the Wandering Trow and clear those areas before starting Chapter XIV, the final climb."
+        }
+      ]
+    },
+    {
+      "id": "collectibles",
+      "filter_label": "Collectibles",
+      "title": "Collectibles and mop-up: maps, tokens, pubs, kirks",
+      "subtitle": "9 achievements, 220G",
+      "intro": "The missable heart of the list. Maps and tokens need the upgraded Explorer and must be finished before Chapter XIV; every pub and the donation grind have earlier deadlines, listed on each card.",
+      "achievements": [
+        {
+          "id": "ach-ratty-old-map",
+          "name": "Ratty Old Map",
+          "gs": 20,
+          "req": "Collect the Ratty Old Map from the Wandering Trow to unlock a secret area.",
+          "how": "Buy the four treasure maps from the Wandering Trow on the world map. He wanders, so re-enter towns to respawn him until he appears. Each map unlocks a secret area holding a token."
+        },
+        {
+          "id": "ach-ancient-parchment-map",
+          "name": "Ancient Parchment Map",
+          "gs": 20,
+          "req": "Collect the Ancient Parchment Map from the Wandering Trow to unlock a secret area.",
+          "how": "Second Wandering Trow map. Buy all four as silver allows, and clear the secret areas before Chapter XIV."
+        },
+        {
+          "id": "ach-weather-stained-map",
+          "name": "Weather Stained Map",
+          "gs": 20,
+          "req": "Collect the Weather Stained Map from the Wandering Trow to unlock a secret area.",
+          "how": "Third Wandering Trow map."
+        },
+        {
+          "id": "ach-blood-stained-map",
+          "name": "Blood Stained Map",
+          "gs": 20,
+          "req": "Collect the Blood Stained Map from the Wandering Trow to unlock a secret area.",
+          "how": "Fourth Wandering Trow map. After Chapter XIII is the last chance to buy any you missed."
+        },
+        {
+          "id": "ach-token-starter-kit",
+          "name": "Token Starter-Kit",
+          "gs": 15,
+          "req": "Collect 5 tokens.",
+          "how": "Tokens hide in chests and stumps, behind upgraded-Explorer secret doors, and as quest rewards. This counter is shared with the two token achievements below.",
+          "counters": [
+            {
+              "group": "tokens",
+              "target": 5
+            }
+          ]
+        },
+        {
+          "id": "ach-token-collection",
+          "name": "Token Collection",
+          "gs": 25,
+          "req": "Collect 10 tokens.",
+          "how": "Halfway. Keep checking stumps: many chests in this game are tree stumps.",
+          "counters": [
+            {
+              "group": "tokens",
+              "target": 10
+            }
+          ]
+        },
+        {
+          "id": "ach-token-trove",
+          "name": "Token Trove",
+          "gs": 50,
+          "req": "Collect 20 tokens.",
+          "how": "The full set of 20, including the five in the treasure-map secret areas. Several are missable behind chapter closures and nice-or-mean choices, so collect as you go rather than backtracking.",
+          "counters": [
+            {
+              "group": "tokens",
+              "target": 20
+            }
+          ]
+        },
+        {
+          "id": "ach-brew-connoisseur",
+          "name": "Brew Connoisseur",
+          "gs": 30,
+          "req": "Drink 1 beverage in: The Drunken Rat, The Aiken Drum, Trowies Pub, The Fat Lute, and The Tup.",
+          "how": "One drink in each of the five pubs, and every pub has a deadline: The Drunken Rat before Chapter VI, The Fat Lute before Chapter V, both Dounby bars before the Chapter XII raft, Trowie's Pub before angering the vikings. Make sure the mug icon appears next to your health bar.",
+          "steps": [
+            {
+              "id": "step-brew-connoisseur-the-drunken-rat-houton-before-chapter-vi",
+              "label": "The Drunken Rat (Houton, before Chapter VI)"
+            },
+            {
+              "id": "step-brew-connoisseur-the-fat-lute-kirkwall-before-chapter-v",
+              "label": "The Fat Lute (Kirkwall, before Chapter V)"
+            },
+            {
+              "id": "step-brew-connoisseur-the-tup-west-dounby-before-the-raft",
+              "label": "The Tup (West Dounby, before the raft)"
+            },
+            {
+              "id": "step-brew-connoisseur-the-aiken-drum-west-dounby-before-the-raft",
+              "label": "The Aiken Drum (West Dounby, before the raft)"
+            },
+            {
+              "id": "step-brew-connoisseur-trowie-s-pub-finstown-before-angering-the-vikings",
+              "label": "Trowie's Pub (Finstown, before angering the vikings)"
+            }
+          ]
+        },
+        {
+          "id": "ach-stairway-to-heaven",
+          "name": "Stairway to Heaven",
+          "gs": 20,
+          "req": "Donate 20,000 silver at the Kirks (churches).",
+          "how": "Cumulative donations to priests. The West Dounby kirk in Chapter VIII is the efficient place to hand over the bulk, and it must be done before the Chapter XII raft. Treasure Hunter as a starting talent and the barrel-farming in Houton both help fund it.",
+          "counters": [
+            {
+              "group": "silver-donated",
+              "target": 20000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "difficulty",
+      "filter_label": "Difficulty",
+      "title": "Difficulty finishes",
+      "subtitle": "3 achievements, 175G",
+      "intro": "One Olde School playthrough earns all three, provided the final choice is option 1 or 2. The third ending choice forfeits the Olde School achievement.",
+      "achievements": [
+        {
+          "id": "ach-the-chosen-bard",
+          "name": "The Chosen Bard",
+          "gs": 25,
+          "req": "Finish the game on Easy Mode.",
+          "how": "Stacks: finishing on Olde School unlocks this and The Bard as well, so one playthrough covers all three."
+        },
+        {
+          "id": "ach-the-bard",
+          "name": "The Bard",
+          "gs": 50,
+          "req": "Finish the game on Normal Mode.",
+          "how": "Unlocked by the same Olde School finish. At the final choice, pick option 1 or 2; the third option only unlocks the lower difficulty achievements."
+        },
+        {
+          "id": "ach-olde-school-bard",
+          "name": "Olde School Bard",
+          "gs": 100,
+          "req": "Finish the game on Olde School Mode.",
+          "how": "One full playthrough on Olde School, ending with choice 1 or 2 in Chapter XIV. Fewer save points and lower starting attributes are the main differences. TrueAchievements' walkthrough also documents a console-command route that cuts the whole list to a few hours, if you would rather skip the honest climb."
+        }
+      ]
+    }
+  ]
+}

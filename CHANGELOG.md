@@ -4,6 +4,26 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-27: Games #33 and #34: Bard's Tale ARPG and The Grinch 2
+
+### Added
+
+- **The Bard's Tale ARPG: Remastered and Resnarkled** as game
+  #33: full list, 51 achievements / 1,000G, in five sections
+  (Chapters I-IV, V-VIII, IX-XIII, collectibles, difficulty).
+  One Olde School playthrough stacks all three difficulty
+  achievements; the missable deadlines (pub drinks, area
+  closures, the Chapter XII raft, the final ending choice) are
+  flagged on the cards, with counters for chickens, cows,
+  tokens, and the 20,000 silver donation.
+- **The Grinch 2: Saving Christmas** as game #34: full list,
+  23 achievements / 1,000G, in three sections (tutorial and
+  Cave, Crumpit and gadgets, Who-wood/Who-ville/hub). Nothing
+  missable; counters for the 23 unique ornaments, 5,000
+  decorations, and buried treasures, sub-steps for the three
+  gadgets.
+- Library now 34 games · 1,418 achievements · 41,045G.
+
 ## 2026-12-25: Minecraft Dungeons completed to the full list
 
 ### Added

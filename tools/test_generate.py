@@ -727,6 +727,37 @@ class TestXboxValidation(unittest.TestCase):
                 self.assertEqual(game["_total_gs"], gs)
                 self.assertIn("header_art", game)
 
+    def test_bards_tale_arpg_full_game(self):
+        # Game #33 (2026-12-27): 51 / 1,000G, chapters in three
+        # groups, collectibles, stacked difficulty finishes.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "the-bards-tale-arpg-remastered"
+                           "-and-resnarkled.json").read_text())
+        validate_game("the-bards-tale-arpg-remastered-and-resnarkled.json", game)
+        self.assertEqual(game["_total_count"], 51)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in game["sections"]],
+            [(17, 285), (12, 170), (10, 150), (9, 220), (3, 175)])
+
+    def test_grinch_2_full_game(self):
+        # Game #34 (2026-12-27): 23 / 1,000G, three sections.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "the-grinch-2-saving-christmas.json"
+                           ).read_text())
+        validate_game("the-grinch-2-saving-christmas.json", game)
+        self.assertEqual(game["_total_count"], 23)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in game["sections"]],
+            [(8, 310), (9, 350), (6, 340)])
+
     def test_minecraft_dungeons_full_list(self):
         # Game #1 completed 2026-12-25: full Xbox list, base +
         # all DLC/seasonal updates, 104 / 3,000G in 13 sections
