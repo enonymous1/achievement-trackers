@@ -23,6 +23,11 @@ versioned; the git log is the release history.
   decorations, and buried treasures, sub-steps for the three
   gadgets.
 - Library now 34 games · 1,418 achievements · 41,045G.
+- Grinch 2 header art from the Xbox store page (SuperHeroArt,
+  CDN-resized to 850x478, credited to Outright Games Ltd.),
+  since SteamGridDB and RAWG have no entry for the title yet;
+  the generator's art-host allowlist now includes Microsoft's
+  store image CDN.
 
 ## 2026-12-25: Minecraft Dungeons completed to the full list
 

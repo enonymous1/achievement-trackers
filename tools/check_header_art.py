@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check every header_art URL in data/*.json still loads.
 
-Header art is hotlinked (SteamGridDB / RAWG CDNs), so it can rot
+Header art is hotlinked (SteamGridDB / RAWG / Xbox store CDNs),
+so it can rot
 without any change here. The header-art workflow runs this weekly
 and opens one tracking issue when something dies; it never edits
 data itself — picking replacement art is a human call.
@@ -67,8 +68,10 @@ def _check_once(url, timeout=20):
                     return None
                 return f"HTTP {resp.status}, content-type {content_type}"
         except urllib.error.HTTPError as error:
-            if method == "HEAD" and error.code in (403, 405):
-                continue  # some CDNs refuse HEAD; retry as GET
+            if method == "HEAD" and error.code in (403, 405, 500):
+                # Some CDNs refuse HEAD (Microsoft's store CDN
+                # 500s HEAD on resized variants); retry as GET.
+                continue
             return f"HTTP {error.code}"
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             return str(error)

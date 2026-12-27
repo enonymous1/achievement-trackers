@@ -146,7 +146,8 @@ def validate_game(filename, game):
               and isinstance(art.get("src"), str)
               and art["src"].startswith(
                   ("https://cdn2.steamgriddb.com/",
-                   "https://media.rawg.io/"))
+                   "https://media.rawg.io/",
+                   "https://store-images.s-microsoft.com/"))
               and isinstance(art.get("credit"), str) and art["credit"],
               f"bad header_art entry: {art!r}")
         # Thumbnails only: a full-size hero original (animated

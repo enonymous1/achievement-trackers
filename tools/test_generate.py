@@ -757,6 +757,11 @@ class TestXboxValidation(unittest.TestCase):
               sum(a["gs"] for a in s["achievements"]))
              for s in game["sections"]],
             [(8, 310), (9, 350), (6, 340)])
+        # No SteamGridDB/RAWG art for this title; the Xbox store
+        # SuperHeroArt is used, CDN-resized to thumbnail size.
+        self.assertTrue(game["header_art"]["src"].startswith(
+            "https://store-images.s-microsoft.com/"))
+        self.assertEqual(game["header_art"]["source"], "Xbox store")
 
     def test_minecraft_dungeons_full_list(self):
         # Game #1 completed 2026-12-25: full Xbox list, base +
