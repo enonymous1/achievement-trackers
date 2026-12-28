@@ -911,6 +911,16 @@ class TestXboxValidation(unittest.TestCase):
         self.assertIn(".game-button::after{width:1rem", template)
         guide = (Path(__file__).parent / "template.html").read_text()
         self.assertIn(".guide-section-button::after{width:1rem", guide)
+        # The completion check gets its own reserved grid column
+        # (visibility, not display:none). Otherwise completing a
+        # section adds a fourth grid item to a three-column grid
+        # and the chevron wraps to a second row (2026-12-28).
+        self.assertIn(
+            "grid-template-columns:minmax(0,1fr) auto 1rem 1rem",
+            guide)
+        self.assertIn(".guide-section-check{visibility:hidden", guide)
+        self.assertNotIn(
+            ".guide-section-check{display:none", guide)
         # Separate accordion cards keep their top border (Bootstrap
         # zeroes it after the first joined item) and scrollbars are
         # styled site-wide from the shared shell stylesheet.

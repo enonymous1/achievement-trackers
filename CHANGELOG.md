@@ -15,6 +15,15 @@ versioned; the git log is the release history.
   collections long tail. Nothing missable.
 - Library now 36 games · 1,500 achievements · 43,045G.
 
+### Fixed
+
+- Guide section headers: completing a section no longer pushes
+  the collapse chevron onto a second row. The completion check
+  now has its own reserved grid column (visibility instead of
+  display:none), on desktop and mobile. The hub was checked and
+  is unaffected: its check sits inside the meta text, not as a
+  grid item.
+
 ## 2026-12-27: Games #33 and #34: Bard's Tale ARPG and The Grinch 2
 
 ### Added
