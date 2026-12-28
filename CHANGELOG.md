@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-28: Game #36: Chained Beasts
+
+### Added
+
+- Chained Beasts (#36): full Xbox list, 60 achievements /
+  1,000G across arena progression, lifetime kill/execution/trip
+  counters, wins as all eight beasts, seven run challenges
+  (including Jupiter difficulty), 23 combat feats, and the
+  collections long tail. Nothing missable.
+- Library now 36 games · 1,500 achievements · 43,045G.
+
 ## 2026-12-27: Games #33 and #34: Bard's Tale ARPG and The Grinch 2
 
 ### Added

@@ -784,6 +784,21 @@ class TestXboxValidation(unittest.TestCase):
              (2, 125)])
         self.assertIn("snapshot", game["scope_note"].lower())
 
+    def test_chained_beasts_full_game(self):
+        # Game #36 (2026-12-28): 60 / 1,000G, six sections.
+        root = Path(__file__).parent.parent
+        game = json.loads((root / "data"
+                           / "chained-beasts.json").read_text())
+        validate_game("chained-beasts.json", game)
+        self.assertEqual(game["_total_count"], 60)
+        self.assertEqual(game["_total_gs"], 1000)
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in game["sections"]],
+            [(6, 70), (7, 120), (8, 160), (7, 170), (23, 230),
+             (9, 250)])
+
     def test_minecraft_dungeons_full_list(self):
         # Game #1 completed 2026-12-25: full Xbox list, base +
         # all DLC/seasonal updates, 104 / 3,000G in 13 sections

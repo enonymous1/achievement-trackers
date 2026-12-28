@@ -39,8 +39,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 35 games · 1,440 achievements ·
-42,045G) and links to this repo.
+totals the whole library (currently: 36 games · 1,500 achievements ·
+43,045G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -122,7 +122,8 @@ committed rather than built on deploy.
 | The Bard's Tale ARPG: Remastered and Resnarkled | 51 | 1,000G | Full game; one Olde School run, missables flagged |
 | The Grinch 2: Saving Christmas | 23 | 1,000G | Full game; nothing missable |
 | Heroes of Might and Magic: Olden Era | 22 | 1,000G | Game Preview snapshot (Dec 2026); Act I only, branch split |
-| **Total** | **1,440** | **42,045G** | |
+| Chained Beasts | 60 | 1,000G | Full game; co-op roguelike, nothing missable |
+| **Total** | **1,500** | **43,045G** | |
 
 ## Prerequisites
 

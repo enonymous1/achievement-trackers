@@ -1,0 +1,549 @@
+{
+  "slug": "chained-beasts",
+  "title": "Chained Beasts",
+  "tagline": "Co-op gladiator roguelike: eight beasts, three arenas, and a long tail of feats and collections.",
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/24253a9f1a65b28adec6c7f245778452.jpg",
+    "credit": "Alkroist",
+    "source": "SteamGridDB"
+  },
+  "order_note": "Sections run from arena progression through lifetime counters, beast wins, and run challenges to the one-off feats and the collections that finish last.",
+  "scope_note": "Full Xbox list: 60 achievements / 1,000G, no DLC, nothing missable. A run climbs Carthage, Germania, and the Senate; wins are needed as all eight beasts, under seven run conditions, and on Jupiter difficulty, while the collections (every beast, skill, item type, Codex entry, and maxed affliction) fill across many runs. Co-op makes most of it faster and funnier. On Game Pass.",
+  "total_count": 60,
+  "total_gs": 1000,
+  "storage_key": "chained-beasts-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Chained-Beasts/achievements"
+    },
+    {
+      "label": "XboxDB: Achievements",
+      "url": "https://xboxdb.dev/en-gb/games/chained-beasts-9PKZRN4RJRC9/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "arenas",
+      "filter_label": "Arenas",
+      "title": "Arenas: Carthage, Germania, the Senate",
+      "subtitle": "6 achievements, 70G",
+      "intro": "Run progression. Each run climbs through Carthage and Germania toward the Senate, and three achievements are tied to specific arena events along the way.",
+      "achievements": [
+        {
+          "id": "ach-cant-stand-the-heat",
+          "name": "Can't Stand The Heat",
+          "gs": 10,
+          "req": "Survive Carthage.",
+          "how": "Clear the first arena of a run. Story progress."
+        },
+        {
+          "id": "ach-untouchable",
+          "name": "Untouchable",
+          "gs": 20,
+          "req": "Complete Carthage without taking any damage.",
+          "how": "The list's precision test, and much easier early before afflictions pile up, or in co-op with partners drawing attention. Play the whole arena defensively and let the chain do the work from range."
+        },
+        {
+          "id": "ach-clearing-the-skies",
+          "name": "Clearing the Skies",
+          "gs": 10,
+          "req": "Kill the catapult before the Praefectus falls back.",
+          "how": "During the siege, rush the catapult and destroy it before the Praefectus retreats. Do not get bogged down in the infantry first."
+        },
+        {
+          "id": "ach-dont-look-up",
+          "name": "Don't Look Up",
+          "gs": 10,
+          "req": "Cause an opponent to die to catapult fire during the siege.",
+          "how": "The opposite of Clearing the Skies, so plan on a separate run: leave the catapult alive and kite opponents into its landing zones until one dies to the shot."
+        },
+        {
+          "id": "ach-out-of-the-cold",
+          "name": "Out of the Cold",
+          "gs": 10,
+          "req": "Survive Germania.",
+          "how": "Clear the second arena of a run. Story progress."
+        },
+        {
+          "id": "ach-rebel-leader",
+          "name": "Rebel Leader",
+          "gs": 10,
+          "req": "Reach The Senate.",
+          "how": "Fight through to the final arena. Winning the run from there is what the beast and challenge sections are about."
+        }
+      ]
+    },
+    {
+      "id": "kills",
+      "filter_label": "Kills",
+      "title": "Lifetime kills, executions, and trips",
+      "subtitle": "7 achievements, 120G",
+      "intro": "Cumulative counters that fill across runs. The Roman numerals are the kill milestones: X, L, C, D, M.",
+      "achievements": [
+        {
+          "id": "ach-x",
+          "name": "X",
+          "gs": 10,
+          "req": "Kill 10 opponents.",
+          "how": "Comes in your first run or two.",
+          "counter": {
+            "group": "kills",
+            "label": "Kills",
+            "target": 1000,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-l",
+          "name": "L",
+          "gs": 10,
+          "req": "Kill 50 opponents.",
+          "how": "Cumulative across runs.",
+          "counter": {
+            "group": "kills",
+            "label": "Kills",
+            "target": 1000,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-c",
+          "name": "C",
+          "gs": 10,
+          "req": "Kill 100 opponents.",
+          "how": "Cumulative across runs.",
+          "counter": {
+            "group": "kills",
+            "label": "Kills",
+            "target": 1000,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-d",
+          "name": "D",
+          "gs": 20,
+          "req": "Kill 500 opponents.",
+          "how": "Cumulative across runs; co-op runs add up fast.",
+          "counter": {
+            "group": "kills",
+            "label": "Kills",
+            "target": 1000,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-m",
+          "name": "M",
+          "gs": 40,
+          "req": "Kill 1000 opponents.",
+          "how": "The long tail of the kill counter. It lands naturally while chasing the run wins and collections.",
+          "counter": {
+            "group": "kills",
+            "label": "Kills",
+            "target": 1000,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-thumbs-down",
+          "name": "Thumbs Down",
+          "gs": 20,
+          "req": "Execute 100 opponents.",
+          "how": "Execute downed opponents whenever the prompt offers instead of finishing them with normal attacks, and this fills steadily.",
+          "counter": {
+            "group": "executions",
+            "label": "Executions",
+            "target": 100,
+            "unit": "opponents"
+          }
+        },
+        {
+          "id": "ach-trip-master",
+          "name": "Trip Master",
+          "gs": 10,
+          "req": "Trip 100 opponents with your chain.",
+          "how": "Run the chain through opponents' legs as a habit, especially formations, and the counter takes care of itself.",
+          "counter": {
+            "group": "trips",
+            "label": "Trips",
+            "target": 100,
+            "unit": "opponents"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beasts",
+      "filter_label": "Beast wins",
+      "title": "Win a run as every beast",
+      "subtitle": "8 achievements, 160G",
+      "intro": "One win per playable beast. Beasts unlock through play (see Bestiary), so these spread across your early runs; each win also feeds the collections.",
+      "achievements": [
+        {
+          "id": "ach-free-as-a-lion",
+          "name": "Free as a Lion",
+          "gs": 20,
+          "req": "Win a run as the Lion.",
+          "how": "Finish a full run playing the Lion."
+        },
+        {
+          "id": "ach-free-as-an-eagle",
+          "name": "Free as an Eagle",
+          "gs": 20,
+          "req": "Win a run as the Eagle.",
+          "how": "Finish a full run playing the Eagle."
+        },
+        {
+          "id": "ach-free-as-a-bear",
+          "name": "Free as a Bear",
+          "gs": 20,
+          "req": "Win a run as the Bear.",
+          "how": "Finish a full run playing the Bear."
+        },
+        {
+          "id": "ach-free-as-a-panther",
+          "name": "Free as a Panther",
+          "gs": 20,
+          "req": "Win a run as the Panther.",
+          "how": "Finish a full run playing the Panther."
+        },
+        {
+          "id": "ach-free-as-an-ibex",
+          "name": "Free as an Ibex",
+          "gs": 20,
+          "req": "Win a run as the Ibex.",
+          "how": "Finish a full run playing the Ibex."
+        },
+        {
+          "id": "ach-free-as-a-rhino",
+          "name": "Free as a Rhino",
+          "gs": 20,
+          "req": "Win a run as the Rhino.",
+          "how": "Finish a full run playing the Rhino."
+        },
+        {
+          "id": "ach-free-as-a-monkey",
+          "name": "Free as a Monkey",
+          "gs": 20,
+          "req": "Win a run as the Monkey.",
+          "how": "Finish a full run playing the Monkey."
+        },
+        {
+          "id": "ach-free-as-a-wolf",
+          "name": "Free as a Wolf",
+          "gs": 20,
+          "req": "Win a run as the Wolf.",
+          "how": "Finish a full run playing the Wolf."
+        }
+      ]
+    },
+    {
+      "id": "run-challenges",
+      "filter_label": "Run challenges",
+      "title": "Run challenges",
+      "subtitle": "7 achievements, 170G",
+      "intro": "Wins under a condition. Several stack onto the same run if you plan for it: a fast, water-only, high-affliction win is possible, just not on your first attempt. Jupiter difficulty stands alone.",
+      "achievements": [
+        {
+          "id": "ach-king-of-the-gods",
+          "name": "King of the Gods",
+          "gs": 50,
+          "req": "Win a run on Jupiter difficulty.",
+          "how": "The hardest win on the list. Bring a full co-op party if you can, and a beast you know well."
+        },
+        {
+          "id": "ach-a-quick-escape",
+          "name": "A Quick Escape",
+          "gs": 20,
+          "req": "Win a run while spending fewer than 20 minutes in battles.",
+          "how": "Only battle time counts. Play aggressively, execute early, and do not stall rounds farming feats on this run."
+        },
+        {
+          "id": "ach-untrained",
+          "name": "Untrained",
+          "gs": 20,
+          "req": "Win a run without levelling up at the Trainer.",
+          "how": "Skip the Trainer entirely for the whole run. Spend on the Merchant instead, which also feeds Collector and Moneybags."
+        },
+        {
+          "id": "ach-overtrained",
+          "name": "Overtrained",
+          "gs": 20,
+          "req": "Win a run after reaching level 20 at the Trainer.",
+          "how": "The opposite run: pour coins into training until level 20, then finish. Majority Stakeholder's 400-coin run helps fund it."
+        },
+        {
+          "id": "ach-medical-marvel",
+          "name": "Medical Marvel",
+          "gs": 20,
+          "req": "Win a run while suffering afflictions totalling at least 20 skulls.",
+          "how": "Take afflictions deliberately as the run offers them and still win with 20 skulls' worth active. Pairs naturally with Test Subject progress."
+        },
+        {
+          "id": "ach-ultra-hydrated",
+          "name": "Ultra Hydrated",
+          "gs": 20,
+          "req": "Win a run while only ever drinking water.",
+          "how": "At every drink choice, take water and nothing else, for the entire run."
+        },
+        {
+          "id": "ach-majority-stakeholder",
+          "name": "Majority Stakeholder",
+          "gs": 20,
+          "req": "Individually earn at least 400 coins in a run.",
+          "how": "Your personal coin earnings, not the party's. Grab coin drops, finish opponents yourself, and it pairs with an Overtrained or Moneybags run."
+        }
+      ]
+    },
+    {
+      "id": "feats",
+      "filter_label": "Combat feats",
+      "title": "Combat feats",
+      "subtitle": "23 achievements, 230G",
+      "intro": "One-off arena tricks, 10G each. Most happen by accident in co-op chaos; the rest are a checklist to work through a few per run. Nothing here is missable.",
+      "achievements": [
+        {
+          "id": "ach-two-for-one",
+          "name": "Two For One",
+          "gs": 10,
+          "req": "Kill at least 2 opponents with one attack.",
+          "how": "Wait for opponents to bunch up, then swing through both. Happens constantly in co-op."
+        },
+        {
+          "id": "ach-pop",
+          "name": "Pop!",
+          "gs": 10,
+          "req": "Squeeze an opponent with your chain.",
+          "how": "Wrap the chain around an opponent and pull it tight."
+        },
+        {
+          "id": "ach-pincushion",
+          "name": "Pincushion",
+          "gs": 10,
+          "req": "Have at least 10 projectiles stuck in you at the same time.",
+          "how": "Stand in archer fire and take the hits without shaking them off. Easier with a big beast and a healer nearby."
+        },
+        {
+          "id": "ach-fire-pro",
+          "name": "Fire Pro",
+          "gs": 10,
+          "req": "Cause a wrestler to set themselves on fire while leaping at you.",
+          "how": "Bait a wrestler's leap so the landing spot is burning: a fire patch or explosive barrel between you and him does it."
+        },
+        {
+          "id": "ach-ultra-damage",
+          "name": "Ultra Damage",
+          "gs": 10,
+          "req": "Get a crit backstab while Furied.",
+          "how": "While Furied, get behind an opponent and land the critical backstab."
+        },
+        {
+          "id": "ach-deep-impact",
+          "name": "Deep Impact",
+          "gs": 10,
+          "req": "Cause an opponent to die to the Goliath's leap attack.",
+          "how": "Kite a weakened opponent into the Goliath's leap landing zone and let the boss do the killing."
+        },
+        {
+          "id": "ach-stampede",
+          "name": "Stampede",
+          "gs": 10,
+          "req": "Cause Beastmaster Barca to be trampled to death by the Rhino.",
+          "how": "During the Barca fight, position so the Rhino's charge path runs through Barca, and soften him first so the trample finishes him."
+        },
+        {
+          "id": "ach-no-ammo-no-problem",
+          "name": "No Ammo? No Problem!",
+          "gs": 10,
+          "req": "Kill an opponent with an empty bow.",
+          "how": "Empty a bow's arrows, then finish a weakened opponent by hitting them with the bow itself."
+        },
+        {
+          "id": "ach-down-the-line",
+          "name": "Down the Line",
+          "gs": 10,
+          "req": "Hit every opponent in a formation with the same attack.",
+          "how": "When a formation lines up, swing or throw through the whole rank in one attack."
+        },
+        {
+          "id": "ach-formation-breaker",
+          "name": "Formation Breaker",
+          "gs": 10,
+          "req": "Trip every opponent in a formation.",
+          "how": "Run the chain low through the entire formation so every member goes down."
+        },
+        {
+          "id": "ach-turning-the-tide",
+          "name": "Turning the Tide",
+          "gs": 10,
+          "req": "Send the Flail Master flying with his own flail.",
+          "how": "In the Flail Master fight, use his flail against him hard enough to launch him."
+        },
+        {
+          "id": "ach-stick-around",
+          "name": "Stick Around",
+          "gs": 10,
+          "req": "Impale an opponent on a spike wall.",
+          "how": "Throw or knock an opponent into a spike wall until they stick."
+        },
+        {
+          "id": "ach-entrapment",
+          "name": "Entrapment",
+          "gs": 10,
+          "req": "Kill an opponent by throwing them onto a spike plate.",
+          "how": "Grab a weakened opponent and throw them onto a spike plate for the kill."
+        },
+        {
+          "id": "ach-stop-hitting-yourself",
+          "name": "Stop Hitting Yourself",
+          "gs": 10,
+          "req": "Kill an opponent with their own arm.",
+          "how": "Amputate an opponent's arm (see Dead Weight), pick it up, and finish them with it."
+        },
+        {
+          "id": "ach-this-was-a-mistake",
+          "name": "This Was A Mistake",
+          "gs": 10,
+          "req": "Execute an opponent with an explosive barrel.",
+          "how": "Down an opponent next to an explosive barrel and use the barrel for the execution."
+        },
+        {
+          "id": "ach-drive-by",
+          "name": "Drive By",
+          "gs": 10,
+          "req": "Hit at least 3 enemies with one wheel.",
+          "how": "Roll or throw a wheel through a group so it connects with three enemies on one pass."
+        },
+        {
+          "id": "ach-pay-attention",
+          "name": "Pay Attention",
+          "gs": 10,
+          "req": "Die to an object thrown by the crowd.",
+          "how": "The crowd throws things into the arena. Stand still at low health under the incoming objects and take the death."
+        },
+        {
+          "id": "ach-whirling-dervish",
+          "name": "Whirling Dervish",
+          "gs": 10,
+          "req": "Spin the flail for at least 10 seconds without stopping.",
+          "how": "Pick up a flail in a quiet moment and keep it spinning for a slow count of ten."
+        },
+        {
+          "id": "ach-gold-medal",
+          "name": "Gold Medal",
+          "gs": 10,
+          "req": "Throw a weapon at least 20 metres before it hits an opponent.",
+          "how": "From one end of the arena, throw a weapon the full length into an opponent. Aim at a stationary archer and throw from as far as the arena allows."
+        },
+        {
+          "id": "ach-whos-the-boss",
+          "name": "Who's The Boss",
+          "gs": 10,
+          "req": "Kill a Boss within 10 seconds of first damaging them.",
+          "how": "Save your burst: Furied backstabs, explosives, and the whole party hitting at once the moment the boss takes first damage."
+        },
+        {
+          "id": "ach-destruction-of-property",
+          "name": "Destruction of Property",
+          "gs": 10,
+          "req": "Destroy at least 10 obstacles in a round.",
+          "how": "Spend a round smashing every breakable obstacle in the arena.",
+          "counter": {
+            "group": "obstacles",
+            "label": "Obstacles",
+            "target": 10,
+            "unit": "destroyed"
+          }
+        },
+        {
+          "id": "ach-fired-up",
+          "name": "Fired Up",
+          "gs": 10,
+          "req": "Spend at least 10% of a round on fire.",
+          "how": "Catch fire early in a round and stay burning rather than putting yourself out."
+        },
+        {
+          "id": "ach-fast-and-furious",
+          "name": "Fast and Furious",
+          "gs": 10,
+          "req": "Spend at least 30% of a round Vigored.",
+          "how": "Keep Vigor up for a third of a round; chain whatever grants it as soon as it drops."
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "filter_label": "Collections",
+      "title": "Collections and the long tail",
+      "subtitle": "9 achievements, 250G",
+      "intro": "The completionist layer: everything unlocked, learned, bought, and suffered. These are the last achievements standing for most players, and they fill across many runs rather than one.",
+      "achievements": [
+        {
+          "id": "ach-bestiary",
+          "name": "Bestiary",
+          "gs": 30,
+          "req": "Unlock all Beasts.",
+          "how": "Every playable beast unlocked. Feeds the eight beast-win achievements."
+        },
+        {
+          "id": "ach-collector",
+          "name": "Collector",
+          "gs": 30,
+          "req": "Purchase every type of item from the Merchant.",
+          "how": "Buy at least one of every item type the Merchant stocks, across runs. Check the store each visit for types you have not bought yet."
+        },
+        {
+          "id": "ach-weapon-master",
+          "name": "Weapon Master",
+          "gs": 30,
+          "req": "Get a kill with every type of item.",
+          "how": "A kill with every item type, including the odd ones. Rotate pickups instead of sticking to a favorite weapon."
+        },
+        {
+          "id": "ach-talented",
+          "name": "Talented",
+          "gs": 30,
+          "req": "Learn every skill.",
+          "how": "Every skill in the tree learned across your progression."
+        },
+        {
+          "id": "ach-scholarly",
+          "name": "Scholarly",
+          "gs": 50,
+          "req": "Discover every Codex entry.",
+          "how": "All Codex entries found. Check what is missing and hunt the specific entries rather than hoping for drops."
+        },
+        {
+          "id": "ach-test-subject",
+          "name": "Test Subject",
+          "gs": 50,
+          "req": "Suffer the maximum level of every affliction.",
+          "how": "Take every affliction to its maximum level over your runs. Medical Marvel runs, winning with 20 skulls of afflictions, are the natural vehicle."
+        },
+        {
+          "id": "ach-moneybags",
+          "name": "Moneybags",
+          "gs": 10,
+          "req": "Buy out the Merchant's entire store at once.",
+          "how": "Save coins until you can buy every item in the store in one visit. A 400-coin Majority Stakeholder run funds it."
+        },
+        {
+          "id": "ach-no-rest-day",
+          "name": "No Rest Day",
+          "gs": 10,
+          "req": "Train to exhaustion.",
+          "how": "Keep training at the Trainer until exhaustion stops you."
+        },
+        {
+          "id": "ach-dead-weight",
+          "name": "Dead Weight",
+          "gs": 10,
+          "req": "Amputate a body part.",
+          "how": "Sever an opponent's limb. The arm version also sets up Stop Hitting Yourself."
+        }
+      ]
+    }
+  ]
+}
