@@ -9,6 +9,8 @@
 <meta property="og:description" content="Achievement-first tracker for FINAL FANTASY VII REMAKE INTERGRADE: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1d211a">
 <meta name="color-scheme" content="light dark">
 <script>
   /* Theme before first paint. The stored value is the mode
@@ -1333,6 +1335,13 @@
   });
   load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../../sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

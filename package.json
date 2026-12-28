@@ -1,0 +1,11 @@
+{
+  "name": "achievement-trackers",
+  "private": true,
+  "description": "Dev-only tooling: Playwright end-to-end tests. The site itself has no build step and no runtime dependencies.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

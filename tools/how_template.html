@@ -8,6 +8,8 @@
 <meta property="og:description" content="How the achievement trackers work: cards, counters, saved progress, and how the site is built.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="@@ASSET_PREFIX@@favicon.svg">
+<link rel="manifest" href="@@SIDEBAR_PREFIX@@manifest.webmanifest">
+<meta name="theme-color" content="#1d211a">
 <meta name="description" content="How the achievement trackers work: cards, counters, saved progress, and how the site is built.">
 @@THEME_HEAD@@
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap.min.css">
@@ -444,6 +446,13 @@
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitDemoHeaders);
   fitDemoHeaders();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('@@SIDEBAR_PREFIX@@sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

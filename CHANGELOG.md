@@ -4,6 +4,26 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-28: Portfolio flagship pass
+
+### Added
+
+- Playwright end-to-end tests (hub search and progress, ticking
+  persistence, section completion, search/filter restore, theme
+  picker, PWA) at desktop and mobile widths, running in CI
+  alongside the unit tests. Python coverage is measured in CI
+  with a floor below the current level.
+- Installable PWA: web app manifest, icons, and a service
+  worker (network-first pages, cache-first assets), so the
+  tracker works offline mid-game.
+- MCP server (`tools/mcp_server.py`, stdlib only) exposing the
+  tracker data to AI assistants: list_games, get_game,
+  search_achievements, library_totals.
+- Per-repo AGENTS.md; README design-decisions section;
+  screenshots recaptured at 36 games. The long-commented demo
+  GIF slot was dropped: the live site, screenshots, and
+  end-to-end tests show the interaction.
+
 ## 2026-12-28: Game #36: Chained Beasts
 
 ### Added

@@ -8,6 +8,8 @@
 <meta property="og:description" content="Interactive achievement trackers: every card is an achievement, grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1d211a">
 <meta name="description" content="Interactive achievement trackers: every card is an achievement, grouped and ordered by how it typically unlocks, with Gamerscore progress saved in your browser.">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -379,6 +381,13 @@
   document.getElementById('expandAllBtn').addEventListener('click',function(){ setAllVisible(true); });
   document.getElementById('collapseAllBtn').addEventListener('click',function(){ setAllVisible(false); });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

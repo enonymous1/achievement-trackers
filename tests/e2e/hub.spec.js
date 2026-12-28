@@ -1,0 +1,28 @@
+"use strict";
+
+const { test, expect } = require("@playwright/test");
+
+test("hub lists every game and search filters it", async ({ page }) => {
+  await page.goto("/");
+  const games = page.locator(".game");
+  await expect(games.first()).toBeVisible();
+  const total = await games.count();
+  expect(total).toBeGreaterThanOrEqual(36);
+
+  await page.fill("#search", "chained beasts");
+  await expect(page.locator(".game:visible")).toHaveCount(1);
+  await expect(page.locator(".game:visible")).toContainText("Chained Beasts");
+
+  await page.fill("#search", "");
+  await expect(page.locator(".game:visible")).toHaveCount(total);
+});
+
+test("hub shows saved progress from a game page", async ({ page }) => {
+  await page.goto("/games/a-game-about-digging-a-hole/");
+  await page.click("#ach-treasure");
+  await expect(page.locator("#overallText")).toContainText("1 / 10");
+
+  await page.goto("/");
+  const digging = page.locator('.game[data-slug="a-game-about-digging-a-hole"]');
+  await expect(digging).toContainText("1 / 10 done");
+});

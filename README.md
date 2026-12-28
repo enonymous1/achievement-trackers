@@ -12,15 +12,8 @@ through a game in order instead of hunting through a flat list.
 
 **Live site:** https://enonymous1.github.io/achievement-trackers/
 
-<!-- The demo GIF below is still commented out on purpose: it needs a
-     real interaction recording (ticking, counting, theme picker), not
-     a mocked animation. Uncomment it when that capture exists.
-     Every other screenshot here was captured from the real local app.
--->
 | <img src="docs/screenshots/hub-dark.png" width="480" alt="Hub landing page, dark mode — per-game accordion with header-art thumbnails"> | <img src="docs/screenshots/hub-light.png" width="480" alt="Hub landing page, light mode — the same accordion"> |
 | --- | --- |
-
-<!-- ![Ticking achievements, counters and theme picker](docs/screenshots/tracker-demo.gif) -->
 
 ## What it looks like
 
@@ -130,10 +123,10 @@ committed rather than built on deploy.
 - **Python 3.12** — for `tools/generate.py` and `tools/check_js.py`.
   No Python packages to install; the tools use the standard library
   only.
-- **Node.js 24+** — only for `tools/check_js.py`, which runs
-  `node --check` on the inline scripts in the generated pages.
-  If you never touch the templates, you can skip Node and still run
-  the generator.
+- **Node.js 24+** — for `tools/check_js.py` (`node --check` on the
+  inline scripts) and the Playwright end-to-end tests. If you never
+  touch the templates, you can skip Node and still run the
+  generator.
 - **Git** — for cloning and committing.
 - A browser, for previewing. No other services, accounts, or API keys
   are needed.
@@ -180,11 +173,17 @@ template placeholder, or an absolute path in a generated page.
 ### Checks (also run in CI)
 
 ```sh
-python3 -m unittest discover -s tools -v   # validator + rendering tests (stdlib only)
+python3 -m unittest discover -s tools -v   # validator, rendering, MCP tests (stdlib only)
 pip install ruff==0.17.6 && ruff check --no-cache tools/       # lint (line length 100, see pyproject.toml)
 python3 tools/generate.py --check           # generated pages match the data, without writing
 python3 tools/check_js.py                   # scripts pass node --check (requires Node)
+npm ci && npx playwright install chromium   # one-time, for end-to-end tests
+npx playwright test                         # hub, ticking, search, theme, PWA; desktop + mobile
 ```
+
+CI also measures Python coverage over the generator, MCP server
+and header-art checker, with a floor set below the measured
+level so regressions fail the build.
 
 ### Adding a game
 
@@ -277,7 +276,12 @@ achievement-trackers/
   tools/config.py             # repo URL, shell versions, vendor list
   tools/fragments/            # card + theme-picker markup fragments
   tools/check_js.py           # node --check for scripts
+  tools/check_header_art.py   # weekly header-art keep-alive check
+  tools/mcp_server.py         # MCP server over the tracker data
   tools/test_generate.py      # stdlib unit tests
+  tests/e2e/                  # Playwright end-to-end tests
+  manifest.webmanifest        # PWA manifest (installable, offline)
+  sw.js                       # service worker: network-first pages
   tools/template.html         # the tracker page template
   tools/hub_template.html     # the hub page template
   tools/how_template.html     # the How it works page template
@@ -338,6 +342,48 @@ Dungeons data through the same fragments, with demo-prefixed ids
 and a sandboxed demo script that never touches localStorage — look
 exactly like the real ones.
 
+## Design decisions
+
+The choices that shape the repo, and why:
+
+- **Data is the product.** One JSON file per game is the source
+  of truth; HTML is a generated artifact. Adding a game is a
+  data change with validation, not a new page to hand-write,
+  and the same data feeds the site, the tests, and the MCP
+  server below.
+- **Generated HTML is committed.** GitHub Pages serves the repo
+  as-is, so what is reviewed in a diff is exactly what deploys.
+  `generate.py --check` in CI makes drift impossible.
+- **No backend, no accounts, no tracking.** Progress is
+  localStorage on the visitor's device. That removes hosting,
+  auth, and privacy surface entirely, at the cost of no
+  cross-device sync, which export/import covers manually.
+- **Stdlib-only Python tools.** The generator, checker, and MCP
+  server run anywhere Python 3.12 does, with nothing to install
+  and no supply chain to audit. The one devDependency is
+  Playwright, for browser tests.
+- **Vendored shell, hotlinked art.** AdminLTE/Bootstrap are
+  vendored so pages never depend on a CDN; header art is
+  hotlinked thumbnails with author credit, watched by a weekly
+  keep-alive workflow that opens an issue when one rots.
+- **Installable and offline-capable.** A web app manifest and a
+  service worker (network-first for pages, cache-first for
+  assets) make the site installable and usable offline, which
+  fits a tracker you open mid-game. Progress was already local.
+
+## MCP server
+
+`tools/mcp_server.py` exposes the tracker data to AI assistants
+over the Model Context Protocol (stdio, no dependencies):
+
+```sh
+python3 tools/mcp_server.py
+```
+
+Tools: `list_games`, `get_game` (full guide for one slug),
+`search_achievements`, and `library_totals`. Point any MCP
+client at that command from the repo root.
+
 ## Deployment
 
 Deployment is GitHub Actions, not branch publishing:
@@ -346,8 +392,10 @@ Deployment is GitHub Actions, not branch publishing:
    `workflow_dispatch`).
 2. The `Pages` workflow runs validate → build → deploy as three
    separate jobs. Validate calls the shared `check.yml` workflow
-   (unit tests, ruff, `generate.py --check`, `check_js.py`). Build
+   (unit tests with coverage, ruff, `generate.py --check`,
+   `check_js.py`, and Playwright end-to-end tests). Build
    — on `main` only — stages only site files (`index.html`,
+   `manifest.webmanifest`, `sw.js`,
    `assets/`, `how-it-works/`, and each game directory under
    `games/`, all derived from the data slugs) into `_site/` and
    uploads it with `configure-pages` → `upload-pages-artifact`.

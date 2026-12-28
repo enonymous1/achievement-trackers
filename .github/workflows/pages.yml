@@ -40,7 +40,7 @@ jobs:
       - name: Stage site files
         run: |
           mkdir -p _site/games
-          cp index.html _site/
+          cp index.html manifest.webmanifest sw.js _site/
           cp -r assets _site/
           cp -r how-it-works _site/
           for d in data/*.json; do

@@ -15,8 +15,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Python tests
-        run: python3 -m unittest discover -s tools -v
+      - name: Python tests with coverage
+        # Floor is set below the measured 79% so the gate catches
+        # regressions without flaking on small refactors.
+        run: |
+          pip install coverage==7.10.7
+          coverage run -m unittest discover -s tools -v
+          coverage report --fail-under=75 \
+            --include='tools/generate.py,tools/mcp_server.py,tools/check_header_art.py'
       - name: Lint Python tools
         # Pinned: an unpinned ruff can turn CI red on a release
         # that has nothing to do with the change being checked.
@@ -28,3 +34,24 @@ jobs:
           node-version: "24"
       - name: Inline scripts pass node --check
         run: python3 tools/check_js.py
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: End-to-end tests (desktop and mobile)
+        run: npx playwright test
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

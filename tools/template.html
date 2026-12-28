@@ -9,6 +9,8 @@
 <meta property="og:description" content="Achievement-first tracker for @@TITLE@@: achievements grouped and ordered by how they typically unlock, with Gamerscore progress saved in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="@@ASSET_PREFIX@@favicon.svg">
+<link rel="manifest" href="@@SIDEBAR_PREFIX@@manifest.webmanifest">
+<meta name="theme-color" content="#1d211a">
 @@THEME_HEAD@@
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap.min.css">
 <link rel="stylesheet" href="@@ASSET_PREFIX@@vendor/bootstrap-icons.min.css">
@@ -1115,6 +1117,13 @@
   });
   load(); updateProgress(); openFirstIncompleteSection(); applyFilters();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('@@SIDEBAR_PREFIX@@sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
