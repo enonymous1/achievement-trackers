@@ -156,12 +156,16 @@ def validate_game(filename, game):
         check("/hero/" not in art["src"],
               "header_art.src must be a thumbnail (hero_thumb/ or "
               f"thumb/), not a hero original: {art['src']!r}")
-    # windows: the tracked achievement list is earnable on
-    # Windows via the Xbox app (Play Anywhere / PC Game Pass /
-    # Xbox on PC). A Steam-only PC version does not count, and
-    # neither does a separate Windows achievement stack.
-    check(isinstance(game.get("windows"), bool),
-          "windows must be true or false")
+    # windows: how the tracked list relates to Windows Xbox.
+    # shared = same list on console and Windows (Play Anywhere /
+    # PC Game Pass); windows-list = the tracked list is the
+    # Windows stack; separate = a Windows version exists but
+    # with its own achievement stack, so it does not advance
+    # the tracked list; none = no Windows Xbox version. A
+    # Steam-only PC version is none.
+    check(game.get("windows") in
+          ("shared", "windows-list", "separate", "none"),
+          "windows must be shared, windows-list, separate, or none")
     check(isinstance(game["sources"], list) and game["sources"],
           "sources must list at least one source")
     for source in game["sources"]:
@@ -651,6 +655,25 @@ def render_xbox_sync_card(game):
 
 
 
+WINDOWS_LABELS = {
+    "shared": "Same achievement list on Windows (Xbox app)",
+    "windows-list": "Tracked list is the Windows achievement list",
+    "separate": "Windows version has a separate achievement list",
+}
+
+
+def windows_mark(game):
+    """Sidebar/hub Windows icon, or empty for none. Separate-stack
+    games get a dimmed icon: earnable on Windows, but not this
+    list."""
+    kind = game.get("windows")
+    if kind not in WINDOWS_LABELS:
+        return ""
+    cls = "windows-mark" + (" windows-separate" if kind == "separate" else "")
+    return (f'<i class="bi bi-windows {cls}" '
+            f'title="{WINDOWS_LABELS[kind]}" aria-label="Windows"></i>')
+
+
 def sidebar_menu(all_games, prefix, current):
     """Sidebar menu items: Home, a Games header, then the games
     grouped under A–Z letter headers (titles starting with a digit
@@ -675,16 +698,12 @@ def sidebar_menu(all_games, prefix, current):
         for game in grouped[letter]:
             active = ' active' if game["slug"] == current else ""
             href = f"{prefix}{GAMES_DIR}/{esc(game['slug'])}/"
-            win = (
-                ' <i class="bi bi-windows windows-mark" '
-                'title="Same achievement list on Windows (Xbox app)" '
-                'aria-label="Windows"></i>'
-                if game.get("windows") else ""
-            )
             items.append(
                 f'              <li class="nav-item"><a href="{href}" '
-                f'class="nav-link{active}"><i class="nav-icon bi bi-controller"></i>'
-                f'<p>{esc(game["title"])}{win}</p></a></li>'
+                f'class="nav-link{active}">'
+                f'<span class="nav-icon game-icons">'
+                f'<i class="bi bi-controller"></i>{windows_mark(game)}</span>'
+                f'<p>{esc(game["title"])}</p></a></li>'
             )
     return "\n".join(items)
 
@@ -759,8 +778,11 @@ def render_game(game, all_games):
         "WINDOWS_PILL": (
             ' <span class="badge text-bg-secondary windows-pill">'
             '<i class="bi bi-windows" aria-hidden="true"></i> '
-            "Same list on Windows</span>"
-            if game.get("windows") else ""
+            + {"shared": "Same list on Windows",
+               "windows-list": "Windows achievement list",
+               "separate": "Separate Windows list"}[game["windows"]]
+            + "</span>"
+            if game.get("windows") in WINDOWS_LABELS else ""
         ),
     }
     for key in replacements:
@@ -807,7 +829,7 @@ def render_hub(games):
             f'<section class="game accordion-item" '
             f'data-name="{esc(game["title"])}" data-slug="{slug}" '
             f'data-count="{total_count}" data-gs="{total_gs}" '
-            f'data-windows="{"1" if game.get("windows") else "0"}">'
+            f'data-windows="{esc(game.get("windows", "none"))}">'
             f'<h3 class="accordion-header" id="heading-game-{slug}">'
             f'<button class="accordion-button collapsed game-button" '
             f'type="button" data-bs-toggle="collapse" '
@@ -819,8 +841,12 @@ def render_hub(games):
             f'<span class="game-meta">'
             f'<strong>{total_count} achievements · {total_gs:,}G</strong>'
             + (' · <span class="windows-badge">'
-               '<i class="bi bi-windows" aria-hidden="true"></i> Windows</span>'
-               if game.get("windows") else "")
+               '<i class="bi bi-windows" aria-hidden="true"></i> '
+               + {"shared": "Windows",
+                  "windows-list": "Windows list",
+                  "separate": "Windows (separate list)"}[game["windows"]]
+               + "</span>"
+               if game.get("windows") in WINDOWS_LABELS else "")
             + ' · '
             f'<span class="game-progress" data-slug="{slug}">'
             f'Not started yet</span> '

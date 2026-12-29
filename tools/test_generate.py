@@ -43,7 +43,7 @@ def make_game(**overrides):
         "slug": "test",
         "title": "Test",
         "tagline": "T",
-        "windows": True,
+        "windows": "shared",
         "order_note": "O",
         "scope_note": "S",
         "storage_key": "test-key",
@@ -1429,23 +1429,31 @@ class WindowsMarkerTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             validate_game("test.json", make_game(windows="yes"))
         games = load_games()
-        win = [g for g in games if g["windows"]]
-        self.assertEqual(len(win), 33)
-        self.assertEqual(
-            sorted(g["slug"] for g in games if not g["windows"]),
-            ["batman-the-enemy-within", "genshin-impact",
-             "goldeneye-007"])
+        by_kind = {}
+        for g in games:
+            by_kind.setdefault(g["windows"], []).append(g["slug"])
+        self.assertEqual(len(by_kind["shared"]), 30)
+        self.assertEqual(sorted(by_kind["windows-list"]),
+                         ["heroes-of-might-and-magic-olden-era",
+                          "monster-sanctuary", "wreckfest"])
+        self.assertEqual(by_kind["separate"],
+                         ["batman-the-enemy-within"])
+        self.assertEqual(sorted(by_kind["none"]),
+                         ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        self.assertEqual(hub.count('data-windows="1"'), 33)
-        self.assertEqual(hub.count("windows-mark"), 33)
+        self.assertEqual(hub.count("windows-mark"), 34)
+        self.assertEqual(hub.count("windows-separate"), 1)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
         self.assertIn("Same list on Windows",
                       render_game(chained, games))
         batman = next(g for g in games
                       if g["slug"] == "batman-the-enemy-within")
-        self.assertNotIn("Same list on Windows",
-                         render_game(batman, games))
+        self.assertIn("Separate Windows list",
+                      render_game(batman, games))
+        genshin = next(g for g in games
+                       if g["slug"] == "genshin-impact")
+        self.assertNotIn("windows-pill", render_game(genshin, games))
 
 
 class ExternalLinkTest(unittest.TestCase):

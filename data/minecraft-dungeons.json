@@ -7,7 +7,7 @@
     "source": "SteamGridDB"
   },
   "tagline": "Every card is an achievement. Tick it when it pops in-game; the sub-steps and counters underneath are just the route to that one achievement.",
-  "windows": true,
+  "windows": "shared",
   "order_note": "Sections run in the order achievements typically unlock: first Default run, secrets/runes, replay/mop-up, then the add-ons in release order (Jungle Awakens through Fauna Faire). Numbers are that typical order, not a strict rule: cumulative achievements pop whenever you hit the number, and several later achievements are easier once your gear outgrows them.",
   "scope_note": "Full Xbox list: all 104 achievements / 3,000G. Base game (24, 1,000G) plus every add-on: Jungle Awakens, Creeping Winter, Howling Peaks, Flames of the Nether, Hidden Depths, and Echoing Void DLC, the Ancient Hunts and title-update achievements, and the three free seasonal updates (Cloudy Climb, Luminous Night, Fauna Faire). The paid DLC is in the Season Pass and Ultimate DLC bundle; the seasonal updates are free. Back to Back is date-gated (two-player co-op on the 2nd of the month) and Goal-Driven needs ten weekly challenges, so the full list cannot be rushed in one sitting.",
   "total_gs": 3000,

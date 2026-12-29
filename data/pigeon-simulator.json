@@ -7,7 +7,7 @@
     "source": "SteamGridDB"
   },
   "tagline": "Collect anomalies, fail once on purpose, then grind every upgrade in a single life.",
-  "windows": true,
+  "windows": "shared",
   "order_note": "In walkthrough order: the three tutorial gadgets first (they can be cheesed on the spot), then the first missions — including one deliberate failure — then the upgrade grind. Pops may vary slightly with the order you take days.",
   "scope_note": "Full game: all 10 achievements / 1,000G. No missables; about 1–2 hours in a single playthrough.",
   "total_gs": 1000,

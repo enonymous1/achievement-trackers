@@ -127,6 +127,6 @@ html {
 
 /* Windows marker in the sidebar game list: same achievement
    list earnable on Windows via the Xbox app. */
-.windows-mark{font-size:.8em;opacity:.75;margin-left:.35rem}
-.app-sidebar .nav-link{position:relative}
-.app-sidebar .windows-mark{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);margin-left:0}
+.game-icons{display:inline-flex;gap:.3rem;align-items:center;width:auto;margin-right:.5rem}
+.windows-mark{font-size:.85em;opacity:.85}
+.windows-separate{opacity:.4}

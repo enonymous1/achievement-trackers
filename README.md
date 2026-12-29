@@ -195,9 +195,12 @@ level so regressions fail the build.
 
 Schema, per game file:
 
-- Top level: `slug`, `title`, `tagline`, `windows` (true when the
-  tracked list is earnable on Windows via the Xbox app; shown as a
-  Windows marker in the sidebar and hub, with a hub filter),
+- Top level: `slug`, `title`, `tagline`, `windows` (`shared` when
+  the tracked list is earnable on Windows via the Xbox app,
+  `windows-list` when the tracked list is the Windows stack,
+  `separate` when a Windows version has its own stack, `none`
+  otherwise; shown beside the gamepad icon in the sidebar, on hub
+  cards with a Windows-only filter, and as a game-page pill),
   `order_note`, `scope_note`,
   `total_gs`, `total_count`, `storage_key`, `sources` (each a `label`
   + `https://` URL). `total_gs` / `total_count` are the generator's

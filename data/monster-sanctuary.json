@@ -464,7 +464,7 @@
   ],
   "storage_key": "monster-sanctuary-tracker-v1",
   "tagline": "Monster taming meets Metroidvania — hatch, evolve and 3v3-battle your way to Keeper Master.",
-  "windows": true,
+  "windows": "windows-list",
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/89d2beca71917a7d24d865a25a811304.jpg",
     "credit": "RabidLime",

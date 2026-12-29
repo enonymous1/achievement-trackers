@@ -242,7 +242,7 @@
     items.forEach(function(item){
       var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
       var match=(!q||name.indexOf(q)>-1)&&
-        (!winOnly||item.getAttribute('data-windows')==='1');
+        (!winOnly||['shared','windows-list'].indexOf(item.getAttribute('data-windows'))>-1);
       item.classList.toggle('hidden',!match);
       if((q||winOnly)&&match) setOpen(item,true);
     });

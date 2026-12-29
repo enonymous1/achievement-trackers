@@ -2,7 +2,7 @@
   "slug": "chained-beasts",
   "title": "Chained Beasts",
   "tagline": "Co-op gladiator roguelike: eight beasts, three arenas, and a long tail of feats and collections.",
-  "windows": true,
+  "windows": "shared",
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/24253a9f1a65b28adec6c7f245778452.jpg",
     "credit": "Alkroist",

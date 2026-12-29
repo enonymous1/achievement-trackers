@@ -2,7 +2,7 @@
   "slug": "house-flipper",
   "title": "House Flipper",
   "tagline": "Clean, renovate, flip — then gardens, mansions, pets, a farm and restaurants.",
-  "windows": true,
+  "windows": "shared",
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/636e471e7cdb12a636157397f2ec5189.jpg",
     "credit": "FacundoRf9",
