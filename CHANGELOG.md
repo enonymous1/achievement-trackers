@@ -34,6 +34,17 @@ versioned; the git log is the release history.
   desktop and keeps the hamburger on mobile, where it opens
   the drawer.
 
+## 2026-12-29: Service worker stale-asset fix
+
+### Fixed
+
+- Returning browsers paired new markup with the old cached
+  sidebar.css, so both toggle icons showed and the app shell
+  never applied. The service worker now serves CSS/JS
+  network-first (cache is offline fallback only), the cache
+  version is bumped to at-v2 so old caches are dropped, and
+  first-party CSS/JS references carry a version query.
+
 ## 2026-12-29: Windows marker and hub filter
 
 ### Added
