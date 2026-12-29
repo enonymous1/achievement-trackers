@@ -8,6 +8,7 @@ dependencies, and this file must not become the first one.
 """
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -1420,6 +1421,32 @@ class TestRender(unittest.TestCase):
         self.assertIn('aria-pressed="false"', html)
         self.assertIn('<span class="ach-name">A</span>', html)
         self.assertNotIn('input.task', html)
+
+
+class ExternalLinkTest(unittest.TestCase):
+    def test_external_links_open_in_new_tab(self):
+        # Standing rule: any link that takes the visitor off the
+        # site opens in a new tab with noopener noreferrer, on
+        # every page type. Internal links stay same-tab.
+        games = load_games()
+        pages = {
+            "hub": render_hub(games),
+            "how": render_how(games),
+        }
+        for game in games:
+            pages[game["slug"]] = render_game(game, games)
+        bad = []
+        external = 0
+        for name, page in pages.items():
+            for tag in re.findall(r"<a [^>]*>", page):
+                if 'href="https://' not in tag and 'href="http://' not in tag:
+                    continue
+                external += 1
+                if 'target="_blank"' not in tag or \
+                        'rel="noopener noreferrer"' not in tag:
+                    bad.append((name, tag[:120]))
+        self.assertGreater(external, 100)
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":

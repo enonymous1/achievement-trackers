@@ -422,7 +422,7 @@ def render_media(ach, prefix="../"):
                    f' loading="lazy" class="img-fluid rounded">')
             if entry.get("full"):
                 img = (f'<a href="{esc(_media_src(entry["full"], prefix))}" target="_blank" '
-                       f'rel="noopener" title="Open larger version">{img}</a>')
+                       f'rel="noopener noreferrer" title="Open larger version">{img}</a>')
             else:
                 img = (f'<a href="{esc(_media_src(src, prefix))}" target="_blank" '
                        f'rel="noopener" title="Open image">{img}</a>')
@@ -464,7 +464,7 @@ def render_slideshow(ach, prefix="../"):
                f'loading="lazy" class="img-fluid rounded">')
         if entry.get("full"):
             img = (f'<a href="{esc(_media_src(entry["full"], prefix))}" target="_blank" '
-                   f'rel="noopener" title="Open larger version">{img}</a>')
+                   f'rel="noopener noreferrer" title="Open larger version">{img}</a>')
         else:
             img = (f'<a href="{esc(_media_src(entry["src"], prefix))}" target="_blank" '
                    f'rel="noopener" title="Open image">{img}</a>')
@@ -712,8 +712,13 @@ def render_game(game, all_games):
             f'aria-pressed="false">'
             f"{esc(label)}</button>"
         )
+    # External links open in a new tab (standing rule): a source
+    # click must never take the tracker, and its saved progress
+    # context, away from the visitor.
     sources = " · ".join(
-        f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in game["sources"]
+        f'<a href="{esc(s["url"])}" target="_blank" '
+        f'rel="noopener noreferrer">{esc(s["label"])}</a>'
+        for s in game["sources"]
     )
     replacements = {
         **theme_replacements(),

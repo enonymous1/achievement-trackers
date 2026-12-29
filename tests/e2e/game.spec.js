@@ -47,3 +47,15 @@ test("theme picker switches and persists the mode", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "light");
 });
+
+test("source links open in a new tab", async ({ page }) => {
+  await page.goto("/games/chained-beasts/");
+  const links = page.locator('a[href^="https://"]');
+  const count = await links.count();
+  expect(count).toBeGreaterThanOrEqual(2);
+  for (let i = 0; i < count; i++) {
+    await expect(links.nth(i)).toHaveAttribute("target", "_blank");
+    await expect(links.nth(i)).toHaveAttribute(
+      "rel", "noopener noreferrer");
+  }
+});

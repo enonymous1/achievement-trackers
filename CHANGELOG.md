@@ -24,6 +24,19 @@ versioned; the git log is the release history.
   GIF slot was dropped: the live site, screenshots, and
   end-to-end tests show the interaction.
 
+## 2026-12-29: External links open in a new tab
+
+### Fixed
+
+- Every external link on the site (game source links, hub
+  footer credits, How page repo links) now opens in a new tab
+  with `rel="noopener noreferrer"`, per the standing rule.
+  116 external anchors across the hub, How page, and 36 game
+  pages were opening in the same tab. A unit guard renders
+  every page type and fails on any external anchor without the
+  attributes, and an end-to-end test checks the live DOM.
+  Internal links and media viewer links are unchanged.
+
 ## 2026-12-28: Game #36: Chained Beasts
 
 ### Added
