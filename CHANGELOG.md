@@ -36,6 +36,10 @@ versioned; the git log is the release history.
   every page type and fails on any external anchor without the
   attributes, and an end-to-end test checks the live DOM.
   Internal links and media viewer links are unchanged.
+- The game footer now links `assets/vendor/` and
+  `THIRD_PARTY_NOTICES.md` to the corresponding tree and
+  document on GitHub (new tab), instead of naming paths a
+  visitor cannot open.
 
 ## 2026-12-28: Game #36: Chained Beasts
 

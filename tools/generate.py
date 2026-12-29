@@ -742,6 +742,7 @@ def render_game(game, all_games):
         "XBOX_SYNC_CARD": render_xbox_sync_card(game),
         "SECTIONS_HTML": render_sections(game, "../../"),
         "SOURCES_HTML": sources,
+        "REPO_URL": REPO_URL,
         "SHELL_TEXT": SHELL_TEXT,
     }
     for key in replacements:
