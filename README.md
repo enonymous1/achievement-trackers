@@ -32,8 +32,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 40 games · 1,636 achievements ·
-47,245G) and links to this repo.
+totals the whole library (currently: 41 games · 1,667 achievements ·
+48,245G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -120,7 +120,8 @@ committed rather than built on deploy.
 | Heroes of Might and Magic: Olden Era | 22 | 1,000G | Game Preview snapshot (Dec 2026); Act I only, branch split |
 | Chained Beasts | 60 | 1,000G | Full game; co-op roguelike, nothing missable |
 | Hogwarts Legacy | 45 | 1,000G | Full game; four house runs, collection sweep |
-| **Total** | **1,636** | **47,245G** | |
+| FINAL FANTASY VII (Windows) | 31 | 1,000G | Windows stack; Best Bromance and Great Gospel missable |
+| **Total** | **1,667** | **48,245G** | |
 
 ## Prerequisites
 

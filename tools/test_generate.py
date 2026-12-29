@@ -1435,6 +1435,7 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(len(by_kind["shared"]), 31)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
+                          "final-fantasy-vii-windows",
                           "heroes-of-might-and-magic-olden-era",
                           "monster-sanctuary", "wreckfest"])
         self.assertEqual(sorted(by_kind["separate"]),
@@ -1444,7 +1445,7 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        self.assertEqual(hub.count("windows-mark"), 38)
+        self.assertEqual(hub.count("windows-mark"), 39)
         self.assertEqual(hub.count("windows-separate"), 3)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
@@ -1457,6 +1458,19 @@ class WindowsMarkerTest(unittest.TestCase):
         genshin = next(g for g in games
                        if g["slug"] == "genshin-impact")
         self.assertNotIn("windows-pill", render_game(genshin, games))
+
+    def test_final_fantasy_vii_windows_full_game(self):
+        games = load_games()
+        ff7 = next(g for g in games
+                   if g["slug"] == "final-fantasy-vii-windows")
+        self.assertEqual((ff7["_total_count"], ff7["_total_gs"]), (31, 1000))
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in ff7["sections"]],
+            [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
+        self.assertEqual(ff7["windows"], "windows-list")
+        self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
 
 
 class GameInfoTest(unittest.TestCase):

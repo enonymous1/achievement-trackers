@@ -34,6 +34,15 @@ versioned; the git log is the release history.
   desktop and keeps the hamburger on mobile, where it opens
   the drawer.
 
+## 2026-12-29: FINAL FANTASY VII (Windows)
+
+### Added
+
+- Game #41: FINAL FANTASY VII (Windows), full Windows list
+  31 achievements / 1,000G across five sections, with the
+  two missables (Best Bromance, Great Gospel) flagged up
+  front. Library: 41 games, 1,667 achievements, 48,245G.
+
 ## 2026-12-29: Hub and sidebar UX pass
 
 ### Added

@@ -1,0 +1,314 @@
+{
+ "slug": "final-fantasy-vii-windows",
+ "title": "FINAL FANTASY VII (Windows)",
+ "tagline": "The 1997 original on Windows: story, Gold Saucer, final Limit Breaks, and the Weapons.",
+ "windows": "windows-list",
+ "order_note": "Sections run Midgar and the early game first, then party members and summons, Gold Saucer, final Limit Breaks, and the endgame grind. Two achievements are missable in practice: Best Bromance (date answers) and See the Light (Great Gospel before the Temple of the Ancients).",
+ "scope_note": "Full Windows list: 31 achievements / 1,000G. This is the Windows stack; the console version has its own separate list and progress does not carry between them. Around 20 to 25 hours. Best Bromance needs Barret-favouring answers from the start, and Great Gospel must be learned before the Temple of the Ancients, so plan those two before you settle in. Route notes paraphrased from the linked sources.",
+ "total_count": 31,
+ "total_gs": 1000,
+ "storage_key": "ff7-windows-tracker-v1",
+ "sources": [
+  {
+   "label": "TrueAchievements: Achievements",
+   "url": "https://www.trueachievements.com/game/Final-Fantasy-VII-Windows/achievements"
+  },
+  {
+   "label": "Final Fantasy Wiki: Achievements and trophies",
+   "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_VII_achievements_and_trophies"
+  }
+ ],
+ "sections": [
+  {
+   "id": "midgar",
+   "title": "Midgar and the early game",
+   "filter_label": "Early game",
+   "intro": "Opening hours through the first Gold Saucer visit. Best Bromance is decided by answers from the very start.",
+   "achievements": [
+    {
+     "id": "ach-first-blood",
+     "name": "First Blood",
+     "gs": 15,
+     "req": "Emerge victorious from your first battle",
+     "how": "Story, the opening reactor run."
+    },
+    {
+     "id": "ach-breaking-new-ground",
+     "name": "Breaking New Ground",
+     "gs": 15,
+     "req": "Use a Limit Break",
+     "how": "Any character's first Limit Break in battle. Cloud's Braver fills quickly in the opening."
+    },
+    {
+     "id": "ach-consummate-cross-dresser",
+     "name": "Consummate Cross-dresser",
+     "gs": 15,
+     "req": "Get Don Corneo to choose Cloud over the two females",
+     "how": "Wall Market: gather the best dress, wig, cologne, tiara, lingerie and makeup so Corneo picks Cloud. The silk dress and blonde wig are the key pieces."
+    },
+    {
+     "id": "ach-best-bromance",
+     "name": "Best Bromance",
+     "gs": 15,
+     "req": "Go on a date with Barret in the Gold Saucer",
+     "how": "Missable. Barret's affection must beat Aeris, Tifa and Yuffie by the Gold Saucer date: favour Barret in early dialogue, keep him in the party, and be rude to the others. Decided by choices from Midgar onward."
+    },
+    {
+     "id": "ach-failure-is-an-option",
+     "name": "Failure IS an Option",
+     "gs": 15,
+     "req": "Have your whole party fall in battle",
+     "how": "Lose any battle on purpose. Do it early somewhere safe; the game over screen is the unlock."
+    }
+   ]
+  },
+  {
+   "id": "party-summons",
+   "title": "Party members and summons",
+   "filter_label": "Party and summons",
+   "intro": "Optional characters and the summon Materia that carry achievements.",
+   "achievements": [
+    {
+     "id": "ach-shuriken-join-us",
+     "name": "Shuriken Join Us",
+     "gs": 15,
+     "req": "Have Yuffie join your party",
+     "how": "Random encounter in forests near Junon or Gongaga; answer her questions correctly after the fight and do not open the menu or use the save point mid-conversation."
+    },
+    {
+     "id": "ach-wont-you-be-my-valentine",
+     "name": "Won't You be My Valentine?",
+     "gs": 15,
+     "req": "Have Vincent join your party",
+     "how": "Nibelheim mansion: open the safe (right 36, left 10, right 59, right 97), beat Lost Number for the basement key, then talk to Vincent in the coffin twice."
+    },
+    {
+     "id": "ach-fledgling-summoner",
+     "name": "Fledgling Summoner",
+     "gs": 15,
+     "req": "Use a summon Materia in battle",
+     "how": "Choco/Mog from the Chocobo Farm is the first summon; equip and cast it once."
+    },
+    {
+     "id": "ach-making-waves",
+     "name": "Making Waves",
+     "gs": 15,
+     "req": "Obtain the Leviathan Materia",
+     "how": "Wutai: finish the Pagoda of the Five Gods side quest with Yuffie in the party."
+    },
+    {
+     "id": "ach-waiting-in-the-wings",
+     "name": "Waiting in the Wings",
+     "gs": 15,
+     "req": "Obtain the Bahamut Materia",
+     "how": "Temple of the Ancients, after the Red Dragon fight. Pick it up before leaving; the temple is not revisitable."
+    },
+    {
+     "id": "ach-bahamutype-0",
+     "name": "Bahamutype-0",
+     "gs": 35,
+     "req": "Obtain the Bahamut ZERO Materia",
+     "how": "Needs Bahamut and Neo Bahamut mastered, then examine the blue Huge Materia in Bugenhagen's observatory at Cosmo Canyon."
+    },
+    {
+     "id": "ach-roundtable-destruction",
+     "name": "Roundtable Destruction",
+     "gs": 35,
+     "req": "Obtain the Knights of Round Materia",
+     "how": "Round Island cave, reachable only with a gold chocobo from breeding."
+    },
+    {
+     "id": "ach-transcendent-convoker",
+     "name": "Transcendent Convoker",
+     "gs": 70,
+     "req": "Obtain the Master Summon Materia",
+     "how": "Master every summon Materia, then touch the red Huge Materia at Cosmo Canyon. Alternatively beat Emerald Weapon and trade the Earth Harp at Kalm."
+    }
+   ]
+  },
+  {
+   "id": "gold-saucer",
+   "title": "Gold Saucer",
+   "filter_label": "Gold Saucer",
+   "intro": "Two minigame achievements, both repeatable any time the Saucer is open.",
+   "achievements": [
+    {
+     "id": "ach-chocochampion",
+     "name": "Chocochampion",
+     "gs": 15,
+     "req": "Win the Chocobo Racing mini-game",
+     "how": "Win any race at the Gold Saucer. A bred chocobo makes it trivial; even the story race can count if you win it."
+    },
+    {
+     "id": "ach-corels-angel",
+     "name": "Corel's Angel",
+     "gs": 15,
+     "req": "Score 10,050 points or more in G-Bike at the Gold Saucer",
+     "how": "Wonder Square G-Bike: stay on the bike, hit troopers for points, and avoid the barriers. 10,050 is a clean run, not a perfect one."
+    }
+   ]
+  },
+  {
+   "id": "limit-breaks",
+   "title": "Final Limit Breaks",
+   "filter_label": "Limit Breaks",
+   "intro": "One manual per character, learned from the menu. Great Gospel is the missable one.",
+   "achievements": [
+    {
+     "id": "ach-see-the-light",
+     "name": "See the Light",
+     "gs": 35,
+     "req": "Learn Great Gospel, Aeris's last Limit Break",
+     "how": "Missable. Get the manual from the sleeping man in the cave near Junon (last two digits of battles fought must match and be odd), and learn it before the Temple of the Ancients. Aeris must also know all her earlier Limits."
+    },
+    {
+     "id": "ach-the-slash-to-end-all-slashes",
+     "name": "The Slash to End All Slashes",
+     "gs": 35,
+     "req": "Learn Omnislash, Cloud's last Limit Break",
+     "how": "Buy the manual for 32,000 Battle Points at the Battle Square. Unlike the old PC list, reaching the final battle does not grant it; learn it from the manual."
+    },
+    {
+     "id": "ach-loose-cannon",
+     "name": "Loose Cannon",
+     "gs": 35,
+     "req": "Learn Catastrophe, Barret's last Limit Break",
+     "how": "Talk to the woman in the tent at North Corel after the Huge Materia train sequence, with Barret in the party."
+    },
+    {
+     "id": "ach-packing-a-punch",
+     "name": "Packing a Punch",
+     "gs": 35,
+     "req": "Learn Final Heaven, Tifa's last Limit Break",
+     "how": "Play the main theme on the piano in Tifa's house in Nibelheim with Tifa in the party, late in the game."
+    },
+    {
+     "id": "ach-a-universe-of-pain",
+     "name": "A Universe of Pain",
+     "gs": 35,
+     "req": "Learn Cosmo Memory, Red XIII's last Limit Break",
+     "how": "Defeat Lost Number in the Nibelheim mansion safe room; the manual is the reward."
+    },
+    {
+     "id": "ach-meet-your-maker",
+     "name": "Meet Your Maker",
+     "gs": 35,
+     "req": "Learn All Creation, Yuffie's last Limit Break",
+     "how": "Finish the Pagoda of the Five Gods in Wutai; Godo drops the manual."
+    },
+    {
+     "id": "ach-wheel-of-fortune",
+     "name": "Wheel of Fortune",
+     "gs": 35,
+     "req": "Learn Slots, Cait Sith's last Limit Break",
+     "how": "Cait Sith only has two Limits; Slots unlocks after using Dice enough times. No manual needed."
+    },
+    {
+     "id": "ach-inner-demons",
+     "name": "Inner Demons",
+     "gs": 35,
+     "req": "Learn Chaos, Vincent's last Limit Break",
+     "how": "Visit Lucrecia's cave behind the waterfall near Nibelheim with Vincent, leave, fight about ten battles, and return."
+    },
+    {
+     "id": "ach-gale-warning",
+     "name": "Gale Warning",
+     "gs": 35,
+     "req": "Learn Highwind, Cid's last Limit Break",
+     "how": "Chest in the crashed Gelnika, reachable by submarine."
+    }
+   ]
+  },
+  {
+   "id": "endgame",
+   "title": "Weapons and the long grind",
+   "filter_label": "Endgame",
+   "intro": "Story finish, the three Weapons, and the two big counters.",
+   "achievements": [
+    {
+     "id": "ach-materia-mastermind",
+     "name": "Materia Mastermind",
+     "gs": 15,
+     "req": "Raise a Materia to Lv. 5",
+     "how": "Master any five-star Materia. All Materia equipped with double or triple AP growth speeds it up."
+    },
+    {
+     "id": "ach-diamond-disintegrator",
+     "name": "Diamond Disintegrator",
+     "gs": 70,
+     "req": "Defeat Diamond Weapon",
+     "how": "Story fight outside Midgar late in disc 2. Unmissable on the way to the ending."
+    },
+    {
+     "id": "ach-ruby-render",
+     "name": "Ruby Render",
+     "gs": 70,
+     "req": "Defeat Ruby Weapon",
+     "how": "Optional superboss in the Corel desert. Standard route: Knights of Round linked to HP Absorb, Mime chains, and only one character alive at the start so it does not eject your party."
+    },
+    {
+     "id": "ach-emerald-eviscerator",
+     "name": "Emerald Eviscerator",
+     "gs": 70,
+     "req": "Defeat Emerald Weapon",
+     "how": "Optional superboss underwater. Get the Underwater Materia from the Kalm traveller (Guide Book from a Ghost Ship) to remove the 20-minute timer, then Knights of Round and Mime."
+    },
+    {
+     "id": "ach-liege-of-leveling",
+     "name": "Liege of Leveling",
+     "gs": 35,
+     "req": "Reach Lv. 99 with one character",
+     "how": "Northern Crater Magic Pots are the classic grind; feed them Elixirs. The 3x speed booster in this version cuts the time sharply.",
+     "counter": {
+      "group": "level",
+      "label": "Character level",
+      "max": 99
+     }
+    },
+    {
+     "id": "ach-coming-up-all-nines",
+     "name": "Coming Up All Nines",
+     "gs": 35,
+     "req": "Obtain 99,999,999 gil",
+     "how": "Sell mastered All Materia: each sells for 1.4 million gil. Breeding and racing funds the start; the counter is the cap, so it pops at max gil.",
+     "counter": {
+      "group": "gil",
+      "label": "Gil held",
+      "max": 99999999
+     }
+    },
+    {
+     "id": "ach-a-feat-of-meteoric-proportions",
+     "name": "A Feat of Meteoric Proportions",
+     "gs": 70,
+     "req": "Complete FINAL FANTASY VII",
+     "how": "Finish the Northern Crater and the final Sephiroth fights. Do the Weapons and grind first if you want one save to hold everything."
+    }
+   ]
+  }
+ ],
+ "header_art": {
+  "src": "https://cdn2.steamgriddb.com/hero_thumb/2f37d10131f2a483a8dd005b3d14b0d9.jpg",
+  "credit": "Fres",
+  "source": "SteamGridDB"
+ },
+ "info": {
+  "publisher": "Square Enix",
+  "developer": "Square Enix",
+  "release": "13 August 2020",
+  "platforms": [
+   "Windows"
+  ],
+  "genres": [
+   "Role Playing",
+   "Turn Based"
+  ],
+  "features": [
+   "3x speed and battle boosters"
+  ],
+  "completion": "20-25 hours",
+  "notes": [
+   "Windows stack: the console version has a separate achievement list, and progress does not carry between them. Not on Game Pass as of Dec 2026."
+  ]
+ }
+}
