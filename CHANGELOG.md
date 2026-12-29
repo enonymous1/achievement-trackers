@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-29: Tooltip scroll fix
+
+### Fixed
+
+- Sidebar tooltip no longer hides itself when the scroll that
+  brought the hovered link into view lands after mouseenter
+  (CI e2e failure on the tooltip test; local runs did not
+  scroll). Scrolls within 300ms of showing are ignored.
+
 ## 2026-12-29: Windows marker and hub filter
 
 ### Added

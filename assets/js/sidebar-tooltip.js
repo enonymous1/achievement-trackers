@@ -10,7 +10,9 @@
   tip.hidden = true;
   document.body.appendChild(tip);
 
+  var shownAt = 0;
   function show(link) {
+    shownAt = Date.now();
     var text = link.getAttribute("data-tooltip");
     if (!text) return;
     tip.textContent = text;
@@ -29,5 +31,11 @@
     link.addEventListener("focus", function () { show(link); });
     link.addEventListener("blur", hide);
   });
-  window.addEventListener("scroll", hide, true);
+  /* Hide on scroll, but not the scroll that brought the link
+     into view just before hover (Playwright hover and keyboard
+     focus both scroll first, and that scroll event can land
+     after mouseenter, hiding a tooltip nobody dismissed). */
+  window.addEventListener("scroll", function () {
+    if (Date.now() - shownAt > 300) hide();
+  }, true);
 })();
