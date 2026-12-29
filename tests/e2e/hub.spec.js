@@ -40,3 +40,16 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   await page.uncheck("#windowsOnly");
   await expect(page.locator(".game:visible")).toHaveCount(total);
 });
+
+test("sidebar tooltip shows the full truncated title", async ({ page }) => {
+  test.skip(page.viewportSize().width < 992,
+    "sidebar is a drawer on mobile");
+  await page.goto("/");
+  const link = page.locator(
+    '.app-sidebar a[data-tooltip^="The Bard"]');
+  await link.hover();
+  const tip = page.locator(".sidebar-tooltip");
+  await expect(tip).toBeVisible();
+  await expect(tip).toContainText(
+    "The Bard's Tale ARPG: Remastered and Resnarkled");
+});

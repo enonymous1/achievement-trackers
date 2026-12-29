@@ -25,6 +25,22 @@ versioned; the git log is the release history.
   `list_games` tool reports the field, and the validator
   requires it on every game.
 
+## 2026-12-29: Sidebar tooltips; Batman Windows tracker
+
+### Added
+
+- Custom sidebar tooltip: hovering or focusing a game in the
+  sidebar shows its full title (long titles truncate at 250px)
+  plus its Windows status, in a themed floating element. No
+  native title attributes.
+- Game #37: Batman: The Enemy Within (Windows), the separate
+  Windows achievement stack as its own tracker with its own
+  progress key, cross-referenced from the console tracker's
+  separate-list marker. Library now 37 games, 1,530
+  achievements, 44,045G. The pattern is set for any future
+  separate-stack title: clone the route, new slug and storage
+  key, windows-list marker.
+
 ## 2026-12-28: Portfolio flagship pass
 
 ### Added

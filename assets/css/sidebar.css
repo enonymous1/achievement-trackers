@@ -130,3 +130,6 @@ html {
 .game-icons{display:inline-flex;gap:.3rem;align-items:center;width:auto;margin-right:.5rem}
 .windows-mark{font-size:.85em;opacity:.85}
 .windows-separate{opacity:.4}
+
+/* Custom sidebar tooltip (assets/js/sidebar-tooltip.js). */
+.sidebar-tooltip{position:fixed;z-index:1080;max-width:320px;padding:.4rem .65rem;border-radius:.5rem;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);box-shadow:0 4px 16px rgba(0,0,0,.35);font-size:.85rem;line-height:1.35;pointer-events:none}

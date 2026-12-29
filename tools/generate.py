@@ -670,8 +670,7 @@ def windows_mark(game):
     if kind not in WINDOWS_LABELS:
         return ""
     cls = "windows-mark" + (" windows-separate" if kind == "separate" else "")
-    return (f'<i class="bi bi-windows {cls}" '
-            f'title="{WINDOWS_LABELS[kind]}" aria-label="Windows"></i>')
+    return f'<i class="bi bi-windows {cls}" aria-hidden="true"></i>'
 
 
 def sidebar_menu(all_games, prefix, current):
@@ -698,9 +697,12 @@ def sidebar_menu(all_games, prefix, current):
         for game in grouped[letter]:
             active = ' active' if game["slug"] == current else ""
             href = f"{prefix}{GAMES_DIR}/{esc(game['slug'])}/"
+            tip = esc(game["title"])
+            if game.get("windows") in WINDOWS_LABELS:
+                tip += " — " + WINDOWS_LABELS[game["windows"]]
             items.append(
                 f'              <li class="nav-item"><a href="{href}" '
-                f'class="nav-link{active}">'
+                f'class="nav-link{active}" data-tooltip="{tip}">'
                 f'<span class="nav-icon game-icons">'
                 f'<i class="bi bi-controller"></i>{windows_mark(game)}</span>'
                 f'<p>{esc(game["title"])}</p></a></li>'
