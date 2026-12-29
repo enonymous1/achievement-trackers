@@ -32,8 +32,8 @@ hero, controller placeholder if it has neither), its achievement count, Gamersco
 your saved progress on this browser, body holding the scope note
 and the Open tracker link. Started games open by default; searching
 opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 37 games · 1,530 achievements ·
-44,045G) and links to this repo.
+totals the whole library (currently: 40 games · 1,636 achievements ·
+47,245G) and links to this repo.
 
 Each game page has a Gamerscore progress bar, search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
@@ -88,7 +88,8 @@ committed rather than built on deploy.
 | 1000xRESIST | 32 | 1,000G | Full game, story order; 7 missables |
 | GoldenEye 007 | 55 | 1,000G | Full game, walkthrough order |
 | Relic Hunters Legend | 18 | 1,000G | Full game, story order |
-| Wreckfest (Windows) | 20 | 1,000G | Full game |
+| Wreckfest (Windows) | 20 | 1,000G | Windows stack |
+| Wreckfest (Console) | 20 | 1,000G | Separate console stack, same list |
 | Dragon Ball Xenoverse 2 | 50 | 1,000G | Base game only; 11 DLC out of scope |
 | Moonlighter | 57 | 1,000G | Full base game; 7 missables; Between Dimensions DLC out of scope |
 | Police Simulator: Patrol Officers | 25 | 1,000G | Full game |
@@ -107,7 +108,8 @@ committed rather than built on deploy.
 | Nickelodeon All-Star Brawl 2 | 28 | 1,000G | Full game; no online required |
 | House Flipper | 81 | 2,345G | Full game incl. DLC packs with Xbox achievements |
 | Legend of Mana | 29 | 1,000G | Full game; 8 missables flagged |
-| Monster Sanctuary | 41 | 1,200G | Full game incl. Forgotten World |
+| Monster Sanctuary (Windows) | 41 | 1,200G | Windows stack incl. Forgotten World |
+| Monster Sanctuary (Console) | 41 | 1,200G | Separate console stack, same list |
 | Visions of Mana | 45 | 1,000G | Full game; post-game Chapter 10 |
 | Trials of Mana | 44 | 1,000G | Full game; three NG+ routes |
 | For The King II | 144 | 2,495G | Full list incl. 8 update packs; snapshot Dec 2026 |
@@ -117,7 +119,8 @@ committed rather than built on deploy.
 | The Grinch 2: Saving Christmas | 23 | 1,000G | Full game; nothing missable |
 | Heroes of Might and Magic: Olden Era | 22 | 1,000G | Game Preview snapshot (Dec 2026); Act I only, branch split |
 | Chained Beasts | 60 | 1,000G | Full game; co-op roguelike, nothing missable |
-| **Total** | **1,530** | **44,045G** | |
+| Hogwarts Legacy | 45 | 1,000G | Full game; four house runs, collection sweep |
+| **Total** | **1,636** | **47,245G** | |
 
 ## Prerequisites
 

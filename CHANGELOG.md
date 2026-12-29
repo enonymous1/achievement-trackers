@@ -41,6 +41,21 @@ versioned; the git log is the release history.
   separate-stack title: clone the route, new slug and storage
   key, windows-list marker.
 
+## 2026-12-29: Console stacks; Hogwarts Legacy
+
+### Added
+
+- Monster Sanctuary (Console) and Wreckfest (Console): the
+  separate console stacks as their own trackers, mirroring the
+  Batman Windows pattern. The existing entries are renamed
+  Monster Sanctuary (Windows) and Wreckfest (Windows) so both
+  stacks read clearly; slugs and progress keys unchanged.
+- Game: Hogwarts Legacy, full list 45 achievements / 1,000G,
+  shared with Windows through PC Game Pass. Four house runs,
+  relationship lines, and the collection sweep; header art by
+  CluckenDip via SteamGridDB. Library now 40 games, 1,636
+  achievements, 47,245G.
+
 ## 2026-12-28: Portfolio flagship pass
 
 ### Added

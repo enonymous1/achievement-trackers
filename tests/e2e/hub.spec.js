@@ -32,7 +32,7 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   const total = await page.locator(".game").count();
   await page.check("#windowsOnly");
   const visible = page.locator(".game:visible");
-  await expect(visible).toHaveCount(total - 3);
+  await expect(visible).toHaveCount(total - 5);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(

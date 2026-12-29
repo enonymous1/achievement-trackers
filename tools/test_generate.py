@@ -1432,18 +1432,20 @@ class WindowsMarkerTest(unittest.TestCase):
         by_kind = {}
         for g in games:
             by_kind.setdefault(g["windows"], []).append(g["slug"])
-        self.assertEqual(len(by_kind["shared"]), 30)
+        self.assertEqual(len(by_kind["shared"]), 31)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
                           "heroes-of-might-and-magic-olden-era",
                           "monster-sanctuary", "wreckfest"])
-        self.assertEqual(by_kind["separate"],
-                         ["batman-the-enemy-within"])
+        self.assertEqual(sorted(by_kind["separate"]),
+                         ["batman-the-enemy-within",
+                          "monster-sanctuary-console",
+                          "wreckfest-console"])
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        self.assertEqual(hub.count("windows-mark"), 35)
-        self.assertEqual(hub.count("windows-separate"), 1)
+        self.assertEqual(hub.count("windows-mark"), 38)
+        self.assertEqual(hub.count("windows-separate"), 3)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
         self.assertIn("Same list on Windows",

@@ -1,0 +1,399 @@
+{
+  "slug": "hogwarts-legacy",
+  "title": "Hogwarts Legacy",
+  "tagline": "Open-world Hogwarts: main story, four houses, and a very large collection sweep.",
+  "windows": "shared",
+  "order_note": "Sections run story first, then the four house runs, relationships, combat, collections, exploration, and the long tail. Most achievements are not missable; the house set needs alternate characters.",
+  "scope_note": "Full Xbox list: 45 achievements / 1,000G, shared with Windows through PC Game Pass. Around 60 to 80 hours. Nothing permanently missable on one character, but three of the four house achievements need short alternate-character runs to the Map Chamber, and The Spell Master needs Sebastian's Unforgivable spells, so do not skip his quest line. Route notes paraphrased from the linked sources.",
+  "total_count": 45,
+  "total_gs": 1000,
+  "storage_key": "hogwarts-legacy-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Hogwarts-Legacy/achievements"
+    },
+    {
+      "label": "XboxDB: Achievements",
+      "url": "https://xboxdb.dev/en-gb/games/hogwarts-legacy-9MT5NJ5W7B8Z/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "title": "Main story",
+      "filter_label": "Story",
+      "intro": "Main quest line in order.",
+      "achievements": [
+        {
+          "id": "ach-the-sort-who-makes-an-entrance",
+          "name": "The Sort Who Makes an Entrance",
+          "gs": 15,
+          "req": "Complete the introduction and finish the Sorting Ceremony",
+          "how": "Story. Your house choice here decides which house achievement you get on this character."
+        },
+        {
+          "id": "ach-first-class-student",
+          "name": "First Class Student",
+          "gs": 10,
+          "req": "Attend your first class",
+          "how": "Story, early in the first term."
+        },
+        {
+          "id": "ach-troll-with-the-punches",
+          "name": "Troll with the Punches",
+          "gs": 15,
+          "req": "Survive the troll attack on Hogsmeade",
+          "how": "Story, first Hogsmeade visit."
+        },
+        {
+          "id": "ach-that-s-a-keeper",
+          "name": "That's a Keeper",
+          "gs": 15,
+          "req": "Meet Charles Rookwood in the Map Chamber",
+          "how": "Story. The house-specific Map Chamber achievements pop around this point."
+        },
+        {
+          "id": "ach-the-hallowed-hero",
+          "name": "The Hallowed Hero",
+          "gs": 20,
+          "req": "Wield a Deathly Hallow",
+          "how": "Story, late main quest."
+        },
+        {
+          "id": "ach-the-one-who-mastered-memories",
+          "name": "The One Who Mastered Memories",
+          "gs": 20,
+          "req": "View all Pensieve memories",
+          "how": "Story: complete the Keeper trials and view every memory."
+        },
+        {
+          "id": "ach-grappling-with-a-graphorn",
+          "name": "Grappling with a Graphorn",
+          "gs": 15,
+          "req": "Subdue the Lord of the Shore",
+          "how": "Story quest, late game."
+        },
+        {
+          "id": "ach-rising-from-the-ashes",
+          "name": "Rising From the Ashes",
+          "gs": 15,
+          "req": "Rescue the phoenix",
+          "how": "Side quest chain from Deek, after unlocking the Room of Requirement vivarium."
+        },
+        {
+          "id": "ach-the-hero-of-hogwarts",
+          "name": "The Hero of Hogwarts",
+          "gs": 30,
+          "req": "Defeat Ranrok",
+          "how": "Final main quest boss."
+        },
+        {
+          "id": "ach-the-seeker-of-knowledge",
+          "name": "The Seeker of Knowledge",
+          "gs": 70,
+          "req": "Win the House Cup",
+          "how": "Finish the main story and reach the end-of-year House Cup ceremony."
+        }
+      ]
+    },
+    {
+      "id": "houses",
+      "title": "Four houses",
+      "filter_label": "Houses",
+      "intro": "One Map Chamber achievement per house; three short alternate characters.",
+      "achievements": [
+        {
+          "id": "ach-the-toast-of-the-town",
+          "name": "The Toast of the Town",
+          "gs": 10,
+          "req": "Find the Map Chamber as a Slytherin",
+          "how": "Needs a Slytherin character played to the Map Chamber. Short alternate-character run."
+        },
+        {
+          "id": "ach-the-auror-s-apprentice",
+          "name": "The Auror's Apprentice",
+          "gs": 10,
+          "req": "Find the Map Chamber as a Hufflepuff",
+          "how": "Needs a Hufflepuff character played to the Map Chamber. Short alternate-character run."
+        },
+        {
+          "id": "ach-the-gryffindor-in-the-graveyard",
+          "name": "The Gryffindor in the Graveyard",
+          "gs": 10,
+          "req": "Find the Map Chamber as a Gryffindor",
+          "how": "Needs a Gryffindor character played to the Map Chamber. Short alternate-character run."
+        },
+        {
+          "id": "ach-the-wise-owl",
+          "name": "The Wise Owl",
+          "gs": 10,
+          "req": "Find the Map Chamber as a Ravenclaw",
+          "how": "Needs a Ravenclaw character played to the Map Chamber. Short alternate-character run."
+        }
+      ]
+    },
+    {
+      "id": "side",
+      "title": "Relationships and side quests",
+      "filter_label": "Side quests",
+      "intro": "Companion lines and the side quest sweep.",
+      "achievements": [
+        {
+          "id": "ach-the-avenging-gazelle",
+          "name": "The Avenging Gazelle",
+          "gs": 15,
+          "req": "Complete Natsai Onai's relationship line",
+          "how": "Finish every Natty quest; some are level-gated, so check back as you level."
+        },
+        {
+          "id": "ach-the-defender-of-dragons",
+          "name": "The Defender of Dragons",
+          "gs": 15,
+          "req": "Save a dragon",
+          "how": "Poppy's quest line, mid-game."
+        },
+        {
+          "id": "ach-beast-friends",
+          "name": "Beast Friends",
+          "gs": 15,
+          "req": "Complete Poppy Sweeting's relationship line",
+          "how": "Finish every Poppy quest."
+        },
+        {
+          "id": "ach-a-sallow-grave",
+          "name": "A Sallow Grave",
+          "gs": 15,
+          "req": "Complete Sebastian Sallow's relationship line",
+          "how": "Finish every Sebastian quest, including the final choice quest."
+        },
+        {
+          "id": "ach-flight-the-good-flight",
+          "name": "Flight the Good Flight",
+          "gs": 40,
+          "req": "Beat Imelda's time in all broom races",
+          "how": "Win all three broom time trials after unlocking flying."
+        },
+        {
+          "id": "ach-the-good-samaritan",
+          "name": "The Good Samaritan",
+          "gs": 40,
+          "req": "Complete all side quests",
+          "how": "Every side quest in the journal. Relationship lines and teacher assignments are separate; this is the side quest tab."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combat and gear",
+      "filter_label": "Combat",
+      "intro": "Fighting, stealth, and loom upgrades.",
+      "achievements": [
+        {
+          "id": "ach-a-keen-sense-of-spell",
+          "name": "A Keen Sense of Spell",
+          "gs": 10,
+          "req": "Invoke Ancient Magic for the first time",
+          "how": "Story-adjacent: use Ancient Magic in combat once unlocked."
+        },
+        {
+          "id": "ach-loom-for-improvement",
+          "name": "Loom for Improvement",
+          "gs": 10,
+          "req": "Upgrade a piece of gear",
+          "how": "Enchanted loom in the Room of Requirement; needs beast materials."
+        },
+        {
+          "id": "ach-third-time-s-a-charm",
+          "name": "Third Time's a Charm",
+          "gs": 30,
+          "req": "Upgrade a piece of gear 3 times",
+          "how": "Fully upgrade one piece through all three loom tiers."
+        },
+        {
+          "id": "ach-the-root-of-the-problem",
+          "name": "The Root of the Problem",
+          "gs": 10,
+          "req": "Stun 10 different enemies using a Mandrake",
+          "how": "Throw Mandrakes at ten distinct enemy types."
+        },
+        {
+          "id": "ach-the-ends-petrify-the-means",
+          "name": "The Ends Petrify the Means",
+          "gs": 30,
+          "req": "Defeat a total of fifty enemies using Petrificus Totalus",
+          "how": "Stealth takedowns with Disillusionment. Enemy camps at night are efficient."
+        },
+        {
+          "id": "ach-raising-expectations",
+          "name": "Raising Expectations",
+          "gs": 20,
+          "req": "Reach a combo of 100",
+          "how": "Keep a hit combo alive to 100; low-damage spells on a durable enemy help."
+        },
+        {
+          "id": "ach-finishing-touches",
+          "name": "Finishing Touches",
+          "gs": 30,
+          "req": "Use Ancient Magic on every enemy in the game",
+          "how": "Ancient Magic finisher on every enemy type in the collection. Track types as you go; this is the long one."
+        },
+        {
+          "id": "ach-rise-to-the-challenges",
+          "name": "Rise to the Challenges",
+          "gs": 40,
+          "req": "Defeat enemies in all battle arenas",
+          "how": "Clear every battle arena, including the Dark Arts arena if owned."
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "title": "Collections and crafting",
+      "filter_label": "Collections",
+      "intro": "The completionist core.",
+      "achievements": [
+        {
+          "id": "ach-challenge-accepted",
+          "name": "Challenge Accepted",
+          "gs": 10,
+          "req": "Complete all tiers of a challenge",
+          "how": "Finish every tier of any one challenge category."
+        },
+        {
+          "id": "ach-collector-s-edition",
+          "name": "Collector's Edition",
+          "gs": 40,
+          "req": "Complete all collections",
+          "how": "Every collection page filled. The true 100 percent gate; use the map filters region by region."
+        },
+        {
+          "id": "ach-the-nature-of-the-beast",
+          "name": "The Nature of the Beast",
+          "gs": 30,
+          "req": "Breed every type of beast",
+          "how": "Breed each breedable species in a vivarium; some species are late-game regions."
+        },
+        {
+          "id": "ach-going-through-the-potions",
+          "name": "Going Through the Potions",
+          "gs": 30,
+          "req": "Brew every type of potion",
+          "how": "Brew all potion types at a potion station; recipes come from J. Pippin's and tomes."
+        },
+        {
+          "id": "ach-put-down-roots",
+          "name": "Put Down Roots",
+          "gs": 30,
+          "req": "Grow every type of plant",
+          "how": "Grow every seed type in the Room of Requirement; buy all seeds in Hogsmeade."
+        },
+        {
+          "id": "ach-a-talent-for-spending",
+          "name": "A Talent for Spending",
+          "gs": 10,
+          "req": "Spend 5 Talent Points",
+          "how": "Spend talent points as they unlock from level 5."
+        },
+        {
+          "id": "ach-savvy-spender",
+          "name": "Savvy Spender",
+          "gs": 30,
+          "req": "Spend all Talent Points",
+          "how": "Spend every talent point, which needs level 40 for the last points."
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "Exploration",
+      "filter_label": "Exploration",
+      "intro": "Map-wide discovery.",
+      "achievements": [
+        {
+          "id": "ach-room-with-a-view",
+          "name": "Room with a View",
+          "gs": 10,
+          "req": "Reach the highest point in the castle, the Headmaster's upper study",
+          "how": "Climb to the top of the Headmaster's tower; Alohomora level 3 helps."
+        },
+        {
+          "id": "ach-spilled-milk",
+          "name": "Spilled Milk",
+          "gs": 10,
+          "req": "Use Flipendo ten times to tip one cow or several",
+          "how": "Flipendo on cows around farms and hamlets, ten tips total."
+        },
+        {
+          "id": "ach-floo-around-the-world",
+          "name": "Floo Around the World",
+          "gs": 10,
+          "req": "Unlock all Floo Flames",
+          "how": "Visit every Floo Flame on the world and castle maps."
+        },
+        {
+          "id": "ach-followed-the-butterflies",
+          "name": "Followed the Butterflies",
+          "gs": 10,
+          "req": "Follow butterflies to a treasure",
+          "how": "Follow a butterfly trail to its treasure chest."
+        },
+        {
+          "id": "ach-merlin-s-beard",
+          "name": "Merlin's Beard!",
+          "gs": 30,
+          "req": "Complete all Merlin Trials",
+          "how": "All 95 Merlin Trials; stock Mallowsweet leaves and use the map filter."
+        },
+        {
+          "id": "ach-the-intrepid-explorer",
+          "name": "The Intrepid Explorer",
+          "gs": 15,
+          "req": "Discover all cairn dungeons",
+          "how": "Find every cairn dungeon entrance across the map."
+        },
+        {
+          "id": "ach-coasting-along",
+          "name": "Coasting Along",
+          "gs": 15,
+          "req": "Visit Poidsear Coast",
+          "how": "Travel to the southern coast region."
+        },
+        {
+          "id": "ach-demiguise-dread",
+          "name": "Demiguise Dread",
+          "gs": 15,
+          "req": "Find all Demiguise statues",
+          "how": "Collect every Demiguise moon at night; Alohomora upgrades gate several."
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "title": "Long tail",
+      "filter_label": "Long tail",
+      "intro": "Last achievements standing.",
+      "achievements": [
+        {
+          "id": "ach-the-spell-master",
+          "name": "The Spell Master",
+          "gs": 40,
+          "req": "Learn all spells",
+          "how": "Learn every spell, including Unforgivables from Sebastian's line; do not skip his quests."
+        },
+        {
+          "id": "ach-a-forte-for-achievement",
+          "name": "A Forte for Achievement",
+          "gs": 80,
+          "req": "Reach Level 40",
+          "how": "Max level. Collections and side quests carry most of the XP."
+        }
+      ]
+    }
+  ],
+  "header_art": {
+    "src": "https://cdn2.steamgriddb.com/hero_thumb/8b33ab221257b074d1d967042ad1d9d0.jpg",
+    "credit": "CluckenDip",
+    "source": "SteamGridDB"
+  }
+}
