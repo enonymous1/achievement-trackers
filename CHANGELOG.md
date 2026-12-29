@@ -13,6 +13,15 @@ versioned; the git log is the release history.
   (CI e2e failure on the tooltip test; local runs did not
   scroll). Scrolls within 300ms of showing are ignored.
 
+## 2026-12-29: Drop buggy-tracking note
+
+### Changed
+
+- Removed the "known buggy achievement tracking" note from the
+  Hogwarts Legacy Game Information panel at Justin's call: it
+  restates the obvious and adds nothing actionable. The
+  separate-purchase and Game Pass notes stay.
+
 ## 2026-12-29: Windows marker and hub filter
 
 ### Added
