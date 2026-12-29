@@ -2,6 +2,7 @@
   "slug": "clone-drone-in-the-danger-zone",
   "title": "Clone Drone in the Danger Zone",
   "tagline": "Voxel robot slice-em-up — Insane story, challenge arenas, and the long climb to Insanium.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/dcf1a4dd5063573cddc47a2ef8a17441.jpg",
     "credit": "Yamstreed",

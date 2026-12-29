@@ -195,7 +195,10 @@ level so regressions fail the build.
 
 Schema, per game file:
 
-- Top level: `slug`, `title`, `tagline`, `order_note`, `scope_note`,
+- Top level: `slug`, `title`, `tagline`, `windows` (true when the
+  tracked list is earnable on Windows via the Xbox app; shown as a
+  Windows marker in the sidebar and hub, with a hub filter),
+  `order_note`, `scope_note`,
   `total_gs`, `total_count`, `storage_key`, `sources` (each a `label`
   + `https://` URL). `total_gs` / `total_count` are the generator's
   check: if the achievements in the file do not sum/count to them,

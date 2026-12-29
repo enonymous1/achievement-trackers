@@ -4,6 +4,27 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-29: Windows marker and hub filter
+
+### Added
+
+- Every game now declares `windows` in its data: true when the
+  tracked achievement list is earnable on Windows via the Xbox
+  app (Play Anywhere, PC Game Pass, Xbox on PC). A Steam-only
+  PC version does not count, and neither does a separate
+  Windows achievement stack. Verified per game against Xbox
+  store and TrueAchievements platform data on 2026-12-29:
+  33 of 36 qualify. The exceptions are Batman: The Enemy
+  Within (separate Windows stack), Genshin Impact (console
+  only on Xbox), and GoldenEye 007 (console only). Nuances:
+  Olden Era and Wreckfest are Windows lists outright, and
+  Monster Sanctuary's Windows stack is identical to the
+  tracked list.
+- The marker shows in the sidebar game list, on hub cards
+  (with a Windows-only filter beside search), and as a pill on
+  the game page header. The MCP `list_games` tool reports it
+  too, and the validator requires the field on every game.
+
 ## 2026-12-28: Portfolio flagship pass
 
 ### Added

@@ -46,6 +46,8 @@
   .game-meta{font-weight:400;color:var(--bs-secondary-color);font-size:.9rem}
   .game-check{display:none;color:#7ac74f}
   .game.is-complete .game-check{display:inline-block}
+  .windows-badge{white-space:nowrap}
+  .windows-filter{cursor:pointer}
   .game-body{padding:.75rem}
   .hub-controls{flex-wrap:wrap}
   .hub-controls #search{flex:1 1 12rem}
@@ -113,6 +115,7 @@
             <option value="achievements">Sort: Achievements</option>
             <option value="started">Sort: Started</option>
           </select>
+          <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="windowsOnly" class="form-check-input me-1"> <i class="bi bi-windows" aria-hidden="true"></i> Windows only</label>
           <button type="button" id="expandAllBtn" class="btn btn-outline-secondary text-nowrap">Expand all</button>
           <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary text-nowrap">Collapse all</button>
         </div>
@@ -227,26 +230,31 @@
   /* Searching opens matching games; clearing restores the open
      set from before the search, as on the guide pages. */
   var preFilterOpen=null;
-  search.addEventListener('input',function(){
+  var windowsOnly=document.getElementById('windowsOnly');
+  function applyHubFilter(){
     var q=search.value.toLowerCase().trim();
-    if(q&&preFilterOpen===null){
+    var winOnly=windowsOnly.checked;
+    if((q||winOnly)&&preFilterOpen===null){
       preFilterOpen=items.filter(isOpen).map(function(item){
         return item.getAttribute('data-slug');
       });
     }
     items.forEach(function(item){
       var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
-      var match=!q||name.indexOf(q)>-1;
+      var match=(!q||name.indexOf(q)>-1)&&
+        (!winOnly||item.getAttribute('data-windows')==='1');
       item.classList.toggle('hidden',!match);
-      if(q&&match) setOpen(item,true);
+      if((q||winOnly)&&match) setOpen(item,true);
     });
-    if(!q&&preFilterOpen!==null){
+    if(!q&&!winOnly&&preFilterOpen!==null){
       items.forEach(function(item){
         setOpen(item,preFilterOpen.indexOf(item.getAttribute('data-slug'))>-1);
       });
       preFilterOpen=null;
     }
-  });
+  }
+  search.addEventListener('input',applyHubFilter);
+  windowsOnly.addEventListener('change',applyHubFilter);
   function setAllVisible(open){
     items.forEach(function(item){
       if(!item.classList.contains('hidden')) setOpen(item,open);

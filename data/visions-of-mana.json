@@ -472,6 +472,7 @@
   ],
   "storage_key": "visions-of-mana-tracker-v1",
   "tagline": "Escort the Alms to the Mana Tree, swap elemental classes, and clean up the post-game superbosses.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/4d8a337d9b65b033e5e494d5c9dce2cc.jpg",
     "credit": "Nunakh",

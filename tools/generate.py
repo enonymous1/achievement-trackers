@@ -156,6 +156,12 @@ def validate_game(filename, game):
         check("/hero/" not in art["src"],
               "header_art.src must be a thumbnail (hero_thumb/ or "
               f"thumb/), not a hero original: {art['src']!r}")
+    # windows: the tracked achievement list is earnable on
+    # Windows via the Xbox app (Play Anywhere / PC Game Pass /
+    # Xbox on PC). A Steam-only PC version does not count, and
+    # neither does a separate Windows achievement stack.
+    check(isinstance(game.get("windows"), bool),
+          "windows must be true or false")
     check(isinstance(game["sources"], list) and game["sources"],
           "sources must list at least one source")
     for source in game["sources"]:
@@ -669,10 +675,16 @@ def sidebar_menu(all_games, prefix, current):
         for game in grouped[letter]:
             active = ' active' if game["slug"] == current else ""
             href = f"{prefix}{GAMES_DIR}/{esc(game['slug'])}/"
+            win = (
+                ' <i class="bi bi-windows windows-mark" '
+                'title="Same achievement list on Windows (Xbox app)" '
+                'aria-label="Windows"></i>'
+                if game.get("windows") else ""
+            )
             items.append(
                 f'              <li class="nav-item"><a href="{href}" '
                 f'class="nav-link{active}"><i class="nav-icon bi bi-controller"></i>'
-                f'<p>{esc(game["title"])}</p></a></li>'
+                f'<p>{esc(game["title"])}{win}</p></a></li>'
             )
     return "\n".join(items)
 
@@ -744,6 +756,12 @@ def render_game(game, all_games):
         "SOURCES_HTML": sources,
         "REPO_URL": REPO_URL,
         "SHELL_TEXT": SHELL_TEXT,
+        "WINDOWS_PILL": (
+            ' <span class="badge text-bg-secondary windows-pill">'
+            '<i class="bi bi-windows" aria-hidden="true"></i> '
+            "Same list on Windows</span>"
+            if game.get("windows") else ""
+        ),
     }
     for key in replacements:
         if f"@@{key}@@" not in template:
@@ -788,7 +806,8 @@ def render_hub(games):
         items.append(
             f'<section class="game accordion-item" '
             f'data-name="{esc(game["title"])}" data-slug="{slug}" '
-            f'data-count="{total_count}" data-gs="{total_gs}">'
+            f'data-count="{total_count}" data-gs="{total_gs}" '
+            f'data-windows="{"1" if game.get("windows") else "0"}">'
             f'<h3 class="accordion-header" id="heading-game-{slug}">'
             f'<button class="accordion-button collapsed game-button" '
             f'type="button" data-bs-toggle="collapse" '
@@ -798,7 +817,11 @@ def render_hub(games):
             f'<span class="game-info">'
             f'<span class="game-title">{esc(game["title"])}</span>'
             f'<span class="game-meta">'
-            f'<strong>{total_count} achievements · {total_gs:,}G</strong> · '
+            f'<strong>{total_count} achievements · {total_gs:,}G</strong>'
+            + (' · <span class="windows-badge">'
+               '<i class="bi bi-windows" aria-hidden="true"></i> Windows</span>'
+               if game.get("windows") else "")
+            + ' · '
             f'<span class="game-progress" data-slug="{slug}">'
             f'Not started yet</span> '
             f'<i class="bi bi-check-circle-fill game-check" '

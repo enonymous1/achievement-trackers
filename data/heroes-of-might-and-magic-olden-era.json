@@ -2,6 +2,7 @@
   "slug": "heroes-of-might-and-magic-olden-era",
   "title": "Heroes of Might and Magic: Olden Era",
   "tagline": "Game Preview snapshot: tutorial, three modes, and the Act I campaign with its Temple and Necropolis branch.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/63cc98ed634be08d47fd9a3c5f3b61e7.jpg",
     "credit": "Yoshi Nakamoto",

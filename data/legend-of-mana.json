@@ -394,6 +394,7 @@
   ],
   "storage_key": "legend-of-mana-tracker-v1",
   "tagline": "Place artifacts, grow Fa'Diel land by land, and chase the Mana Tree through three intertwining story arcs.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/d47e3dc6168299efd798f255e6fa3e0d.jpg",
     "credit": "Fushigi Takeshi",

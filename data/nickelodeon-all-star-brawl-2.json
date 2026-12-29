@@ -344,6 +344,7 @@
   ],
   "storage_key": "nickelodeon-all-star-brawl-2-tracker-v1",
   "tagline": "Nicktoon platform fighter — roguelike Campaign, Arcade with the whole roster, and local-battle grinds.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/ca6c7d55eec10cf5f29abdcb70ebd885.jpg",
     "credit": "MarqWithaQ",

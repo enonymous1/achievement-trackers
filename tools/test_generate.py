@@ -43,6 +43,7 @@ def make_game(**overrides):
         "slug": "test",
         "title": "Test",
         "tagline": "T",
+        "windows": True,
         "order_note": "O",
         "scope_note": "S",
         "storage_key": "test-key",
@@ -1421,6 +1422,30 @@ class TestRender(unittest.TestCase):
         self.assertIn('aria-pressed="false"', html)
         self.assertIn('<span class="ach-name">A</span>', html)
         self.assertNotIn('input.task', html)
+
+
+class WindowsMarkerTest(unittest.TestCase):
+    def test_windows_field_required_and_rendered(self):
+        with self.assertRaises(SystemExit):
+            validate_game("test.json", make_game(windows="yes"))
+        games = load_games()
+        win = [g for g in games if g["windows"]]
+        self.assertEqual(len(win), 33)
+        self.assertEqual(
+            sorted(g["slug"] for g in games if not g["windows"]),
+            ["batman-the-enemy-within", "genshin-impact",
+             "goldeneye-007"])
+        hub = render_hub(games)
+        self.assertEqual(hub.count('data-windows="1"'), 33)
+        self.assertEqual(hub.count("windows-mark"), 33)
+        chained = next(g for g in games
+                       if g["slug"] == "chained-beasts")
+        self.assertIn("Same list on Windows",
+                      render_game(chained, games))
+        batman = next(g for g in games
+                      if g["slug"] == "batman-the-enemy-within")
+        self.assertNotIn("Same list on Windows",
+                         render_game(batman, games))
 
 
 class ExternalLinkTest(unittest.TestCase):

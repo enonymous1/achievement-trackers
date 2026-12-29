@@ -2,6 +2,7 @@
   "slug": "symphonia",
   "title": "Symphonia 𝄞",
   "tagline": "A violinist catapults through a silent musical world, gathering an orchestra.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/6615118356ca3619841737e9afc7be86.jpg",
     "credit": "Luckspeare",

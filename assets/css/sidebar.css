@@ -124,3 +124,9 @@ html {
 .theme-option[aria-checked="true"] .theme-check {
   visibility: visible;
 }
+
+/* Windows marker in the sidebar game list: same achievement
+   list earnable on Windows via the Xbox app. */
+.windows-mark{font-size:.8em;opacity:.75;margin-left:.35rem}
+.app-sidebar .nav-link{position:relative}
+.app-sidebar .windows-mark{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);margin-left:0}

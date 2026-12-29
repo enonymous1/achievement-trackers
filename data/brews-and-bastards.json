@@ -2,6 +2,7 @@
   "slug": "brews-and-bastards",
   "title": "Brews & Bastards",
   "tagline": "Twin-stick tavern brawler — four drunken heroes, stolen Brew Stone, very large bastards.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/thumb/65364a43f0cb938ca0dacf1b813a32e8.jpg",
     "credit": "Mellushii",

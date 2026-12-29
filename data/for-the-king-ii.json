@@ -2,6 +2,7 @@
   "slug": "for-the-king-ii",
   "title": "For The King II",
   "tagline": "Turn-based roguelite RPG across Fahrul — solo or co-op, procedurally generated maps, brutal Master difficulty.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/aa2dece09777392d3403cc2907d24985.jpg",
     "credit": "Amras2322",

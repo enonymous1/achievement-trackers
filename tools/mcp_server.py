@@ -54,6 +54,7 @@ def tool_list_games(games, _args):
             "title": g["title"],
             "achievements": g["total_count"],
             "gamerscore": g["total_gs"],
+            "windows": g["windows"],
             "scope_note": g["scope_note"],
         }
         for g in games

@@ -2,6 +2,7 @@
   "slug": "trials-of-mana",
   "title": "Trials of Mana",
   "tagline": "3D remake of Seiken Densetsu 3 — six heroes, three story routes, class changes light or dark.",
+  "windows": true,
   "header_art": {
     "src": "https://cdn2.steamgriddb.com/hero_thumb/fb22fb2b63ebd0f8261cbfc4809cd152.jpg",
     "credit": "Lunecho",

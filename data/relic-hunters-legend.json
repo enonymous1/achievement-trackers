@@ -7,6 +7,7 @@
     "source": "SteamGridDB"
   },
   "tagline": "A looter-shooter legend in the making — run the story, raise a Hunter to 30, and craft your first Relic.",
+  "windows": true,
   "order_note": "Chapters in story order, following one full playthrough's unlock sequence; the progression achievements pop whenever their totals land, so they may arrive earlier or later than listed.",
   "scope_note": "Full game: all 18 achievements / 1,000G. No TrueAchievements walkthrough exists; chapter order follows a completed playthrough's unlock sequence. About 40–50 hours.",
   "total_gs": 1000,
