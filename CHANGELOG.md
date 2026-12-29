@@ -22,6 +22,18 @@ versioned; the git log is the release history.
   restates the obvious and adds nothing actionable. The
   separate-purchase and Game Pass notes stay.
 
+## 2026-12-29: App shell scroll; panel toggle icon
+
+### Changed
+
+- Header and footer are pinned and only the main content
+  scrolls, so the scrollbar lives in the content area instead
+  of running through the frozen header and footer. The sidebar
+  keeps its own scroll; print restores normal flow.
+- Sidebar toggle uses the panel icon (bi-layout-sidebar) on
+  desktop and keeps the hamburger on mobile, where it opens
+  the drawer.
+
 ## 2026-12-29: Windows marker and hub filter
 
 ### Added

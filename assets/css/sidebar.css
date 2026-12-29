@@ -133,3 +133,37 @@ html {
 
 /* Custom sidebar tooltip (assets/js/sidebar-tooltip.js). */
 .sidebar-tooltip{position:fixed;z-index:1080;max-width:320px;padding:.4rem .65rem;border-radius:.5rem;background:var(--bs-body-bg);color:var(--bs-body-color);border:1px solid var(--bs-border-color);box-shadow:0 4px 16px rgba(0,0,0,.35);font-size:.85rem;line-height:1.35;pointer-events:none}
+
+/* App shell: header and footer pinned, only .app-main scrolls,
+   so the scrollbar lives in the content area and never runs
+   through the frozen header or footer. The sidebar keeps its
+   own scroll. Print restores normal flow. */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.app-wrapper {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+.app-header, .app-footer { position: relative; z-index: 1030; }
+.sidebar-expand-lg.layout-fixed .app-main,
+.app-main {
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--bs-tertiary-color) transparent;
+}
+@media print {
+  body { overflow: visible; }
+  .app-wrapper { display: block; height: auto; }
+  .app-main { overflow: visible; }
+}
+
+/* Sidebar toggle: panel icon on desktop, hamburger on mobile
+   where it opens the drawer menu. */
+.sidebar-toggle-icon-mobile { display: none; }
+@media (max-width: 991.98px) {
+  .sidebar-toggle-icon-desktop { display: none; }
+  .sidebar-toggle-icon-mobile { display: inline-block; }
+}
