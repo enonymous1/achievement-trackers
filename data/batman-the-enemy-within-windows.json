@@ -283,5 +283,23 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Telltale Games & Athlon Games",
+    "developer": "Telltale Games & LCG Entertainment",
+    "release": "8 August 2017",
+    "platforms": [
+      "Windows"
+    ],
+    "genres": [
+      "Adventure",
+      "Point & Click"
+    ],
+    "features": [],
+    "completion": "5-10 hours",
+    "notes": [
+      "Episodic: Episode 1 is the base game (200G), Episodes 2-5 are DLC packs (800G).",
+      "Windows version is a separate purchase with its own achievement list, tracked separately."
+    ]
+  }
 }

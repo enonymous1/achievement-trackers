@@ -272,5 +272,23 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "THQ Nordic",
+    "developer": "Bugbear Entertainment",
+    "release": "27 August 2019",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "features": [],
+    "completion": "20-25 hours",
+    "notes": [
+      "Console stack; Windows version is a separate purchase with its own list, tracked separately.",
+      "Left Xbox Game Pass on 15 November 2026."
+    ]
+  }
 }

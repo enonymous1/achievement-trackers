@@ -1499,5 +1499,30 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Curve Games",
+    "developer": "IronOak Games",
+    "release": "12 December 2024",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Role playing",
+      "Action & adventure",
+      "Card & board",
+      "Strategy",
+      "Family & kids"
+    ],
+    "features": [
+      "Optimized for Series X|S",
+      "Smart Delivery"
+    ],
+    "completion": "100-120 hours",
+    "notes": [
+      "Left Xbox Game Pass and PC Game Pass on 15 December 2026."
+    ]
+  }
 }

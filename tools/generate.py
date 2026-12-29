@@ -166,6 +166,20 @@ def validate_game(filename, game):
     check(game.get("windows") in
           ("shared", "windows-list", "separate", "none"),
           "windows must be shared, windows-list, separate, or none")
+    if "info" in game:
+        info = game["info"]
+        check(isinstance(info, dict), "info must be an object")
+        for field in ("publisher", "developer", "release",
+                      "completion"):
+            check(field not in info or info[field] is None
+                  or isinstance(info[field], str),
+                  f"info.{field} must be a string")
+        for field in ("platforms", "genres", "features", "notes"):
+            check(field not in info
+                  or (isinstance(info[field], list)
+                      and all(isinstance(v, str)
+                              for v in info[field])),
+                  f"info.{field} must be a list of strings")
     check(isinstance(game["sources"], list) and game["sources"],
           "sources must list at least one source")
     for source in game["sources"]:
@@ -730,6 +744,38 @@ def render_header_art(game):
         f'{esc(source)}</figcaption></figure>')
 
 
+
+def render_game_info(game):
+    """Game Information panel, mirroring the TrueAchievements
+    sidebar block: publisher, developer, release, platforms,
+    genres, features, completion estimate, and notes. Renders
+    only fields present in the game's optional info block."""
+    info = game.get("info") or {}
+    rows = []
+    def row(label, value):
+        if value:
+            rows.append(f"<tr><th scope=\"row\">{label}</th>"
+                        f"<td>{esc(value)}</td></tr>")
+    row("Publisher", info.get("publisher"))
+    row("Developer", info.get("developer"))
+    row("Release", info.get("release"))
+    row("Platform", ", ".join(info.get("platforms") or []))
+    row("Genres", ", ".join(info.get("genres") or []))
+    row("Features", ", ".join(info.get("features") or []))
+    row("Achievements",
+        f"{game['total_count']} · {game['total_gs']:,}G")
+    row("Completion est", info.get("completion"))
+    if not rows:
+        return ""
+    notes = "".join(
+        f'<div class="alert alert-info py-2 px-3 mb-2">{esc(n)}</div>'
+        for n in info.get("notes") or [])
+    return ('<div class="card mb-3"><div class="card-body">'
+            '<h4 class="card-title">Game Information</h4>'
+            '<table class="table table-sm mb-2"><tbody>'
+            + "".join(rows) + "</tbody></table>" + notes
+            + "</div></div>")
+
 def render_game(game, all_games):
     """Render one game page from template.html plus its fragments."""
     template = (TOOLS_DIR / "template.html").read_text(encoding="utf-8")
@@ -765,6 +811,7 @@ def render_game(game, all_games):
         "HEADER_ART": render_header_art(game),
         "ORDER_NOTE": esc(game["order_note"]),
         "SCOPE_NOTE": esc(game["scope_note"]),
+        "GAME_INFO": render_game_info(game),
         "SLUG": esc(game["slug"]),
         "STORAGE_KEY": esc(game["storage_key"]),
         "LEGACY_KEY": esc(game.get("legacy_key", "")),

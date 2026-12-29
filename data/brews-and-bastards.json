@@ -186,5 +186,31 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Mune Studio Limited",
+    "developer": "Mune Studio Limited",
+    "release": "22 September 2025",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Platformer",
+      "Dungeon Crawler",
+      "Shoot 'em up"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Xbox Series X|S",
+      "4K Ultra HD",
+      "60 fps+",
+      "Local co-op (2-4)"
+    ],
+    "completion": "6-8 hours",
+    "notes": [
+      "On Game Pass as of Dec 2026, leaving 31 December 2026."
+    ]
+  }
 }

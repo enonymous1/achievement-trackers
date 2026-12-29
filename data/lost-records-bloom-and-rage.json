@@ -458,5 +458,27 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "DON'T NOD",
+    "developer": "DON'T NOD",
+    "release": "18 February 2025",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Adventure",
+      "Narrative adventure"
+    ],
+    "features": [
+      "Play Anywhere",
+      "HDR"
+    ],
+    "completion": "15-20 hours",
+    "notes": [
+      "Two tapes: Bloom (18 February 2025) and Rage (15 April 2025); one purchase covers both.",
+      "Left Game Pass on 15 December 2026."
+    ]
+  }
 }

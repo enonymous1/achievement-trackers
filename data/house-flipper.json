@@ -792,5 +792,27 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Frozen District",
+    "developer": "Frozen District",
+    "release": "26 February 2020",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Variable refresh rate"
+    ],
+    "completion": "15-20 hours",
+    "notes": [
+      "On Xbox Game Pass and PC Game Pass as of Dec 2026.",
+      "Base game estimate; many DLC packs add achievements."
+    ]
+  }
 }

@@ -480,5 +480,27 @@
   },
   "title": "Visions of Mana",
   "total_count": 45,
-  "total_gs": 1000
+  "total_gs": 1000,
+  "info": {
+    "publisher": "SQUARE ENIX",
+    "developer": "SQUARE ENIX",
+    "release": "29 August 2024",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Xbox Series X|S",
+      "4K Ultra HD",
+      "60 fps+"
+    ],
+    "completion": "40-50 hours",
+    "notes": [
+      "On Game Pass as of Dec 2026, leaving 31 December 2026."
+    ]
+  }
 }

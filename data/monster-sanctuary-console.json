@@ -468,5 +468,25 @@
   },
   "title": "Monster Sanctuary (Console)",
   "total_count": 41,
-  "total_gs": 1200
+  "total_gs": 1200,
+  "info": {
+    "publisher": "Team17 Digital Ltd.",
+    "developer": "Moi Rai Games",
+    "release": "8 December 2020",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "genres": [
+      "Role playing",
+      "Strategy",
+      "Metroidvania"
+    ],
+    "features": [],
+    "completion": "40-50 hours",
+    "notes": [
+      "Console stack; Windows version is a separate purchase with its own list, tracked separately.",
+      "Left Game Pass on 15 December 2026."
+    ]
+  }
 }

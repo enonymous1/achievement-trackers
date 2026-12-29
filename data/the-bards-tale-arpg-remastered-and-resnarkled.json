@@ -488,5 +488,29 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "inXile entertainment, Inc.",
+    "release": "18 June 2020",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Classics",
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "4K Ultra HD"
+    ],
+    "completion": "2-3 hours",
+    "notes": [
+      "On Xbox Game Pass and PC Game Pass as of Dec 2026.",
+      "Estimate reflects the console-command shortcut, not an honest run."
+    ]
+  }
 }

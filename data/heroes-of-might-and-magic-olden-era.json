@@ -260,5 +260,23 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Hooded Horse",
+    "developer": "Unfrozen",
+    "release": "30 April 2026",
+    "platforms": [
+      "Windows"
+    ],
+    "genres": [
+      "Strategy",
+      "Role playing"
+    ],
+    "features": [],
+    "completion": null,
+    "notes": [
+      "Game Preview; only Act I of the campaign released.",
+      "In PC Game Pass since launch; no console version."
+    ]
+  }
 }

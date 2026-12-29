@@ -402,5 +402,29 @@
   },
   "title": "Legend of Mana",
   "total_count": 29,
-  "total_gs": 1000
+  "total_gs": 1000,
+  "info": {
+    "publisher": "Square Enix",
+    "developer": "Square Enix",
+    "release": "26 September 2024",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action RPG",
+      "Role playing",
+      "Action & adventure",
+      "Classics"
+    ],
+    "features": [
+      "Optimized for Series X|S",
+      "Play Anywhere"
+    ],
+    "completion": "35-40 hours",
+    "notes": [
+      "HD remaster of the 1999 PlayStation original.",
+      "On Game Pass as of Dec 2026, leaving 31 December 2026."
+    ]
+  }
 }

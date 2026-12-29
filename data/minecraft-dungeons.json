@@ -1380,5 +1380,27 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "Mojang Studios & Double Eleven",
+    "release": "26 May 2020",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action RPG",
+      "Dungeon crawler"
+    ],
+    "features": [
+      "Cross-Play"
+    ],
+    "completion": "15-20 hours",
+    "notes": [
+      "Estimate is for the base game; the full 104-achievement list takes longer.",
+      "On Xbox Game Pass and PC Game Pass as of Dec 2026."
+    ]
+  }
 }

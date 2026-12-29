@@ -244,5 +244,30 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Outright Games Ltd.",
+    "developer": "Casual Brothers",
+    "release": "18 September 2026",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Platformer",
+      "Family & kids"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Xbox Series X|S",
+      "Smart Delivery",
+      "4K Ultra HD",
+      "60 fps+",
+      "Local co-op"
+    ],
+    "completion": "8-10 hours",
+    "notes": [
+      "Joined Game Pass Ultimate, Premium and PC Game Pass on 8 December 2026."
+    ]
+  }
 }

@@ -395,5 +395,34 @@
     "src": "https://cdn2.steamgriddb.com/hero_thumb/8b33ab221257b074d1d967042ad1d9d0.jpg",
     "credit": "CluckenDip",
     "source": "SteamGridDB"
+  },
+  "info": {
+    "publisher": "Warner Bros. Games",
+    "developer": "Avalanche Software",
+    "release": "10 February 2023",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action-RPG",
+      "Role Playing",
+      "Stealth",
+      "Open World"
+    ],
+    "features": [
+      "Optimized for Series X|S",
+      "Xbox Play Anywhere",
+      "Cross-Play",
+      "HDR",
+      "Disc to Digital"
+    ],
+    "completion": "60-80 hours",
+    "notes": [
+      "Known buggy achievement tracking; progress may not track and achievements might not unlock.",
+      "Xbox One and Xbox Series X|S versions are separate purchases but share the same achievement list.",
+      "On Game Pass Ultimate/Premium, PC Game Pass, Xbox Game Pass, and Xbox Cloud Gaming."
+    ]
   }
 }

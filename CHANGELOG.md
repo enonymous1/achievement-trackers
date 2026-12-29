@@ -56,6 +56,21 @@ versioned; the git log is the release history.
   CluckenDip via SteamGridDB. Library now 40 games, 1,636
   achievements, 47,245G.
 
+## 2026-12-29: Game Information panels
+
+### Added
+
+- Every game page now shows a Game Information panel mirroring
+  the TrueAchievements sidebar block: publisher, developer,
+  release, platform, genres, features, achievement total,
+  completion estimate, and note boxes for warnings and Game
+  Pass status. Metadata researched for all 40 games against
+  TrueAchievements and Xbox store listings on 2026-12-29 and
+  stored in each game's info block, validator-checked, with a
+  guard test requiring publisher, developer, and release on
+  every game. Game Pass notes are dated December 2026 and will
+  go stale; several titles leave 31 December 2026.
+
 ## 2026-12-28: Portfolio flagship pass
 
 ### Added

@@ -546,5 +546,27 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Featherweight Games",
+    "developer": "Featherweight Games",
+    "release": "15 October 2026",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Fighting"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Series X|S",
+      "Cross-Platform Co-op"
+    ],
+    "completion": null,
+    "notes": [
+      "Day-one Game Pass Ultimate and PC Game Pass; on both as of Dec 2026."
+    ]
+  }
 }

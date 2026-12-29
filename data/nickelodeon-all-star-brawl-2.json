@@ -352,5 +352,28 @@
   },
   "title": "Nickelodeon All-Star Brawl 2",
   "total_count": 28,
-  "total_gs": 1000
+  "total_gs": 1000,
+  "info": {
+    "publisher": "GameMill Entertainment",
+    "developer": "Fair Play Labs",
+    "release": "7 November 2023",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Fighting"
+    ],
+    "features": [
+      "Optimized for Series X|S",
+      "Smart Delivery",
+      "Play Anywhere",
+      "Cross-Play"
+    ],
+    "completion": "12-15 hours",
+    "notes": [
+      "On Game Pass as of Dec 2026, leaving 31 December 2026."
+    ]
+  }
 }

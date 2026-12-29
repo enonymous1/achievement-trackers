@@ -655,5 +655,32 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Doborog Games",
+    "developer": "Doborog Games",
+    "release": "27 July 2021",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Shooter",
+      "Hack & Slash"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Cross-Play",
+      "HDR",
+      "Optimized for Series X|S",
+      "Smart Delivery"
+    ],
+    "completion": "40-50 hours",
+    "notes": [
+      "On Xbox Game Pass and PC Game Pass as of Dec 2026.",
+      "Estimate is for the base game; free title updates add achievements."
+    ]
+  }
 }

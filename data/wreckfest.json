@@ -272,5 +272,22 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "THQ Nordic",
+    "developer": "Bugbear Entertainment",
+    "release": "27 August 2019",
+    "platforms": [
+      "Windows"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "features": [],
+    "completion": "20-25 hours",
+    "notes": [
+      "Windows stack; console version is a separate purchase with its own list, tracked separately.",
+      "Left PC Game Pass on 15 November 2026."
+    ]
+  }
 }

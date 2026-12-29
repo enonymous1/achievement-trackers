@@ -418,5 +418,28 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "SQUARE ENIX",
+    "developer": "SQUARE ENIX",
+    "release": "26 September 2024",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "60 fps+",
+      "Variable Refresh Rate"
+    ],
+    "completion": "40-50 hours",
+    "notes": [
+      "On Game Pass as of Dec 2026, leaving 31 December 2026.",
+      "3D remake of the 1995 Seiken Densetsu 3."
+    ]
+  }
 }

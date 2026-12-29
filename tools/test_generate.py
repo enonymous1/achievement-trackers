@@ -1459,6 +1459,25 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertNotIn("windows-pill", render_game(genshin, games))
 
 
+class GameInfoTest(unittest.TestCase):
+    def test_every_game_has_info_panel(self):
+        root = Path(__file__).parent.parent
+        for path in sorted((root / "data").glob("*.json")):
+            if path.name == "schema.json":
+                continue
+            game = json.loads(path.read_text())
+            info = game.get("info") or {}
+            self.assertTrue(info.get("publisher"), path.name)
+            self.assertTrue(info.get("developer"), path.name)
+            self.assertTrue(info.get("release"), path.name)
+            page = (root / "games" / game["slug"]
+                    / "index.html").read_text()
+            self.assertIn("Game Information", page, path.name)
+            self.assertIn(info["publisher"].replace("&", "&amp;")
+                          .replace("'", "&#x27;"),
+                          page, path.name)
+
+
 class ExternalLinkTest(unittest.TestCase):
     def test_external_links_open_in_new_tab(self):
         # Standing rule: any link that takes the visitor off the

@@ -224,5 +224,29 @@
         }
       ]
     }
-  ]
+  ],
+  "info": {
+    "publisher": "Headup Games",
+    "developer": "Sunny Peak",
+    "release": "5 December 2024",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Indie"
+    ],
+    "features": [
+      "Optimized for Series X|S",
+      "Smart Delivery",
+      "Play Anywhere"
+    ],
+    "completion": "8-10 hours",
+    "notes": [
+      "Left Game Pass on 15 December 2026."
+    ]
+  }
 }

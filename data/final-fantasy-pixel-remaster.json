@@ -331,5 +331,26 @@
   },
   "title": "FINAL FANTASY Pixel Remaster",
   "total_count": 23,
-  "total_gs": 1000
+  "total_gs": 1000,
+  "info": {
+    "publisher": "Square Enix",
+    "developer": "Tose and Square Enix",
+    "release": "26 September 2024",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Series X|S"
+    ],
+    "completion": "102-127 hours",
+    "notes": [
+      "Six separate games and lists (FINAL FANTASY I-VI, 1,000G each).",
+      "On Game Pass as of Dec 2026; FINAL FANTASY I leaving 31 December 2026."
+    ]
+  }
 }
