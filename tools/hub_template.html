@@ -48,6 +48,12 @@
   .game.is-complete .game-check{display:inline-block}
   .windows-badge{white-space:nowrap}
   .windows-filter{cursor:pointer}
+  .game-progress-bar{display:block;height:5px;border-radius:3px;background:var(--bs-tertiary-bg);overflow:hidden;margin-top:.25rem}
+  .game-progress-bar>span{display:block;height:100%;width:0;background:#7ac74f;border-radius:3px;transition:width .3s ease}
+  .library-totals{font-weight:600}
+  .continue-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .continue-chip{display:inline-flex;gap:.4rem;align-items:center;border:1px solid var(--bs-border-color);border-radius:999px;padding:.3rem .8rem;color:var(--bs-body-color);text-decoration:none;background:var(--bs-card-bg)}
+  .continue-chip:hover{border-color:#7ac74f;color:var(--bs-body-color)}
   .game-body{padding:.75rem}
   .hub-controls{flex-wrap:wrap}
   .hub-controls #search{flex:1 1 12rem}
@@ -100,6 +106,7 @@
           <div class="col-sm-12">
             <h3 class="mb-0">Achievement Trackers</h3>
             <p class="text-secondary mb-0">Welcome — pick a game, tick achievements as they pop, and watch your Gamerscore add up. Progress saves in your browser only; nothing is uploaded. New here? <a href="./how-it-works/">How it works</a> lives at the bottom of the sidebar.</p>
+            <p class="library-totals mb-0 mt-2" id="libraryTotals" hidden></p>
           </div>
         </div>
       </div>
@@ -107,6 +114,7 @@
     <div class="app-content">
       <div class="container-fluid">
 
+        <div class="mb-3 continue-row" id="continueRow" hidden></div>
         <div class="mb-3 d-flex gap-2 hub-controls">
           <input type="search" id="search" class="form-control" placeholder="Search games…" aria-label="Search games">
           <select id="sort" class="form-select w-auto" aria-label="Sort games">
@@ -137,6 +145,7 @@
 <script src="@@ASSET_PREFIX@@js/theme-picker.js?v=20261229b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js?v=20261229b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-tooltip.js?v=20261229b"></script>
+<script src="@@ASSET_PREFIX@@js/sidebar-progress.js?v=20261229c"></script>
 <script>
 /* Hub progress summary. Read-only: it reads each game's localStorage
    entry and, for a missing or corrupt entry, leaves "Not started yet"
@@ -161,13 +170,62 @@
       game.achievements.forEach(function(a){
         if(data.checked&&data.checked[a.id]){ done++; gs+=a.gs; }
       });
-      stats[game.slug].done=done;
+      stats[game.slug].done=done; stats[game.slug].gs=gs;
+      var bar=document.querySelector('[data-bar="'+game.slug+'"]');
+      if(bar&&game.achievements.length) bar.style.width=Math.round(100*done/game.achievements.length)+'%';
       if(done) el.textContent=done+' / '+game.achievements.length+' done · '+gs.toLocaleString('en-US')+'G';
       if(done&&done===game.achievements.length){
         var item=el.closest('.game'); if(item) item.classList.add('is-complete');
       }
     }catch(e){}
   });
+  /* Library totals across every tracker. */
+  (function(){
+    var doneGames=0,doneAch=0,totalAch=0,doneGs=0,totalGs=0;
+    GAMES.forEach(function(game){
+      var s=stats[game.slug]||{done:0,gs:0};
+      totalAch+=game.achievements.length;
+      game.achievements.forEach(function(a){ totalGs+=a.gs; });
+      doneAch+=s.done; doneGs+=s.gs||0;
+      if(s.done&&s.done===game.achievements.length) doneGames++;
+    });
+    var el=document.getElementById('libraryTotals');
+    if(el&&doneAch){
+      el.textContent=doneGames+' of '+GAMES.length+' games completed · '+
+        doneAch.toLocaleString('en-US')+' / '+totalAch.toLocaleString('en-US')+
+        ' achievements · '+doneGs.toLocaleString('en-US')+' / '+
+        totalGs.toLocaleString('en-US')+'G earned';
+      el.hidden=false;
+    }
+    /* Continue row: in-progress games, most recently touched first. */
+    var touched={};
+    try{ touched=JSON.parse(localStorage.getItem('at-last-touched')||'{}'); }catch(e){}
+    var cont=GAMES.filter(function(game){
+      var s=stats[game.slug]; return s&&s.done>0&&s.done<game.achievements.length;
+    }).sort(function(a,b){ return (touched[b.slug]||0)-(touched[a.slug]||0); });
+    var row=document.getElementById('continueRow');
+    if(row&&cont.length){
+      var label=document.createElement('strong'); label.textContent='Continue:';
+      row.appendChild(label);
+      cont.slice(0,6).forEach(function(game){
+        var s=stats[game.slug];
+        var a=document.createElement('a');
+        a.className='continue-chip';
+        a.href='games/'+game.slug+'/';
+        a.textContent=game.title+' · '+s.done+'/'+game.achievements.length;
+        row.appendChild(a);
+      });
+      row.hidden=false;
+    }
+    /* Leaving-soon badges: show inside 30 days, remove themselves after. */
+    var now=new Date(); now.setHours(0,0,0,0);
+    document.querySelectorAll('.game[data-leaving]').forEach(function(item){
+      var when=new Date(item.getAttribute('data-leaving')+'T00:00:00');
+      var days=Math.round((when-now)/86400000);
+      var badge=item.querySelector('.leaving-badge');
+      if(badge&&days>=0&&days<=30) badge.hidden=false;
+    });
+  })();
   function byName(a,b){
     var an=(a.getAttribute('data-name')||'').toLowerCase();
     var bn=(b.getAttribute('data-name')||'').toLowerCase();
@@ -255,6 +313,11 @@
     }
   }
   search.addEventListener('input',applyHubFilter);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      e.preventDefault(); search.focus();
+    }
+  });
   windowsOnly.addEventListener('change',applyHubFilter);
   function setAllVisible(open){
     items.forEach(function(item){

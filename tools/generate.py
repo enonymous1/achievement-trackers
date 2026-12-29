@@ -716,7 +716,10 @@ def sidebar_menu(all_games, prefix, current):
                 tip += " — " + WINDOWS_LABELS[game["windows"]]
             items.append(
                 f'              <li class="nav-item"><a href="{href}" '
-                f'class="nav-link{active}" data-tooltip="{tip}">'
+                f'class="nav-link{active}" data-tooltip="{tip}" '
+                f'data-slug="{esc(game["slug"])}" '
+                f'data-storage-key="{esc(game["storage_key"])}" '
+                f'data-count="{game.get("_total_count", 0)}">'
                 f'<span class="nav-icon game-icons">'
                 f'<i class="bi bi-controller"></i>{windows_mark(game)}</span>'
                 f'<p>{esc(game["title"])}</p></a></li>'
@@ -874,11 +877,16 @@ def render_hub(games):
             thumb = ('<span class="game-thumb game-thumb-empty" '
                      'aria-hidden="true">'
                      '<i class="bi bi-controller"></i></span>')
+        leaving = ""
+        for note in (game.get("info") or {}).get("notes") or []:
+            if "leaving 31 December 2026" in note:
+                leaving = "2026-12-31"
         items.append(
             f'<section class="game accordion-item" '
             f'data-name="{esc(game["title"])}" data-slug="{slug}" '
             f'data-count="{total_count}" data-gs="{total_gs}" '
-            f'data-windows="{esc(game.get("windows", "none"))}">'
+            f'data-windows="{esc(game.get("windows", "none"))}"'
+            + (f' data-leaving="{leaving}"' if leaving else "") + ">"
             f'<h3 class="accordion-header" id="heading-game-{slug}">'
             f'<button class="accordion-button collapsed game-button" '
             f'type="button" data-bs-toggle="collapse" '
@@ -900,7 +908,12 @@ def render_hub(games):
             f'<span class="game-progress" data-slug="{slug}">'
             f'Not started yet</span> '
             f'<i class="bi bi-check-circle-fill game-check" '
-            f'aria-hidden="true"></i></span></span>'
+            f'aria-hidden="true"></i>'
+            + (' <span class="badge text-bg-warning leaving-badge" hidden>'
+               'Leaves Game Pass 31 Dec</span>' if leaving else "")
+            + f'</span>'
+            f'<span class="game-progress-bar" aria-hidden="true">'
+            f'<span data-bar="{slug}"></span></span></span>'
             f'</button></h3>'
             f'<div id="collapse-game-{slug}" '
             f'class="accordion-collapse collapse" '

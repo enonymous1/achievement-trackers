@@ -208,6 +208,7 @@
 <script src="@@ASSET_PREFIX@@js/theme-picker.js?v=20261229b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js?v=20261229b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-tooltip.js?v=20261229b"></script>
+<script src="@@ASSET_PREFIX@@js/sidebar-progress.js?v=20261229c"></script>
 <dialog id="media-modal" aria-label="Image viewer">
   <div class="media-modal-inner">
     <button type="button" class="media-modal-close" aria-label="Close image viewer">×</button>
@@ -254,6 +255,11 @@
   var notesData={};
   var notesKey=null;
   var search=document.getElementById('search');
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      e.preventDefault(); search.focus();
+    }
+  });
   var incompleteOnly=document.getElementById('incompleteOnly');
   var overallText=document.getElementById('overallText');
   var overallTextNav=document.getElementById('overallTextNav');
@@ -270,6 +276,11 @@
     var seen={};
     counts.forEach(function(c){ var g=c.getAttribute('data-counter'); if(!seen[g]){ data.counters[g]=c.value; seen[g]=true; } });
     try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){}
+    try{
+      var touched=JSON.parse(localStorage.getItem('at-last-touched')||'{}');
+      touched['@@SLUG@@']=Date.now();
+      localStorage.setItem('at-last-touched',JSON.stringify(touched));
+    }catch(e){}
   }
   function applyData(data){
     tasks.forEach(function(t){ t.setAttribute('aria-pressed', (data.checked&&data.checked[t.id]) ? 'true' : 'false'); });

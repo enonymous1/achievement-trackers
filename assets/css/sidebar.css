@@ -167,3 +167,7 @@ body { overflow: hidden; }
   .sidebar-toggle-icon-desktop { display: none; }
   .sidebar-toggle-icon-mobile { display: inline-block; }
 }
+
+/* Sidebar progress marks (assets/js/sidebar-progress.js). */
+.sidebar-mark{margin-left:auto;padding-left:.5rem;color:#7ac74f;font-size:.85rem}
+.sidebar-mark-started::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#e0a800;vertical-align:middle}

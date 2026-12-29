@@ -34,6 +34,23 @@ versioned; the git log is the release history.
   desktop and keeps the hamburger on mobile, where it opens
   the drawer.
 
+## 2026-12-29: Hub and sidebar UX pass
+
+### Added
+
+- Library totals on the hub (games completed, achievements,
+  Gamerscore earned across all trackers).
+- Progress bar on every hub card.
+- Continue row on the hub: in-progress games, most recently
+  touched first (game pages record a last-touched timestamp
+  when progress saves).
+- Sidebar progress marks on every page: check for completed,
+  dot for started.
+- "Leaves Game Pass 31 Dec" badge on hub cards inside 30
+  days of the date in the game's info notes; it removes
+  itself after the date.
+- Pressing / focuses search on the hub and game pages.
+
 ## 2026-12-29: Service worker stale-asset fix
 
 ### Fixed
