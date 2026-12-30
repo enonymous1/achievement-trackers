@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Fixed tile progress bar fill collapsing to zero height
+  (padding ate the 5px border-box bar).
 - Gallery-style status filter chips (All / In progress /
   Completed / Not started) with a Showing X of Y count.
 - Tile progress bars anchor to the tile bottom at equal row

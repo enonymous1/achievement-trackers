@@ -98,7 +98,10 @@
   #games.view-grid .game-button::after{display:none}
   #games.view-grid .game-thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
   #games.view-grid .game-info{padding:.75rem;flex:1}
-  #games.view-grid .game-progress-bar{margin-top:auto;padding-top:.5rem}
+  /* No padding on the bar: its 5px height is border-box, so
+   padding would eat the fill. Gap comes from the meta margin. */
+  #games.view-grid .game-progress-bar{margin-top:auto;flex:none}
+  #games.view-grid .game-meta{margin-bottom:.5rem}
   #games.view-grid .game-progress{white-space:nowrap}
   #games.view-grid .accordion-collapse{display:none !important}
   #games.view-grid .game{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
