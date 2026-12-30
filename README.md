@@ -47,7 +47,11 @@ and unticking clears them; counters stop at their target with a
 yes/no gate to go past it. The top bar stays frozen while scrolling
 and carries the compact progress. Cards can carry notes, a Missable
 pill, and screenshots or step-by-step slideshows. Progress saves in your browser only (localStorage, one
-key per game); nothing is uploaded, and the hub can show progress
+key per game); nothing is uploaded. The hub sync card exports the
+whole library as one file or a copyable sync link, and importing
+merges (ticks union, counters take the max, notes fill blanks),
+so progress can move between devices without an account. The hub
+can show progress
 across games because they share the same Pages origin. Each page also
 has an [Xbox sync card](docs/xbox-sync.md) (when a game is mapped) that ticks from your
 Xbox data with your own key. A Privacy Dashboard import was tried

@@ -265,6 +265,20 @@
 <section class="game accordion-item" data-name="Wreckfest (Console)" data-slug="wreckfest-console" data-count="20" data-gs="1000" data-windows="separate"><h3 class="accordion-header" id="heading-game-wreckfest-console"><button class="accordion-button collapsed game-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-game-wreckfest-console" aria-expanded="false" aria-controls="collapse-game-wreckfest-console"><img class="game-thumb" src="https://cdn2.steamgriddb.com/hero_thumb/8272203bd76e337de9737329905060bf.jpg" alt="" loading="lazy" decoding="async" width="112" height="63" title="Header art by Light_AleX via SteamGridDB"><span class="game-info"><span class="game-title">Wreckfest (Console)</span><span class="game-meta"><strong>20 achievements · 1,000G</strong> · <span class="windows-badge"><i class="bi bi-windows" aria-hidden="true"></i> Windows (separate list)</span> · <span class="game-progress" data-slug="wreckfest-console">Not started yet</span> <i class="bi bi-check-circle-fill game-check" aria-hidden="true"></i></span><span class="game-progress-bar" aria-hidden="true"><span data-bar="wreckfest-console"></span></span></span></button></h3><div id="collapse-game-wreckfest-console" class="accordion-collapse collapse" aria-labelledby="heading-game-wreckfest-console"><div class="accordion-body game-body"><p class="text-secondary">Console stack: the separate 20 achievements / 1,000G list for the Xbox console version, distinct from the Windows stack tracked separately. Same achievements and route; progress does not carry between stacks. Route notes paraphrased from the linked sources.</p><p class="mb-0"><a class="btn btn-success" href="games/wreckfest-console/">Open tracker →</a></p></div></div></section>
 <section class="game accordion-item" data-name="Wreckfest (Windows)" data-slug="wreckfest" data-count="20" data-gs="1000" data-windows="windows-list"><h3 class="accordion-header" id="heading-game-wreckfest"><button class="accordion-button collapsed game-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-game-wreckfest" aria-expanded="false" aria-controls="collapse-game-wreckfest"><img class="game-thumb" src="https://cdn2.steamgriddb.com/hero_thumb/8272203bd76e337de9737329905060bf.jpg" alt="" loading="lazy" decoding="async" width="112" height="63" title="Header art by Light_AleX via SteamGridDB"><span class="game-info"><span class="game-title">Wreckfest (Windows)</span><span class="game-meta"><strong>20 achievements · 1,000G</strong> · <span class="windows-badge"><i class="bi bi-windows" aria-hidden="true"></i> Windows list</span> · <span class="game-progress" data-slug="wreckfest">Not started yet</span> <i class="bi bi-check-circle-fill game-check" aria-hidden="true"></i></span><span class="game-progress-bar" aria-hidden="true"><span data-bar="wreckfest"></span></span></span></button></h3><div id="collapse-game-wreckfest" class="accordion-collapse collapse" aria-labelledby="heading-game-wreckfest"><div class="accordion-body game-body"><p class="text-secondary">Full game: all 20 achievements / 1,000G — the Windows (PC Game Pass) version. No TrueAchievements walkthrough exists; route notes are paraphrased from the Knoef and Fuzionbyte trophy guides, which cover the same achievements. About 15–20 hours.</p><p class="mb-0"><a class="btn btn-success" href="games/wreckfest/">Open tracker →</a></p></div></div></section>
         </div>
+        <div class="card mb-3" id="syncCard">
+          <div class="card-body">
+            <h5 class="card-title">Sync across devices</h5>
+            <p class="card-text text-secondary">Progress lives in this browser only. Export it as one file, or copy a sync link and open it on another device. Importing merges: ticks and steps union, counters take the higher value, and notes already here are kept. Nothing is uploaded and nothing here is unticked.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" id="exportAllBtn" class="btn btn-outline-secondary btn-sm">Export all progress</button>
+              <label class="btn btn-outline-secondary btn-sm mb-0" for="importAllFile">Import progress file</label>
+              <input type="file" id="importAllFile" accept=".json,application/json" class="d-none">
+              <button type="button" id="copySyncLinkBtn" class="btn btn-outline-secondary btn-sm">Copy sync link</button>
+              <button type="button" id="pasteSyncBtn" class="btn btn-outline-secondary btn-sm">Paste sync code</button>
+            </div>
+            <p class="card-text text-secondary mt-2 mb-0" id="syncStatus" role="status"></p>
+          </div>
+        </div>
         <noscript><style>.games-accordion .accordion-collapse{display:block}</style></noscript>
 
       </div>
@@ -471,6 +485,173 @@
   }
   document.getElementById('expandAllBtn').addEventListener('click',function(){ setAllVisible(true); });
   document.getElementById('collapseAllBtn').addEventListener('click',function(){ setAllVisible(false); });
+
+  /* Sync across devices: one payload for the whole library.
+     Merge, never replace: checked/steps union, counters take the
+     max, notes fill blanks only, last-touched takes the max. An
+     untick on one device never deletes a tick from another. */
+  var syncStatus=document.getElementById('syncStatus');
+  function syncPayload(){
+    var games={};
+    GAMES.forEach(function(game){
+      try{
+        var raw=localStorage.getItem(game.storage_key);
+        if(raw) games[game.slug]=JSON.parse(raw);
+      }catch(e){}
+    });
+    var touched={};
+    try{ touched=JSON.parse(localStorage.getItem('at-last-touched')||'{}'); }catch(e){}
+    return {format:'achievement-trackers-sync',version:1,
+      exported:new Date().toISOString(),games:games,touched:touched};
+  }
+  function mergePlan(payload){
+    if(!payload||payload.format!=='achievement-trackers-sync'||!payload.games)
+      return null;
+    var plan={games:0,newTicks:0,newSteps:0,counters:0,notes:0,unknown:0,writes:{}};
+    GAMES.forEach(function(game){
+      var inc=payload.games[game.slug];
+      if(!inc||typeof inc!=='object') return;
+      var cur={checked:{},steps:{},counters:{},notes:{}};
+      try{
+        var raw=localStorage.getItem(game.storage_key);
+        if(raw) cur=Object.assign(cur,JSON.parse(raw));
+      }catch(e){}
+      if(typeof cur.notes==='string') cur.notes=cur.notes?{game:cur.notes}:{};
+      var out={checked:Object.assign({},cur.checked),
+        steps:Object.assign({},cur.steps),
+        counters:Object.assign({},cur.counters),
+        notes:Object.assign({},cur.notes)};
+      var changed=false;
+      Object.keys(inc.checked||{}).forEach(function(k){
+        if(inc.checked[k]&&!out.checked[k]){ out.checked[k]=true; plan.newTicks++; changed=true; }
+      });
+      Object.keys(inc.steps||{}).forEach(function(k){
+        if(inc.steps[k]&&!out.steps[k]){ out.steps[k]=true; plan.newSteps++; changed=true; }
+      });
+      Object.keys(inc.counters||{}).forEach(function(k){
+        var v=parseFloat(inc.counters[k]), c=parseFloat(out.counters[k]);
+        if(!isNaN(v)&&(isNaN(c)||v>c)){ out.counters[k]=inc.counters[k]; plan.counters++; changed=true; }
+      });
+      var incNotes=typeof inc.notes==='string'?(inc.notes?{game:inc.notes}:{}):(inc.notes||{});
+      Object.keys(incNotes).forEach(function(k){
+        if(incNotes[k]&&!out.notes[k]){ out.notes[k]=incNotes[k]; plan.notes++; changed=true; }
+      });
+      plan.games++;
+      if(changed) plan.writes[game.storage_key]=out;
+    });
+    Object.keys(payload.games).forEach(function(slug){
+      if(!GAMES.some(function(g){ return g.slug===slug; })) plan.unknown++;
+    });
+    return plan;
+  }
+  function applySync(payload,label){
+    var plan=mergePlan(payload);
+    if(!plan){ alert('That did not look like an Achievement Trackers sync file or code.'); return; }
+    var msg='Import progress from '+label+'?\n\n'+
+      plan.games+' games in the payload'+
+      (plan.unknown?' ('+plan.unknown+' unknown, skipped)':'')+'\n'+
+      plan.newTicks+' new achievements ticked\n'+
+      plan.newSteps+' new sub-steps ticked\n'+
+      plan.counters+' counters raised\n'+
+      plan.notes+' notes added\n\n'+
+      'Merging only: nothing here is unticked or overwritten.';
+    if(!confirm(msg)) return;
+    Object.keys(plan.writes).forEach(function(key){
+      try{ localStorage.setItem(key,JSON.stringify(plan.writes[key])); }catch(e){}
+    });
+    try{
+      var touched=JSON.parse(localStorage.getItem('at-last-touched')||'{}');
+      Object.keys(payload.touched||{}).forEach(function(slug){
+        if(payload.touched[slug]>(touched[slug]||0)) touched[slug]=payload.touched[slug];
+      });
+      localStorage.setItem('at-last-touched',JSON.stringify(touched));
+    }catch(e){}
+    location.reload();
+  }
+  function b64url(bytes){
+    var s=''; bytes.forEach(function(b){ s+=String.fromCharCode(b); });
+    return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function unb64url(text){
+    var s=text.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4) s+='=';
+    var bin=atob(s), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function encodeSync(payload){
+    var bytes=new TextEncoder().encode(JSON.stringify(payload));
+    if(typeof CompressionStream==='undefined')
+      return Promise.resolve('p.'+b64url(bytes));
+    var stream=new Blob([bytes]).stream()
+      .pipeThrough(new CompressionStream('gzip'));
+    return new Response(stream).arrayBuffer().then(function(buf){
+      return 'g.'+b64url(new Uint8Array(buf));
+    }).catch(function(){ return 'p.'+b64url(bytes); });
+  }
+  function decodeSync(code){
+    code=String(code||'').trim();
+    var m=code.match(/#sync=([gp]\.[A-Za-z0-9_-]+)/)||code.match(/^([gp]\.[A-Za-z0-9_-]+)$/);
+    if(!m) return Promise.reject(new Error('bad code'));
+    var bytes=unb64url(m[1].slice(2));
+    if(m[1][0]==='p')
+      return Promise.resolve(JSON.parse(new TextDecoder().decode(bytes)));
+    if(typeof DecompressionStream==='undefined')
+      return Promise.reject(new Error('no gzip support'));
+    var stream=new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text().then(function(text){
+      return JSON.parse(text);
+    });
+  }
+  document.getElementById('exportAllBtn').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(syncPayload(),null,2)],
+      {type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='achievement-trackers-progress.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+    syncStatus.textContent='Exported. Import that file on the other device to merge it in.';
+  });
+  document.getElementById('importAllFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{ applySync(JSON.parse(r.result),'the file'); }
+      catch(err){ alert('That file did not look like an Achievement Trackers sync export.'); }
+    };
+    r.readAsText(f); e.target.value='';
+  });
+  document.getElementById('copySyncLinkBtn').addEventListener('click',function(){
+    encodeSync(syncPayload()).then(function(code){
+      var url=location.origin+location.pathname+'#sync='+code;
+      function done(){
+        syncStatus.textContent='Sync link copied ('+url.length+
+          ' characters). Open it on the other device; it asks before merging. Anyone with the link can read this progress, so treat it like the export file.';
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(done,function(){ prompt('Copy your sync link:',url); });
+      else prompt('Copy your sync link:',url);
+    });
+  });
+  document.getElementById('pasteSyncBtn').addEventListener('click',function(){
+    var code=prompt('Paste a sync link or code:');
+    if(!code) return;
+    decodeSync(code).then(function(payload){
+      applySync(payload,'the pasted code');
+    }).catch(function(){
+      alert('That did not look like a sync link or code.');
+    });
+  });
+  if(location.hash.indexOf('#sync=')===0){
+    var hashCode=location.hash.slice(6);
+    history.replaceState(null,'',location.pathname+location.search);
+    decodeSync(hashCode).then(function(payload){
+      applySync(payload,'the sync link');
+    }).catch(function(){
+      alert('That sync link could not be read.');
+    });
+  }
 })();
 </script>
 <script>

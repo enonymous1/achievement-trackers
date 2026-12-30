@@ -80,3 +80,39 @@ test("sidebar tooltip shows the full truncated title", async ({ page }) => {
   await expect(tip).toContainText(
     "The Bard's Tale ARPG: Remastered and Resnarkled");
 });
+
+test("sync link merges progress without unticking", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("digging-a-hole-tracker-v1", JSON.stringify({
+      checked: { "ach-treasure": true }, steps: {}, counters: {}, notes: { game: "mine" },
+    }));
+  });
+  const payload = {
+    format: "achievement-trackers-sync", version: 1,
+    games: { "a-game-about-digging-a-hole": {
+      checked: { "ach-stonemason": true }, steps: {}, counters: {},
+      notes: { game: "theirs" },
+    } },
+    touched: {},
+  };
+  const code = "p." + Buffer.from(JSON.stringify(payload)).toString("base64url");
+  page.once("dialog", (d) => d.accept());
+  await page.goto("about:blank");
+  await page.goto("/#sync=" + code);
+  await expect(page.locator("#libraryTotals")).toContainText("2 / 1,751 achievements");
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("digging-a-hole-tracker-v1")));
+  expect(saved.checked["ach-treasure"]).toBe(true);
+  expect(saved.checked["ach-stonemason"]).toBe(true);
+  expect(saved.notes.game).toBe("mine");
+});
+
+test("export all downloads the sync payload", async ({ page }) => {
+  await page.goto("/");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.click("#exportAllBtn"),
+  ]);
+  expect(download.suggestedFilename()).toBe("achievement-trackers-progress.json");
+});

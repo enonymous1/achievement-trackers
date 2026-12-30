@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-30: Sync across devices
+
+### Added
+
+- Hub sync card: export the whole library's progress as one file,
+  import it on another device, or copy a sync link (gzip-compressed
+  payload in the URL fragment, never sent to a server) and open it
+  there. Importing merges with a preview first: ticks and sub-steps
+  union, counters take the higher value, notes fill blanks only,
+  and nothing is unticked or overwritten.
+
 ## 2026-12-29: Tooltip scroll fix
 
 ### Fixed
