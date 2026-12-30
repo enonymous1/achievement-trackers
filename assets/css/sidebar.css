@@ -163,12 +163,23 @@ body { overflow: hidden; }
   .app-main { overflow: visible; }
 }
 
-/* Sidebar toggle: panel icon on desktop, hamburger on mobile
-   where it opens the drawer menu. */
-.sidebar-toggle-icon-mobile { display: none; }
+/* Sidebar toggle: the panel icon everywhere; on mobile the drawer
+   slides in from the left, so the same icon reads correctly.
+   The drawer carries its own close button on mobile, an obvious
+   exit besides tapping outside the pane. */
+.sidebar-brand { display: flex; align-items: center; }
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: .5rem .75rem;
+  font-size: 1rem;
+  line-height: 1;
+}
 @media (max-width: 991.98px) {
-  .sidebar-toggle-icon-desktop { display: none; }
-  .sidebar-toggle-icon-mobile { display: inline-block; }
+  .sidebar-close { display: block; }
 }
 
 /* Sidebar progress marks (assets/js/sidebar-progress.js). */

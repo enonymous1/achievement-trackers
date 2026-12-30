@@ -143,3 +143,13 @@ test("shell height tracks the visual viewport", async ({ page }) => {
   const footer = await page.locator(".app-footer").boundingBox();
   expect(footer.y + footer.height).toBeLessThanOrEqual(sizes.vv + 1);
 });
+
+test("mobile drawer opens with panel icon and closes with its button", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "drawer is mobile only");
+  await page.goto("/");
+  await expect(page.locator('[data-lte-toggle="sidebar"] .bi-layout-sidebar').first()).toBeVisible();
+  await page.locator('[data-lte-toggle="sidebar"]').first().click();
+  await expect(page.locator(".sidebar-close")).toBeVisible();
+  await page.locator(".sidebar-close").click();
+  await expect(page.locator("body")).not.toHaveClass(/sidebar-open/);
+});

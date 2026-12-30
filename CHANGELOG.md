@@ -8,6 +8,8 @@ versioned; the git log is the release history.
 
 ### Changed
 
+- The sidebar toggle is the panel icon on mobile too, and the
+  mobile drawer carries a close button in its brand row.
 - Below 992px the frozen header carries a Home icon beside the
   theme picker, so Home does not need the drawer. Desktop keeps
   the sidebar brand and Home.
