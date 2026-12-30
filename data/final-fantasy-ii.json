@@ -1,0 +1,259 @@
+{
+  "slug": "final-fantasy-ii",
+  "title": "FINAL FANTASY II",
+  "tagline": "Pixel Remaster: passwords, chests, and the bestiary are the real bosses.",
+  "windows": "shared",
+  "order_note": "One playthrough earns everything if you sweep chests, learn every password as it appears, and fight new enemy types on sight. Several chests and bestiary entries are missable at story turns, so clear each area before moving on.",
+  "scope_note": "Full Xbox list: 27 achievements / 1,000G, shared between console and Windows through Xbox Play Anywhere. Route notes paraphrased from the linked sources.",
+  "total_count": 27,
+  "total_gs": 1000,
+  "storage_key": "ff2-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/FINAL-FANTASY-II/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "title": "Story",
+      "filter_label": "Story",
+      "intro": "Unmissable.",
+      "achievements": [
+        {
+          "id": "ach-password-wild-rose",
+          "name": "Password: Wild Rose",
+          "gs": 15,
+          "req": "The rebellion commenced against the Palamecian Empire.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-empire-s-blitz",
+          "name": "Empire's Blitz",
+          "gs": 15,
+          "req": "The empire destroyed numerous towns with the Dreadnought.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-counterattack",
+          "name": "Counterattack",
+          "gs": 15,
+          "req": "Blew up the Dreadnought.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-a-pirate-s-mate",
+          "name": "A Pirate's Mate",
+          "gs": 15,
+          "req": "Obtained a ship from the pirate Leila.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-rebel-victory",
+          "name": "Rebel Victory",
+          "gs": 15,
+          "req": "Defeated Commander Gottos and reclaimed Castle Fynn.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-last-dragoon",
+          "name": "Last Dragoon",
+          "gs": 15,
+          "req": "Became allies with Ricard the dragoon.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-birth-of-a-wyvern",
+          "name": "Birth of a Wyvern",
+          "gs": 15,
+          "req": "Hatched the last wyvern egg.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-new-palamecia",
+          "name": "New Palamecia",
+          "gs": 15,
+          "req": "The Dark Knight ascended the emperor's throne.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-allied-offensive",
+          "name": "Allied Offensive",
+          "gs": 20,
+          "req": "Past allies joined the rebel army.",
+          "how": "Story progression. Unmissable."
+        },
+        {
+          "id": "ach-war-s-end",
+          "name": "War's End",
+          "gs": 30,
+          "req": "Defeated the emperor and restored peace to the world.",
+          "how": "Story progression. Unmissable."
+        }
+      ]
+    },
+    {
+      "id": "collectibles",
+      "title": "Collectibles",
+      "filter_label": "Collectibles",
+      "intro": "Passwords, chests, bestiary, locations. The missable core.",
+      "achievements": [
+        {
+          "id": "ach-sword-of-myth",
+          "name": "Sword of Myth",
+          "gs": 90,
+          "req": "Obtained Excalibur.",
+          "how": "Late-game chest in the final dungeon area. Sweep every chest for the treasure achievements anyway."
+        },
+        {
+          "id": "ach-memory-lane",
+          "name": "Memory Lane",
+          "gs": 80,
+          "req": "Learned all passwords.",
+          "how": "Ask about every keyword and learn each password as it appears; several are missable as towns change."
+        },
+        {
+          "id": "ach-adventurous-wayfarer",
+          "name": "Adventurous Wayfarer",
+          "gs": 90,
+          "req": "Traveled to all the map locations.",
+          "how": "Visit every named location; check the map list before the endgame locks areas."
+        },
+        {
+          "id": "ach-rookie-treasure-hunter",
+          "name": "Rookie Treasure Hunter",
+          "gs": 15,
+          "req": "Collected treasure from 10% of the chests.",
+          "how": "Open every chest you pass."
+        },
+        {
+          "id": "ach-veteran-treasure-hunter",
+          "name": "Veteran Treasure Hunter",
+          "gs": 30,
+          "req": "Collected treasure from 50% of the chests.",
+          "how": "Dungeon chests count; revisit towns after events."
+        },
+        {
+          "id": "ach-legendary-treasure-hunter",
+          "name": "Legendary Treasure Hunter",
+          "gs": 90,
+          "req": "Collected treasure from 100% of the chests.",
+          "how": "Missable chests exist in one-time areas. Sweep each dungeon fully before leaving."
+        },
+        {
+          "id": "ach-field-research-basic",
+          "name": "Field Research- Basic",
+          "gs": 15,
+          "req": "Completed 10% of the Bestiary entries.",
+          "how": "Fight new enemy types as they appear."
+        },
+        {
+          "id": "ach-field-research-advanced",
+          "name": "Field Research- Advanced",
+          "gs": 30,
+          "req": "Completed 50% of the Bestiary entries.",
+          "how": "Keep encounters on in new areas."
+        },
+        {
+          "id": "ach-field-research-professional",
+          "name": "Field Research- Professional",
+          "gs": 90,
+          "req": "Completed 100% of the Bestiary entries.",
+          "how": "Some entries are missable or rare; check the bestiary before story points of no return."
+        }
+      ]
+    },
+    {
+      "id": "grind",
+      "title": "Skills and counters",
+      "filter_label": "Grind",
+      "intro": "Use-based growth plus cumulative counters.",
+      "achievements": [
+        {
+          "id": "ach-weapon-tactics",
+          "name": "Weapon Tactics",
+          "gs": 90,
+          "req": "Leveled up one weapon type to skill level 16.",
+          "how": "Attack with one weapon type constantly; skill grows by use in this game."
+        },
+        {
+          "id": "ach-magic-tactics",
+          "name": "Magic Tactics",
+          "gs": 90,
+          "req": "Leveled up one magic spell to skill level 16.",
+          "how": "Cast one spell in and out of battle; Cure is the classic grind."
+        },
+        {
+          "id": "ach-apprentice-warrior",
+          "name": "Apprentice Warrior",
+          "gs": 15,
+          "req": "Defeated 100 monsters.",
+          "how": "Comes naturally."
+        },
+        {
+          "id": "ach-experienced-warrior",
+          "name": "Experienced Warrior",
+          "gs": 15,
+          "req": "Defeated 300 monsters.",
+          "how": "Comes naturally."
+        },
+        {
+          "id": "ach-legendary-warrior",
+          "name": "Legendary Warrior",
+          "gs": 30,
+          "req": "Defeated 500 monsters.",
+          "how": "Comes naturally with bestiary hunting."
+        },
+        {
+          "id": "ach-thrifty-spender",
+          "name": "Thrifty Spender",
+          "gs": 15,
+          "req": "Obtained 10,000 gil.",
+          "how": "Cumulative earnings."
+        },
+        {
+          "id": "ach-smart-saver",
+          "name": "Smart Saver",
+          "gs": 15,
+          "req": "Obtained 50,000 gil.",
+          "how": "Cumulative earnings."
+        },
+        {
+          "id": "ach-moneybags",
+          "name": "Moneybags",
+          "gs": 30,
+          "req": "Obtained 100,000 gil.",
+          "how": "Sell excess gear late; boosts help if needed."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Square Enix",
+    "developer": "Square Enix, TOSE",
+    "release": "26 September 2024 (Xbox)",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Role Playing",
+      "Turn Based"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Optimized for Series X|S",
+      "Single player"
+    ],
+    "completion": "15-20 hours",
+    "notes": [
+      "On Game Pass (Xbox and PC) as of Dec 2026."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.24364.14086627234907834.c86030ab-e956-465c-adca-f4a75ba02c31.c1eb1d87-7dd2-474a-b56d-f9cc4d50a4ae?q=90&w=850&h=478",
+    "credit": "Square Enix",
+    "source": "Xbox store"
+  }
+}

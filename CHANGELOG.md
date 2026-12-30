@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- FINAL FANTASY II added (27 achievements / 1,000G, shared
+  Play Anywhere list).
 - Minecraft added as four platform stacks (Console, Windows,
   Android, iOS; 133 achievements / 2,980G each) with a mobile
   platform kind, phone icons, and a Mobile filter segment.
