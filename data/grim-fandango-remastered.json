@@ -1,0 +1,467 @@
+{
+  "slug": "grim-fandango-remastered",
+  "title": "Grim Fandango Remastered",
+  "tagline": "Four years in the Land of the Dead: every dialogue detour, one tank-controls run.",
+  "windows": "shared",
+  "order_note": "Sections follow the four years. Most achievements are optional dialogue or interactions that expire when the year ends, so sweep each year before advancing. The one run-defining choice is The Right Way: tank controls for the whole game, decided before you start.",
+  "scope_note": "Full Xbox list: 48 achievements / 1,000G, shared with Windows through Xbox Play Anywhere and PC Game Pass. One playthrough earns everything if tank controls stay on and each year's conversations are swept before moving on. Route notes paraphrased from the linked sources.",
+  "total_count": 48,
+  "total_gs": 1000,
+  "storage_key": "grim-fandango-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Grim-Fandango-Remastered/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/1755179727"
+    }
+  ],
+  "sections": [
+    {
+      "id": "setup",
+      "title": "Before you start: tank controls",
+      "filter_label": "Setup",
+      "intro": "The run-defining setting. Everything else is dialogue.",
+      "achievements": [
+        {
+          "id": "ach-the-right-way",
+          "name": "The Right Way",
+          "gs": 30,
+          "req": "Play the whole game with tank controls. Tim demanded this achievement.",
+          "how": "Set tank controls before starting and never switch. One slip voids the run, so decide before Year 1.",
+          "missable": true
+        }
+      ]
+    },
+    {
+      "id": "year-1",
+      "title": "Year 1: El Marrow",
+      "filter_label": "Year 1",
+      "intro": "Office, festival, forest, and the road to Rubacava. Sweep conversations before leaving each area.",
+      "achievements": [
+        {
+          "id": "ach-you-know-the-rules",
+          "name": "\"You know the rules.\"",
+          "gs": 10,
+          "req": "Talk to Eva about how she got stuck here.",
+          "how": "Eva at the front desk, Year 1 office. Exhaust her dialogue early.",
+          "missable": true
+        },
+        {
+          "id": "ach-gets-the-aggressions-out-doesn-t-it",
+          "name": "\"Gets the aggressions out, doesn't it?\"",
+          "gs": 15,
+          "req": "Use the hole punch.",
+          "how": "Hole punch on Eva's desk; use it while passing through the office.",
+          "missable": true
+        },
+        {
+          "id": "ach-scaring-the-living",
+          "name": "\"Scaring the living...\"",
+          "gs": 15,
+          "req": "Scare the living a few times.",
+          "how": "Use the intercom/tube system to spook clients repeatedly until it pops.",
+          "missable": true
+        },
+        {
+          "id": "ach-thick-black-nauseating-fumes",
+          "name": "\"Thick, black, nauseating fumes...\"",
+          "gs": 15,
+          "req": "Talk to Glottis about cravings.",
+          "how": "Glottis in the garage; ask about his cravings before leaving El Marrow.",
+          "missable": true
+        },
+        {
+          "id": "ach-lousy-bony-fingers",
+          "name": "\"Lousy bony fingers!\"",
+          "gs": 15,
+          "req": "Get the balloon twister to pop a balloon.",
+          "how": "Festival clown in the street; keep requesting balloons until one pops.",
+          "missable": true
+        },
+        {
+          "id": "ach-like-a-pixie",
+          "name": "\"Like a pixie!\"",
+          "gs": 15,
+          "req": "Talk to Brennis about how he got to the machine.",
+          "how": "Brennis at the tube switcher; exhaust his dialogue.",
+          "missable": true
+        },
+        {
+          "id": "ach-i-could-do-something-bad-right-now",
+          "name": "\"I could do something bad right now...\"",
+          "gs": 15,
+          "req": "Try to dig up some dirt on Meche.",
+          "how": "Ask Eva to look into Meche's file during Year 1.",
+          "missable": true
+        },
+        {
+          "id": "ach-precisamente-amigo",
+          "name": "\"Precisamente, amigo.\"",
+          "gs": 15,
+          "req": "Learn of a nefarious plot.",
+          "how": "Story: Salvador explains the conspiracy. Unmissable on the route."
+        },
+        {
+          "id": "ach-join-or-die-again",
+          "name": "\"Join or Die! Again!\"",
+          "gs": 15,
+          "req": "Receive a message from Eva.",
+          "how": "Story beat after joining the LSA. Unmissable on the route."
+        },
+        {
+          "id": "ach-arrogant-fraud-doesn-t-work",
+          "name": "'\"ARROGANT FRAUD\" doesn't work.'",
+          "gs": 30,
+          "req": "Try to guess Domino's password a few times.",
+          "how": "Domino's office door; keep entering wrong passwords.",
+          "missable": true
+        },
+        {
+          "id": "ach-run-you-pigeons-it-s-robert-frost",
+          "name": "\"Run you pigeons! It's Robert Frost!\"",
+          "gs": 15,
+          "req": "Try to intimidate the pigeons.",
+          "how": "Roof pigeons; shout at them before solving the egg puzzle.",
+          "missable": true
+        },
+        {
+          "id": "ach-the-marrow-of-these-trees-manny",
+          "name": "\"The marrow of these trees, Manny...\"",
+          "gs": 15,
+          "req": "Ask Glottis about the tree farm.",
+          "how": "Petrified forest; talk to Glottis about the trees.",
+          "missable": true
+        },
+        {
+          "id": "ach-we-only-have-one-mop",
+          "name": "\"We only have one mop.\"",
+          "gs": 15,
+          "req": "Check your job qualifications with Celso.",
+          "how": "Celso in the lobby; ask about work before Year 1 ends.",
+          "missable": true
+        },
+        {
+          "id": "ach-used-to-scream-like-a-banshee",
+          "name": "\"Used to scream like a banshee...\"",
+          "gs": 15,
+          "req": "Ask Velasco about his eye patch.",
+          "how": "Velasco at the docks in Rubacava, end of Year 1.",
+          "missable": true
+        },
+        {
+          "id": "ach-year-1",
+          "name": "Year 1",
+          "gs": 30,
+          "req": "Spend a year in the Eighth Underworld.",
+          "how": "Finish Year 1 and reach Rubacava."
+        }
+      ]
+    },
+    {
+      "id": "year-2",
+      "title": "Year 2: Rubacava",
+      "filter_label": "Year 2",
+      "intro": "Your club, the Blue Casket, and the cat track. The densest year for optional dialogue.",
+      "achievements": [
+        {
+          "id": "ach-new-secret-talent-of-our-tiny-messengers",
+          "name": "\"New, secret talent of our tiny messengers!\"",
+          "gs": 15,
+          "req": "Catch up on how the pigeons are doing.",
+          "how": "Talk to the LSA pigeon handler contact in Year 2 Rubacava.",
+          "missable": true
+        },
+        {
+          "id": "ach-plus-we-look-good-in-these-clothes",
+          "name": "\"Plus, we look good in these clothes!\"",
+          "gs": 15,
+          "req": "Talk to Glottis about leaving.",
+          "how": "Glottis at the club; discuss leaving Rubacava.",
+          "missable": true
+        },
+        {
+          "id": "ach-well-maybe-just-a-sip",
+          "name": "\"Well, maybe just a sip...\"",
+          "gs": 15,
+          "req": "Sample the Marillo de Oro.",
+          "how": "Drink at the bar in your own club.",
+          "missable": true
+        },
+        {
+          "id": "ach-our-king-rides-a-pale-horse",
+          "name": "\"Our king rides a pale horse.\"",
+          "gs": 15,
+          "req": "Try to get a passport from Chowchilla Charlie.",
+          "how": "Charlie in the Blue Casket; ask about passports.",
+          "missable": true
+        },
+        {
+          "id": "ach-you-re-not-even-listening-to-me",
+          "name": "\"YOU'RE NOT EVEN LISTENING TO ME!!!\"",
+          "gs": 15,
+          "req": "Ask Lupe about her organizational system.",
+          "how": "Lupe the coat-check girl; exhaust her dialogue.",
+          "missable": true
+        },
+        {
+          "id": "ach-it-shone-pale-as-bone",
+          "name": "\"It shone, pale as bone...\"",
+          "gs": 15,
+          "req": "Look at the moon.",
+          "how": "Examine the moon from the lighthouse area.",
+          "missable": true
+        },
+        {
+          "id": "ach-consider-it-an-homage",
+          "name": "\"Consider it an homage.\"",
+          "gs": 30,
+          "req": "Have Olivia recite one of your poems.",
+          "how": "Blue Casket poetry night; get Olivia to read your poem.",
+          "missable": true
+        },
+        {
+          "id": "ach-we-re-straight-stingers-you-know",
+          "name": "\"We're straight stingers, you know?\"",
+          "gs": 15,
+          "req": "Talk to the worker bees about playing the game.",
+          "how": "Bees at the cat track; exhaust their dialogue.",
+          "missable": true
+        },
+        {
+          "id": "ach-let-me-hold-that-metal-detector",
+          "name": "\"Let me hold that metal detector...\"",
+          "gs": 15,
+          "req": "Listen to Carla's whole story.",
+          "how": "Carla at security; let her finish every dialogue branch.",
+          "missable": true
+        },
+        {
+          "id": "ach-manny-we-ve-given-up-all-of-us",
+          "name": "\"Manny, we've given up. All of us.\"",
+          "gs": 15,
+          "req": "Talk to Membrillo about why he's still here.",
+          "how": "Membrillo at the morgue; exhaust his dialogue.",
+          "missable": true
+        },
+        {
+          "id": "ach-see-how-the-big-boys-play-eh-manny",
+          "name": "\"See how the big boys play, eh Manny?\"",
+          "gs": 15,
+          "req": "Visit with Maximino.",
+          "how": "Maximino at the cat track; talk before Year 2 ends.",
+          "missable": true
+        },
+        {
+          "id": "ach-so-sorry-but-i-don-t-do-odd-jobs",
+          "name": "\"So, sorry, but I don't do... 'odd jobs.'\"",
+          "gs": 15,
+          "req": "Try to convince Verago to help you out.",
+          "how": "Verago the lawyer; ask for help repeatedly.",
+          "missable": true
+        },
+        {
+          "id": "ach-oh-yeah-i-could-take-you-down",
+          "name": "\"Oh, yeah, I could take you down...\"",
+          "gs": 15,
+          "req": "Try to convince Aitor to take you down to the wine cellar.",
+          "how": "Aitor the waiter; push the wine cellar topic.",
+          "missable": true
+        },
+        {
+          "id": "ach-oh-rusty-anchor",
+          "name": "\"Oh Rusty Anchor\"",
+          "gs": 30,
+          "req": "Have Glottis sing you the rusty anchor song.",
+          "how": "Glottis at the piano; keep requesting songs until this one.",
+          "missable": true
+        },
+        {
+          "id": "ach-me-me-me-me-me",
+          "name": "\"ME, ME, ME-ME-ME!\"",
+          "gs": 15,
+          "req": "Chant with the bees.",
+          "how": "Join the worker bees' chant at the cat track.",
+          "missable": true
+        },
+        {
+          "id": "ach-year-2",
+          "name": "Year 2",
+          "gs": 30,
+          "req": "Spend two years in the Eighth Underworld.",
+          "how": "Finish Year 2 and board the ship."
+        }
+      ]
+    },
+    {
+      "id": "year-3",
+      "title": "Year 3: Edge of the World",
+      "filter_label": "Year 3",
+      "intro": "Ocean floor, angelitos, and Domino. Short year, easy to rush past.",
+      "achievements": [
+        {
+          "id": "ach-i-wasn-t-always-this-color",
+          "name": "\"I wasn't always this color!\"",
+          "gs": 15,
+          "req": "Talk to Chepito about how long he's been down here.",
+          "how": "Chepito on the ocean floor; exhaust his dialogue.",
+          "missable": true
+        },
+        {
+          "id": "ach-sniff-sniff",
+          "name": "*sniff* *sniff*",
+          "gs": 15,
+          "req": "Make the angelitos cry.",
+          "how": "Angelitos at the Edge of the World; interact until they cry.",
+          "missable": true
+        },
+        {
+          "id": "ach-save-your-breath",
+          "name": "\"Save your breath...\"",
+          "gs": 15,
+          "req": "Try to explain to Meche.",
+          "how": "Meche at the Edge of the World; try explaining everything.",
+          "missable": true
+        },
+        {
+          "id": "ach-how-much-of-this-haven-t-you-figured-out",
+          "name": "\"How much of this haven't you figured out?\"",
+          "gs": 30,
+          "req": "Get Domino to explain the racket to you.",
+          "how": "Confront Domino and let him monologue through every branch.",
+          "missable": true
+        },
+        {
+          "id": "ach-it-s-a-bust-all",
+          "name": "\"IT'S A BUST-ALL!\"",
+          "gs": 15,
+          "req": "Talk to Chepito about his bartering tactics.",
+          "how": "Chepito again; ask about his trading.",
+          "missable": true
+        },
+        {
+          "id": "ach-stop-showing-off-for-the-girl",
+          "name": "\"Stop showing off for the girl!\"",
+          "gs": 15,
+          "req": "Try to beat Domino in a fair fight.",
+          "how": "Pick the fight option with Domino instead of the trick.",
+          "missable": true
+        },
+        {
+          "id": "ach-year-3",
+          "name": "Year 3",
+          "gs": 30,
+          "req": "Spend three years in the Eighth Underwold.",
+          "how": "Finish Year 3. (Requirement spelling is the game's own.)"
+        }
+      ]
+    },
+    {
+      "id": "year-4",
+      "title": "Year 4: Nuevo Marrow",
+      "filter_label": "Year 4",
+      "intro": "Farewells and the finale, then the Number Nine.",
+      "achievements": [
+        {
+          "id": "ach-happy-trails-captain",
+          "name": "\"Happy trails, Captain.\"",
+          "gs": 15,
+          "req": "See Chepito on his way.",
+          "how": "Final Chepito farewell in Year 4.",
+          "missable": true
+        },
+        {
+          "id": "ach-walk-out-of-this-world",
+          "name": "\"Walk out of this world...\"",
+          "gs": 15,
+          "req": "Hold to your commitments.",
+          "how": "Story: honor the promise in the finale stretch."
+        },
+        {
+          "id": "ach-this-world-s-for-suckers",
+          "name": "\"This world's for suckers.\"",
+          "gs": 15,
+          "req": "See Bruno on his way.",
+          "how": "Bruno's farewell in Nuevo Marrow.",
+          "missable": true
+        },
+        {
+          "id": "ach-so-large",
+          "name": "\"...so large\"",
+          "gs": 15,
+          "req": "Meet the mechanics.",
+          "how": "Mayan mechanics in Year 4; talk to them.",
+          "missable": true
+        },
+        {
+          "id": "ach-oh-lola",
+          "name": "\"Oh, Lola...\"",
+          "gs": 30,
+          "req": "Revisit the place where you left Lola.",
+          "how": "Return to where Lola died in Year 2, now in Year 4.",
+          "missable": true
+        },
+        {
+          "id": "ach-that-s-not-funny",
+          "name": "\"THAT'S NOT FUNNY!\"",
+          "gs": 15,
+          "req": "Crack a joke.",
+          "how": "Tell a joke to the right audience in Year 4.",
+          "missable": true
+        },
+        {
+          "id": "ach-manuel-is-everything-okay",
+          "name": "\"Manuel! Is everything okay?\"",
+          "gs": 15,
+          "req": "Play with the radio.",
+          "how": "Use the radio in the finale area.",
+          "missable": true
+        },
+        {
+          "id": "ach-year-4",
+          "name": "Year 4",
+          "gs": 90,
+          "req": "Spend four years in the Eighth Underworld.",
+          "how": "Finish the game."
+        },
+        {
+          "id": "ach-number-nine-ticket",
+          "name": "Number Nine Ticket",
+          "gs": 90,
+          "req": "Unlock all achievements.",
+          "how": "Pops when the other 47 are done, tank-controls run included."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "Double Fine Productions",
+    "release": "29 October 2020 (Xbox); remaster originally 27 January 2015",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Adventure"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Xbox Cloud Gaming",
+      "Single player"
+    ],
+    "completion": "6-8 hours",
+    "notes": [
+      "On Game Pass (Xbox and PC) as of Dec 2026. Tank controls must stay on for the whole run for The Right Way."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.32511.14111995464148770.3579d82c-235a-4089-9783-e7a375fa5964.2e8f0e6a-ffec-4767-8d36-f3abef5cee4f?q=90&w=850&h=478",
+    "credit": "Xbox Game Studios",
+    "source": "Xbox store"
+  }
+}

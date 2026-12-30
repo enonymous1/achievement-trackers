@@ -1433,7 +1433,7 @@ class WindowsMarkerTest(unittest.TestCase):
         by_kind = {}
         for g in games:
             by_kind.setdefault(g["windows"], []).append(g["slug"])
-        self.assertEqual(len(by_kind["shared"]), 32)
+        self.assertEqual(len(by_kind["shared"]), 33)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
                           "final-fantasy-vii-windows",
@@ -1446,9 +1446,9 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        # Sidebar marks: 32 shared + 5 windows-list; separate-stack
+        # Sidebar marks: 33 shared + 5 windows-list; separate-stack
         # console entries show the gamepad only.
-        self.assertEqual(hub.count("windows-mark"), 37)
+        self.assertEqual(hub.count("windows-mark"), 38)
         # 3 hub card badges, dimmed; sidebar console entries are
         # gamepad-only now.
         self.assertEqual(hub.count("windows-separate"), 0)
@@ -1476,6 +1476,20 @@ class WindowsMarkerTest(unittest.TestCase):
             [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
         self.assertEqual(ff7["windows"], "windows-list")
         self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
+
+    def test_grim_fandango(self):
+        games = load_games()
+        grim = next(g for g in games
+                    if g["slug"] == "grim-fandango-remastered")
+        self.assertEqual((grim["_total_count"], grim["_total_gs"]),
+                         (48, 1000))
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in grim["sections"]],
+            [(1, 30), (15, 250), (16, 285), (7, 135), (9, 300)])
+        self.assertEqual(grim["windows"], "shared")
+        self.assertEqual(grim["storage_key"], "grim-fandango-tracker-v1")
 
     def test_palworld_snapshot(self):
         games = load_games()

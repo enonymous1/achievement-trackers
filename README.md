@@ -37,8 +37,8 @@ visitor starts on All. Platform icons name the tracked list: a
 gamepad for a console list, a Windows logo for a Windows list,
 both when one list is earnable on both. Separate console and
 Windows stacks get separate trackers. The footer totals the
-whole library (currently: 42 games · 1,751 achievements ·
-51,215G) and links to this repo. The site is an installable PWA
+whole library (currently: 43 games · 1,799 achievements ·
+52,215G) and links to this repo. The site is an installable PWA
 and works offline after the first visit.
 
 Each game page has a Gamerscore progress bar, a Game
@@ -137,7 +137,8 @@ committed rather than built on deploy.
 | Hogwarts Legacy | 45 | 1,000G | Full game; four house runs, collection sweep |
 | FINAL FANTASY VII (Windows) | 31 | 1,000G | Windows stack; Best Bromance and Great Gospel missable |
 | Palworld | 84 | 2,970G | Dated snapshot; list grows with updates |
-| **Total** | **1,751** | **51,215G** | |
+| Grim Fandango Remastered | 48 | 1,000G | Full game; tank-controls run, dialogue sweeps per year |
+| **Total** | **1,799** | **52,215G** | |
 
 ## Prerequisites
 
