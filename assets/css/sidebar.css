@@ -209,3 +209,9 @@ body { overflow: hidden; }
 
 /* AdminLTE floats card titles; the sync card title is a heading. */
 #syncCard .card-title { float: none; display: block; }
+
+/* Sidebar game titles at 14px: measured 2026-12-30, gains three
+   fully-fitting titles over 16px and ~2 chars on truncated ones,
+   without dropping below a readable nav size. Tooltip covers
+   the longest titles at any size. */
+.sidebar-menu .nav-link p { font-size: .875rem; }
