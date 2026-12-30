@@ -700,7 +700,7 @@ class TestXboxValidation(unittest.TestCase):
         self.assertIn('id="collapseAllBtn"', html)
         template = (Path(__file__).parent / "hub_template.html").read_text()
         for needle in ("preFilterOpen", "setAllVisible",
-                       "Started games open by default",
+                       "In-progress games open by default",
                        ".game-body{padding:.75rem}"):
             self.assertIn(needle, template)
 

@@ -34,6 +34,20 @@ versioned; the git log is the release history.
   desktop and keeps the hamburger on mobile, where it opens
   the drawer.
 
+## 2026-12-29: Console filter, completed games collapsed
+
+### Added
+
+- Console only hub filter beside Windows only: shows every
+  tracker earnable on console (shared, separate-stack, and
+  console-only lists), hiding the five Windows-list trackers.
+  The two filters compose with search.
+
+### Changed
+
+- Completed games now start collapsed on the hub, like
+  untouched ones; only in-progress games open by default.
+
 ## 2026-12-29: Palworld
 
 ### Added

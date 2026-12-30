@@ -216,6 +216,7 @@
             <option value="started">Sort: Started</option>
           </select>
           <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="windowsOnly" class="form-check-input me-1"> <i class="bi bi-windows" aria-hidden="true"></i> Windows only</label>
+          <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="consoleOnly" class="form-check-input me-1"> <i class="bi bi-controller" aria-hidden="true"></i> Console only</label>
           <button type="button" id="expandAllBtn" class="btn btn-outline-secondary text-nowrap">Expand all</button>
           <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary text-nowrap">Collapse all</button>
         </div>
@@ -381,10 +382,12 @@
   function isOpen(item){
     return item.querySelector('.accordion-collapse').classList.contains('show');
   }
-  /* Started games open by default; untouched games stay collapsed
-     so the list scans as titles + progress. */
+  /* In-progress games open by default; untouched and completed
+     games stay collapsed so the list scans as titles + progress
+     and finished games get out of the way. */
   items.forEach(function(item){
-    if((stats[item.getAttribute('data-slug')]||{}).done>0) setOpen(item,true);
+    var s=stats[item.getAttribute('data-slug')]||{};
+    if(s.done>0&&s.done<s.total) setOpen(item,true);
   });
   /* Sorting reorders the items in place; ties always fall back
      to name, so every order is stable and predictable. Started
@@ -423,10 +426,12 @@
      set from before the search, as on the guide pages. */
   var preFilterOpen=null;
   var windowsOnly=document.getElementById('windowsOnly');
+  var consoleOnly=document.getElementById('consoleOnly');
   function applyHubFilter(){
     var q=search.value.toLowerCase().trim();
     var winOnly=windowsOnly.checked;
-    if((q||winOnly)&&preFilterOpen===null){
+    var conOnly=consoleOnly.checked;
+    if((q||winOnly||conOnly)&&preFilterOpen===null){
       preFilterOpen=items.filter(isOpen).map(function(item){
         return item.getAttribute('data-slug');
       });
@@ -434,11 +439,12 @@
     items.forEach(function(item){
       var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
       var match=(!q||name.indexOf(q)>-1)&&
-        (!winOnly||['shared','windows-list'].indexOf(item.getAttribute('data-windows'))>-1);
+        (!winOnly||['shared','windows-list'].indexOf(item.getAttribute('data-windows'))>-1)&&
+        (!conOnly||item.getAttribute('data-windows')!=='windows-list');
       item.classList.toggle('hidden',!match);
-      if((q||winOnly)&&match) setOpen(item,true);
+      if((q||winOnly||conOnly)&&match) setOpen(item,true);
     });
-    if(!q&&!winOnly&&preFilterOpen!==null){
+    if(!q&&!winOnly&&!conOnly&&preFilterOpen!==null){
       items.forEach(function(item){
         setOpen(item,preFilterOpen.indexOf(item.getAttribute('data-slug'))>-1);
       });
@@ -452,6 +458,7 @@
     }
   });
   windowsOnly.addEventListener('change',applyHubFilter);
+  consoleOnly.addEventListener('change',applyHubFilter);
   function setAllVisible(open){
     items.forEach(function(item){
       if(!item.classList.contains('hidden')) setOpen(item,open);
