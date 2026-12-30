@@ -32,7 +32,7 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   const total = await page.locator(".game").count();
   await page.click('.platform-toggle [data-platform="windows"]');
   const visible = page.locator(".game:visible");
-  await expect(visible).toHaveCount(total - 6);
+  await expect(visible).toHaveCount(total - 5);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(
@@ -53,7 +53,7 @@ test("console-only filter hides Windows-list trackers", async ({ page }) => {
   await expect(page.locator(
     '.game[data-slug="genshin-impact"]')).toBeVisible();
   await page.click('.platform-toggle [data-platform="shared"]');
-  await expect(page.locator(".game:visible")).toHaveCount(33);
+  await expect(page.locator(".game:visible")).toHaveCount(34);
   await page.click('.platform-toggle [data-platform="all"]');
   await expect(page.locator(".game:visible")).toHaveCount(total);
 });

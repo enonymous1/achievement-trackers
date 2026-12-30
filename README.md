@@ -138,7 +138,7 @@ committed rather than built on deploy.
 | FINAL FANTASY VII (Windows) | 31 | 1,000G | Windows stack; Best Bromance and Great Gospel missable |
 | Palworld | 84 | 2,970G | Dated snapshot; list grows with updates |
 | Grim Fandango Remastered | 48 | 1,000G | Full game; tank-controls run, dialogue sweeps per year |
-| Quantum Break | 42 | 1,000G | Console list (Windows stack separate); Hard run plus junction replays |
+| Quantum Break | 42 | 1,000G | Shared console/Windows list; Hard run plus junction replays |
 | **Total** | **1,841** | **53,215G** | |
 
 ## Prerequisites

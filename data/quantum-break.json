@@ -2,9 +2,9 @@
   "slug": "quantum-break",
   "title": "Quantum Break",
   "tagline": "Five acts, four junction choices, one Hard run: collect everything as time breaks.",
-  "windows": "separate",
+  "windows": "shared",
   "order_note": "Play Hard from the start (difficulty stacks), sweep collectibles and chronon sources in every act, and do not skip cutscenes on the first run. Junction achievements come in opposite pairs: pick one side per junction, then replay the four junctions through chapter select for the other side. Combat counters accumulate across the whole run.",
-  "scope_note": "Full Xbox console list: 42 achievements / 1,000G. The Windows version carries a separate achievement stack, so progress here tracks the console list only and does not carry between stacks. One Hard playthrough plus junction replays earns everything. Route notes paraphrased from the linked sources.",
+  "scope_note": "Full Xbox list: 42 achievements / 1,000G, shared between console and Windows (Xbox One, Series X|S, and Windows 10 on one list, PC Game Pass included). One Hard playthrough plus junction replays earns everything. Route notes paraphrased from the linked sources.",
   "total_count": 42,
   "total_gs": 1000,
   "storage_key": "quantum-break-tracker-v1",
@@ -391,15 +391,16 @@
   ],
   "info": {
     "publisher": "Xbox Game Studios",
-    "developer": "Remedy Entertainment",
+    "developer": "Remedy Entertainment, Asobo Studio",
     "release": "5 April 2016",
     "platforms": [
       "Xbox One",
-      "Xbox Series X|S"
+      "Xbox Series X|S",
+      "Windows"
     ],
     "genres": [
-      "Action & adventure",
-      "Shooter"
+      "Third Person Shooter",
+      "Action & adventure"
     ],
     "features": [
       "Xbox One X Enhanced",
@@ -407,7 +408,7 @@
     ],
     "completion": "15-20 hours",
     "notes": [
-      "On Game Pass (Xbox and PC) as of Dec 2026. Windows version has a separate achievement stack; this tracker follows the console list."
+      "On Game Pass (Xbox and PC) as of Dec 2026. One shared achievement list across console and Windows."
     ]
   },
   "header_art": {

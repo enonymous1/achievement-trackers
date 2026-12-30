@@ -1433,7 +1433,7 @@ class WindowsMarkerTest(unittest.TestCase):
         by_kind = {}
         for g in games:
             by_kind.setdefault(g["windows"], []).append(g["slug"])
-        self.assertEqual(len(by_kind["shared"]), 33)
+        self.assertEqual(len(by_kind["shared"]), 34)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
                           "final-fantasy-vii-windows",
@@ -1442,14 +1442,13 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["separate"]),
                          ["batman-the-enemy-within",
                           "monster-sanctuary-console",
-                          "quantum-break",
                           "wreckfest-console"])
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        # Sidebar marks: 33 shared + 5 windows-list; separate-stack
+        # Sidebar marks: 34 shared + 5 windows-list; separate-stack
         # console entries show the gamepad only.
-        self.assertEqual(hub.count("windows-mark"), 38)
+        self.assertEqual(hub.count("windows-mark"), 39)
         # 3 hub card badges, dimmed; sidebar console entries are
         # gamepad-only now.
         self.assertEqual(hub.count("windows-separate"), 0)
@@ -1488,7 +1487,7 @@ class WindowsMarkerTest(unittest.TestCase):
               sum(a["gs"] for a in s["achievements"]))
              for s in qb["sections"]],
             [(14, 335), (8, 160), (8, 215), (8, 145), (4, 145)])
-        self.assertEqual(qb["windows"], "separate")
+        self.assertEqual(qb["windows"], "shared")
         self.assertEqual(qb["storage_key"], "quantum-break-tracker-v1")
 
     def test_grim_fandango(self):
