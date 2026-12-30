@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Platform filters are a segmented icon toggle (All / Windows /
+  Console / Shared) with hover labels, replacing the checkboxes.
 - README refreshed: current hub and game-page features, layout,
   and recaptured screenshots with seeded progress.
 - Continue row removed; In progress chip is the default filter

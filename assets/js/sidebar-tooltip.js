@@ -20,12 +20,19 @@
     var rect = link.getBoundingClientRect();
     var top = rect.top + rect.height / 2 - tip.offsetHeight / 2;
     top = Math.max(8, Math.min(top, window.innerHeight - tip.offsetHeight - 8));
-    tip.style.top = top + "px";
-    tip.style.left = (rect.right + 10) + "px";
+    if (link.getAttribute("data-tooltip-pos") === "below") {
+      tip.style.top = (rect.bottom + 8) + "px";
+      var left = rect.left + rect.width / 2 - tip.offsetWidth / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - tip.offsetWidth - 8));
+      tip.style.left = left + "px";
+    } else {
+      tip.style.top = top + "px";
+      tip.style.left = (rect.right + 10) + "px";
+    }
   }
   function hide() { tip.hidden = true; }
 
-  document.querySelectorAll(".app-sidebar [data-tooltip]").forEach(function (link) {
+  document.querySelectorAll("[data-tooltip]").forEach(function (link) {
     link.addEventListener("mouseenter", function () { show(link); });
     link.addEventListener("mouseleave", hide);
     link.addEventListener("focus", function () { show(link); });

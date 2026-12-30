@@ -29,7 +29,7 @@ whole library, computed from your saved progress), and a tile
 grid of games with header art, counts, platform icons, and a
 progress bar per tile. A list view toggle switches back to the
 accordion layout. Search, a sort control (name, completion,
-achievements, started), Windows-only and Console-only filters,
+achievements, started), a platform toggle (All / Windows / Console / Shared),
 and status chips (All / In progress / Completed / Not started)
 all compose, with a "Showing X of Y games" count. In progress is
 the default chip when you have any game in progress; a fresh

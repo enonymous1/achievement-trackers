@@ -30,21 +30,21 @@ test("hub shows saved progress from a game page", async ({ page }) => {
 test("windows-only filter shows only Windows-list games", async ({ page }) => {
   await page.goto("/");
   const total = await page.locator(".game").count();
-  await page.check("#windowsOnly");
+  await page.click('.platform-toggle [data-platform="windows"]');
   const visible = page.locator(".game:visible");
   await expect(visible).toHaveCount(total - 5);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(
     '.game[data-slug="chained-beasts"]')).toBeVisible();
-  await page.uncheck("#windowsOnly");
+  await page.click('.platform-toggle [data-platform="all"]');
   await expect(page.locator(".game:visible")).toHaveCount(total);
 });
 
 test("console-only filter hides Windows-list trackers", async ({ page }) => {
   await page.goto("/");
   const total = await page.locator(".game").count();
-  await page.check("#consoleOnly");
+  await page.click('.platform-toggle [data-platform="console"]');
   await expect(page.locator(".game:visible")).toHaveCount(total - 5);
   await expect(page.locator(
     '.game[data-slug="final-fantasy-vii-windows"]')).toBeHidden();
@@ -52,7 +52,9 @@ test("console-only filter hides Windows-list trackers", async ({ page }) => {
     '.game[data-slug="batman-the-enemy-within"]')).toBeVisible();
   await expect(page.locator(
     '.game[data-slug="genshin-impact"]')).toBeVisible();
-  await page.uncheck("#consoleOnly");
+  await page.click('.platform-toggle [data-platform="shared"]');
+  await expect(page.locator(".game:visible")).toHaveCount(32);
+  await page.click('.platform-toggle [data-platform="all"]');
   await expect(page.locator(".game:visible")).toHaveCount(total);
 });
 

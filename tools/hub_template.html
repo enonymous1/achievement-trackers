@@ -47,7 +47,6 @@
   .game-check{display:none;color:#7ac74f}
   .game.is-complete .game-check{display:inline-block}
   .windows-badge{white-space:nowrap}
-  .windows-filter{cursor:pointer}
   .game-progress-bar{display:block;height:5px;border-radius:3px;background:var(--bs-tertiary-bg);overflow:hidden;margin-top:.25rem}
   .game-progress-bar>span{display:block;height:100%;width:0;background:#7ac74f;border-radius:3px;transition:width .3s ease}
   .library-totals{font-weight:600}
@@ -84,7 +83,7 @@
   #games.view-grid .game.is-complete .game-thumb{filter:saturate(.45) brightness(.7)}
   #games.view-grid .game.is-complete:hover .game-thumb{filter:none}
   @media (prefers-reduced-motion:reduce){#games.view-grid .game{transition:none}#games.view-grid .game:hover{transform:none}}
-  .view-toggle .btn.active{background:var(--bs-secondary-bg)}
+  .view-toggle .btn.active,.platform-toggle .btn.active{background:var(--bs-secondary-bg)}
   .status-chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
   .status-chip{border:1px solid var(--bs-border-color);border-radius:999px;padding:.25rem .8rem;background:transparent;color:var(--bs-body-color);cursor:pointer}
   .status-chip.active{background:#7ac74f;border-color:#7ac74f;color:#10240a;font-weight:600}
@@ -156,8 +155,12 @@
             <option value="achievements">Sort: Achievements</option>
             <option value="started">Sort: Started</option>
           </select>
-          <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="windowsOnly" class="form-check-input me-1"> <i class="bi bi-windows" aria-hidden="true"></i> Windows only</label>
-          <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="consoleOnly" class="form-check-input me-1"> <i class="bi bi-controller" aria-hidden="true"></i> Console only</label>
+          <span class="btn-group platform-toggle" role="group" aria-label="Filter by platform">
+            <button type="button" class="btn btn-outline-secondary active" data-platform="all" aria-label="All platforms" aria-pressed="true" data-tooltip="All platforms" data-tooltip-pos="below"><i class="bi bi-grid" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-secondary" data-platform="windows" aria-label="Windows only" aria-pressed="false" data-tooltip="Windows only" data-tooltip-pos="below"><i class="bi bi-windows" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-secondary" data-platform="console" aria-label="Console only" aria-pressed="false" data-tooltip="Console only" data-tooltip-pos="below"><i class="bi bi-controller" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-secondary" data-platform="shared" aria-label="Shared list on console and Windows" aria-pressed="false" data-tooltip="Shared list (console + Windows)" data-tooltip-pos="below"><i class="bi bi-controller" aria-hidden="true"></i> <i class="bi bi-windows" aria-hidden="true"></i></button>
+          </span>
           <span class="btn-group view-toggle" role="group" aria-label="Hub view">
             <button type="button" id="viewGridBtn" class="btn btn-outline-secondary" aria-label="Tile grid view" aria-pressed="true"><i class="bi bi-grid" aria-hidden="true"></i></button>
             <button type="button" id="viewListBtn" class="btn btn-outline-secondary" aria-label="List view" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
@@ -203,7 +206,7 @@
 <script src="@@ASSET_PREFIX@@vendor/adminlte.min.js"></script>
 <script src="@@ASSET_PREFIX@@js/theme-picker.js?v=20261229b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-state.js?v=20261229b"></script>
-<script src="@@ASSET_PREFIX@@js/sidebar-tooltip.js?v=20261229b"></script>
+<script src="@@ASSET_PREFIX@@js/sidebar-tooltip.js?v=20261230b"></script>
 <script src="@@ASSET_PREFIX@@js/sidebar-progress.js?v=20261229c"></script>
 <script src="@@ASSET_PREFIX@@js/app-height.js?v=20261230c"></script>
 <script>
@@ -342,12 +345,11 @@
     c.classList.toggle('active',on);
     c.setAttribute('aria-pressed',on?'true':'false');
   });
-  var windowsOnly=document.getElementById('windowsOnly');
-  var consoleOnly=document.getElementById('consoleOnly');
+  var platformFilter='all';
   function applyHubFilter(){
     var q=search.value.toLowerCase().trim();
-    var winOnly=windowsOnly.checked;
-    var conOnly=consoleOnly.checked;
+    var winOnly=platformFilter==='windows'||platformFilter==='shared';
+    var conOnly=platformFilter==='console'||platformFilter==='shared';
     if((q||winOnly||conOnly||statusFilter!=='all')&&preFilterOpen===null){
       preFilterOpen=items.filter(isOpen).map(function(item){
         return item.getAttribute('data-slug');
@@ -382,7 +384,6 @@
       e.preventDefault(); search.focus();
     }
   });
-  windowsOnly.addEventListener('change',applyHubFilter);
   document.querySelectorAll('.status-chip').forEach(function(chip){
     chip.addEventListener('click',function(){
       statusFilter=chip.getAttribute('data-status');
@@ -395,7 +396,17 @@
     });
   });
   applyHubFilter();
-  consoleOnly.addEventListener('change',applyHubFilter);
+  document.querySelectorAll('.platform-toggle .btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      platformFilter=btn.getAttribute('data-platform');
+      document.querySelectorAll('.platform-toggle .btn').forEach(function(b){
+        var on=b===btn;
+        b.classList.toggle('active',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      applyHubFilter(); refreshLetters();
+    });
+  });
   function setAllVisible(open){
     items.forEach(function(item){
       if(!item.classList.contains('hidden')) setOpen(item,open);
@@ -447,8 +458,6 @@
   document.getElementById('viewListBtn').addEventListener('click',function(){ setView('list'); });
   sort.addEventListener('change',refreshLetters);
   search.addEventListener('input',refreshLetters);
-  windowsOnly.addEventListener('change',refreshLetters);
-  consoleOnly.addEventListener('change',refreshLetters);
   /* In grid view the whole tile opens the tracker instead of
      expanding the accordion body. */
   list.addEventListener('click',function(e){
