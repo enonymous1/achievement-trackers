@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
+## 2026-12-30: Mobile header brand, slim footer
+
+### Changed
+
+- Below 992px the frozen header carries the title as a Home link,
+  so neither needs the drawer. Desktop keeps the sidebar brand.
+- The pinned footer is one slim line on mobile; the hub footer's
+  extra links and credits stay desktop-only.
+
 ## 2026-12-30: Sync across devices
 
 ### Added

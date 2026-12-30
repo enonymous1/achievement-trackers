@@ -171,3 +171,21 @@ body { overflow: hidden; }
 /* Sidebar progress marks (assets/js/sidebar-progress.js). */
 .sidebar-mark{margin-left:auto;padding-left:.5rem;color:#7ac74f;font-size:.85rem}
 .sidebar-mark-started::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#e0a800;vertical-align:middle}
+
+/* Mobile header brand: title doubles as the Home link, so neither
+   needs the drawer. Desktop keeps the sidebar brand only. */
+.mobile-brand { display: none; }
+@media (max-width: 991.98px) {
+  .mobile-brand { display: block; }
+  .mobile-brand .nav-link { white-space: nowrap; }
+  /* Slim pinned footer on mobile: one line, links stay on desktop
+     and in the page body. */
+  .app-footer {
+    padding: .35rem .75rem;
+    font-size: .8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-footer .footer-extra { display: none; }
+}
