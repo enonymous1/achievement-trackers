@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Quantum Break added (42 achievements / 1,000G, console list;
+  Windows stack separate).
 - Grim Fandango Remastered added (48 achievements / 1,000G,
   shared Play Anywhere list; tank-controls run flagged).
 - Platform filters are a segmented icon toggle (All / Windows /

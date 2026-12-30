@@ -32,7 +32,7 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   const total = await page.locator(".game").count();
   await page.click('.platform-toggle [data-platform="windows"]');
   const visible = page.locator(".game:visible");
-  await expect(visible).toHaveCount(total - 5);
+  await expect(visible).toHaveCount(total - 6);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(
@@ -173,14 +173,14 @@ test("tile grid default, letter headers, tile opens tracker, list toggle", async
 
 test("status chips filter and showing count updates", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 43 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 44 games");
   await page.click('.status-chip[data-status="completed"]');
-  await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 43 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 44 games");
   await page.click('.status-chip[data-status="notstarted"]');
-  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 43 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 44 games");
   await page.click('.status-chip[data-status="all"]');
   await page.fill("#search", "batman");
-  await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 43 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 44 games");
   await expect(page.locator("#continueRow")).toHaveCount(0);
   await page.evaluate(() => {
     localStorage.setItem("digging-a-hole-tracker-v1", JSON.stringify({
@@ -190,5 +190,5 @@ test("status chips filter and showing count updates", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('.status-chip[data-status="progress"]'))
     .toHaveClass(/active/);
-  await expect(page.locator("#showingCount")).toHaveText("Showing 1 of 43 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 1 of 44 games");
 });

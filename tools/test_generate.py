@@ -1442,6 +1442,7 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["separate"]),
                          ["batman-the-enemy-within",
                           "monster-sanctuary-console",
+                          "quantum-break",
                           "wreckfest-console"])
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
@@ -1476,6 +1477,19 @@ class WindowsMarkerTest(unittest.TestCase):
             [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
         self.assertEqual(ff7["windows"], "windows-list")
         self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
+
+    def test_quantum_break(self):
+        games = load_games()
+        qb = next(g for g in games if g["slug"] == "quantum-break")
+        self.assertEqual((qb["_total_count"], qb["_total_gs"]),
+                         (42, 1000))
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in qb["sections"]],
+            [(14, 335), (8, 160), (8, 215), (8, 145), (4, 145)])
+        self.assertEqual(qb["windows"], "separate")
+        self.assertEqual(qb["storage_key"], "quantum-break-tracker-v1")
 
     def test_grim_fandango(self):
         games = load_games()

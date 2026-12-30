@@ -1,0 +1,418 @@
+{
+  "slug": "quantum-break",
+  "title": "Quantum Break",
+  "tagline": "Five acts, four junction choices, one Hard run: collect everything as time breaks.",
+  "windows": "separate",
+  "order_note": "Play Hard from the start (difficulty stacks), sweep collectibles and chronon sources in every act, and do not skip cutscenes on the first run. Junction achievements come in opposite pairs: pick one side per junction, then replay the four junctions through chapter select for the other side. Combat counters accumulate across the whole run.",
+  "scope_note": "Full Xbox console list: 42 achievements / 1,000G. The Windows version carries a separate achievement stack, so progress here tracks the console list only and does not carry between stacks. One Hard playthrough plus junction replays earns everything. Route notes paraphrased from the linked sources.",
+  "total_count": 42,
+  "total_gs": 1000,
+  "storage_key": "quantum-break-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Quantum-Break/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/333628240"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "title": "Story: five acts",
+      "filter_label": "Story",
+      "intro": "Unmissable on any difficulty. Watch the episodes; ripples change them.",
+      "achievements": [
+        {
+          "id": "ach-a-fracture-in-time",
+          "name": "A Fracture in Time",
+          "gs": 20,
+          "req": "The fracture happens.",
+          "how": "Story, Act 1 opening. Unmissable."
+        },
+        {
+          "id": "ach-mysterious-stranger",
+          "name": "Mysterious Stranger",
+          "gs": 20,
+          "req": "Meet the mysterious stranger.",
+          "how": "Story, Act 1. Unmissable."
+        },
+        {
+          "id": "ach-hold-on-to-your-hope-and-burn",
+          "name": "Hold on to Your Hope and Burn",
+          "gs": 30,
+          "req": "Complete Act 1 of Quantum Break.",
+          "how": "Finish Act 1 and its junction choice."
+        },
+        {
+          "id": "ach-marketing-spiel",
+          "name": "Marketing Spiel",
+          "gs": 25,
+          "req": "Sit through the Monarch pitch.",
+          "how": "Story beat in Act 2. Do not skip cutscenes on the first run."
+        },
+        {
+          "id": "ach-not-a-friendly-invitation",
+          "name": "Not a Friendly Invitation",
+          "gs": 30,
+          "req": "Complete Act 2 of Quantum Break.",
+          "how": "Finish Act 2."
+        },
+        {
+          "id": "ach-a-william-joyce-original",
+          "name": "A William Joyce Original",
+          "gs": 20,
+          "req": "You found Will's original time machine.",
+          "how": "Story, Act 3. Unmissable."
+        },
+        {
+          "id": "ach-something-fashionable",
+          "name": "Something Fashionable",
+          "gs": 20,
+          "req": "You got the chronon harness for Beth.",
+          "how": "Story, Act 3. Unmissable."
+        },
+        {
+          "id": "ach-you-re-coming-with-us",
+          "name": "You're Coming With Us",
+          "gs": 30,
+          "req": "Complete Act 3 of Quantum Break.",
+          "how": "Finish Act 3."
+        },
+        {
+          "id": "ach-distant-mirror",
+          "name": "Distant Mirror",
+          "gs": 20,
+          "req": "Face your reflection in time.",
+          "how": "Story, Act 4. Unmissable."
+        },
+        {
+          "id": "ach-then-we-ll-die-finding-out",
+          "name": "Then We'll Die Finding Out",
+          "gs": 30,
+          "req": "Complete Act 4 of Quantum Break.",
+          "how": "Finish Act 4."
+        },
+        {
+          "id": "ach-last-second-rescue",
+          "name": "Last-Second Rescue",
+          "gs": 20,
+          "req": "You managed to get to Will in time... on the second try.",
+          "how": "Story, Act 5. Unmissable."
+        },
+        {
+          "id": "ach-the-countermeasure",
+          "name": "The Countermeasure",
+          "gs": 20,
+          "req": "You finally got your hands on Will's Countermeasure.",
+          "how": "Story, Act 5. Unmissable."
+        },
+        {
+          "id": "ach-take-that-trip",
+          "name": "Take That Trip",
+          "gs": 20,
+          "req": "Take the trip through time.",
+          "how": "Story, Act 5 finale. Unmissable."
+        },
+        {
+          "id": "ach-your-exceptional-qualities-are-obvious",
+          "name": "Your Exceptional Qualities Are Obvious",
+          "gs": 30,
+          "req": "Complete Act 5 of Quantum Break.",
+          "how": "Finish the game."
+        }
+      ]
+    },
+    {
+      "id": "junctions",
+      "title": "Junction choices",
+      "filter_label": "Junctions",
+      "intro": "Four choices, eight achievements. Replay each junction for the opposite side.",
+      "achievements": [
+        {
+          "id": "ach-the-soft-touch",
+          "name": "The Soft Touch",
+          "gs": 20,
+          "req": "Paul chose the PR approach at the Act 1 junction.",
+          "how": "Junction 1: choose PR. Replay the junction via chapter select for the other side."
+        },
+        {
+          "id": "ach-iron-fist",
+          "name": "Iron Fist",
+          "gs": 20,
+          "req": "Paul chose the hardline approach at the Act 1 junction.",
+          "how": "Junction 1: choose Hardline on replay."
+        },
+        {
+          "id": "ach-you-and-me",
+          "name": "You and Me",
+          "gs": 20,
+          "req": "Paul chose the personal approach at the Act 2 junction.",
+          "how": "Junction 2: choose Personal."
+        },
+        {
+          "id": "ach-bigger-fish-to-fry",
+          "name": "Bigger Fish to Fry",
+          "gs": 20,
+          "req": "Paul chose the business approach at the Act 2 junction.",
+          "how": "Junction 2: choose Business on replay."
+        },
+        {
+          "id": "ach-the-right-hand-man",
+          "name": "The Right-Hand Man",
+          "gs": 20,
+          "req": "Paul decided to trust Hatch at the Act 3 junction.",
+          "how": "Junction 3: choose Trust Hatch."
+        },
+        {
+          "id": "ach-the-doctor",
+          "name": "The Doctor",
+          "gs": 20,
+          "req": "Paul decided to have faith in Dr. Sofia Amaral.",
+          "how": "Junction 3: choose Trust Sofia on replay."
+        },
+        {
+          "id": "ach-rational-thought",
+          "name": "Rational Thought",
+          "gs": 20,
+          "req": "Paul chose control at the Act 4 junction.",
+          "how": "Junction 4: choose Control."
+        },
+        {
+          "id": "ach-paranoia",
+          "name": "Paranoia",
+          "gs": 20,
+          "req": "Paul chose to give in to his rage and paranoia.",
+          "how": "Junction 4: choose Paranoia on replay."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combat: time powers",
+      "filter_label": "Combat",
+      "intro": "Counters accumulate; farm leftovers in chapter select.",
+      "achievements": [
+        {
+          "id": "ach-everybody-gather-around",
+          "name": "Everybody Gather Around",
+          "gs": 30,
+          "req": "Kill 3 enemies with a single Time Blast.",
+          "how": "Group enemies, freeze with Time Stop if needed, then blast."
+        },
+        {
+          "id": "ach-focus-aim-pull",
+          "name": "Focus. Aim. Pull.",
+          "gs": 30,
+          "req": "Get 10 head shots while using Dodge Focus.",
+          "how": "Dodge to trigger slow-mo, aim for heads. Counter tracks progress.",
+          "counter": {
+            "group": "dodge-headshots",
+            "label": "Dodge Focus headshots",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-one-foot-in-front-of-another",
+          "name": "One Foot in Front of Another",
+          "gs": 30,
+          "req": "Time Rush for a total of 100 meters.",
+          "how": "Use Time Rush constantly while moving between fights.",
+          "counter": {
+            "group": "time-rush-meters",
+            "label": "Time Rush meters",
+            "max": 100
+          }
+        },
+        {
+          "id": "ach-personal-space",
+          "name": "Personal Space",
+          "gs": 30,
+          "req": "Deflect 200 bullets with the Time Shield.",
+          "how": "Pop shield under fire instead of dodging. Accumulates across the run.",
+          "counter": {
+            "group": "shield-deflects",
+            "label": "Bullets deflected",
+            "max": 200
+          }
+        },
+        {
+          "id": "ach-frozen-lead",
+          "name": "Frozen Lead",
+          "gs": 30,
+          "req": "Use Time Stop to stack a total of 1000 bullets.",
+          "how": "Fire into your own Time Stop bubbles; every stacked round counts.",
+          "counter": {
+            "group": "frozen-bullets",
+            "label": "Bullets stacked in Time Stop",
+            "max": 1000
+          }
+        },
+        {
+          "id": "ach-daylight-saving-time",
+          "name": "Daylight Saving Time",
+          "gs": 30,
+          "req": "Time Stop five minutes worth of accumulated time.",
+          "how": "Spam Time Stop in every fight; tracks total frozen seconds.",
+          "counter": {
+            "group": "time-stop-seconds",
+            "label": "Seconds of Time Stop",
+            "max": 300
+          }
+        },
+        {
+          "id": "ach-break-all-their-toys",
+          "name": "Break All Their Toys",
+          "gs": 20,
+          "req": "Destroy 15 enemy chronon harnesses.",
+          "how": "Shoot the glowing backpacks on Monarch heavies and strikers.",
+          "counter": {
+            "group": "harnesses",
+            "label": "Chronon harnesses destroyed",
+            "max": 15
+          }
+        },
+        {
+          "id": "ach-area-effect",
+          "name": "Area Effect",
+          "gs": 15,
+          "req": "Kill 15 enemies with environmental explosions.",
+          "how": "Shoot red barrels and tanks near grouped enemies.",
+          "counter": {
+            "group": "env-kills",
+            "label": "Environmental explosion kills",
+            "max": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "collectibles",
+      "title": "Collectibles and upgrades",
+      "filter_label": "Collectibles",
+      "intro": "Ripples, intel, narrative objects, and chronon sources.",
+      "achievements": [
+        {
+          "id": "ach-a-link-to-the-future",
+          "name": "A Link To The Future",
+          "gs": 20,
+          "req": "Locate one Quantum Ripple and one Intel Item.",
+          "how": "First collectibles of each type, Act 1."
+        },
+        {
+          "id": "ach-spreading-ripples",
+          "name": "Spreading Ripples",
+          "gs": 10,
+          "req": "Watch a show episode with all of the Quantum Ripples unlocked.",
+          "how": "Find every ripple in an act before its episode plays, or replay the episode after."
+        },
+        {
+          "id": "ach-tossing-stones-in-a-pond",
+          "name": "Tossing Stones in a Pond",
+          "gs": 20,
+          "req": "Trigger all Quantum Ripples.",
+          "how": "Ripples are the glowing interactions that alter the show. Sweep each act; chapter select cleans up misses."
+        },
+        {
+          "id": "ach-knowledge-is-power",
+          "name": "Knowledge Is Power",
+          "gs": 20,
+          "req": "Locate all of the Intel Items.",
+          "how": "Emails, documents, and intel pickups in every act."
+        },
+        {
+          "id": "ach-media-baron",
+          "name": "Media Baron",
+          "gs": 20,
+          "req": "Find all Emails, presentations, TV Shows, Radios And Posters.",
+          "how": "The full narrative-object sweep. Use chapter select for stragglers."
+        },
+        {
+          "id": "ach-chronon-surge",
+          "name": "Chronon Surge",
+          "gs": 15,
+          "req": "Upgrade a time power.",
+          "how": "Spend chronon sources on any power."
+        },
+        {
+          "id": "ach-stop-and-go",
+          "name": "Stop and Go",
+          "gs": 20,
+          "req": "Fully upgrade Time Stop or Time Dodge.",
+          "how": "Focus one power first; sources come from exploration."
+        },
+        {
+          "id": "ach-maximum-effort",
+          "name": "Maximum Effort",
+          "gs": 20,
+          "req": "Fully upgrade all your time powers.",
+          "how": "Needs nearly every chronon source, so collect as you go."
+        }
+      ]
+    },
+    {
+      "id": "difficulty",
+      "title": "Difficulty and completion",
+      "filter_label": "Difficulty",
+      "intro": "Stacking difficulties; Hard earns all three.",
+      "achievements": [
+        {
+          "id": "ach-time-bandit",
+          "name": "Time Bandit",
+          "gs": 25,
+          "req": "Complete the game on Casual Difficulty.",
+          "how": "Difficulty achievements stack: a Hard run earns all three."
+        },
+        {
+          "id": "ach-time-cop",
+          "name": "Time Cop",
+          "gs": 40,
+          "req": "Complete the game on Normal Difficulty.",
+          "how": "Stacks with Hard."
+        },
+        {
+          "id": "ach-time-lord",
+          "name": "Time Lord",
+          "gs": 50,
+          "req": "Complete the game on Hard Difficulty.",
+          "how": "Play Hard from the start with collectibles; powers make it manageable."
+        },
+        {
+          "id": "ach-time-master",
+          "name": "Time Master",
+          "gs": 30,
+          "req": "Complete all of Quantum Break.",
+          "how": "Pops when the other 41 are done."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "Remedy Entertainment",
+    "release": "5 April 2016",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Shooter"
+    ],
+    "features": [
+      "Xbox One X Enhanced",
+      "Single player"
+    ],
+    "completion": "15-20 hours",
+    "notes": [
+      "On Game Pass (Xbox and PC) as of Dec 2026. Windows version has a separate achievement stack; this tracker follows the console list."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.5263.68618454610217617.0bf16429-e940-40f4-b483-920166ef2ce1.173ba87d-8cd5-49f9-8e29-4d3e29155ea9?q=90&w=850&h=478",
+    "credit": "Xbox Game Studios",
+    "source": "Xbox store"
+  }
+}
