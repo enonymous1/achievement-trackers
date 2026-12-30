@@ -83,6 +83,21 @@
   .hub-controls{flex-wrap:wrap}
   .hub-controls #search{flex:1 1 12rem}
   .hidden{display:none !important}
+  /* Tile grid view: same items, Xbox-library shape. Art is wide
+     hero banners, so tiles use 16:9 art, title/counts below,
+     progress bar at the tile bottom. Whole tile opens tracker. */
+  #games.view-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+  #games.view-grid .tile-letter{display:flex;align-items:center;font-weight:700;font-size:2rem;color:var(--bs-secondary-color);padding:.75rem}
+  #games.view-grid .game{border:1px solid var(--bs-border-color);border-radius:12px;overflow:hidden;background:var(--bs-card-bg)}
+  #games.view-grid .accordion-header{margin:0}
+  #games.view-grid .game-button{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;width:100%;text-align:left}
+  #games.view-grid .game-button::after{display:none}
+  #games.view-grid .game-thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
+  #games.view-grid .game-info{padding:.75rem;flex:1}
+  #games.view-grid .game-progress-bar{margin-top:auto;padding-top:.5rem}
+  #games.view-grid .accordion-collapse{display:none !important}
+  .view-toggle .btn.active{background:var(--bs-secondary-bg)}
+  @media (max-width:575.98px){#games.view-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
   @media (max-width:575.98px){.game-button{grid-template-columns:80px minmax(0,1fr) 1rem}.game-thumb{width:80px;height:45px}}
   @media (prefers-reduced-motion:reduce){.game .accordion-collapse,.game-button::after{transition:none}}
   @media print{.app-header,.hub-controls{display:none !important}.game .accordion-collapse{display:block !important;height:auto !important;visibility:visible !important}.game-button::after{display:none}}
@@ -218,6 +233,10 @@
           </select>
           <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="windowsOnly" class="form-check-input me-1"> <i class="bi bi-windows" aria-hidden="true"></i> Windows only</label>
           <label class="btn btn-outline-secondary text-nowrap windows-filter"><input type="checkbox" id="consoleOnly" class="form-check-input me-1"> <i class="bi bi-controller" aria-hidden="true"></i> Console only</label>
+          <span class="btn-group view-toggle" role="group" aria-label="Hub view">
+            <button type="button" id="viewGridBtn" class="btn btn-outline-secondary" aria-label="Tile grid view" aria-pressed="true"><i class="bi bi-grid" aria-hidden="true"></i></button>
+            <button type="button" id="viewListBtn" class="btn btn-outline-secondary" aria-label="List view" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+          </span>
           <button type="button" id="expandAllBtn" class="btn btn-outline-secondary text-nowrap">Expand all</button>
           <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary text-nowrap">Collapse all</button>
         </div>
@@ -487,6 +506,57 @@
   }
   document.getElementById('expandAllBtn').addEventListener('click',function(){ setAllVisible(true); });
   document.getElementById('collapseAllBtn').addEventListener('click',function(){ setAllVisible(false); });
+  /* Tile grid / list toggle. Grid is the default; the pick is
+     remembered. Letter headers exist only in grid + name sort,
+     rebuilt after every sort/filter so empty letters vanish. */
+  var view='grid';
+  try{ if(localStorage.getItem('at-hub-view')==='list') view='list'; }catch(e){}
+  function refreshLetters(){
+    list.querySelectorAll('.tile-letter').forEach(function(h){ h.remove(); });
+    if(view!=='grid'||sort.value!=='name') return;
+    var seen={};
+    items.slice().sort(function(a,b){
+      return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;
+    }).forEach(function(item){
+      if(item.classList.contains('hidden')) return;
+      var first=(item.getAttribute('data-name')||'#').charAt(0).toUpperCase();
+      var letter=/[A-Z]/.test(first)?first:'#';
+      if(seen[letter]) return;
+      seen[letter]=true;
+      var h=document.createElement('div');
+      h.className='tile-letter'; h.textContent=letter;
+      list.insertBefore(h,item);
+    });
+  }
+  function setView(next){
+    view=next;
+    list.classList.toggle('view-grid',view==='grid');
+    document.getElementById('viewGridBtn').classList.toggle('active',view==='grid');
+    document.getElementById('viewListBtn').classList.toggle('active',view==='list');
+    document.getElementById('viewGridBtn').setAttribute('aria-pressed',view==='grid');
+    document.getElementById('viewListBtn').setAttribute('aria-pressed',view==='list');
+    document.getElementById('expandAllBtn').classList.toggle('hidden',view==='grid');
+    document.getElementById('collapseAllBtn').classList.toggle('hidden',view==='grid');
+    try{ localStorage.setItem('at-hub-view',view); }catch(e){}
+    refreshLetters();
+  }
+  document.getElementById('viewGridBtn').addEventListener('click',function(){ setView('grid'); });
+  document.getElementById('viewListBtn').addEventListener('click',function(){ setView('list'); });
+  sort.addEventListener('change',refreshLetters);
+  search.addEventListener('input',refreshLetters);
+  windowsOnly.addEventListener('change',refreshLetters);
+  consoleOnly.addEventListener('change',refreshLetters);
+  /* In grid view the whole tile opens the tracker instead of
+     expanding the accordion body. */
+  list.addEventListener('click',function(e){
+    if(view!=='grid') return;
+    var btn=e.target.closest('.game-button');
+    if(!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    var item=btn.closest('.game');
+    window.location.href='games/'+item.getAttribute('data-slug')+'/';
+  },true);
+  setView(view);
 
   /* Sync across devices: one payload for the whole library.
      Merge, never replace: checked/steps union, counters take the

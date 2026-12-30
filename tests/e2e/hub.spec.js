@@ -153,3 +153,18 @@ test("mobile drawer opens with panel icon and closes with its button", async ({ 
   await page.locator(".sidebar-close").click();
   await expect(page.locator("body")).not.toHaveClass(/sidebar-open/);
 });
+
+test("tile grid default, letter headers, tile opens tracker, list toggle", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#games.view-grid")).toBeVisible();
+  await expect(page.locator(".tile-letter").first()).toHaveText("#");
+  await expect(page.locator("#expandAllBtn")).toBeHidden();
+  await page.locator('.game[data-slug="palworld"] .game-button').click();
+  await expect(page).toHaveURL(/games\/palworld\/$/);
+  await page.goto("/");
+  await page.click("#viewListBtn");
+  await expect(page.locator("#games.view-grid")).toHaveCount(0);
+  await expect(page.locator("#expandAllBtn")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("#games.view-grid")).toHaveCount(0);
+});
