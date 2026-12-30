@@ -13,7 +13,8 @@ versioned; the git log is the release history.
 - The pinned footer is one slim line on mobile; the hub footer's
   extra links and credits stay desktop-only. The shell sizes to
   the small viewport (100svh) so the footer stays above mobile
-  browser toolbars.
+  browser toolbars, refined to the exact visual viewport by
+  app-height.js (toolbars, keyboard, rotation).
 
 ## 2026-12-30: Sync across devices
 

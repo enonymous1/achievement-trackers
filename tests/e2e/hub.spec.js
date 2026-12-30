@@ -129,3 +129,17 @@ test("mobile header brand links home, desktop hides it", async ({ page }, testIn
     await expect(brand).toBeHidden();
   }
 });
+
+test("shell height tracks the visual viewport", async ({ page }) => {
+  await page.goto("/");
+  const sizes = await page.evaluate(() => ({
+    prop: getComputedStyle(document.documentElement)
+      .getPropertyValue("--app-height").trim(),
+    shell: document.querySelector(".app-wrapper").getBoundingClientRect().height,
+    vv: window.visualViewport ? window.visualViewport.height : null,
+  }));
+  expect(sizes.prop).toMatch(/^\d+px$/);
+  expect(Math.abs(sizes.shell - sizes.vv)).toBeLessThanOrEqual(2);
+  const footer = await page.locator(".app-footer").boundingBox();
+  expect(footer.y + footer.height).toBeLessThanOrEqual(sizes.vv + 1);
+});
