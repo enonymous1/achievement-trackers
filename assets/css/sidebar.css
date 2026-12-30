@@ -188,9 +188,10 @@ body { overflow: hidden; }
 
 /* Mobile Home icon beside the theme picker, so Home does not
    need the drawer. Desktop keeps the sidebar brand and Home. */
-.mobile-home { display: none; }
+/* Home button beside the theme picker at every width: the
+   sidebar Home row is hideable, the header one is not. */
+.mobile-home { display: flex; align-items: center; }
 @media (max-width: 991.98px) {
-  .mobile-home { display: flex; align-items: center; }
   /* Slim pinned footer on mobile: one line, links stay on desktop
      and in the page body. */
   .app-footer {

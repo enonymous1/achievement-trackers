@@ -117,7 +117,7 @@ test("export all downloads the sync payload", async ({ page }) => {
   expect(download.suggestedFilename()).toBe("achievement-trackers-progress.json");
 });
 
-test("mobile header home icon, desktop hides it", async ({ page }, testInfo) => {
+test("header home icon at every width", async ({ page }, testInfo) => {
   await page.goto("/");
   const brand = page.locator(".mobile-home a");
   if (testInfo.project.name === "mobile") {
@@ -126,7 +126,7 @@ test("mobile header home icon, desktop hides it", async ({ page }, testInfo) => 
     const footer = await page.locator(".app-footer").boundingBox();
     expect(footer.height).toBeLessThanOrEqual(48);
   } else {
-    await expect(brand).toBeHidden();
+    await expect(brand).toBeVisible();
   }
 });
 
