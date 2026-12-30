@@ -194,8 +194,12 @@ body { overflow: hidden; }
   /* Slim pinned footer on mobile: one line, links stay on desktop
      and in the page body. */
   .app-footer {
-    padding: .35rem .75rem;
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 .75rem;
     font-size: .8rem;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
