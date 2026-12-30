@@ -1451,7 +1451,7 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(hub.count("windows-mark"), 37)
         # 3 hub card badges, dimmed; sidebar console entries are
         # gamepad-only now.
-        self.assertEqual(hub.count("windows-separate"), 3)
+        self.assertEqual(hub.count("windows-separate"), 0)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
         self.assertIn("Same list on Windows",

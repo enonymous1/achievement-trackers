@@ -8,6 +8,8 @@ versioned; the git log is the release history.
 
 ### Changed
 
+- Hub card icons name the tracked list, like the sidebar:
+  separate console stacks show only the gamepad.
 - Tiles lift on hover; completed tiles dim their art until
   hovered.
 - Footer is one slim right-aligned line at every width.

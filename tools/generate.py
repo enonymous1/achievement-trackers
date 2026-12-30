@@ -907,21 +907,20 @@ def render_hub(games):
             f'<span class="game-meta">'
             f'<strong>{total_count} achievements · {total_gs:,}G</strong>'
             # Icons only on the cards: the filters above label them.
-            # The meaning stays in aria-labels, and a separate Windows
-            # list keeps its dimmed icon.
+            # Like the sidebar, icons name the tracked list: shared
+            # shows both, a Windows list only Windows, a separate
+            # console stack only the gamepad (its pair tile carries
+            # the Windows icon).
             + (' · <span class="console-badge" role="img"'
                ' aria-label="Console">'
                '<i class="bi bi-controller" aria-hidden="true"></i></span>'
                if game.get("windows") != "windows-list" else "")
-            + (' <span class="windows-badge'
-               + (" windows-separate"
-                  if game.get("windows") == "separate" else "")
-               + '" role="img" aria-label="'
+            + (' <span class="windows-badge" role="img" aria-label="'
                + {"shared": "Windows",
-                  "windows-list": "Windows list",
-                  "separate": "Windows (separate list)"}[game["windows"]]
+                  "windows-list": "Windows list"}[game["windows"]]
                + '"><i class="bi bi-windows" aria-hidden="true"></i></span>'
-               if game.get("windows") in WINDOWS_LABELS else "")
+               if game.get("windows") in ("shared", "windows-list")
+               else "")
             + ' · '
             f'<span class="game-progress" data-slug="{slug}">'
             f'Not started yet</span> '
