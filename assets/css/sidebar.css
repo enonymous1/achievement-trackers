@@ -191,3 +191,6 @@ body { overflow: hidden; }
   }
   .app-footer .footer-extra { display: none; }
 }
+
+/* AdminLTE floats card titles; the sync card title is a heading. */
+#syncCard .card-title { float: none; display: block; }

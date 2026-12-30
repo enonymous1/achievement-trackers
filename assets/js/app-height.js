@@ -25,6 +25,27 @@
     last = h;
     document.documentElement.style.setProperty("--app-height", h + "px");
   }
+  if (location.hash === "#debug") {
+    /* Diagnostic readout for viewport sizing on real devices:
+       open the page with #debug and screenshot the footer. */
+    window.addEventListener("load", function () {
+      var probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;height:100svh;visibility:hidden";
+      document.body.appendChild(probe);
+      var svh = Math.round(probe.getBoundingClientRect().height);
+      probe.remove();
+      var shell = document.querySelector(".app-wrapper");
+      var footer = document.querySelector(".app-footer");
+      var info = "inner " + window.innerHeight +
+        " vv " + Math.round(vv.height) + "@" + Math.round(vv.offsetTop) +
+        " svh " + svh +
+        " shell " + Math.round(shell.getBoundingClientRect().height) +
+        " footerBottom " + Math.round(footer.getBoundingClientRect().bottom) +
+        " appH " + getComputedStyle(document.documentElement)
+          .getPropertyValue("--app-height").trim();
+      footer.textContent = info;
+    });
+  }
   vv.addEventListener("resize", apply);
   window.addEventListener("orientationchange", apply);
   apply();
