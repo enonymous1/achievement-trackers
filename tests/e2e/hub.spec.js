@@ -168,3 +168,15 @@ test("tile grid default, letter headers, tile opens tracker, list toggle", async
   await page.reload();
   await expect(page.locator("#games.view-grid")).toHaveCount(0);
 });
+
+test("status chips filter and showing count updates", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 42 games");
+  await page.click('.status-chip[data-status="completed"]');
+  await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 42 games");
+  await page.click('.status-chip[data-status="notstarted"]');
+  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 42 games");
+  await page.click('.status-chip[data-status="all"]');
+  await page.fill("#search", "batman");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 42 games");
+});

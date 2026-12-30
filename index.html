@@ -107,6 +107,10 @@
   #games.view-grid .game.is-complete:hover .game-thumb{filter:none}
   @media (prefers-reduced-motion:reduce){#games.view-grid .game{transition:none}#games.view-grid .game:hover{transform:none}}
   .view-toggle .btn.active{background:var(--bs-secondary-bg)}
+  .status-chips{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .status-chip{border:1px solid var(--bs-border-color);border-radius:999px;padding:.25rem .8rem;background:transparent;color:var(--bs-body-color);cursor:pointer}
+  .status-chip.active{background:#7ac74f;border-color:#7ac74f;color:#10240a;font-weight:600}
+  .showing-count{margin-left:auto;color:var(--bs-secondary-color);font-size:.9rem}
   @media (max-width:575.98px){#games.view-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}}
   @media (max-width:575.98px){.game-button{grid-template-columns:80px minmax(0,1fr) 1rem}.game-thumb{width:80px;height:45px}}
   @media (prefers-reduced-motion:reduce){.game .accordion-collapse,.game-button::after{transition:none}}
@@ -251,6 +255,13 @@
           <button type="button" id="collapseAllBtn" class="btn btn-outline-secondary text-nowrap">Collapse all</button>
         </div>
 
+        <div class="mb-3 status-chips" role="group" aria-label="Filter by progress">
+          <button type="button" class="status-chip active" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="status-chip" data-status="progress" aria-pressed="false">In progress</button>
+          <button type="button" class="status-chip" data-status="completed" aria-pressed="false">Completed</button>
+          <button type="button" class="status-chip" data-status="notstarted" aria-pressed="false">Not started</button>
+          <span class="showing-count" id="showingCount" role="status"></span>
+        </div>
         <div class="accordion games-accordion mb-3" id="games">
 <section class="game accordion-item" data-name="1000xRESIST" data-slug="1000xresist" data-count="32" data-gs="1000" data-windows="shared"><h3 class="accordion-header" id="heading-game-1000xresist"><button class="accordion-button collapsed game-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-game-1000xresist" aria-expanded="false" aria-controls="collapse-game-1000xresist"><img class="game-thumb" src="https://cdn2.steamgriddb.com/hero_thumb/b7d3430639f49285fd745d2abf7a376e.jpg" alt="" loading="lazy" decoding="async" width="112" height="63" title="Header art by ffrasisti via SteamGridDB"><span class="game-info"><span class="game-title">1000xRESIST</span><span class="game-meta"><strong>32 achievements · 1,000G</strong> · <span class="console-badge" role="img" aria-label="Console"><i class="bi bi-controller" aria-hidden="true"></i></span> <span class="windows-badge" role="img" aria-label="Windows"><i class="bi bi-windows" aria-hidden="true"></i></span> · <span class="game-progress" data-slug="1000xresist">Not started yet</span> <i class="bi bi-check-circle-fill game-check" aria-hidden="true"></i></span><span class="game-progress-bar" aria-hidden="true"><span data-bar="1000xresist"></span></span></span></button></h3><div id="collapse-game-1000xresist" class="accordion-collapse collapse" aria-labelledby="heading-game-1000xresist"><div class="accordion-body game-body"><p class="text-secondary">Full game: all 32 achievements / 1,000G. No TrueAchievements walkthrough exists, so route notes are paraphrased from the Steam 100% guide; about 12–15 hours.</p><p class="mb-0"><a class="btn btn-success" href="games/1000xresist/">Open tracker →</a></p></div></div></section>
 <section class="game accordion-item" data-name="A Game About Digging A Hole" data-slug="a-game-about-digging-a-hole" data-count="10" data-gs="1000" data-windows="shared"><h3 class="accordion-header" id="heading-game-a-game-about-digging-a-hole"><button class="accordion-button collapsed game-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-game-a-game-about-digging-a-hole" aria-expanded="false" aria-controls="collapse-game-a-game-about-digging-a-hole"><img class="game-thumb" src="https://cdn2.steamgriddb.com/hero_thumb/8dea42e249bbb3297e38d39c63dbceeb.jpg" alt="" loading="lazy" decoding="async" width="112" height="63" title="Header art by ProfessorBonka via SteamGridDB"><span class="game-info"><span class="game-title">A Game About Digging A Hole</span><span class="game-meta"><strong>10 achievements · 1,000G</strong> · <span class="console-badge" role="img" aria-label="Console"><i class="bi bi-controller" aria-hidden="true"></i></span> <span class="windows-badge" role="img" aria-label="Windows"><i class="bi bi-windows" aria-hidden="true"></i></span> · <span class="game-progress" data-slug="a-game-about-digging-a-hole">Not started yet</span> <i class="bi bi-check-circle-fill game-check" aria-hidden="true"></i></span><span class="game-progress-bar" aria-hidden="true"><span data-bar="a-game-about-digging-a-hole"></span></span></span></button></h3><div id="collapse-game-a-game-about-digging-a-hole" class="accordion-collapse collapse" aria-labelledby="heading-game-a-game-about-digging-a-hole"><div class="accordion-body game-body"><p class="text-secondary">Full Xbox list: all 10 achievements / 1,000G, no DLC. About 2–3 hours. The underground layout, ore spots and key locations randomize each run. Route notes paraphrased from the sources below.</p><p class="mb-0"><a class="btn btn-success" href="games/a-game-about-digging-a-hole/">Open tracker →</a></p></div></div></section>
@@ -470,26 +481,35 @@
   /* Searching opens matching games; clearing restores the open
      set from before the search, as on the guide pages. */
   var preFilterOpen=null;
+  var statusFilter='all';
   var windowsOnly=document.getElementById('windowsOnly');
   var consoleOnly=document.getElementById('consoleOnly');
   function applyHubFilter(){
     var q=search.value.toLowerCase().trim();
     var winOnly=windowsOnly.checked;
     var conOnly=consoleOnly.checked;
-    if((q||winOnly||conOnly)&&preFilterOpen===null){
+    if((q||winOnly||conOnly||statusFilter!=='all')&&preFilterOpen===null){
       preFilterOpen=items.filter(isOpen).map(function(item){
         return item.getAttribute('data-slug');
       });
     }
     items.forEach(function(item){
       var name=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
-      var match=(!q||name.indexOf(q)>-1)&&
+      var st=stats[item.getAttribute('data-slug')]||{done:0,total:0};
+      var statusOk=statusFilter==='all'||
+        (statusFilter==='progress'&&st.done>0&&st.done<st.total)||
+        (statusFilter==='completed'&&st.total>0&&st.done===st.total)||
+        (statusFilter==='notstarted'&&!st.done);
+      var match=(!q||name.indexOf(q)>-1)&&statusOk&&
         (!winOnly||['shared','windows-list'].indexOf(item.getAttribute('data-windows'))>-1)&&
         (!conOnly||item.getAttribute('data-windows')!=='windows-list');
       item.classList.toggle('hidden',!match);
-      if((q||winOnly||conOnly)&&match) setOpen(item,true);
+      if((q||winOnly||conOnly||statusFilter!=='all')&&match) setOpen(item,true);
     });
-    if(!q&&!winOnly&&!conOnly&&preFilterOpen!==null){
+    var shown=items.filter(function(i){return !i.classList.contains('hidden');}).length;
+    document.getElementById('showingCount').textContent=
+      'Showing '+shown+' of '+items.length+' games';
+    if(!q&&!winOnly&&!conOnly&&statusFilter==='all'&&preFilterOpen!==null){
       items.forEach(function(item){
         setOpen(item,preFilterOpen.indexOf(item.getAttribute('data-slug'))>-1);
       });
@@ -503,6 +523,18 @@
     }
   });
   windowsOnly.addEventListener('change',applyHubFilter);
+  document.querySelectorAll('.status-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      statusFilter=chip.getAttribute('data-status');
+      document.querySelectorAll('.status-chip').forEach(function(c){
+        var on=c===chip;
+        c.classList.toggle('active',on);
+        c.setAttribute('aria-pressed',on?'true':'false');
+      });
+      applyHubFilter(); refreshLetters();
+    });
+  });
+  applyHubFilter();
   consoleOnly.addEventListener('change',applyHubFilter);
   function setAllVisible(open){
     items.forEach(function(item){
