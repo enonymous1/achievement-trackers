@@ -8,6 +8,9 @@ versioned; the git log is the release history.
 
 ### Changed
 
+- Sidebar icons name the tracked list: paired separate stacks
+  show one icon each (Windows version Windows only, console
+  version gamepad only); shared lists keep both.
 - The Home button beside the theme picker shows on desktop too,
   not just mobile; the sidebar Home row stays as well.
 - Hub cards and game pages show Console and Windows badges with

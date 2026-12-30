@@ -720,8 +720,17 @@ def sidebar_menu(all_games, prefix, current):
                 f'data-slug="{esc(game["slug"])}" '
                 f'data-storage-key="{esc(game["storage_key"])}" '
                 f'data-count="{game.get("_total_count", 0)}">'
+                # Icons name the tracked list: shared gets both,
+                # a Windows list only the Windows icon, a console
+                # list (separate/none) only the gamepad. Paired
+                # separate stacks thus read as one icon each.
                 f'<span class="nav-icon game-icons">'
-                f'<i class="bi bi-controller"></i>{windows_mark(game)}</span>'
+                + (windows_mark(game)
+                   if game.get("windows") == "windows-list"
+                   else '<i class="bi bi-controller"></i>'
+                   + (windows_mark(game)
+                      if game.get("windows") == "shared" else ""))
+                + '</span>'
                 f'<p>{esc(game["title"])}</p></a></li>'
             )
     return "\n".join(items)
