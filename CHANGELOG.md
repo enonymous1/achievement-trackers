@@ -4,7 +4,10 @@ All notable changes to this project are documented here. Dates are
 when the change landed, not version numbers — this repo is not
 versioned; the git log is the release history.
 
-## 2026-12-30: Mobile header brand, slim footer
+## 2026-12-30
+
+- Tile progress bars anchor to the tile bottom at equal row
+  height; progress text no longer wraps mid-count.: Mobile header brand, slim footer
 
 ### Changed
 

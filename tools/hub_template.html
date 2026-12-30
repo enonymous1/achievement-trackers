@@ -62,18 +62,19 @@
      hero banners, so tiles use 16:9 art, title/counts below,
      progress bar at the tile bottom. Whole tile opens tracker. */
   #games.view-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
-  #games.view-grid .game{position:relative;overflow:visible;margin-bottom:0;content-visibility:visible}
+  #games.view-grid .game{position:relative;overflow:visible;margin-bottom:0;content-visibility:visible;display:flex;flex-direction:column}
   /* Letter badge overlays the first tile of each letter: ABC
      cue with no blank tile slots or gutter. */
   #games.view-grid .tile-letter{position:absolute;top:.5rem;left:.5rem;z-index:2;background:rgba(0,0,0,.65);color:#fff;font-weight:700;font-size:.85rem;line-height:1;padding:.35rem .5rem;border-radius:6px;pointer-events:none}
   #games.view-grid .game{border:1px solid var(--bs-border-color);border-radius:12px;background:var(--bs-card-bg)}
   #games.view-grid .game-button{border-radius:12px;overflow:hidden}
-  #games.view-grid .accordion-header{margin:0}
-  #games.view-grid .game-button{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;width:100%;text-align:left}
+  #games.view-grid .accordion-header{margin:0;flex:1;display:flex}
+  #games.view-grid .game-button{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;width:100%;height:100%;text-align:left}
   #games.view-grid .game-button::after{display:none}
   #games.view-grid .game-thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
   #games.view-grid .game-info{padding:.75rem;flex:1}
   #games.view-grid .game-progress-bar{margin-top:auto;padding-top:.5rem}
+  #games.view-grid .game-progress{white-space:nowrap}
   #games.view-grid .accordion-collapse{display:none !important}
   #games.view-grid .game{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
   #games.view-grid .game:hover{transform:translateY(-3px);border-color:#7ac74f;box-shadow:0 .5rem 1rem rgba(0,0,0,.35)}
