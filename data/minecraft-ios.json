@@ -1,0 +1,1159 @@
+{
+  "slug": "minecraft-ios",
+  "title": "Minecraft (iOS)",
+  "tagline": "The Bedrock list: 133 achievements across base game and update packs.",
+  "windows": "ios-list",
+  "order_note": "Survival, cheats off. Work the base game progression first (tools, Nether, End), then sweep update packs. Many achievements can share one long-running world; keep a backup before risky setups.",
+  "scope_note": "Full iOS stack as of 30 December 2026: 133 achievements / 2,980G. Minecraft carries a separate achievement stack per platform (console, Windows, Android, iOS) with the same list; progress does not carry between stacks, so this tracker follows the iOS stack only. The list grows with updates, dated snapshot. Requirement text follows the Xbox listing.",
+  "total_count": 133,
+  "total_gs": 2980,
+  "storage_key": "minecraft-ios-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Minecraft",
+      "url": "https://www.trueachievements.com/game/Minecraft/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "base-game",
+      "title": "Base Game",
+      "filter_label": "Base Game",
+      "intro": "56 achievements / 1110G.",
+      "achievements": [
+        {
+          "id": "ach-acquire-hardware",
+          "name": "Acquire Hardware",
+          "gs": 15,
+          "req": "Smelt an iron ingot.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-archer",
+          "name": "Archer",
+          "gs": 10,
+          "req": "Kill a Creeper with a Bow and Arrows.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-bake-bread",
+          "name": "Bake Bread",
+          "gs": 15,
+          "req": "Turn wheat into bread.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-benchmaking",
+          "name": "Benchmaking",
+          "gs": 10,
+          "req": "Craft a Crafting Table with four blocks of wooden planks.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-body-guard",
+          "name": "Body Guard",
+          "gs": 20,
+          "req": "Create an Iron Golem",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-camouflage",
+          "name": "Camouflage",
+          "gs": 30,
+          "req": "Kill a mob while wearing the same type of mob head.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-chestful-of-cobblestone",
+          "name": "Chestful of Cobblestone",
+          "gs": 20,
+          "req": "Mine 1,728 Cobblestone and place it in a chest.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-cow-tipper",
+          "name": "Cow Tipper",
+          "gs": 15,
+          "req": "Harvest some leather.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-delicious-fish",
+          "name": "Delicious Fish",
+          "gs": 15,
+          "req": "Catch and cook a fish!",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-diamonds-to-you",
+          "name": "Diamonds to you!",
+          "gs": 15,
+          "req": "Throw diamonds at another player.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-diamonds",
+          "name": "DIAMONDS!",
+          "gs": 20,
+          "req": "Acquire diamonds with your iron tools.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-dispense-with-this",
+          "name": "Dispense With This",
+          "gs": 20,
+          "req": "Construct a Dispenser.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-enchanter",
+          "name": "Enchanter",
+          "gs": 20,
+          "req": "Construct an Enchanting Table.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-freight-station",
+          "name": "Freight Station",
+          "gs": 15,
+          "req": "Use a Hopper to move an item from a Chest Minecart to a Chest.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-getting-an-upgrade",
+          "name": "Getting an Upgrade",
+          "gs": 15,
+          "req": "Construct a better pickaxe.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-getting-wood",
+          "name": "Getting Wood",
+          "gs": 10,
+          "req": "Punch a tree until a block of wood pops out.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-have-a-shearful-day",
+          "name": "Have a Shearful Day",
+          "gs": 15,
+          "req": "Use Shears to obtain wool from a sheep.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-hot-topic",
+          "name": "Hot Topic",
+          "gs": 15,
+          "req": "Construct a furnace out of eight cobblestone blocks.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-into-fire",
+          "name": "Into Fire",
+          "gs": 20,
+          "req": "Relieve a Blaze of its rod.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-into-the-nether",
+          "name": "Into the Nether",
+          "gs": 30,
+          "req": "Entered the Nether.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-iron-belly",
+          "name": "Iron Belly",
+          "gs": 20,
+          "req": "Stop starvation using Rotten Flesh.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-iron-man",
+          "name": "Iron Man",
+          "gs": 15,
+          "req": "Wear a full suit of Iron Armor.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-it-s-a-sign",
+          "name": "It's a Sign!",
+          "gs": 15,
+          "req": "Craft and place an Oak Sign.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-leader-of-the-pack",
+          "name": "Leader of the Pack",
+          "gs": 20,
+          "req": "Befriend five wolves.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-librarian",
+          "name": "Librarian",
+          "gs": 20,
+          "req": "Build some bookshelves to improve your enchantment table.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-lion-hunter",
+          "name": "Lion Hunter",
+          "gs": 15,
+          "req": "Gain the trust of an Ocelot.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-local-brewery",
+          "name": "Local Brewery",
+          "gs": 15,
+          "req": "Brew a potion.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-map-room",
+          "name": "Map Room",
+          "gs": 40,
+          "req": "Place 9 fully explored, adjacent map items into 9 item frames in a 3 by 3 square.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-moar-tools",
+          "name": "MOAR Tools",
+          "gs": 15,
+          "req": "Construct one type of each tool.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-monster-hunter",
+          "name": "Monster Hunter",
+          "gs": 15,
+          "req": "Attack and destroy a monster.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-on-a-rail",
+          "name": "On A Rail",
+          "gs": 40,
+          "req": "Travel by minecart to a point at least 500m in a single direction from where you started.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-overkill",
+          "name": "Overkill",
+          "gs": 30,
+          "req": "Deal nine hearts of damage in a single hit.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-passing-the-time",
+          "name": "Passing the Time",
+          "gs": 20,
+          "req": "Play for 100 days.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-pork-chop",
+          "name": "Pork Chop",
+          "gs": 10,
+          "req": "Cook and eat a porkchop.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-pot-planter",
+          "name": "Pot Planter",
+          "gs": 15,
+          "req": "Craft and place a Flower Pot.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-rainbow-collection",
+          "name": "Rainbow Collection",
+          "gs": 30,
+          "req": "Gather all 16 colors of wool.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-renewable-energy",
+          "name": "Renewable Energy",
+          "gs": 10,
+          "req": "Smelt wood trunks using charcoal to make more charcoal.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-repopulation",
+          "name": "Repopulation",
+          "gs": 15,
+          "req": "Breed two cows with wheat.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-return-to-sender",
+          "name": "Return to Sender",
+          "gs": 30,
+          "req": "Destroy a Ghast with a fireball.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-smelt-everything",
+          "name": "Smelt Everything!",
+          "gs": 15,
+          "req": "Connect 3 Chests to a single Furnace using 3 Hoppers.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sniper-duel",
+          "name": "Sniper Duel",
+          "gs": 30,
+          "req": "Kill a Skeleton with a Bow and Arrows from more than 50 meters.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-stayin-frosty",
+          "name": "Stayin' Frosty",
+          "gs": 20,
+          "req": "Swim in lava while having the Fire Resistance effect.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-taking-inventory",
+          "name": "Taking Inventory",
+          "gs": 10,
+          "req": "Open your inventory.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-taste-of-your-own-medicine",
+          "name": "Taste of Your Own Medicine",
+          "gs": 20,
+          "req": "Poison a witch with a splash potion.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-lie",
+          "name": "The Lie",
+          "gs": 30,
+          "req": "Bake a cake using: wheat, sugar, milk and eggs.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-time-to-farm",
+          "name": "Time to Farm!",
+          "gs": 10,
+          "req": "Make a Hoe.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-time-to-mine",
+          "name": "Time to Mine!",
+          "gs": 10,
+          "req": "Use planks and sticks to make a pickaxe.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-time-to-strike",
+          "name": "Time to Strike!",
+          "gs": 10,
+          "req": "Use planks and sticks to make a sword.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-trampoline",
+          "name": "Trampoline",
+          "gs": 15,
+          "req": "Bounce 30 blocks upward off a slime block.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-zombie-doctor",
+          "name": "Zombie Doctor",
+          "gs": 40,
+          "req": "Cure a zombie villager.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-tie-dye-outfit",
+          "name": "Tie Dye Outfit",
+          "gs": 15,
+          "req": "Use a cauldron to dye all 4 unique pieces of leather armor.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-adventuring-time",
+          "name": "Adventuring Time",
+          "gs": 40,
+          "req": "Discover 17 biomes.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-when-pigs-fly",
+          "name": "When Pigs Fly",
+          "gs": 40,
+          "req": "Use a saddle to ride a pig, and then have the pig get hurt from fall damage while riding it.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-inception",
+          "name": "Inception",
+          "gs": 20,
+          "req": "Push a piston with a piston, then pull the original piston with that piston.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-saddle-up",
+          "name": "Saddle Up",
+          "gs": 20,
+          "req": "Tame a horse.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-artificial-selection",
+          "name": "Artificial Selection",
+          "gs": 30,
+          "req": "Breed a mule from a horse and a donkey.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-alpha-0-16-0-boss-update",
+      "title": "Update Alpha 0.16.0: Boss Update",
+      "filter_label": "Boss Update",
+      "intro": "9 achievements / 250G.",
+      "achievements": [
+        {
+          "id": "ach-free-diver",
+          "name": "Free Diver",
+          "gs": 20,
+          "req": "Stay underwater for 2 minutes",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-overpowered",
+          "name": "Overpowered",
+          "gs": 30,
+          "req": "Eat an Enchanted Apple",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-rabbit-season",
+          "name": "Rabbit Season",
+          "gs": 15,
+          "req": "Cook and eat Rabbit Meat",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-beginning",
+          "name": "The Beginning?",
+          "gs": 20,
+          "req": "Spawn the Wither",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-deep-end",
+          "name": "The Deep End",
+          "gs": 30,
+          "req": "Defeat an Elder Guardian",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-dry-spell",
+          "name": "Dry Spell",
+          "gs": 15,
+          "req": "Dry a sponge in a furnace",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-beaconator",
+          "name": "The Beaconator",
+          "gs": 60,
+          "req": "Create and fully power a Beacon",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-super-fuel",
+          "name": "Super Fuel",
+          "gs": 20,
+          "req": "Power a Furnace with Lava",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-beginning-2",
+          "name": "The Beginning.",
+          "gs": 40,
+          "req": "Kill the Wither",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-0-0-ender-update",
+      "title": "Update 1.0.0: Ender Update",
+      "filter_label": "Ender Update",
+      "intro": "7 achievements / 190G.",
+      "achievements": [
+        {
+          "id": "ach-the-end",
+          "name": "The End?",
+          "gs": 20,
+          "req": "Enter an End Portal",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-end-2",
+          "name": "The End",
+          "gs": 40,
+          "req": "Kill the Ender Dragon",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-beam-me-up",
+          "name": "Beam Me Up",
+          "gs": 20,
+          "req": "Teleport over 100 meters from a single throw of an Ender Pearl",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-end-again",
+          "name": "The End... Again...",
+          "gs": 30,
+          "req": "Respawn the Ender Dragon",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-great-view-from-up-here",
+          "name": "Great View From Up Here",
+          "gs": 20,
+          "req": "Levitate up 50 blocks from the attacks of a Shulker",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-super-sonic",
+          "name": "Super Sonic",
+          "gs": 30,
+          "req": "Use Elytra to fly through a 1 by 1 gap while moving faster than 40 m/s",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-you-need-a-mint",
+          "name": "You Need a Mint",
+          "gs": 30,
+          "req": "Collect dragons breath in a glass bottle",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-0-4-villager-trading",
+      "title": "Update 1.0.4: Villager Trading",
+      "filter_label": "Villager Trading",
+      "intro": "1 achievements / 30G.",
+      "achievements": [
+        {
+          "id": "ach-the-haggler",
+          "name": "The Haggler",
+          "gs": 30,
+          "req": "Acquire or spend 30 Emeralds by trading with villagers.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-1-0-discovery-update",
+      "title": "Update 1.1.0: Discovery Update",
+      "filter_label": "Discovery Update",
+      "intro": "6 achievements / 170G.",
+      "achievements": [
+        {
+          "id": "ach-so-i-got-that-going-for-me",
+          "name": "So I Got That Going for Me",
+          "gs": 20,
+          "req": "Lead a Caravan containing at least 5 Llamas",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-let-it-go",
+          "name": "Let It Go!",
+          "gs": 20,
+          "req": "Using the Frost Walker boots, walk on at least 1 block on frozen water on a deep ocean",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-feeling-ill",
+          "name": "Feeling Ill",
+          "gs": 30,
+          "req": "Defeat an Evoker",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-cheating-death",
+          "name": "Cheating Death",
+          "gs": 30,
+          "req": "Use the Totem of Undying to cheat death",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-organizational-wizard",
+          "name": "Organizational Wizard",
+          "gs": 30,
+          "req": "Name a Shulker Box with an Anvil",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-treasure-hunter",
+          "name": "Treasure Hunter",
+          "gs": 40,
+          "req": "Buy an Ocean Explorer or Woodland Explorer map from a villager, then enter the revealed structure.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-4-0-update-aquatic-phase-one",
+      "title": "Update 1.4.0: Update Aquatic - Phase One",
+      "filter_label": "Update Aquatic - Phase O",
+      "intro": "8 achievements / 200G.",
+      "achievements": [
+        {
+          "id": "ach-atlantis",
+          "name": "Atlantis?",
+          "gs": 20,
+          "req": "Find an underwater ruin",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sail-the-7-seas",
+          "name": "Sail the 7 Seas",
+          "gs": 40,
+          "req": "Visit all ocean biomes",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-castaway",
+          "name": "Castaway",
+          "gs": 20,
+          "req": "Eat nothing but dried kelp for three in-game days",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-ahoy",
+          "name": "Ahoy!",
+          "gs": 20,
+          "req": "Find a shipwreck",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-i-am-a-marine-biologist",
+          "name": "I am a Marine Biologist",
+          "gs": 20,
+          "req": "Collect a fish in a bucket",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-me-gold",
+          "name": "Me Gold!",
+          "gs": 30,
+          "req": "Dig up a buried treasure",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sleep-with-the-fishes",
+          "name": "Sleep with the Fishes",
+          "gs": 30,
+          "req": "Spend a day underwater.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-alternative-fuel",
+          "name": "Alternative Fuel",
+          "gs": 20,
+          "req": "Power a furnace with a dried kelp block",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-5-0-update-aquatic-phase-two",
+      "title": "Update 1.5.0: Update Aquatic - Phase Two",
+      "filter_label": "Update Aquatic - Phase T",
+      "intro": "4 achievements / 120G.",
+      "achievements": [
+        {
+          "id": "ach-do-a-barrel-roll",
+          "name": "Do a Barrel Roll!",
+          "gs": 30,
+          "req": "Use Riptide to give yourself a boost",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-one-pickle-two-pickle-sea-pickle-four",
+          "name": "One Pickle, Two Pickle, Sea Pickle, Four",
+          "gs": 20,
+          "req": "Place four Sea Pickles in a group",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-moskstraumen",
+          "name": "Moskstraumen",
+          "gs": 50,
+          "req": "Activate a Conduit",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-echolocation",
+          "name": "Echolocation",
+          "gs": 20,
+          "req": "Feed a dolphin fish to have it lead you to treasure",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-8-0-cats-pandas",
+      "title": "Update 1.8.0: Cats & Pandas",
+      "filter_label": "Cats & Pandas",
+      "intro": "3 achievements / 80G.",
+      "achievements": [
+        {
+          "id": "ach-zoologist",
+          "name": "Zoologist",
+          "gs": 40,
+          "req": "Breed two pandas with bamboo.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-top-of-the-world",
+          "name": "Top of the World",
+          "gs": 20,
+          "req": "Place scaffolding to the world limit.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-where-have-you-been",
+          "name": "Where have you been?",
+          "gs": 20,
+          "req": "Receive a gift from a tamed cat in the morning.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-10-0-r10-update",
+      "title": "Update 1.10.0: R10 Update",
+      "filter_label": "R10 Update",
+      "intro": "1 achievements / 20G.",
+      "achievements": [
+        {
+          "id": "ach-fruit-on-the-loom",
+          "name": "Fruit on the Loom",
+          "gs": 20,
+          "req": "Make a banner using an Enchanted Apple Stencil",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-11-0-village-pillage",
+      "title": "Update 1.11.0: Village & Pillage",
+      "filter_label": "Village & Pillage",
+      "intro": "7 achievements / 180G.",
+      "achievements": [
+        {
+          "id": "ach-plethora-of-cats",
+          "name": "Plethora of Cats",
+          "gs": 20,
+          "req": "Befriend twenty stray cats.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-kill-the-beast",
+          "name": "Kill the Beast!",
+          "gs": 30,
+          "req": "Defeat a Ravager.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-buy-low-sell-high",
+          "name": "Buy Low, Sell High",
+          "gs": 50,
+          "req": "Trade for the best possible price.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-disenchanted",
+          "name": "Disenchanted",
+          "gs": 20,
+          "req": "Use a Grindstone to get experience from an enchanted item.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-we-re-being-attacked",
+          "name": "We're being attacked!",
+          "gs": 20,
+          "req": "Trigger a Pillager Raid.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sound-the-alarm",
+          "name": "Sound the Alarm!",
+          "gs": 20,
+          "req": "Ring the bell in a village after a villager has been hurt.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-i-ve-got-a-bad-feeling-about-this",
+          "name": "I've got a bad feeling about this",
+          "gs": 20,
+          "req": "Kill a Pillager Captain.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-11-1-village-pillage",
+      "title": "Update 1.11.1: Village & Pillage",
+      "filter_label": "Village & Pillage",
+      "intro": "1 achievements / 30G.",
+      "achievements": [
+        {
+          "id": "ach-master-trader",
+          "name": "Master Trader",
+          "gs": 30,
+          "req": "Trade for 1,000 Emeralds.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-13-0-suspicious-stew",
+      "title": "Update 1.13.0: Suspicious Stew",
+      "filter_label": "Suspicious Stew",
+      "intro": "1 achievements / 20G.",
+      "achievements": [
+        {
+          "id": "ach-time-for-stew",
+          "name": "Time for Stew",
+          "gs": 20,
+          "req": "Give someone a suspicious stew.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-14-0-buzzy-bees",
+      "title": "Update 1.14.0: Buzzy Bees",
+      "filter_label": "Buzzy Bees",
+      "intro": "3 achievements / 75G.",
+      "achievements": [
+        {
+          "id": "ach-bee-our-guest",
+          "name": "Bee our guest",
+          "gs": 15,
+          "req": "Use a Campfire to collect Honey from a Beehive using a Bottle without aggravating the bees.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-total-beelocation",
+          "name": "Total Beelocation",
+          "gs": 30,
+          "req": "Move and place a Bee Nest, with 3 bees inside, using Silk Touch.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sticky-situation",
+          "name": "Sticky Situation",
+          "gs": 30,
+          "req": "Slide down a honey block to slow your fall.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-16-0-nether-update",
+      "title": "Update 1.16.0: Nether Update",
+      "filter_label": "Nether Update",
+      "intro": "4 achievements / 125G.",
+      "achievements": [
+        {
+          "id": "ach-bullseye",
+          "name": "Bullseye",
+          "gs": 15,
+          "req": "Hit the bullseye of a Target block",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-cover-me-in-debris",
+          "name": "Cover me in debris",
+          "gs": 50,
+          "req": "Wear a full set of Netherite armor",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-oooh-shiny",
+          "name": "Oooh, shiny!",
+          "gs": 30,
+          "req": "Distract a Piglin using gold",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-hot-tourist-destination",
+          "name": "Hot tourist destination",
+          "gs": 30,
+          "req": "Visit all Nether biomes",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-17-0-caves-and-cliffs-part-1",
+      "title": "Update 1.17.0: Caves and Cliffs: Part 1",
+      "filter_label": "Part 1",
+      "intro": "3 achievements / 80G.",
+      "achievements": [
+        {
+          "id": "ach-wax-on-wax-off",
+          "name": "Wax on, Wax off",
+          "gs": 30,
+          "req": "Apply and remove Wax from all the Copper blocks!!!",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-whatever-floats-your-goat",
+          "name": "Whatever Floats Your Goat",
+          "gs": 20,
+          "req": "Get in a boat and float with a goat",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-the-healing-power-of-friendship",
+          "name": "The Healing Power of Friendship!",
+          "gs": 30,
+          "req": "Team up with an axolotl and win a fight",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-18-0-caves-and-cliffs-part-2",
+      "title": "Update 1.18.0: Caves and Cliffs: Part 2",
+      "filter_label": "Part 2",
+      "intro": "4 achievements / 80G.",
+      "achievements": [
+        {
+          "id": "ach-feels-like-home",
+          "name": "Feels Like Home",
+          "gs": 20,
+          "req": "Take a Strider for a loooong ride on a lava lake in the Overworld.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-sound-of-music",
+          "name": "Sound of Music",
+          "gs": 10,
+          "req": "Make the Meadows come alive with the sound of music from a jukebox.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-star-trader",
+          "name": "Star trader",
+          "gs": 20,
+          "req": "Trade with a villager at the build height limit.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-caves-and-cliffs",
+          "name": "Caves and Cliffs",
+          "gs": 30,
+          "req": "Free fall from the top of the world (build limit) to the bottom of the world and survive.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-19-0-the-wild-update",
+      "title": "Update 1.19.0: The Wild Update",
+      "filter_label": "The Wild Update",
+      "intro": "4 achievements / 60G.",
+      "achievements": [
+        {
+          "id": "ach-sneak-100",
+          "name": "Sneak 100",
+          "gs": 10,
+          "req": "Sneak next to a Sculk Sensor without triggering it",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-it-spreads",
+          "name": "It Spreads",
+          "gs": 10,
+          "req": "Kill a mob next to a catalyst",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-birthday-song",
+          "name": "Birthday Song",
+          "gs": 10,
+          "req": "Have an Allay drop a cake at a note block",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-with-our-powers-combined",
+          "name": "With Our Powers Combined!",
+          "gs": 30,
+          "req": "Have all 3 froglights in your inventory",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-20-0-trails-tales",
+      "title": "Update 1.20.0: Trails & Tales",
+      "filter_label": "Trails & Tales",
+      "intro": "3 achievements / 50G.",
+      "achievements": [
+        {
+          "id": "ach-planting-the-past",
+          "name": "Planting the past",
+          "gs": 10,
+          "req": "Plant any Sniffer seed",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-careful-restoration",
+          "name": "Careful restoration",
+          "gs": 10,
+          "req": "Make a Decorated Pot out of 4 Pottery Sherds",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-smithing-with-style",
+          "name": "Smithing with style",
+          "gs": 30,
+          "req": "Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-21-0-tricky-trials",
+      "title": "Update 1.21.0: Tricky Trials",
+      "filter_label": "Tricky Trials",
+      "intro": "4 achievements / 60G.",
+      "achievements": [
+        {
+          "id": "ach-revaulting",
+          "name": "Revaulting",
+          "gs": 20,
+          "req": "Unlock an Ominous Vault with an Ominous Trial Key",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-crafters-crafting-crafters",
+          "name": "Crafters Crafting Crafters",
+          "gs": 10,
+          "req": "Be near a Crafter when it crafts a Crafter",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-who-needs-rockets",
+          "name": "Who Needs Rockets?",
+          "gs": 10,
+          "req": "Use a Wind Charge to launch yourself upward 8 blocks",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        },
+        {
+          "id": "ach-over-overkill",
+          "name": "Over-Overkill",
+          "gs": 20,
+          "req": "Deal 50 hearts of damage in a single hit using the Mace",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-21-50-the-garden-awakens",
+      "title": "Update 1.21.50: The Garden Awakens",
+      "filter_label": "The Garden Awakens",
+      "intro": "1 achievements / 20G.",
+      "achievements": [
+        {
+          "id": "ach-heart-transplanter",
+          "name": "Heart Transplanter",
+          "gs": 20,
+          "req": "Place a Creaking Heart with the correct alignment between two Pale Oak Log blocks.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-21-90-chase-the-skies",
+      "title": "Update 1.21.90: Chase the Skies",
+      "filter_label": "Chase the Skies",
+      "intro": "1 achievements / 10G.",
+      "achievements": [
+        {
+          "id": "ach-stay-hydrated",
+          "name": "Stay Hydrated!",
+          "gs": 10,
+          "req": "Place a Dried Ghast block into water.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-1-21-130-mounts-of-mayhem",
+      "title": "Update 1.21.130: Mounts of Mayhem",
+      "filter_label": "Mounts of Mayhem",
+      "intro": "1 achievements / 10G.",
+      "achievements": [
+        {
+          "id": "ach-mob-kabob",
+          "name": "Mob Kabob",
+          "gs": 10,
+          "req": "Hit five mobs in the same Charge attack using the Spear.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    },
+    {
+      "id": "update-26-70-deep-freeze",
+      "title": "Update 26.70: Deep Freeze",
+      "filter_label": "Deep Freeze",
+      "intro": "1 achievements / 10G.",
+      "achievements": [
+        {
+          "id": "ach-what-goes-around-comes-around",
+          "name": "What goes around comes around",
+          "gs": 10,
+          "req": "Kill a Frozen (Frostbite) with an Ice Ball.",
+          "how": "Survival world with cheats off, or achievements do not unlock. Requirement as listed; see the linked TrueAchievements guides for setups."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "Mojang Studios",
+    "release": "18 November 2011 (original), Bedrock console 2017",
+    "platforms": [
+      "iOS"
+    ],
+    "genres": [
+      "Sandbox",
+      "Survival"
+    ],
+    "features": [
+      "Online multiplayer",
+      "Cross-platform play"
+    ],
+    "completion": "30-35 hours (base game)",
+    "notes": [
+      "Dated snapshot 30 December 2026: updates add achievements. Separate stack per platform."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.608.13510798885735219.cf55aeca-e690-41e0-a88b-41b0e517a3be.c94e1bfa-1b68-4cf5-9954-f967168480b4?q=90&w=850&h=478",
+    "credit": "Xbox Game Studios",
+    "source": "Xbox store"
+  }
+}

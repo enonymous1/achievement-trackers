@@ -32,7 +32,7 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   const total = await page.locator(".game").count();
   await page.click('.platform-toggle [data-platform="windows"]');
   const visible = page.locator(".game:visible");
-  await expect(visible).toHaveCount(total - 5);
+  await expect(visible).toHaveCount(total - 8);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(
@@ -45,13 +45,15 @@ test("console-only filter hides Windows-list trackers", async ({ page }) => {
   await page.goto("/");
   const total = await page.locator(".game").count();
   await page.click('.platform-toggle [data-platform="console"]');
-  await expect(page.locator(".game:visible")).toHaveCount(total - 5);
+  await expect(page.locator(".game:visible")).toHaveCount(total - 8);
   await expect(page.locator(
     '.game[data-slug="final-fantasy-vii-windows"]')).toBeHidden();
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeVisible();
   await expect(page.locator(
     '.game[data-slug="genshin-impact"]')).toBeVisible();
+  await page.click('.platform-toggle [data-platform="mobile"]');
+  await expect(page.locator(".game:visible")).toHaveCount(2);
   await page.click('.platform-toggle [data-platform="shared"]');
   await expect(page.locator(".game:visible")).toHaveCount(35);
   await page.click('.platform-toggle [data-platform="all"]');
@@ -102,7 +104,7 @@ test("sync link merges progress without unticking", async ({ page }) => {
   page.once("dialog", (d) => d.accept());
   await page.goto("about:blank");
   await page.goto("/#sync=" + code);
-  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,211 achievements");
+  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,743 achievements");
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("digging-a-hole-tracker-v1")));
   expect(saved.checked["ach-treasure"]).toBe(true);
@@ -173,14 +175,14 @@ test("tile grid default, letter headers, tile opens tracker, list toggle", async
 
 test("status chips filter and showing count updates", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#showingCount")).toHaveText("Showing 44 of 45 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 48 of 49 games");
   await page.click('.status-chip[data-status="completed"]');
-  await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 45 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 49 games");
   await page.click('.status-chip[data-status="notstarted"]');
-  await expect(page.locator("#showingCount")).toHaveText("Showing 44 of 45 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 48 of 49 games");
   await page.click('.status-chip[data-status="all"]');
   await page.fill("#search", "batman");
-  await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 45 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 49 games");
   await expect(page.locator("#continueRow")).toHaveCount(0);
   await page.evaluate(() => {
     localStorage.setItem("digging-a-hole-tracker-v1", JSON.stringify({
@@ -190,5 +192,5 @@ test("status chips filter and showing count updates", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('.status-chip[data-status="progress"]'))
     .toHaveClass(/active/);
-  await expect(page.locator("#showingCount")).toHaveText("Showing 1 of 45 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 1 of 49 games");
 });

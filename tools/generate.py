@@ -164,8 +164,9 @@ def validate_game(filename, game):
     # the tracked list; none = no Windows Xbox version. A
     # Steam-only PC version is none.
     check(game.get("windows") in
-          ("shared", "windows-list", "separate", "none"),
-          "windows must be shared, windows-list, separate, or none")
+          ("shared", "windows-list", "separate", "none",
+           "android-list", "ios-list"),
+          "windows must be a known platform kind")
     if "info" in game:
         info = game["info"]
         check(isinstance(info, dict), "info must be an object")
@@ -673,7 +674,10 @@ WINDOWS_LABELS = {
     "shared": "Same achievement list on Windows (Xbox app)",
     "windows-list": "Tracked list is the Windows achievement list",
     "separate": "Windows version has a separate achievement list",
+    "android-list": "Tracked list is the Android achievement list",
+    "ios-list": "Tracked list is the iOS achievement list",
 }
+MOBILE_KINDS = ("android-list", "ios-list")
 
 
 def windows_mark(game):
@@ -721,7 +725,9 @@ def sidebar_menu(all_games, prefix, current):
                 # list (separate/none) only the gamepad. Paired
                 # separate stacks thus read as one icon each.
                 f'<span class="nav-icon game-icons">'
-                + (windows_mark(game)
+                + ('<i class="bi bi-phone"></i>'
+                   if game.get("windows") in MOBILE_KINDS
+                   else windows_mark(game)
                    if game.get("windows") == "windows-list"
                    else '<i class="bi bi-controller"></i>'
                    + (windows_mark(game)
@@ -843,7 +849,8 @@ def render_game(game, all_games):
                "windows-list": "Windows achievement list",
                "separate": "Separate Windows list"}[game["windows"]]
             + "</span>"
-               if game.get("windows") in WINDOWS_LABELS else "")
+               if game.get("windows") in
+               ("shared", "windows-list", "separate") else "")
         ),
     }
     for key in replacements:

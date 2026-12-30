@@ -6,6 +6,9 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Minecraft added as four platform stacks (Console, Windows,
+  Android, iOS; 133 achievements / 2,980G each) with a mobile
+  platform kind, phone icons, and a Mobile filter segment.
 - Age of Empires II: Definitive Edition added (370 achievements /
   3,640G, base game plus 18 DLC packs, dated snapshot).
 - Quantum Break added (42 achievements / 1,000G, shared

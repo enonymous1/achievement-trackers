@@ -159,6 +159,7 @@
             <button type="button" class="btn btn-outline-secondary active" data-platform="all" aria-label="All platforms" aria-pressed="true" data-tooltip="All platforms" data-tooltip-pos="below"><i class="bi bi-grid" aria-hidden="true"></i></button>
             <button type="button" class="btn btn-outline-secondary" data-platform="windows" aria-label="Windows only" aria-pressed="false" data-tooltip="Windows only" data-tooltip-pos="below"><i class="bi bi-windows" aria-hidden="true"></i></button>
             <button type="button" class="btn btn-outline-secondary" data-platform="console" aria-label="Console only" aria-pressed="false" data-tooltip="Console only" data-tooltip-pos="below"><i class="bi bi-controller" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-secondary" data-platform="mobile" aria-label="Mobile only" aria-pressed="false" data-tooltip="Mobile only (Android + iOS)" data-tooltip-pos="below"><i class="bi bi-phone" aria-hidden="true"></i></button>
             <button type="button" class="btn btn-outline-secondary" data-platform="shared" aria-label="Shared list on console and Windows" aria-pressed="false" data-tooltip="Shared list (console + Windows)" data-tooltip-pos="below"><i class="bi bi-controller" aria-hidden="true"></i> <i class="bi bi-windows" aria-hidden="true"></i></button>
           </span>
           <span class="btn-group view-toggle" role="group" aria-label="Hub view">
@@ -350,7 +351,8 @@
     var q=search.value.toLowerCase().trim();
     var winOnly=platformFilter==='windows'||platformFilter==='shared';
     var conOnly=platformFilter==='console'||platformFilter==='shared';
-    if((q||winOnly||conOnly||statusFilter!=='all')&&preFilterOpen===null){
+    var mobOnly=platformFilter==='mobile';
+    if((q||winOnly||conOnly||mobOnly||statusFilter!=='all')&&preFilterOpen===null){
       preFilterOpen=items.filter(isOpen).map(function(item){
         return item.getAttribute('data-slug');
       });
@@ -364,9 +366,10 @@
         (statusFilter==='notstarted'&&!st.done);
       var match=(!q||name.indexOf(q)>-1)&&statusOk&&
         (!winOnly||['shared','windows-list'].indexOf(item.getAttribute('data-windows'))>-1)&&
-        (!conOnly||item.getAttribute('data-windows')!=='windows-list');
+        (!conOnly||['shared','separate','none'].indexOf(item.getAttribute('data-windows'))>-1)&&
+        (!mobOnly||['android-list','ios-list'].indexOf(item.getAttribute('data-windows'))>-1);
       item.classList.toggle('hidden',!match);
-      if((q||winOnly||conOnly||statusFilter!=='all')&&match) setOpen(item,true);
+      if((q||winOnly||conOnly||mobOnly||statusFilter!=='all')&&match) setOpen(item,true);
     });
     var shown=items.filter(function(i){return !i.classList.contains('hidden');}).length;
     document.getElementById('showingCount').textContent=

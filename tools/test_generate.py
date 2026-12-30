@@ -1438,17 +1438,18 @@ class WindowsMarkerTest(unittest.TestCase):
                          ["batman-the-enemy-within-windows",
                           "final-fantasy-vii-windows",
                           "heroes-of-might-and-magic-olden-era",
+                          "minecraft-windows",
                           "monster-sanctuary", "wreckfest"])
         self.assertEqual(sorted(by_kind["separate"]),
-                         ["batman-the-enemy-within",
+                         ["batman-the-enemy-within", "minecraft",
                           "monster-sanctuary-console",
                           "wreckfest-console"])
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        # Sidebar marks: 35 shared + 5 windows-list; separate-stack
+        # Sidebar marks: 35 shared + 6 windows-list; separate-stack
         # console entries show the gamepad only.
-        self.assertEqual(hub.count("windows-mark"), 40)
+        self.assertEqual(hub.count("windows-mark"), 41)
         # 3 hub card badges, dimmed; sidebar console entries are
         # gamepad-only now.
         self.assertEqual(hub.count("windows-separate"), 0)
@@ -1476,6 +1477,17 @@ class WindowsMarkerTest(unittest.TestCase):
             [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
         self.assertEqual(ff7["windows"], "windows-list")
         self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
+
+    def test_minecraft_stacks(self):
+        games = load_games()
+        for slug, kind in [("minecraft", "separate"),
+                           ("minecraft-windows", "windows-list"),
+                           ("minecraft-android", "android-list"),
+                           ("minecraft-ios", "ios-list")]:
+            g = next(x for x in games if x["slug"] == slug)
+            self.assertEqual((g["_total_count"], g["_total_gs"]),
+                             (133, 2980))
+            self.assertEqual(g["windows"], kind)
 
     def test_age_of_empires_ii(self):
         games = load_games()
