@@ -102,7 +102,7 @@ test("sync link merges progress without unticking", async ({ page }) => {
   page.once("dialog", (d) => d.accept());
   await page.goto("about:blank");
   await page.goto("/#sync=" + code);
-  await expect(page.locator("#libraryTotals")).toContainText("2 / 1,751 achievements");
+  await expect(page.locator("#libraryTotals")).toContainText("2 / 1,841 achievements");
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("digging-a-hole-tracker-v1")));
   expect(saved.checked["ach-treasure"]).toBe(true);
@@ -173,11 +173,11 @@ test("tile grid default, letter headers, tile opens tracker, list toggle", async
 
 test("status chips filter and showing count updates", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 44 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 44 of 44 games");
   await page.click('.status-chip[data-status="completed"]');
   await expect(page.locator("#showingCount")).toHaveText("Showing 0 of 44 games");
   await page.click('.status-chip[data-status="notstarted"]');
-  await expect(page.locator("#showingCount")).toHaveText("Showing 42 of 44 games");
+  await expect(page.locator("#showingCount")).toHaveText("Showing 44 of 44 games");
   await page.click('.status-chip[data-status="all"]');
   await page.fill("#search", "batman");
   await expect(page.locator("#showingCount")).toHaveText("Showing 2 of 44 games");
