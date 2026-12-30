@@ -58,6 +58,7 @@ test("console-only filter hides Windows-list trackers", async ({ page }) => {
 
 test("completed games start collapsed, in-progress open", async ({ page }) => {
   await page.goto("/games/a-game-about-digging-a-hole/");
+  await page.click("#expandAllBtn");
   const tasks = page.locator(".task");
   const count = await tasks.count();
   for (let i = 0; i < count; i++) await tasks.nth(i).click();
