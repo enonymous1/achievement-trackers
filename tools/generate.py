@@ -688,19 +688,15 @@ def windows_mark(game):
 
 
 def sidebar_menu(all_games, prefix, current):
-    """Sidebar menu items: Home, a Games header, then the games
+    """Sidebar menu items: a Games header, then the games
     grouped under A–Z letter headers (titles starting with a digit
     go under '#'), sorted by title. ``current`` is 'home', 'how',
     or a game slug. ``prefix`` is the relative path back to the
     site root from the page using it; game pages live under
     games/<slug>/, so a game link is ``{prefix}games/<slug>/``."""
+    # No Home row: the header Home button is always visible, and
+    # the sidebar brand links home too.
     items = []
-    home_active = ' active' if current == 'home' else ''
-    items.append(
-        f'              <li class="nav-item"><a href="{prefix}" '
-        f'class="nav-link{home_active}"><i class="nav-icon bi bi-house"></i>'
-        f'<p>Home</p></a></li>'
-    )
     items.append('              <li class="nav-header">Games</li>')
     grouped = {}
     for game in sorted(all_games, key=lambda g: g["title"].lower()):

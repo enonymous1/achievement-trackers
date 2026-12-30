@@ -12,7 +12,8 @@ versioned; the git log is the release history.
   show one icon each (Windows version Windows only, console
   version gamepad only); shared lists keep both.
 - The Home button beside the theme picker shows on desktop too,
-  not just mobile; the sidebar Home row stays as well.
+  not just mobile, and the sidebar Home row is removed since
+  the header button and sidebar brand both link home.
 - Hub cards and game pages show Console and Windows badges with
   equal footing, icons only on the cards since the filters above
   label them; Windows-list trackers show Windows only, and

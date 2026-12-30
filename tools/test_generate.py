@@ -1221,7 +1221,8 @@ class TestRender(unittest.TestCase):
     def test_sidebar_menu_and_how_href(self):
         games = [make_game(), make_game(slug="other", title="Other")]
         html = sidebar_menu(games, "../", "test")
-        self.assertIn('href="../"', html)
+        # No sidebar Home row: the header button covers it.
+        self.assertNotIn("<p>Home</p>", html)
         self.assertIn('href="../games/other/"', html)
         self.assertIn("Games</li>", html)
         # The old Notes section and its sidebar link are gone:
