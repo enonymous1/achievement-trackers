@@ -179,7 +179,7 @@ body { overflow: hidden; }
    need the drawer. Desktop keeps the sidebar brand and Home. */
 .mobile-home { display: none; }
 @media (max-width: 991.98px) {
-  .mobile-home { display: block; }
+  .mobile-home { display: flex; align-items: center; }
   /* Slim pinned footer on mobile: one line, links stay on desktop
      and in the page body. */
   .app-footer {

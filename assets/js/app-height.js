@@ -11,6 +11,16 @@
        shell mid-zoom thrashes layout, so only track at scale 1. */
     if (vv.scale && Math.abs(vv.scale - 1) > 0.01) return;
     var h = Math.round(vv.height);
+    /* Brave's bottom toolbar can sit inside the reported visual
+       viewport, which would push the footer under it again. Cap
+       at the small-viewport height, measured with a probe, so the
+       footer is never below the visible area. */
+    var probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;height:100svh;visibility:hidden";
+    document.body.appendChild(probe);
+    var svh = probe.getBoundingClientRect().height;
+    probe.remove();
+    if (svh && h > svh) h = Math.round(svh);
     if (!h || Math.abs(h - last) < 2) return;
     last = h;
     document.documentElement.style.setProperty("--app-height", h + "px");

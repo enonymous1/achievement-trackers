@@ -15,7 +15,9 @@ versioned; the git log is the release history.
   extra links and credits stay desktop-only. The shell sizes to
   the small viewport (100svh) so the footer stays above mobile
   browser toolbars, refined to the exact visual viewport by
-  app-height.js (toolbars, keyboard, rotation).
+  app-height.js (toolbars, keyboard, rotation), capped at the
+  small-viewport height because Brave reports its bottom toolbar
+  inside the visual viewport.
 
 ## 2026-12-30: Sync across devices
 
