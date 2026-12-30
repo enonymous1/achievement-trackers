@@ -144,6 +144,9 @@ body { overflow: hidden; }
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
+  /* svh: the small viewport, so the pinned footer stays above
+     mobile browser toolbars instead of sliding under them. */
+  height: 100svh;
 }
 .app-header, .app-footer { position: relative; z-index: 1030; }
 .sidebar-expand-lg.layout-fixed .app-main,
