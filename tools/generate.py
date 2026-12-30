@@ -828,13 +828,17 @@ def render_game(game, all_games):
         "REPO_URL": REPO_URL,
         "SHELL_TEXT": SHELL_TEXT,
         "WINDOWS_PILL": (
-            ' <span class="badge text-bg-secondary windows-pill">'
+            (' <span class="badge text-bg-secondary console-pill">'
+             '<i class="bi bi-controller" aria-hidden="true"></i> '
+             'Console</span>'
+             if game.get("windows") != "windows-list" else "")
+            + (' <span class="badge text-bg-secondary windows-pill">'
             '<i class="bi bi-windows" aria-hidden="true"></i> '
             + {"shared": "Same list on Windows",
                "windows-list": "Windows achievement list",
                "separate": "Separate Windows list"}[game["windows"]]
             + "</span>"
-            if game.get("windows") in WINDOWS_LABELS else ""
+               if game.get("windows") in WINDOWS_LABELS else "")
         ),
     }
     for key in replacements:
@@ -897,6 +901,10 @@ def render_hub(games):
             f'<span class="game-title">{esc(game["title"])}</span>'
             f'<span class="game-meta">'
             f'<strong>{total_count} achievements · {total_gs:,}G</strong>'
+            + (' · <span class="console-badge">'
+               '<i class="bi bi-controller" aria-hidden="true"></i> '
+               'Console</span>'
+               if game.get("windows") != "windows-list" else "")
             + (' · <span class="windows-badge">'
                '<i class="bi bi-windows" aria-hidden="true"></i> '
                + {"shared": "Windows",

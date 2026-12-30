@@ -8,6 +8,9 @@ versioned; the git log is the release history.
 
 ### Changed
 
+- Hub cards and game pages show Console and Windows badges with
+  equal footing; Windows-list trackers show Windows only, and
+  console-only trackers show Console only.
 - The sidebar toggle is the panel icon on mobile too, and the
   mobile drawer carries a close button in its brand row.
 - Below 992px the frozen header carries a Home icon beside the
