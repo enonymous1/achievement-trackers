@@ -8,7 +8,8 @@ versioned; the git log is the release history.
 
 ### Changed
 
-- Hub tile grid view (default) with A-Z letter headers, whole
+- Footer is one slim right-aligned line at every width.
+- Hub tile grid view (default) with A-Z letter badges on the first tile of each letter, whole
   tile opens the tracker, progress bar at the tile bottom;
   list view toggle beside the filters, pick remembered.
 - Sidebar icons name the tracked list: paired separate stacks

@@ -149,8 +149,21 @@ body { overflow: hidden; }
   height: var(--app-height, 100svh);
 }
 .app-header, .app-footer { position: relative; z-index: 1030; }
-/* Footer text anchors right, clear of the sidebar edge. */
-.app-footer { text-align: right; }
+/* Footer: one slim right-anchored line at every width. The long
+   credit/link tail lives on the How page and in page bodies. */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.5rem;
+  padding: 0 .75rem;
+  font-size: .85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-footer .footer-extra { display: none; }
 .sidebar-expand-lg.layout-fixed .app-main,
 .app-main {
   overflow-y: auto;
@@ -193,23 +206,6 @@ body { overflow: hidden; }
 /* Home button beside the theme picker at every width: the
    sidebar Home row is hideable, the header one is not. */
 .mobile-home { display: flex; align-items: center; }
-@media (max-width: 991.98px) {
-  /* Slim pinned footer on mobile: one line, links stay on desktop
-     and in the page body. */
-  .app-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    height: 2.5rem;
-    padding: 0 .75rem;
-    font-size: .8rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .app-footer .footer-extra { display: none; }
-}
 
 /* AdminLTE floats card titles; the sync card title is a heading. */
 #syncCard .card-title { float: none; display: block; }
