@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css">
 <link rel="stylesheet" href="./assets/vendor/bootstrap-icons.min.css">
 <link rel="stylesheet" href="./assets/vendor/adminlte.min.css">
-<link rel="stylesheet" href="./assets/css/sidebar.css?v=20261230l">
+<link rel="stylesheet" href="./assets/css/sidebar.css?v=20261230m">
 <style>
   /* Same contained column as the game pages, not full-width fluid. */
   .app-main .container-fluid{max-width:1100px;margin-left:auto;margin-right:auto}
@@ -239,7 +239,6 @@
     <div class="app-content">
       <div class="container-fluid">
 
-        <div class="mb-3 continue-row" id="continueRow" hidden></div>
         <div class="mb-3 d-flex gap-2 hub-controls">
           <input type="search" id="search" class="form-control" placeholder="Search games…" aria-label="Search games">
           <select id="sort" class="form-select w-auto" aria-label="Sort games">
@@ -390,26 +389,6 @@
         totalGs.toLocaleString('en-US')+'G earned';
       el.hidden=false;
     }
-    /* Continue row: in-progress games, most recently touched first. */
-    var touched={};
-    try{ touched=JSON.parse(localStorage.getItem('at-last-touched')||'{}'); }catch(e){}
-    var cont=GAMES.filter(function(game){
-      var s=stats[game.slug]; return s&&s.done>0&&s.done<game.achievements.length;
-    }).sort(function(a,b){ return (touched[b.slug]||0)-(touched[a.slug]||0); });
-    var row=document.getElementById('continueRow');
-    if(row&&cont.length){
-      var label=document.createElement('strong'); label.textContent='Continue:';
-      row.appendChild(label);
-      cont.slice(0,6).forEach(function(game){
-        var s=stats[game.slug];
-        var a=document.createElement('a');
-        a.className='continue-chip';
-        a.href='games/'+game.slug+'/';
-        a.textContent=game.title+' · '+s.done+'/'+game.achievements.length;
-        row.appendChild(a);
-      });
-      row.hidden=false;
-    }
     /* Leaving-soon badges: show inside 30 days, remove themselves after. */
     var now=new Date(); now.setHours(0,0,0,0);
     document.querySelectorAll('.game[data-leaving]').forEach(function(item){
@@ -484,7 +463,17 @@
   /* Searching opens matching games; clearing restores the open
      set from before the search, as on the guide pages. */
   var preFilterOpen=null;
-  var statusFilter='all';
+  /* In progress is the default filter when the visitor has any
+     in-progress game (it replaces the old Continue row); a fresh
+     visitor starts on All so the library is not empty. */
+  var statusFilter=GAMES.some(function(g){
+    var s=stats[g.slug]; return s&&s.done>0&&s.done<g.achievements.length;
+  })?'progress':'all';
+  document.querySelectorAll('.status-chip').forEach(function(c){
+    var on=c.getAttribute('data-status')===statusFilter;
+    c.classList.toggle('active',on);
+    c.setAttribute('aria-pressed',on?'true':'false');
+  });
   var windowsOnly=document.getElementById('windowsOnly');
   var consoleOnly=document.getElementById('consoleOnly');
   function applyHubFilter(){

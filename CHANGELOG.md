@@ -6,6 +6,9 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Continue row removed; In progress chip is the default filter
+  when any game is in progress (fresh visitors start on All).
+- Mobile footer centered with equal padding.
 - Sidebar game titles at 14px for more fitting text.
 - Fixed tile progress bar fill collapsing to zero height
   (padding ate the 5px border-box bar).

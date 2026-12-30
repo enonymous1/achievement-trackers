@@ -215,3 +215,14 @@ body { overflow: hidden; }
    without dropping below a readable nav size. Tooltip covers
    the longest titles at any size. */
 .sidebar-menu .nav-link p { font-size: .875rem; }
+
+/* Mobile footer: centered, smaller, equal padding. The full
+   one-liner is wider than a phone at desktop size and flex-end
+   pushed its start against the left edge. */
+@media (max-width: 575.98px) {
+  .app-footer {
+    justify-content: center;
+    font-size: .72rem;
+    padding: 0 .5rem;
+  }
+}
