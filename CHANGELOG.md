@@ -34,6 +34,15 @@ versioned; the git log is the release history.
   desktop and keeps the hamburger on mobile, where it opens
   the drawer.
 
+## 2026-12-29: Palworld
+
+### Added
+
+- Game #42: Palworld, full list as of December 29, 2026,
+  84 achievements / 2,970G in nine update-ordered sections.
+  Dated snapshot; the list grows with updates. Library:
+  42 games, 1,751 achievements, 51,215G.
+
 ## 2026-12-29: FINAL FANTASY VII (Windows)
 
 ### Added

@@ -1432,7 +1432,7 @@ class WindowsMarkerTest(unittest.TestCase):
         by_kind = {}
         for g in games:
             by_kind.setdefault(g["windows"], []).append(g["slug"])
-        self.assertEqual(len(by_kind["shared"]), 31)
+        self.assertEqual(len(by_kind["shared"]), 32)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
                           "final-fantasy-vii-windows",
@@ -1445,7 +1445,7 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        self.assertEqual(hub.count("windows-mark"), 39)
+        self.assertEqual(hub.count("windows-mark"), 40)
         self.assertEqual(hub.count("windows-separate"), 3)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
@@ -1471,6 +1471,18 @@ class WindowsMarkerTest(unittest.TestCase):
             [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
         self.assertEqual(ff7["windows"], "windows-list")
         self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
+
+    def test_palworld_snapshot(self):
+        games = load_games()
+        pal = next(g for g in games if g["slug"] == "palworld")
+        self.assertEqual((pal["_total_count"], pal["_total_gs"]), (84, 2970))
+        self.assertEqual(
+            [(len(s["achievements"]),
+              sum(a["gs"] for a in s["achievements"]))
+             for s in pal["sections"]],
+            [(10, 1000), (2, 200), (19, 570), (2, 60), (11, 330),
+             (12, 195), (1, 30), (18, 435), (9, 150)])
+        self.assertIn("snapshot", pal["scope_note"])
 
 
 class GameInfoTest(unittest.TestCase):

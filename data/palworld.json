@@ -1,0 +1,913 @@
+{
+ "slug": "palworld",
+ "title": "Palworld",
+ "tagline": "Catch, build, automate: tower bosses, raid summons, and every update's grind.",
+ "windows": "shared",
+ "order_note": "Sections follow the update order the achievements arrived in: base game, Bellanoir, Sakurajima, Feybreak, Crossplay, Tides of Terraria, Home Sweet Home, 1.0, and Side by Side. Nothing is missable; the long poles are the crafting counters, effigy sweeps, and Hard Mode towers.",
+ "scope_note": "Full Xbox list as of December 29, 2026: 84 achievements / 2,970G, shared with Windows through Play Anywhere and PC Game Pass. The list grows with updates, so treat this as a dated snapshot and append new sections as they land. Base game alone is 10 / 1,000G and about 15 to 20 hours; the full list is a much longer automation grind. Route notes paraphrased from the linked sources.",
+ "total_count": 84,
+ "total_gs": 2970,
+ "storage_key": "palworld-tracker-v1",
+ "sources": [
+  {
+   "label": "TrueAchievements: Achievements",
+   "url": "https://www.trueachievements.com/game/Palworld/achievements"
+  },
+  {
+   "label": "XCT.live: Achievements",
+   "url": "https://xct.live/game/1797327516"
+  }
+ ],
+ "sections": [
+  {
+   "id": "base",
+   "title": "Base game: tower bosses and catching",
+   "filter_label": "Base game",
+   "intro": "The original ten: five tower bosses and the catching milestones.",
+   "achievements": [
+    {
+     "id": "ach-beginning-of-the-legend",
+     "name": "Beginning of the Legend",
+     "gs": 100,
+     "req": "Catch your first Pal",
+     "how": "Story start; any Lamball or Cattiva near spawn."
+    },
+    {
+     "id": "ach-newbie-pal-tamer",
+     "name": "Newbie Pal Tamer",
+     "gs": 100,
+     "req": "Catch 10 kinds of Pals",
+     "how": "Kinds, not total catches. The Paldeck tracks which kinds you have.",
+     "counter": {
+      "group": "pal-kinds",
+      "label": "Pal kinds caught",
+      "max": 140
+     }
+    },
+    {
+     "id": "ach-intermediate-pal-tamer",
+     "name": "Intermediate Pal Tamer",
+     "gs": 100,
+     "req": "Catch 20 kinds of Pals",
+     "how": "Keep catching anything new while exploring.",
+     "counter": {
+      "group": "pal-kinds",
+      "label": "Pal kinds caught",
+      "max": 140
+     }
+    },
+    {
+     "id": "ach-skilled-pal-tamer",
+     "name": "Skilled Pal Tamer",
+     "gs": 100,
+     "req": "Catch 50 kinds of Pals",
+     "how": "Mid-game sweep of new biomes covers most of this.",
+     "counter": {
+      "group": "pal-kinds",
+      "label": "Pal kinds caught",
+      "max": 140
+     }
+    },
+    {
+     "id": "ach-seasoned-pal-tamer",
+     "name": "Seasoned Pal Tamer",
+     "gs": 100,
+     "req": "Catch 90 kinds of Pals",
+     "how": "Needs deliberate hunting across the map, including dungeon and night spawns.",
+     "counter": {
+      "group": "pal-kinds",
+      "label": "Pal kinds caught",
+      "max": 140
+     }
+    },
+    {
+     "id": "ach-hillside-sovereign",
+     "name": "Hillside Sovereign",
+     "gs": 100,
+     "req": "Defeat Zoe & Grizzbolt",
+     "how": "Rayne Syndicate tower, the first boss. Level 15ish with a ground Pal."
+    },
+    {
+     "id": "ach-forest-sovereign",
+     "name": "Forest Sovereign",
+     "gs": 100,
+     "req": "Defeat Lily & Lyleen",
+     "how": "Free Pal Alliance tower. Fire Pals melt Lyleen."
+    },
+    {
+     "id": "ach-desert-sovereign",
+     "name": "Desert Sovereign",
+     "gs": 100,
+     "req": "Defeat Marcus & Faleris",
+     "how": "PIDF tower in the desert. Water Pals counter Faleris."
+    },
+    {
+     "id": "ach-volcano-sovereign",
+     "name": "Volcano Sovereign",
+     "gs": 100,
+     "req": "Defeat Axel & Orserk",
+     "how": "Brothers of the Eternal Pyre tower. Orserk is dragon/electric; bring ground or ice."
+    },
+    {
+     "id": "ach-astral-sovereign",
+     "name": "Astral Sovereign",
+     "gs": 100,
+     "req": "Defeat Victor & Shadowbeak",
+     "how": "PAL Genetic Research Unit tower, the base-game finale boss. Bring your best team and armor."
+    }
+   ]
+  },
+  {
+   "id": "bellanoir",
+   "title": "Raid Boss: Bellanoir",
+   "filter_label": "Bellanoir",
+   "intro": "Summoned raid bosses at a summoning altar.",
+   "achievements": [
+    {
+     "id": "ach-eclipsed-siren",
+     "name": "Eclipsed Siren",
+     "gs": 100,
+     "req": "Defeat a summoned Bellanoir",
+     "how": "Craft a Bellanoir Slab from fragments, summon at an altar, and win with your base Pals helping."
+    },
+    {
+     "id": "ach-twilight-siren",
+     "name": "Twilight Siren",
+     "gs": 100,
+     "req": "Defeat a summoned Bellanoir Libero",
+     "how": "The harder Libero slab. Endgame team, strong base defense, and co-op helps."
+    }
+   ]
+  },
+  {
+   "id": "sakurajima",
+   "title": "Sakurajima update",
+   "filter_label": "Sakurajima",
+   "intro": "The first big update: new island, legendaries, and the crafting grinds.",
+   "achievements": [
+    {
+     "id": "ach-blossom-sovereign",
+     "name": "Blossom Sovereign",
+     "gs": 30,
+     "req": "Defeat Saya & Selyne",
+     "how": "Moonflower tower on Sakurajima."
+    },
+    {
+     "id": "ach-incarnation-of-the-eternal-flame",
+     "name": "Incarnation of the Eternal Flame",
+     "gs": 30,
+     "req": "Defeat a summoned Blazamut Ryu",
+     "how": "Summoned raid boss, like Bellanoir but fire."
+    },
+    {
+     "id": "ach-exceptional-pal-tamer",
+     "name": "Exceptional Pal Tamer",
+     "gs": 30,
+     "req": "Catch 140 kinds of Pals",
+     "how": "Nearly the whole Paldeck as of this update; breeding-only and legendary kinds count.",
+     "counter": {
+      "group": "pal-kinds",
+      "label": "Pal kinds caught",
+      "max": 140
+     }
+    },
+    {
+     "id": "ach-overhunting",
+     "name": "Overhunting",
+     "gs": 30,
+     "req": "Catch 1,000 Pals",
+     "how": "Total catches, any kinds. Sphere production and a catching route; also feeds rank condensing.",
+     "counter": {
+      "group": "pals-caught",
+      "label": "Pals caught",
+      "max": 1000
+     }
+    },
+    {
+     "id": "ach-inhuman-act",
+     "name": "Inhuman Act",
+     "gs": 30,
+     "req": "Catch a Human",
+     "how": "Throw a sphere at a Syndicate thug or merchant. It works, and the game judges you for it."
+    },
+    {
+     "id": "ach-legendary-celestial-dragon",
+     "name": "Legendary Celestial Dragon",
+     "gs": 30,
+     "req": "Catch a Jetragon",
+     "how": "Legendary at the volcano; fast and hits hard. Weaken carefully, legendaries can be killed by accident."
+    },
+    {
+     "id": "ach-holy-knight-of-legend",
+     "name": "Holy Knight of Legend",
+     "gs": 30,
+     "req": "Catch a Paladius",
+     "how": "One of the twin knights in the desert. Catch both in the same trip."
+    },
+    {
+     "id": "ach-dark-knight-of-legend",
+     "name": "Dark Knight of Legend",
+     "gs": 30,
+     "req": "Catch a Necromus",
+     "how": "The other twin knight, same desert arena as Paladius."
+    },
+    {
+     "id": "ach-legendary-steed-of-ice",
+     "name": "Legendary Steed of Ice",
+     "gs": 30,
+     "req": "Catch a Frostallion",
+     "how": "Legendary on the snowy mountain peak."
+    },
+    {
+     "id": "ach-trail-of-the-castaway",
+     "name": "Trail of the Castaway",
+     "gs": 30,
+     "req": "Obtain 40 Notes",
+     "how": "Castaway journals scattered at camps and landmarks; a map sweep with a flying mount.",
+     "counter": {
+      "group": "notes",
+      "label": "Notes obtained",
+      "max": 40
+     }
+    },
+    {
+     "id": "ach-palpagos-guru",
+     "name": "Palpagos Guru",
+     "gs": 30,
+     "req": "Obtain 50 Lifmunk Effigies",
+     "how": "Green effigies at ruins and cliffs; they also raise capture power at statues.",
+     "counter": {
+      "group": "lifmunk",
+      "label": "Lifmunk Effigies",
+      "max": 100
+     }
+    },
+    {
+     "id": "ach-all-for-one",
+     "name": "All for One",
+     "gs": 30,
+     "req": "Maximize the rank of a Pal",
+     "how": "Condense 116 copies of one Pal into a single rank-5 Pal at the Pal Essence Condenser."
+    },
+    {
+     "id": "ach-voice-of-resentment",
+     "name": "Voice of Resentment",
+     "gs": 30,
+     "req": "Maximize the rank of 5 Pals",
+     "how": "Five rank-5 Pals. Breeding farms for common kinds make this a production problem, not a hunting one.",
+     "counter": {
+      "group": "rank5",
+      "label": "Rank-5 Pals",
+      "max": 5
+     }
+    },
+    {
+     "id": "ach-senior-adventurer",
+     "name": "Senior Adventurer",
+     "gs": 30,
+     "req": "Clear 20 dungeons",
+     "how": "Beat the alpha at the end of 20 cave dungeons.",
+     "counter": {
+      "group": "dungeons",
+      "label": "Dungeons cleared",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-conqueror-of-the-sea",
+     "name": "Conqueror of the Sea",
+     "gs": 30,
+     "req": "Seize the Oil Rig",
+     "how": "Clear the offshore Oil Rig stronghold, chest included."
+    },
+    {
+     "id": "ach-champion-of-the-palpagos-islands",
+     "name": "Champion of the Palpagos Islands",
+     "gs": 30,
+     "req": "Defeat 6 tower bosses in Hard Mode",
+     "how": "Hard Mode versions of the six towers. Endgame gear and bred Pals; co-op helps."
+    },
+    {
+     "id": "ach-sphere-craftsman",
+     "name": "Sphere Craftsman",
+     "gs": 30,
+     "req": "Craft 2,000 spheres",
+     "how": "Production line at base; also feeds Overhunting.",
+     "counter": {
+      "group": "spheres",
+      "label": "Spheres crafted",
+      "max": 2000
+     }
+    },
+    {
+     "id": "ach-iron-heart",
+     "name": "Iron Heart",
+     "gs": 30,
+     "req": "Craft 10,000 ingots",
+     "how": "Mining bases plus furnace lines running while you explore.",
+     "counter": {
+      "group": "ingots",
+      "label": "Ingots crafted",
+      "max": 10000
+     }
+    },
+    {
+     "id": "ach-blood-and-iron",
+     "name": "Blood and Iron",
+     "gs": 30,
+     "req": "Craft 20,000 ammo",
+     "how": "Ammo production line; cheapest ammo counts.",
+     "counter": {
+      "group": "ammo",
+      "label": "Ammo crafted",
+      "max": 20000
+     }
+    }
+   ]
+  },
+  {
+   "id": "feybreak",
+   "title": "Feybreak update",
+   "filter_label": "Feybreak",
+   "intro": "Two more bosses.",
+   "achievements": [
+    {
+     "id": "ach-feybreak-sovereign",
+     "name": "Feybreak Sovereign",
+     "gs": 30,
+     "req": "Defeat Bjorn & Bastigor",
+     "how": "Feybreak tower boss."
+    },
+    {
+     "id": "ach-invader-from-space",
+     "name": "Invader from Space",
+     "gs": 30,
+     "req": "Defeat a summoned Xenolord",
+     "how": "Summoned raid boss."
+    }
+   ]
+  },
+  {
+   "id": "crossplay",
+   "title": "Crossplay update",
+   "filter_label": "Crossplay",
+   "intro": "Research, expeditions, and exploration.",
+   "achievements": [
+    {
+     "id": "ach-palpagos-guardian",
+     "name": "Palpagos Guardian",
+     "gs": 30,
+     "req": "Obtain 100 Lifmunk Effigies",
+     "how": "The full effigy sweep; combine with the Guru collectibles later.",
+     "counter": {
+      "group": "lifmunk",
+      "label": "Lifmunk Effigies",
+      "max": 100
+     }
+    },
+    {
+     "id": "ach-pal-labor-student",
+     "name": "Pal Labor Student",
+     "gs": 30,
+     "req": "Complete 10 Pal Labor Research projects",
+     "how": "Research Lab projects at base.",
+     "counter": {
+      "group": "research",
+      "label": "Research projects",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-pal-labor-researcher",
+     "name": "Pal Labor Researcher",
+     "gs": 30,
+     "req": "Complete 30 Pal Labor Research projects",
+     "how": "Keep the lab queue running.",
+     "counter": {
+      "group": "research",
+      "label": "Research projects",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-pal-labor-professor",
+     "name": "Pal Labor Professor",
+     "gs": 30,
+     "req": "Complete 70 Pal Labor Research projects",
+     "how": "Essentially the whole research tree.",
+     "counter": {
+      "group": "research",
+      "label": "Research projects",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-novice-pal-dispatcher",
+     "name": "Novice Pal Dispatcher",
+     "gs": 30,
+     "req": "Undertake 10 Pal Expeditions",
+     "how": "Send expedition teams from base.",
+     "counter": {
+      "group": "expeditions",
+      "label": "Expeditions",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-elite-pal-dispatcher",
+     "name": "Elite Pal Dispatcher",
+     "gs": 30,
+     "req": "Undertake 20 Pal Expeditions",
+     "how": "Expeditions run on a timer; queue them between other work.",
+     "counter": {
+      "group": "expeditions",
+      "label": "Expeditions",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-freshman-surveyor",
+     "name": "Freshman Surveyor",
+     "gs": 30,
+     "req": "Find 10 new areas",
+     "how": "Named locations discovered while exploring.",
+     "counter": {
+      "group": "areas",
+      "label": "Areas found",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-junior-surveyor",
+     "name": "Junior Surveyor",
+     "gs": 30,
+     "req": "Find 30 new areas",
+     "how": "Flying mount map sweep.",
+     "counter": {
+      "group": "areas",
+      "label": "Areas found",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-senior-surveyor",
+     "name": "Senior Surveyor",
+     "gs": 30,
+     "req": "Find 70 new areas",
+     "how": "Most named areas on the map.",
+     "counter": {
+      "group": "areas",
+      "label": "Areas found",
+      "max": 70
+     }
+    },
+    {
+     "id": "ach-predator-hunter",
+     "name": "Predator Hunter",
+     "gs": 30,
+     "req": "Defeat a Predator Pal",
+     "how": "Red-aura predator spawns; tougher than their level suggests."
+    },
+    {
+     "id": "ach-no-fly-zone",
+     "name": "No-Fly Zone",
+     "gs": 30,
+     "req": "Defeat Attack Chopper",
+     "how": "The chopper that answers high wanted levels. Pick the fight on your terms with anti-air Pals."
+    }
+   ]
+  },
+  {
+   "id": "terraria",
+   "title": "Tides of Terraria",
+   "filter_label": "Terraria",
+   "intro": "Fishing, arena, bases, and bounties.",
+   "achievements": [
+    {
+     "id": "ach-novice-angler",
+     "name": "Novice Angler",
+     "gs": 15,
+     "req": "Reel in 10 Pals",
+     "how": "Fishing spots with bait; reeled Pals can be caught.",
+     "counter": {
+      "group": "fishing",
+      "label": "Pals reeled in",
+      "max": 50
+     }
+    },
+    {
+     "id": "ach-seasoned-angler",
+     "name": "Seasoned Angler",
+     "gs": 15,
+     "req": "Reel in 30 Pals",
+     "how": "Keep fishing between other grinds.",
+     "counter": {
+      "group": "fishing",
+      "label": "Pals reeled in",
+      "max": 50
+     }
+    },
+    {
+     "id": "ach-veteran-angler",
+     "name": "Veteran Angler",
+     "gs": 15,
+     "req": "Reel in 50 Pals",
+     "how": "The full fishing counter.",
+     "counter": {
+      "group": "fishing",
+      "label": "Pals reeled in",
+      "max": 50
+     }
+    },
+    {
+     "id": "ach-lunker-hunter",
+     "name": "Lunker Hunter",
+     "gs": 15,
+     "req": "Reel in 1 Lunker",
+     "how": "A rare big catch while fishing; patience and good bait."
+    },
+    {
+     "id": "ach-silver-champ",
+     "name": "Silver Champ",
+     "gs": 15,
+     "req": "Reach Silver Rank in the Arena",
+     "how": "Pal Arena ranked matches."
+    },
+    {
+     "id": "ach-arena-champion",
+     "name": "Arena Champion",
+     "gs": 30,
+     "req": "Reach Master Rank in the Arena",
+     "how": "High arena ranks need bred, condensed teams."
+    },
+    {
+     "id": "ach-best-friends-forever",
+     "name": "Best Friends Forever",
+     "gs": 15,
+     "req": "Reach Trust level 10 with a Pal",
+     "how": "Keep one Pal in the party and fed; trust rises with time together."
+    },
+    {
+     "id": "ach-successful-infiltration",
+     "name": "Successful Infiltration",
+     "gs": 15,
+     "req": "Clear 1 enemy faction base",
+     "how": "Raid a faction stronghold and clear it."
+    },
+    {
+     "id": "ach-unstoppable-streak",
+     "name": "Unstoppable Streak",
+     "gs": 15,
+     "req": "Clear 10 enemy faction bases",
+     "how": "Repeatable stronghold clears.",
+     "counter": {
+      "group": "faction-bases",
+      "label": "Faction bases cleared",
+      "max": 10
+     }
+    },
+    {
+     "id": "ach-a-nose-for-treasure",
+     "name": "A Nose for Treasure",
+     "gs": 15,
+     "req": "Find 5 treasures with Treasure Maps",
+     "how": "Dig up map-marked treasures.",
+     "counter": {
+      "group": "treasures",
+      "label": "Treasures found",
+      "max": 5
+     }
+    },
+    {
+     "id": "ach-rookie-pal-slayer",
+     "name": "Rookie Pal Slayer",
+     "gs": 15,
+     "req": "Obtain 5 Pal Bounty Tokens",
+     "how": "Bounty targets from wanted posters.",
+     "counter": {
+      "group": "bounty",
+      "label": "Bounty tokens",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-alpha-pal-slayer",
+     "name": "Alpha Pal Slayer",
+     "gs": 15,
+     "req": "Obtain 20 Pal Bounty Tokens",
+     "how": "Work the bounty board.",
+     "counter": {
+      "group": "bounty",
+      "label": "Bounty tokens",
+      "max": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "Home Sweet Home",
+   "filter_label": "Home Sweet Home",
+   "intro": "One more raid boss.",
+   "achievements": [
+    {
+     "id": "ach-king-of-salvation",
+     "name": "King of Salvation",
+     "gs": 30,
+     "req": "Defeat a summoned Hartalis",
+     "how": "Summoned raid boss."
+    }
+   ]
+  },
+  {
+   "id": "one-zero",
+   "title": "1.0 update",
+   "filter_label": "1.0",
+   "intro": "Effigy sets per region, mutation, and the World Tree finale.",
+   "achievements": [
+    {
+     "id": "ach-forest-guru",
+     "name": "Forest Guru",
+     "gs": 15,
+     "req": "Obtain 20 Lamball Effigies",
+     "how": "Regional effigy set; a collectible map sweep.",
+     "counter": {
+      "group": "eff-lamball",
+      "label": "Lamball Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-volcano-guru",
+     "name": "Volcano Guru",
+     "gs": 15,
+     "req": "Obtain 20 Pengullet Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-pengullet",
+      "label": "Pengullet Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-desert-guru",
+     "name": "Desert Guru",
+     "gs": 15,
+     "req": "Obtain 20 Munchill Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-munchill",
+      "label": "Munchill Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-snowy-mountain-guru",
+     "name": "Snowy Mountain Guru",
+     "gs": 15,
+     "req": "Obtain 20 Rooby Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-rooby",
+      "label": "Rooby Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-sakurajima-guru",
+     "name": "Sakurajima Guru",
+     "gs": 15,
+     "req": "Obtain 20 Herbil Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-herbil",
+      "label": "Herbil Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-feybreak-guru",
+     "name": "Feybreak Guru",
+     "gs": 15,
+     "req": "Obtain 20 Tanzee Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-tanzee",
+      "label": "Tanzee Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-sunreach-guru",
+     "name": "Sunreach Guru",
+     "gs": 15,
+     "req": "Obtain 20 Depresso Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-depresso",
+      "label": "Depresso Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-world-tree-guru",
+     "name": "World Tree Guru",
+     "gs": 15,
+     "req": "Obtain 20 Cattiva Effigies",
+     "how": "Regional effigy set.",
+     "counter": {
+      "group": "eff-cattiva",
+      "label": "Cattiva Effigies",
+      "max": 20
+     }
+    },
+    {
+     "id": "ach-forest-traveler",
+     "name": "Forest Traveler",
+     "gs": 15,
+     "req": "Obtain 4 Lunaris Effigies",
+     "how": "Four hidden effigies; guides report spending them before collecting all four can void the unlock, so collect first, spend after.",
+     "counter": {
+      "group": "eff-lunaris",
+      "label": "Lunaris Effigies",
+      "max": 4
+     }
+    },
+    {
+     "id": "ach-island-traveler",
+     "name": "Island Traveler",
+     "gs": 15,
+     "req": "Obtain 4 Relaxaurus Effigies",
+     "how": "Same caution: collect all four before spending any.",
+     "counter": {
+      "group": "eff-relaxaurus",
+      "label": "Relaxaurus Effigies",
+      "max": 4
+     }
+    },
+    {
+     "id": "ach-world-traveler",
+     "name": "World Traveler",
+     "gs": 15,
+     "req": "Obtain 4 Yakumo Effigies",
+     "how": "Same caution: collect all four before spending any.",
+     "counter": {
+      "group": "eff-yakumo",
+      "label": "Yakumo Effigies",
+      "max": 4
+     }
+    },
+    {
+     "id": "ach-meddling-with-mutation",
+     "name": "Meddling With Mutation",
+     "gs": 30,
+     "req": "Mutate a Pal for the first time",
+     "how": "Use the mutation system introduced in 1.0."
+    },
+    {
+     "id": "ach-hidden-potential",
+     "name": "Hidden Potential",
+     "gs": 30,
+     "req": "Awaken a Pal for the first time",
+     "how": "Use the awakening system introduced in 1.0."
+    },
+    {
+     "id": "ach-arena-legend",
+     "name": "Arena Legend",
+     "gs": 30,
+     "req": "Reach Legend rank in the arena",
+     "how": "Above Master; the arena endgame."
+    },
+    {
+     "id": "ach-sunreach-sovereign",
+     "name": "Sunreach Sovereign",
+     "gs": 30,
+     "req": "Defeat Auri & Shaolong",
+     "how": "Sunreach tower boss."
+    },
+    {
+     "id": "ach-legendary-ocean-king",
+     "name": "Legendary Ocean King",
+     "gs": 30,
+     "req": "Catch a Panthalus",
+     "how": "Legendary in the ocean."
+    },
+    {
+     "id": "ach-to-the-world-tree",
+     "name": "To the World Tree",
+     "gs": 30,
+     "req": "Set foot within the World Tree",
+     "how": "Reach the World Tree area."
+    },
+    {
+     "id": "ach-savior-of-palpagos",
+     "name": "Savior of Palpagos",
+     "gs": 90,
+     "req": "Defeat Astralym",
+     "how": "The 1.0 finale boss."
+    }
+   ]
+  },
+  {
+   "id": "side-by-side",
+   "title": "Side by Side update",
+   "filter_label": "Side by Side",
+   "intro": "Recruit the tower bosses themselves.",
+   "achievements": [
+    {
+     "id": "ach-earning-her-respect",
+     "name": "Earning Her Respect",
+     "gs": 15,
+     "req": "Join forces with Zoe & Grizzbolt",
+     "how": "Recruit the first tower boss pair."
+    },
+    {
+     "id": "ach-departing-the-dark-woods",
+     "name": "Departing the Dark Woods",
+     "gs": 15,
+     "req": "Join forces with Lily & Lyleen",
+     "how": "Recruit the forest tower pair."
+    },
+    {
+     "id": "ach-the-distant-peak",
+     "name": "The Distant Peak",
+     "gs": 15,
+     "req": "Join forces with Axel & Orserk",
+     "how": "Recruit the volcano tower pair."
+    },
+    {
+     "id": "ach-survival-of-the-fittest",
+     "name": "Survival of the Fittest",
+     "gs": 15,
+     "req": "Join forces with Marcus & Faleris",
+     "how": "Recruit the desert tower pair."
+    },
+    {
+     "id": "ach-research-subject",
+     "name": "Research Subject",
+     "gs": 15,
+     "req": "Join forces with Victor & Shadowbeak",
+     "how": "Recruit the Astral tower pair."
+    },
+    {
+     "id": "ach-the-flow-of-time",
+     "name": "The Flow of Time",
+     "gs": 15,
+     "req": "Join forces with Saya & Selyne",
+     "how": "Recruit the Sakurajima tower pair."
+    },
+    {
+     "id": "ach-a-noble-pursuit",
+     "name": "A Noble Pursuit",
+     "gs": 15,
+     "req": "Join forces with Bjorn & Bastigor",
+     "how": "Recruit the Feybreak tower pair."
+    },
+    {
+     "id": "ach-spring-breezes-bring-the-dawn",
+     "name": "Spring Breezes Bring the Dawn",
+     "gs": 15,
+     "req": "Join forces with Auri & Shaolong",
+     "how": "Recruit the Sunreach tower pair."
+    },
+    {
+     "id": "ach-a-precious-present",
+     "name": "A Precious Present",
+     "gs": 30,
+     "req": "Join forces with Astralym",
+     "how": "Recruit the finale boss."
+    }
+   ]
+  }
+ ],
+ "header_art": {
+  "src": "https://cdn2.steamgriddb.com/hero_thumb/4d700a364c315c0edaee18980cc74ad3.jpg",
+  "credit": "Elio_",
+  "source": "SteamGridDB"
+ },
+ "info": {
+  "publisher": "Pocketpair",
+  "developer": "Pocketpair",
+  "release": "10 July 2026 (early access 19 January 2024)",
+  "platforms": [
+   "Xbox One",
+   "Xbox Series X|S",
+   "Windows"
+  ],
+  "genres": [
+   "Third Person Shooter",
+   "Survival",
+   "Open World",
+   "Management"
+  ],
+  "features": [
+   "Xbox Play Anywhere",
+   "Cross-Play",
+   "xCloud Touch Controls"
+  ],
+  "completion": "15-20 hours (base game, excludes updates)",
+  "notes": [
+   "On Game Pass (Xbox and PC) as of Dec 2026. Achievement list grows with updates; snapshot dated December 29, 2026."
+  ]
+ }
+}
