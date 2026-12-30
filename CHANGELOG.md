@@ -8,8 +8,9 @@ versioned; the git log is the release history.
 
 ### Changed
 
-- Below 992px the frozen header carries the title as a Home link,
-  so neither needs the drawer. Desktop keeps the sidebar brand.
+- Below 992px the frozen header carries a Home icon beside the
+  theme picker, so Home does not need the drawer. Desktop keeps
+  the sidebar brand and Home.
 - The pinned footer is one slim line on mobile; the hub footer's
   extra links and credits stay desktop-only. The shell sizes to
   the small viewport (100svh) so the footer stays above mobile
