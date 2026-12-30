@@ -12,32 +12,43 @@ through a game in order instead of hunting through a flat list.
 
 **Live site:** https://enonymous1.github.io/achievement-trackers/
 
-| <img src="docs/screenshots/hub-dark.png" width="480" alt="Hub landing page, dark mode — per-game accordion with header-art thumbnails"> | <img src="docs/screenshots/hub-light.png" width="480" alt="Hub landing page, light mode — the same accordion"> |
+| <img src="docs/screenshots/hub-dark.png" width="480" alt="Hub landing page, dark mode, tile grid filtered to in-progress games"> | <img src="docs/screenshots/hub-light.png" width="480" alt="Hub landing page, light mode, the same tile grid"> |
 | --- | --- |
 
 ## What it looks like
 
-| <img src="docs/screenshots/tracker-dark.png" width="480" alt="Minecraft Dungeons tracker, dark mode, with three achievements ticked"> | <img src="docs/screenshots/tracker-light.png" width="480" alt="The same tracker, light mode"> |
+| <img src="docs/screenshots/tracker-dark.png" width="480" alt="Minecraft Dungeons tracker, dark mode, with thirty achievements ticked"> | <img src="docs/screenshots/tracker-light.png" width="480" alt="The same tracker, light mode"> |
 | --- | --- |
 
 | <img src="docs/screenshots/tracker-mobile-dark.png" width="300" alt="Minecraft Dungeons tracker on a phone, dark mode"> | <img src="docs/screenshots/tracker-mobile-light.png" width="300" alt="Minecraft Dungeons tracker on a phone, light mode"> |
 | --- | --- |
 
-The hub is the landing page: a welcome line, a search box with a
-sort control beside it (name, completion, achievements, started)
-and expand/collapse-all, and one independent accordion item per
-game — header showing a SteamGridDB header-art thumbnail (author
-credited on the thumbnail; grid art where a game has no
-hero, controller placeholder if it has neither), its achievement count, Gamerscore total, and
-your saved progress on this browser, body holding the scope note
-and the Open tracker link. Started games open by default; searching
-opens matches and clearing restores the open set. The footer
-totals the whole library (currently: 42 games · 1,751 achievements ·
-51,215G) and links to this repo.
+The hub is the landing page: a welcome line, library totals
+(games completed, achievements, and Gamerscore earned across the
+whole library, computed from your saved progress), and a tile
+grid of games with header art, counts, platform icons, and a
+progress bar per tile. A list view toggle switches back to the
+accordion layout. Search, a sort control (name, completion,
+achievements, started), Windows-only and Console-only filters,
+and status chips (All / In progress / Completed / Not started)
+all compose, with a "Showing X of Y games" count. In progress is
+the default chip when you have any game in progress; a fresh
+visitor starts on All. Platform icons name the tracked list: a
+gamepad for a console list, a Windows logo for a Windows list,
+both when one list is earnable on both. Separate console and
+Windows stacks get separate trackers. The footer totals the
+whole library (currently: 42 games · 1,751 achievements ·
+51,215G) and links to this repo. The site is an installable PWA
+and works offline after the first visit.
 
-Each game page has a Gamerscore progress bar, search, an
+Each game page has a Gamerscore progress bar, a Game
+Information panel (publisher, developer, release, platforms,
+genres, features, completion estimate), search, an
 incomplete-only toggle, phase filters, expand/collapse-all, and
-export / import / reset for your progress. Guide sections are an
+export / import / reset for your progress. The sidebar lists
+every game with its platform icons and a progress mark (check
+when completed, dot when in progress), with a tooltip giving the
+full title and Windows status for truncated names. Guide sections are an
 independent accordion — several can stay open at once — and the
 first incomplete section opens by default. Searching or filtering
 opens the sections containing matches; clearing the filter restores
@@ -282,11 +293,16 @@ achievement-trackers/
   assets/css/tracker-cards.css # shared card language (game + How demos)
   assets/js/theme-picker.js   # shared Light/Dark/Auto theme picker
   assets/js/sidebar-state.js  # sidebar collapsed/open persistence
+  assets/js/sidebar-progress.js # sidebar check/dot progress marks
+  assets/js/sidebar-tooltip.js # full-title sidebar tooltips
+  assets/js/app-height.js     # shell height from the visual viewport
+  assets/icons/               # PWA icons (192 and 512)
   assets/favicon.svg          # trophy favicon
   data/<slug>.json            # the game data — edit this
   data/schema.json            # human-readable schema for game data
   docs/architecture.svg       # pipeline diagram
   docs/workflows.md           # GitHub Actions workflows and actions used
+  docs/xbox-sync.md           # Xbox sync setup (built, dormant)
   docs/screenshots/           # real captures from the local app
   tools/generate.py           # validator + renderer
   tools/config.py             # repo URL, shell versions, vendor list
@@ -304,6 +320,9 @@ achievement-trackers/
   .github/workflows/check.yml # shared checks, called by CI + Pages
   .github/workflows/ci.yml    # checks on push / PR
   .github/workflows/pages.yml # check, then deploy to Pages
+  package.json                # Playwright devDependency (e2e only)
+  playwright.config.js        # desktop + mobile e2e projects
+  AGENTS.md                   # contributor/agent rules for this repo
   pyproject.toml              # ruff configuration
   CHANGELOG.md                # notable changes, by date
   LICENSE                     # MIT
