@@ -100,6 +100,11 @@
   #games.view-grid .game-info{padding:.75rem;flex:1}
   #games.view-grid .game-progress-bar{margin-top:auto;padding-top:.5rem}
   #games.view-grid .accordion-collapse{display:none !important}
+  #games.view-grid .game{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+  #games.view-grid .game:hover{transform:translateY(-3px);border-color:#7ac74f;box-shadow:0 .5rem 1rem rgba(0,0,0,.35)}
+  #games.view-grid .game.is-complete .game-thumb{filter:saturate(.45) brightness(.7)}
+  #games.view-grid .game.is-complete:hover .game-thumb{filter:none}
+  @media (prefers-reduced-motion:reduce){#games.view-grid .game{transition:none}#games.view-grid .game:hover{transform:none}}
   .view-toggle .btn.active{background:var(--bs-secondary-bg)}
   @media (max-width:575.98px){#games.view-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}}
   @media (max-width:575.98px){.game-button{grid-template-columns:80px minmax(0,1fr) 1rem}.game-thumb{width:80px;height:45px}}

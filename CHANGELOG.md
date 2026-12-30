@@ -8,6 +8,8 @@ versioned; the git log is the release history.
 
 ### Changed
 
+- Tiles lift on hover; completed tiles dim their art until
+  hovered.
 - Footer is one slim right-aligned line at every width.
 - Hub tile grid view (default) with A-Z letter badges on the first tile of each letter, whole
   tile opens the tracker, progress bar at the tile bottom;
