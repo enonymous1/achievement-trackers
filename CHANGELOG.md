@@ -11,7 +11,8 @@ versioned; the git log is the release history.
 - The Home button beside the theme picker shows on desktop too,
   not just mobile; the sidebar Home row stays as well.
 - Hub cards and game pages show Console and Windows badges with
-  equal footing; Windows-list trackers show Windows only, and
+  equal footing, icons only on the cards since the filters above
+  label them; Windows-list trackers show Windows only, and
   console-only trackers show Console only.
 - The sidebar toggle is the panel icon on mobile too, and the
   mobile drawer carries a close button in its brand row.

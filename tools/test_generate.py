@@ -1446,7 +1446,8 @@ class WindowsMarkerTest(unittest.TestCase):
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
         self.assertEqual(hub.count("windows-mark"), 40)
-        self.assertEqual(hub.count("windows-separate"), 3)
+        # 3 sidebar marks + 3 hub card badges, all dimmed.
+        self.assertEqual(hub.count("windows-separate"), 6)
         chained = next(g for g in games
                        if g["slug"] == "chained-beasts")
         self.assertIn("Same list on Windows",
