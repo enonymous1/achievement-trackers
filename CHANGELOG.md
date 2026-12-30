@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Age of Empires II: Definitive Edition added (370 achievements /
+  3,640G, base game plus 18 DLC packs, dated snapshot).
 - Quantum Break added (42 achievements / 1,000G, shared
   console/Windows list).
 - Grim Fandango Remastered added (48 achievements / 1,000G,

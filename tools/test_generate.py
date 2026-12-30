@@ -1433,7 +1433,7 @@ class WindowsMarkerTest(unittest.TestCase):
         by_kind = {}
         for g in games:
             by_kind.setdefault(g["windows"], []).append(g["slug"])
-        self.assertEqual(len(by_kind["shared"]), 34)
+        self.assertEqual(len(by_kind["shared"]), 35)
         self.assertEqual(sorted(by_kind["windows-list"]),
                          ["batman-the-enemy-within-windows",
                           "final-fantasy-vii-windows",
@@ -1446,9 +1446,9 @@ class WindowsMarkerTest(unittest.TestCase):
         self.assertEqual(sorted(by_kind["none"]),
                          ["genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
-        # Sidebar marks: 34 shared + 5 windows-list; separate-stack
+        # Sidebar marks: 35 shared + 5 windows-list; separate-stack
         # console entries show the gamepad only.
-        self.assertEqual(hub.count("windows-mark"), 39)
+        self.assertEqual(hub.count("windows-mark"), 40)
         # 3 hub card badges, dimmed; sidebar console entries are
         # gamepad-only now.
         self.assertEqual(hub.count("windows-separate"), 0)
@@ -1476,6 +1476,16 @@ class WindowsMarkerTest(unittest.TestCase):
             [(5, 75), (8, 215), (2, 30), (9, 315), (7, 365)])
         self.assertEqual(ff7["windows"], "windows-list")
         self.assertEqual(ff7["storage_key"], "ff7-windows-tracker-v1")
+
+    def test_age_of_empires_ii(self):
+        games = load_games()
+        aoe = next(g for g in games
+                   if g["slug"] == "age-of-empires-ii-definitive-edition")
+        self.assertEqual((aoe["_total_count"], aoe["_total_gs"]),
+                         (370, 3640))
+        self.assertEqual(len(aoe["sections"]), 19)
+        self.assertEqual(aoe["windows"], "shared")
+        self.assertEqual(aoe["storage_key"], "aoe2-de-tracker-v1")
 
     def test_quantum_break(self):
         games = load_games()

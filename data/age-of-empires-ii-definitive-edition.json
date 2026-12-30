@@ -1,0 +1,2788 @@
+{
+  "slug": "age-of-empires-ii-definitive-edition",
+  "title": "Age of Empires II: Definitive Edition",
+  "tagline": "370 achievements across the base game and 18 DLC packs. The long campaign.",
+  "windows": "shared",
+  "order_note": "Work pack by pack: base game first (campaign completions, civilization victories, and the cumulative counters), then each DLC section. Most mission-specific achievements can be cleaned up by replaying single missions on standard difficulty unless the requirement says otherwise. Cumulative counters track across games.",
+  "scope_note": "Full Xbox list as of 30 December 2026: 370 achievements / 3,640G, base game 100 / 1,000G plus 18 DLC packs. One shared list across console and Windows through Xbox Play Anywhere. The list grows with new expansions, so treat this as a dated snapshot. Requirement text follows the Xbox listing; route notes point to TrueAchievements guides per mission.",
+  "total_count": 370,
+  "total_gs": 3640,
+  "storage_key": "aoe2-de-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Age-of-Empires-II-Definitive-Edition/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "base-game",
+      "title": "Base Game",
+      "filter_label": "Base Game",
+      "intro": "100 achievements / 1000G.",
+      "achievements": [
+        {
+          "id": "ach-celtic-victory",
+          "name": "Celtic Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Celts.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-out-of-their-element",
+          "name": "Out of Their Element",
+          "gs": 20,
+          "req": "Destroy a ship using a melee unit.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-wonder-the-wonder-noooooo",
+          "name": "The Wonder, the Wonder, Noooooo...",
+          "gs": 5,
+          "req": "Build a Wonder.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-frankish-victory",
+          "name": "Frankish Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Franks.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-dark-dinner",
+          "name": "Dark Dinner",
+          "gs": 5,
+          "req": "Eat 2 Wild Boars in the Dark Age.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-easy-going",
+          "name": "Easy Going",
+          "gs": 5,
+          "req": "Beat an AI opponent on \"Standard\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-guardian-of-scotland",
+          "name": "Guardian of Scotland",
+          "gs": 5,
+          "req": "Complete the William Wallace Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-byzantine-victory",
+          "name": "Byzantine Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Byzantines.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-teutonic-victory",
+          "name": "Teutonic Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Teutons.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-spanish-victory",
+          "name": "Spanish Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Spanish.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-briton-victory",
+          "name": "Briton Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Britons.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-gothic-victory",
+          "name": "Gothic Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Goths.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hunnic-victory",
+          "name": "Hunnic Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Huns.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-viking-victory",
+          "name": "Viking Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Vikings.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-turkish-victory",
+          "name": "Turkish Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Turks.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-japanese-victory",
+          "name": "Japanese Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Japanese.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-saracen-victory",
+          "name": "Saracen Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Saracens.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-aztec-victory",
+          "name": "Aztec Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Aztecs.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-portuguese-victory",
+          "name": "Portuguese Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Portuguese.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-italian-victory",
+          "name": "Italian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Italians.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sheep-hoarder",
+          "name": "Sheep Hoarder",
+          "gs": 10,
+          "req": "Gather 20 sheep in a Random Map game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-mongol-victory",
+          "name": "Mongol Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Mongols.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bulgarian-victory",
+          "name": "Bulgarian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Bulgarians.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-khmer-victory",
+          "name": "Khmer Victory",
+          "gs": 5,
+          "req": "Won a game playing as the Khmer.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-rest-in-peace",
+          "name": "Rest in Peace",
+          "gs": 5,
+          "req": "Beat an AI opponent on \"Peaceful\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-chinese-victory",
+          "name": "Chinese Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Chinese.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-berber-victory",
+          "name": "Berber Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Berbers.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-magyar-victory",
+          "name": "Magyar Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Magyars.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-cuman-victory",
+          "name": "Cuman Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Cumans.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-korean-victory",
+          "name": "Korean Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Koreans.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-slavic-victory",
+          "name": "Slavic Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Slavs.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-ethiopian-victory",
+          "name": "Ethiopian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Ethiopians.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tatar-victory",
+          "name": "Tatar Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Tatars.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-vietnamese-victory",
+          "name": "Vietnamese Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Vietnamese.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-mayan-victory",
+          "name": "Mayan Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Mayans.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-castle-of-doubt",
+          "name": "Castle of Doubt",
+          "gs": 20,
+          "req": "Lose an unfinished Castle that is at least 95% complete.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-inca-victory",
+          "name": "Inca Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Incas.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-lithuanian-victory",
+          "name": "Lithuanian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Lithuanians.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-malian-victory",
+          "name": "Malian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Malians.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-malay-victory",
+          "name": "Malay Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Malay.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hindustani-victory",
+          "name": "Hindustani Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Hindustanis.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-losing-your-religion",
+          "name": "Losing Your Religion",
+          "gs": 5,
+          "req": "Convert an enemy Monk.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-burmese-victory",
+          "name": "Burmese Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Burmese.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-with-moderation",
+          "name": "With Moderation",
+          "gs": 10,
+          "req": "Beat an AI opponent on \"Moderate\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-king-is-dead-long-live-the-king",
+          "name": "The King Is Dead, Long Live the King!",
+          "gs": 5,
+          "req": "Win a Regicide game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-final-countdown",
+          "name": "Final Countdown",
+          "gs": 20,
+          "req": "Destroy an opponent's Wonder with less than 100 years remaining on the Wonder Victory countdown.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-howdy-neighbor",
+          "name": "Howdy Neighbor",
+          "gs": 5,
+          "req": "Scale an enemy wall using a Siege Tower.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-iron-maid",
+          "name": "Iron Maid",
+          "gs": 5,
+          "req": "Complete the Joan of Arc Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-el-campeador",
+          "name": "El Campeador",
+          "gs": 5,
+          "req": "Complete the El Cid Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-rough-ride",
+          "name": "Rough Ride",
+          "gs": 20,
+          "req": "Beat an AI opponent on \"Hard\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-homeless",
+          "name": "Homeless",
+          "gs": 20,
+          "req": "Delete your starting Town Center and still win the game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-emperor-strikes-back",
+          "name": "The Emperor Strikes Back",
+          "gs": 5,
+          "req": "Complete the Barbarossa Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-huney-i-shrunk-the-romans",
+          "name": "Huney, I Shrunk the Romans",
+          "gs": 5,
+          "req": "Complete the Attila the Hun Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-renaissance-man",
+          "name": "Renaissance Man",
+          "gs": 5,
+          "req": "Complete the Sforza Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-tale-of-one-city",
+          "name": "A Tale of One City",
+          "gs": 5,
+          "req": "Complete the Bari Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-thicker-the-hay-the-easier-mowed",
+          "name": "The Thicker the Hay, the Easier Mowed",
+          "gs": 5,
+          "req": "Complete the Alaric Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-vladislav-baby-don-t-hurt-me",
+          "name": "Vladislav, Baby Don't Hurt Me",
+          "gs": 5,
+          "req": "Complete the Dracula Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-emperor-of-tenochtitlan",
+          "name": "Emperor of Tenochtitlan",
+          "gs": 5,
+          "req": "Complete the Montezuma Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-master-of-the-maghreb",
+          "name": "Master of the Maghreb",
+          "gs": 5,
+          "req": "Complete the Tariq ibn Ziyad Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-yes-we-khan",
+          "name": "Yes We Khan!",
+          "gs": 5,
+          "req": "Complete the Kotyan Khan Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-king-of-africa",
+          "name": "King of Africa",
+          "gs": 5,
+          "req": "Complete the Sundjata Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-earth-shaker",
+          "name": "Earth Shaker",
+          "gs": 5,
+          "req": "Complete the Pachacuti Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-destroyer-of-axum",
+          "name": "Destroyer of Axum",
+          "gs": 5,
+          "req": "Complete the Yodit Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-empire-of-the-steppes",
+          "name": "Empire of the Steppes",
+          "gs": 5,
+          "req": "Complete the Tamerlane Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-for-the-horde",
+          "name": "For the Horde!",
+          "gs": 5,
+          "req": "Complete the Genghis Khan Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-cabbage-king",
+          "name": "The Cabbage King",
+          "gs": 5,
+          "req": "Complete the Ivaylo Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-custodian-of-the-holy-land",
+          "name": "Custodian of the Holy Land",
+          "gs": 5,
+          "req": "Complete the Saladin Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-age-of-discovery",
+          "name": "Age of Discovery",
+          "gs": 5,
+          "req": "Complete the Francisco de Almeida Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-king-of-the-just-laws",
+          "name": "King of the Just Laws",
+          "gs": 5,
+          "req": "Complete the Suryavarman I Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-supremely-unexpected",
+          "name": "Supremely Unexpected",
+          "gs": 50,
+          "req": "Win a match as the Spanish while only creating Villagers.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-island-hopper",
+          "name": "Island Hopper",
+          "gs": 5,
+          "req": "Complete the Gajah Mada Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-rebel-with-a-cause",
+          "name": "Rebel with a Cause",
+          "gs": 5,
+          "req": "Complete the Le Loi Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-prominent-player",
+          "name": "Prominent Player",
+          "gs": 20,
+          "req": "Beat an AI opponent on \"Extreme\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-blind-archer",
+          "name": "The Blind Archer",
+          "gs": 5,
+          "req": "Complete the Prithviraj Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-barbaric-manners",
+          "name": "Barbaric Manners",
+          "gs": 20,
+          "req": "Beat an AI opponent on \"Hardest\" difficulty in a 1v1 game.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-cakkavatti",
+          "name": "Cakkavatti",
+          "gs": 5,
+          "req": "Complete the Bayinnaung Campaign.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-eternal-gratitude",
+          "name": "Eternal Gratitude",
+          "gs": 5,
+          "req": "Encounter a Penguin in Vinlandsaga.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-battle-beast",
+          "name": "Battle Beast",
+          "gs": 5,
+          "req": "Complete all Historical Battles in single player.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-dark-humor",
+          "name": "Dark Humor",
+          "gs": 20,
+          "req": "Kill 20 Villagers with Militia in the Dark Age.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-age-of-empires",
+          "name": "Age of Empires",
+          "gs": 5,
+          "req": "Win a game with every civilization.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-friends-countrymen-lend-me-your-ears",
+          "name": "Friends, Countrymen, Lend Me Your Ears",
+          "gs": 20,
+          "req": "Convert Afonso without killing a single Portuguese unit in fifth Francisco de Almeida mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-chasing-the-crown",
+          "name": "Chasing the Crown",
+          "gs": 20,
+          "req": "Kill King Takayutpi before 5 minutes have elapsed in the first Bayinnaung mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hot-spicy",
+          "name": "Hot & Spicy",
+          "gs": 20,
+          "req": "Prevent Tabasco from being defeated in the third Montezuma mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-out-with-a-bang",
+          "name": "Out with a Bang",
+          "gs": 20,
+          "req": "Kill an enemy King with a Petard or Demolition Ship.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-truly-holy-emperor",
+          "name": "A Truly Holy Emperor",
+          "gs": 50,
+          "req": "Convert the Cathedral in Milan without acquiring a single Villager in the third Barbarossa mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-unexpected",
+          "name": "Unexpected",
+          "gs": 10,
+          "req": "Convert 100 units using Spanish Missionaries.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-wonder-on-my-watch",
+          "name": "No Wonder on My Watch",
+          "gs": 20,
+          "req": "Destroy every enemy Wonder before it is completed in the sixth Attila the Hun mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-roar-like-a-lion",
+          "name": "Roar Like a Lion",
+          "gs": 20,
+          "req": "Win the fifth Sundjata mission on Hard difficulty.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-go-getter",
+          "name": "The Go-Getter",
+          "gs": 20,
+          "req": "Defeat the Hungarians before Subotai has arrived in the sixth Genghis Khan mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-battleship",
+          "name": "Battleship",
+          "gs": 50,
+          "req": "Win \"Lepanto (1571)\" without allowing any Turkish Transport Ship to unload on your shores.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-cuman-flush",
+          "name": "Cuman Flush",
+          "gs": 20,
+          "req": "Win the second Kotyan mission without advancing to the Castle Age.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-kushluk-assassination",
+          "name": "The Kushluk Assassination",
+          "gs": 20,
+          "req": "Kill Kushluk before 20 minutes have elapsed in the second Genghis Khan mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-turkish-delight",
+          "name": "Turkish Delight",
+          "gs": 20,
+          "req": "Win \"Bapheus (1302)\" by defeating Turkish factions without allying with them in single player.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-was-in-china-before",
+          "name": "I Was in China Before",
+          "gs": 20,
+          "req": "Defeat the Jin before they start constructing a Wonder in the third Genghis Khan mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-he-won-t-be-back",
+          "name": "He Won't Be Back",
+          "gs": 20,
+          "req": "Assist King Bela and defeat Austrian Duke Frederick in the fifth Kotyan mission before 45 minutes.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-truly-countless-bodies",
+          "name": "Truly Countless Bodies",
+          "gs": 20,
+          "req": "Defeat all opponents before 30 minutes have elapsed in the fifth Attila the Hun mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-royal-hair-touched",
+          "name": "No Royal Hair Touched",
+          "gs": 20,
+          "req": "Reach the King before 10 minutes have elapsed in the second Gajah Mada mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-persian-victory",
+          "name": "Persian Victory",
+          "gs": 5,
+          "req": "Win a game as the Persians in Return of Rome.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-rome-was-destroyed-in-one-day",
+          "name": "Rome Was Destroyed in One Day",
+          "gs": 20,
+          "req": "Destroy all Roman Castles before 30 minutes have elapsed in the fourth Alaric mission.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-masterpiece",
+          "name": "Masterpiece",
+          "gs": 10,
+          "req": "Win alone against 3 human opponents.",
+          "how": "Base game. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "title-update-1",
+      "title": "Title Update 1",
+      "filter_label": "TU 1",
+      "intro": "38 achievements / 300G.",
+      "achievements": [
+        {
+          "id": "ach-chain-reaction",
+          "name": "Chain Reaction",
+          "gs": 5,
+          "req": "Blow up an enemy Demolition Ship with a Demolition Ship of your own.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-anyone-order-a-pizza",
+          "name": "Anyone Order a Pizza?",
+          "gs": 5,
+          "req": "Train 1,000 Condottieri as a non-Italian civilization.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-suntzu-light",
+          "name": "No Suntzu Light",
+          "gs": 5,
+          "req": "Shoot 100,000 arrows with your Chu Ko Nu.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-wololo",
+          "name": "Wololo",
+          "gs": 5,
+          "req": "Convert 1,000 units.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-90kg-over-300-meters",
+          "name": "90kg Over 300 Meters",
+          "gs": 5,
+          "req": "Build 300 Trebuchets.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-fighting-from-afar",
+          "name": "Fighting From Afar",
+          "gs": 10,
+          "req": "Create 500 Longbowmen in a single match.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-castle-crusher",
+          "name": "Castle Crusher",
+          "gs": 5,
+          "req": "Destroy 50 Castles.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-wonder-the-wonder-the-oh-never-mind",
+          "name": "The Wonder, the Wonder, the...Oh, Never Mind",
+          "gs": 10,
+          "req": "Prevent the Korean Wonder from being destroyed in \"Noryang Point (1598)\".",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-diplomacy-is-for-the-meek",
+          "name": "Diplomacy Is for the Meek",
+          "gs": 10,
+          "req": "Kill the Scythian Prince and defeat the Scythians in the first Attila the Hun mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-offense-is-the-best-defense",
+          "name": "Offense Is the Best Defense",
+          "gs": 10,
+          "req": "Defeat all opponents before constructing a Wonder in the sixth Saladin mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-d-day-d-stands-for-demo",
+          "name": "D-Day (D stands for Demo)",
+          "gs": 10,
+          "req": "Destroy an enemy Transport Ship with a Demolition Ship.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-furor-teutonicus",
+          "name": "Furor Teutonicus",
+          "gs": 10,
+          "req": "Defeat all opponents instead of collecting the required Relics in the first Barbarossa mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-relic-hoarder",
+          "name": "Relic Hoarder",
+          "gs": 5,
+          "req": "Collect all Relics on the map in the fifth Suryavarman mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-missionary",
+          "name": "The Missionary",
+          "gs": 10,
+          "req": "Collect all Relics in the first El Cid mission. ",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-lone-warrior",
+          "name": "Lone Warrior",
+          "gs": 10,
+          "req": "Win \"Kurikara (1183)\" without forming an alliance with the Hojo clan in single player.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-fire-with-fire",
+          "name": "Fire with Fire",
+          "gs": 10,
+          "req": "Amass 10 Condottieri, 10 Genoese Crossbowmen, and 10 Bombard Cannons in the fifth Dracula mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-raging-wildfire",
+          "name": "Raging Wildfire",
+          "gs": 10,
+          "req": "Conquer Delhi at least 5 minutes before the timer expires in the fourth Tamerlane mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-numerous-as-the-grains-of-sand",
+          "name": "Numerous As the Grains of Sand",
+          "gs": 10,
+          "req": "Win the second Alaric mission while training no military units aside from infantry.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-smoke-on-the-water",
+          "name": "Smoke on the Water",
+          "gs": 10,
+          "req": "Purchase 20 Dragon Ships in \"Lake Poyang (1363)\".",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-with-the-help-of-my-sisters",
+          "name": "With the Help of My Sisters",
+          "gs": 10,
+          "req": "Amass an army of at least 100 Gbeto Warriors in the fourth Sundjata mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-an-army-marches-on-its-stomach",
+          "name": "An Army Marches on Its Stomach",
+          "gs": 10,
+          "req": "Do all secondary objectives and destroy all small bases before army marches in third Yodit mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-not-a-greek-tragedy",
+          "name": "Not a Greek Tragedy",
+          "gs": 10,
+          "req": "Win without losing any of your four heroes in the fifth Le Loi mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-pitched-battle",
+          "name": "Pitched Battle",
+          "gs": 10,
+          "req": "Successfully defend Cuzco without building any new walls or gates in the second Pachacuti mission.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-frankly-my-dear",
+          "name": "Frankly My Dear...",
+          "gs": 5,
+          "req": "Create 100 Throwing Axeman in a single match.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-kaboom",
+          "name": "Kaboom",
+          "gs": 10,
+          "req": "Kill 1,000 enemy units using Demolition Ships.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bull-s-eye",
+          "name": "Bull's Eye",
+          "gs": 10,
+          "req": "Destroy a Trebuchet with another Trebuchet.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-it-s-a-treb",
+          "name": "It's a Treb!",
+          "gs": 10,
+          "req": "Kill 25 units with Trebuchets.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-marco-polo",
+          "name": "Marco Polo",
+          "gs": 10,
+          "req": "Explore 99% of a ludicrously sized map.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-knocking-on-your-door",
+          "name": "Knocking on Your Door",
+          "gs": 5,
+          "req": "Demolish 200 buildings with Battering Rams.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sushi-lover",
+          "name": "Sushi Lover",
+          "gs": 5,
+          "req": "Build 30 Japanese Fishing Ships.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-mango-shots",
+          "name": "Mango Shots",
+          "gs": 10,
+          "req": "Kill 500 units with Mangonels.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hun-what-are-you-doing",
+          "name": "Hun, What Are You doing?",
+          "gs": 5,
+          "req": "Burn down 200 buildings with Tarkans.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-relic-hunter",
+          "name": "Relic Hunter",
+          "gs": 5,
+          "req": "Collect 100 Relics.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-pleasant-peasant",
+          "name": "Pleasant Peasant",
+          "gs": 5,
+          "req": "Build 1,000 Farms in total.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bird-shooting",
+          "name": "Bird Shooting",
+          "gs": 5,
+          "req": "Kill an enemy Scout Cavalry with your Town Center.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-karambolage",
+          "name": "Karambolage",
+          "gs": 10,
+          "req": "Spam the enemy with 500 Karambit Warriors in a single game.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-too-lame-to-tame",
+          "name": "Too Lame To Tame",
+          "gs": 5,
+          "req": "Loot 500 gold with Keshiks.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-elephantastic",
+          "name": "Elephantastic",
+          "gs": 5,
+          "req": "Train 40 War or Battle Elephants in a single game.",
+          "how": "Title Update 1 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "lords-of-the-west",
+      "title": "Lords of the West",
+      "filter_label": "Lords of the West",
+      "intro": "16 achievements / 200G.",
+      "achievements": [
+        {
+          "id": "ach-the-english-justinian",
+          "name": "The English Justinian",
+          "gs": 5,
+          "req": "Complete the Edward Longshanks campaign.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-good-the-bold-and-the-fearless",
+          "name": "The Good, the Bold, and the Fearless",
+          "gs": 5,
+          "req": "Complete the Grand Dukes of the West campaign.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-haute-culture",
+          "name": "Haute Culture",
+          "gs": 5,
+          "req": "Complete the Hautevilles campaign.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-unchivalrous-pragmatist",
+          "name": "Unchivalrous Pragmatist",
+          "gs": 20,
+          "req": "Defeat Simon the Younger's army before the baronial forces attack in \"Vain Ambition\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-throne-thief",
+          "name": "Throne Thief",
+          "gs": 20,
+          "req": "Steal the Stone of Scone in the fourth Edward Longshanks mission \"Toom Tabard\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-malleus-scotorum",
+          "name": "Malleus Scotorum",
+          "gs": 20,
+          "req": "Kill William Wallace before Robert the Bruce betrays you in \"Hammer of the Scots\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-wheels",
+          "name": "No Wheels",
+          "gs": 15,
+          "req": "Do not construct a single siege weapon in the mission \"A Kingdom Divided\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-second-hastings",
+          "name": "A Second Hastings",
+          "gs": 20,
+          "req": "Wipe out Humphrey's base before defeating Jacqueline in \"The Hook and Cod Wars\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-shut-up-la-hire",
+          "name": "Shut Up La Hire!",
+          "gs": 20,
+          "req": "Defeat the French army before capturing Joan of Arc in the mission \"The Maid Falls\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-self-made-man",
+          "name": "Self-Made Man",
+          "gs": 20,
+          "req": "Win without allying with Argyrus or Guaimar in the mission \"Guiscard Arrives\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-haute-haute-brief-candle",
+          "name": "Haute, Haute, brief candle!",
+          "gs": 10,
+          "req": "Inspire a rebellion in the second Hautevilles mission \"Roger in Sicily\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-italy-jones-and-the-first-crusade",
+          "name": "Italy Jones and the First Crusade",
+          "gs": 20,
+          "req": "Do not lose a hero in the fourth Hautevilles mission \"Bohemond in the East\".",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-burgundian-victory",
+          "name": "Burgundian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Burgundians.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sicilian-victory",
+          "name": "Sicilian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Sicilians.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-golden-spurs",
+          "name": "Golden Spurs",
+          "gs": 5,
+          "req": "Transform 50 Villagers by researching Flemish Revolution.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tour-d-italie",
+          "name": "Tour d'Italie",
+          "gs": 5,
+          "req": "Construct a Donjon and use it to train a Serjeant.",
+          "how": "Lords of the West pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "dawn-of-the-dukes",
+      "title": "Dawn of the Dukes",
+      "filter_label": "Dawn of the Dukes",
+      "intro": "16 achievements / 200G.",
+      "achievements": [
+        {
+          "id": "ach-bond-of-brothers",
+          "name": "Bond of Brothers",
+          "gs": 10,
+          "req": "Complete the Algirdas and Kestutis campaign.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tolerant-piety",
+          "name": "Tolerant Piety",
+          "gs": 15,
+          "req": "Build a Monastery or Shrine in every Lithuanian village in \"Family Affairs\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-scattered-horde",
+          "name": "Scattered Horde",
+          "gs": 15,
+          "req": "Kill all enemy commanders before defeating their hordes in \"The Tatar Yoke\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-mint-condition",
+          "name": "Mint Condition",
+          "gs": 20,
+          "req": "Deliver the Ransom Cart undamaged in \"In the Shadow of the Throne\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-star-of-the-poles",
+          "name": "Star of the Poles",
+          "gs": 10,
+          "req": "Complete the Jadwiga campaign.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-protector-of-the-realm",
+          "name": "Protector of the Realm",
+          "gs": 15,
+          "req": "Win without losing any neutral towns to Halych in \"Star of the Poles\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-baggage",
+          "name": "No Baggage",
+          "gs": 15,
+          "req": "Defeat the Crimean Tatars without building a Town Center in \"Vytautas' Crusade\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-quarter",
+          "name": "No Quarter",
+          "gs": 20,
+          "req": "Kill Ulrich von Jungingen and Nicolas von Renys in \"The Fruits of Her Labor\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-man-of-the-chalice",
+          "name": "Man of the Chalice",
+          "gs": 10,
+          "req": "Complete the Jan Zizka campaign.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-malevolent-marauder",
+          "name": "Malevolent Marauder",
+          "gs": 15,
+          "req": "Destroy all 6 Bohemian villages in \"The One-Eyed Wanderer\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-zizkov-hill",
+          "name": "Zizkov Hill",
+          "gs": 20,
+          "req": "Do not lose the Old Tower northeast of your city in \"The Golden City\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-against-all",
+          "name": "Against All",
+          "gs": 15,
+          "req": "Defeat the Crusaders in the fifth Jan Zizka mission \"The Emperor's Fury\".",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bohemian-victory",
+          "name": "Bohemian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Bohemians.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-polish-victory",
+          "name": "Polish Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Poles.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-rhapsody-of-the-bohemians",
+          "name": "Rhapsody of the Bohemians",
+          "gs": 5,
+          "req": "Train 10 Houfnices as the Bohemians.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-fast-food",
+          "name": "Fast Food",
+          "gs": 5,
+          "req": "Gather 500 food by constructing farms next to Folwarks as the Poles.",
+          "how": "Dawn of the Dukes pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "dynasties-of-india",
+      "title": "Dynasties of India",
+      "filter_label": "Dynasties of India",
+      "intro": "14 achievements / 190G.",
+      "achievements": [
+        {
+          "id": "ach-the-persian-tiger",
+          "name": "The Persian Tiger",
+          "gs": 10,
+          "req": "Complete the Babur campaign.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-never-trust-a-campaign-ai",
+          "name": "Never Trust a Campaign AI",
+          "gs": 15,
+          "req": "Ignore Kabul's offer to form a non-aggression pact in \"The Last Timurids\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-an-offer-you-khan-t-refuse",
+          "name": "An Offer You Khan't Refuse",
+          "gs": 20,
+          "req": "Convert both Alam Khan and Daulat Khan in \"The Battle of Panipat\". ",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-renovator",
+          "name": "The Renovator",
+          "gs": 15,
+          "req": "Repair all 4 Town Centers in the devastated villages in \"The Rajputs\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-like-father-like-son",
+          "name": "Like Father, Like Son",
+          "gs": 10,
+          "req": "Complete the Rajendra campaign.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-rest-for-the-wicked",
+          "name": "No Rest for the Wicked",
+          "gs": 15,
+          "req": "Defeat Mannaram and Polonnaruwa without capturing a Town Center in Rajendra #2.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-eye-of-the-tiger",
+          "name": "Eye of the Tiger",
+          "gs": 15,
+          "req": "Defeat Srivijaya, Madurai, the Chalukyan Empire and the Pirates in Rajendra 3.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-no-wonder-you-won",
+          "name": "No Wonder You Won",
+          "gs": 20,
+          "req": "Win the game before Mahipala completes his Wonder in \"Sacred Waters\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-won-t-you-take-me-by-the-hand",
+          "name": "Won't You Take Me by the Hand",
+          "gs": 10,
+          "req": "Complete the Devapala campaign.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-huna-join-me",
+          "name": "Huna Join Me?",
+          "gs": 15,
+          "req": "Convert all 3 Huna Khans in \"Renunciation\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-construction-cancellation",
+          "name": "Construction Cancellation",
+          "gs": 15,
+          "req": "Destroy the Rashtrakuta Wonder before it is completed in \"Liberation?\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-parinirvana",
+          "name": "Parinirvana",
+          "gs": 20,
+          "req": "Accumulate 100 piety points in \"Enlightenment\".",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-face-my-ratha",
+          "name": "Face My Ratha",
+          "gs": 5,
+          "req": "Train 10 Rathas as the Bengalis.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-king-of-the-seas",
+          "name": "King of the Seas",
+          "gs": 5,
+          "req": "Sink 10 enemy ships with Thirisadais as the Dravidians.",
+          "how": "Dynasties of India pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "dynasties-of-india-title-update",
+      "title": "Dynasties of India Title Update",
+      "filter_label": "Dynasties of India TU",
+      "intro": "7 achievements / 70G.",
+      "achievements": [
+        {
+          "id": "ach-raja-of-the-people",
+          "name": "Raja of the People",
+          "gs": 15,
+          "req": "Save both allied villages in \"Born of Fire\" on Hard difficulty.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hopeless-romantic",
+          "name": "Hopeless Romantic",
+          "gs": 15,
+          "req": "Win \"Hand of a Princess\" with 12+ minutes remaining on the timer.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-inspiring-poet",
+          "name": "Inspiring Poet",
+          "gs": 20,
+          "req": "Convert all Rajas before the Ghorids attack in Prithviraj #5 on Hard difficulty.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bengali-victory",
+          "name": "Bengali Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Bengalis.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-dravidian-victory",
+          "name": "Dravidian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Dravidians.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-gurjara-victory",
+          "name": "Gurjara Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Gurjaras.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-forged-in-the-heat-of-battle",
+          "name": "Forged in the Heat of Battle",
+          "gs": 5,
+          "req": "Train 10 Chakram Throwers as the Gurjaras.",
+          "how": "Dynasties of India Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "title-update-2",
+      "title": "Title Update 2",
+      "filter_label": "TU 2",
+      "intro": "10 achievements / 75G.",
+      "achievements": [
+        {
+          "id": "ach-not-just-a-militia",
+          "name": "Not Just a Militia",
+          "gs": 5,
+          "req": "Upgrade your Militia to Men-at-Arms.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-family-feudal",
+          "name": "Family Feudal",
+          "gs": 5,
+          "req": "Advance to the Feudal Age in a Campaign Scenario.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-can-i-be-frank-with-you",
+          "name": "Can I be Frank with You?",
+          "gs": 15,
+          "req": "Win the \"Tours (732)\" Co-Op Historical Battle with an AI or Human Teammate.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-challenge-accepted",
+          "name": "Challenge Accepted",
+          "gs": 5,
+          "req": "Win any Medal in any Art of War Challenge.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-going-for-the-gold",
+          "name": "Going for the Gold",
+          "gs": 10,
+          "req": "Win a Gold Medal in any Art of War Challenge.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-wingman",
+          "name": "Wingman",
+          "gs": 10,
+          "req": "Win a Skirmish or Multiplayer Game with a Human or AI Teammate.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-baby-boomer",
+          "name": "Baby Boomer",
+          "gs": 5,
+          "req": "Queue 5 Villagers at the Town Center in the Dark Age.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bull-market",
+          "name": "Bull Market",
+          "gs": 10,
+          "req": "Create a Trade Route with another Market.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bon-voyage",
+          "name": "Bon Voyage",
+          "gs": 5,
+          "req": "Turn on Auto-Scout in any Game Mode.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-prepare-for-boar",
+          "name": "Prepare for Boar!",
+          "gs": 5,
+          "req": "Research Loom at the Town Center.",
+          "how": "Title Update 2 pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "return-of-rome",
+      "title": "Return of Rome",
+      "filter_label": "Return of Rome",
+      "intro": "36 achievements / 300G.",
+      "achievements": [
+        {
+          "id": "ach-the-god-of-war",
+          "name": "The God of War",
+          "gs": 10,
+          "req": "Complete the Sargon campaign.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-not-cutting-corners",
+          "name": "Not Cutting Corners",
+          "gs": 15,
+          "req": "Subdue both Sippar and Borsippa in \"The Chosen One\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-expedited-delivery",
+          "name": "Expedited Delivery",
+          "gs": 20,
+          "req": "Bring the Artifact to each city-state before 30 minutes have elapsed in \"Divine Will\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-ur-out-of-here",
+          "name": "Ur Out of Here",
+          "gs": 15,
+          "req": "Destroy Ur's Wonder before it is completed in \"The Prophecy\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-back-to-square-one",
+          "name": "Back to Square One",
+          "gs": 10,
+          "req": "Complete the Pyrrhus campaign.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-what-would-alexander-have-done",
+          "name": "What Would Alexander Have Done?",
+          "gs": 15,
+          "req": "Win with all allied Town Centers remaining in \"A Second Alexander\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-greece-d-lightning",
+          "name": "Greece'd Lightning",
+          "gs": 15,
+          "req": "Win before Demetrius arrives in \"The Many Kings of Macedon\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-best-defense",
+          "name": "The Best Defense...",
+          "gs": 20,
+          "req": "Defeat all enemies in \"Sisyphus\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-optimus-princeps",
+          "name": "Optimus Princeps",
+          "gs": 10,
+          "req": "Complete the Trajan campaign.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-are-you-not-entertained",
+          "name": "Are You Not Entertained?",
+          "gs": 15,
+          "req": "Win \"Legates and Legions\" in less than 10 minutes.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-am-legion",
+          "name": "I Am Legion",
+          "gs": 15,
+          "req": "Defeat the Dacian Army in \"Heads Will Roll\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-you-have-no-power-here",
+          "name": "You Have No Power Here!",
+          "gs": 20,
+          "req": "Lose less than 5 units to conversion in \"An Old Enemy\".",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-roman-victory",
+          "name": "Roman Victory",
+          "gs": 5,
+          "req": "Win a game as the Romans.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-assyrian-victory",
+          "name": "Assyrian Victory",
+          "gs": 5,
+          "req": "Win a game as the Assyrians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-babylonian-victory",
+          "name": "Babylonian Victory",
+          "gs": 5,
+          "req": "Win a game as the Babylonians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-carthaginian-victory",
+          "name": "Carthaginian Victory",
+          "gs": 5,
+          "req": "Win a game as the Carthaginians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-choson-victory",
+          "name": "Choson Victory",
+          "gs": 5,
+          "req": "Win a game as the Choson in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-egyptian-victory",
+          "name": "Egyptian Victory",
+          "gs": 5,
+          "req": "Win a game as the Egyptians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-greek-victory",
+          "name": "Greek Victory",
+          "gs": 5,
+          "req": "Win a game as the Greeks in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hittite-victory",
+          "name": "Hittite Victory",
+          "gs": 5,
+          "req": "Win a game as the Hittites in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-lac-viet-victory",
+          "name": "Lac Viet Victory",
+          "gs": 5,
+          "req": "Win a game as the Lac Viet in Return of Rome",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-macedonian-victory",
+          "name": "Macedonian Victory",
+          "gs": 5,
+          "req": "Win a game as the Macedonians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-minoan-victory",
+          "name": "Minoan Victory",
+          "gs": 5,
+          "req": "Win a game as the Minoans in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-palmyran-victory",
+          "name": "Palmyran Victory",
+          "gs": 5,
+          "req": "Win a game as the Palmyrans in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-persian-victory-2",
+          "name": "Persian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Persians.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-phoenician-victory",
+          "name": "Phoenician Victory",
+          "gs": 5,
+          "req": "Win a game as the Phoenicians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-roman-victory-2",
+          "name": "Roman Victory",
+          "gs": 5,
+          "req": "Win a game as the Romans in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-shang-victory",
+          "name": "Shang Victory",
+          "gs": 5,
+          "req": "Win a game as the Shang in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sumerian-victory",
+          "name": "Sumerian Victory",
+          "gs": 5,
+          "req": "Win a game as the Sumerians in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-yamato-victory",
+          "name": "Yamato Victory",
+          "gs": 5,
+          "req": "Win a game as the Yamato in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-ride-for-ruin",
+          "name": "Ride for Ruin!",
+          "gs": 5,
+          "req": "Kill 15 units with Scouts in the Tool Age in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-calm-cool-and-collected",
+          "name": "Calm, Cool, and Collected",
+          "gs": 5,
+          "req": "Win 3 games in a row in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-agile-as-a-sparrow",
+          "name": "Agile as a Sparrow",
+          "gs": 5,
+          "req": "Win a game without losing a single unit in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-wonder-why-i-did-that",
+          "name": "I Wonder Why I Did That?",
+          "gs": 5,
+          "req": "Win a game by constructing a Wonder in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-forged-in-iron",
+          "name": "Forged in Iron",
+          "gs": 5,
+          "req": "Reach the Iron Age before 20 minutes of game time have elapsed in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-chariotable-numbers",
+          "name": "Chariotable Numbers",
+          "gs": 5,
+          "req": "Train 60 Chariot Archers in Return of Rome.",
+          "how": "Return of Rome pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "return-of-rome-new-campaigns",
+      "title": "Return of Rome New Campaigns",
+      "filter_label": "Return of Rome New Campa",
+      "intro": "4 achievements / 20G.",
+      "achievements": [
+        {
+          "id": "ach-builder-of-civilizations",
+          "name": "Builder of Civilizations",
+          "gs": 5,
+          "req": "Complete the Ascent of Egypt campaign.",
+          "how": "Return of Rome New Campaigns pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tactical-retreat",
+          "name": "Tactical Retreat",
+          "gs": 5,
+          "req": "Complete The First Punic War campaign.",
+          "how": "Return of Rome New Campaigns pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-philhellene",
+          "name": "Philhellene",
+          "gs": 5,
+          "req": "Complete the Glory of Greece campaign.",
+          "how": "Return of Rome New Campaigns pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-law-maker",
+          "name": "Law Maker",
+          "gs": 5,
+          "req": "Complete the Voices of Babylon campaign",
+          "how": "Return of Rome New Campaigns pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-mountain-royals",
+      "title": "The Mountain Royals",
+      "filter_label": "The Mountain Royals",
+      "intro": "14 achievements / 70G.",
+      "achievements": [
+        {
+          "id": "ach-call-me-ismail",
+          "name": "Call Me Ismail",
+          "gs": 5,
+          "req": "Complete the Ismail campaign.",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sneak-attack",
+          "name": "Sneak Attack",
+          "gs": 5,
+          "req": "Kill Farrukh Yasar before he reaches his fortress in \"The Red Hats\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-landslide-election",
+          "name": "Landslide Election",
+          "gs": 5,
+          "req": "Capture all Tabriz noblemen in \"Road to Royalty\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-ain-t-fraid-of-no-guns",
+          "name": "I Ain't 'Fraid of No Guns",
+          "gs": 5,
+          "req": "Defeat the Ottomans in \"Khata'i\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-lord-of-the-mountains",
+          "name": "Lord of the Mountains",
+          "gs": 5,
+          "req": "Complete the Thoros the Great campaign.",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bounty-hunter",
+          "name": "Bounty Hunter",
+          "gs": 5,
+          "req": "Convert at least three Byzantine generals in \"The Emperor's Revenge\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-raiding-party",
+          "name": "Raiding Party!",
+          "gs": 5,
+          "req": "Defeat all enemy Cypriot players in \"Bloody Crestwaves\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-church-sanctuary",
+          "name": "Church Sanctuary",
+          "gs": 5,
+          "req": "Do not lose any Tarsos Villagers in \"Of Turncoats and Traitors\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-georgia-on-my-mind",
+          "name": "Georgia On My Mind",
+          "gs": 5,
+          "req": "Complete the Tamar campaign.",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-game-s-over-yury",
+          "name": "Game's Over Yury",
+          "gs": 5,
+          "req": "Defeat Yury before the end of the siege in \"Yury's Revenge\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-auntie-dearest",
+          "name": "Auntie Dearest",
+          "gs": 5,
+          "req": "Ensure Alexios completes his Wonder in \"Tamar the Builder\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-alexandra-the-great",
+          "name": "Alexandra the Great",
+          "gs": 5,
+          "req": "Complete all side-quests in \"The Queen in the Panther's Skin\".",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-armenian-victory",
+          "name": "Armenian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Armenians.",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-georgian-victory",
+          "name": "Georgian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Georgians.",
+          "how": "The Mountain Royals pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "victors-and-vanquished",
+      "title": "Victors and Vanquished",
+      "filter_label": "Victors and Vanquished",
+      "intro": "20 achievements / 200G.",
+      "achievements": [
+        {
+          "id": "ach-heroes-and-villains",
+          "name": "Heroes and Villains",
+          "gs": 30,
+          "req": "Complete all Victors and Vanquished scenarios on any difficulty.",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-lost-vikings",
+          "name": "Lost Vikings",
+          "gs": 10,
+          "req": "Find three lost Vikings in \"Finehair (870)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-old-fashioned-way",
+          "name": "The Old-fashioned Way",
+          "gs": 5,
+          "req": "Win without constructing a Trebuchet in \"Stephen (1135)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-daimyo-of-the-nine-provinces",
+          "name": "Daimyo of the Nine Provinces",
+          "gs": 10,
+          "req": "Defeat the Shogun and conquer all Nine Provinces by 1600 CE in \"Shimazu (1545)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-plebeian-preserver",
+          "name": "Plebeian Preserver",
+          "gs": 10,
+          "req": "Do not lose a Villager in \"Constantine XI (1453).\"",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-vandalized",
+          "name": "Vandalized",
+          "gs": 10,
+          "req": "Sack Rome by 455 CE in \"Gaiseric (406)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-united-we-fall",
+          "name": "United We Fall",
+          "gs": 10,
+          "req": "Obtain four allies before the Mongols arrive in \"Mstislav (1203)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-age-of-vikings",
+          "name": "Age of Vikings",
+          "gs": 5,
+          "req": "Find all Viking heroes in \"Ironside (859)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-generational-ambitions",
+          "name": "Generational Ambitions",
+          "gs": 5,
+          "req": "Achieve all of a leader's ambitions in \"Seljuk (985)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-bread-and-circuses",
+          "name": "Bread and Circuses",
+          "gs": 5,
+          "req": "Support the winning chariot team in \"Komnenos (1081)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-galleon-bling",
+          "name": "Galleon Bling",
+          "gs": 5,
+          "req": "Capture a Spanish Galleon in \"Drake (1572)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-so-epic",
+          "name": "So Epic",
+          "gs": 20,
+          "req": "Complete all 50 Saga objectives in \"Ragnar (850)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-civis-romanus",
+          "name": "Civis Romanus",
+          "gs": 10,
+          "req": "Do not lose a city in \"Vortigern (440)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-seeds-of-their-own-destruction",
+          "name": "Seeds of Their Own Destruction",
+          "gs": 10,
+          "req": "Win \"Vortigern (440)\" after recruiting Saxon Foederati twelve times.",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-most-convenient-death",
+          "name": "A Most Convenient Death",
+          "gs": 5,
+          "req": "Ensure Carloman dies in \"Charlemagne (768).\"",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-faster-than-a-speeding-cannonball",
+          "name": "Faster Than a Speeding Cannonball",
+          "gs": 10,
+          "req": "Kill Constantine XI and capture the Hagia Sophia before 15 May 1453 in \"Fetih (1453)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-trust-no-one",
+          "name": "Trust No One",
+          "gs": 10,
+          "req": "Win \"Robert (921)\" by attacking and defeating all dukes and the King of the Franks.",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-coup-d-tat",
+          "name": "Coup D'état",
+          "gs": 10,
+          "req": "Win \"Robert (921)\" by gaining the support of at least three dukes.",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-saxon-revenge",
+          "name": "Saxon Revenge",
+          "gs": 10,
+          "req": "Defeat West Francia in \"Otto (936)\".",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-shogun",
+          "name": "Shogun",
+          "gs": 10,
+          "req": "Win \"Nobunaga (1551)\" on Hard difficulty with any faction.",
+          "how": "Victors and Vanquished pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "chronicles-battle-for-greece",
+      "title": "Chronicles: Battle for Greece",
+      "filter_label": "Chronicles: Battle for G",
+      "intro": "26 achievements / 310G.",
+      "achievements": [
+        {
+          "id": "ach-nemesis",
+          "name": "Nemesis",
+          "gs": 5,
+          "req": "Finish the entire Chronicles: Battle for Greece campaign.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-enter-the-epic",
+          "name": "Enter the Epic",
+          "gs": 5,
+          "req": "Complete \"Prologue: Gates of the Gods\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-leader-of-men",
+          "name": "Leader of Men",
+          "gs": 5,
+          "req": "Attain all available aura upgrades in the Battle for Greece campaign.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-fight-in-the-shade",
+          "name": "Fight in the Shade",
+          "gs": 15,
+          "req": "Survive at Thermopylae for 5 minutes after completing the main objective in \"The Hot Gates\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-first-citizen",
+          "name": "First Citizen",
+          "gs": 15,
+          "req": "Complete \"Within the Long Walls\" without your favor ever dropping below 50.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-all-accounted-for",
+          "name": "All Accounted For",
+          "gs": 15,
+          "req": "Do not lose a single resource cart in \"Greeks Bearing Gifts\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-suitable-satrap",
+          "name": "A Suitable Satrap",
+          "gs": 15,
+          "req": "Complete \"The Ionian Revolt\" without Aristagoras ever holding more than four towns simultaneously.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-friend-of-artemisia",
+          "name": "Friend of Artemisia",
+          "gs": 15,
+          "req": "Assist Artemisia in both \"Chasing Smoke\" and \"Earth and Water\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-great-king-s-wrath",
+          "name": "The Great King's Wrath",
+          "gs": 15,
+          "req": "Defeat all enemy players in \"Earth and Water\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-marathonomachos",
+          "name": "Marathonomachos",
+          "gs": 20,
+          "req": "Find and complete all quests in \"The Battle of Marathon\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-admirable-admiral",
+          "name": "Admirable Admiral",
+          "gs": 15,
+          "req": "Research all naval technologies in \"Raise the Sails\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-thundering-zeus",
+          "name": "Thundering Zeus!",
+          "gs": 20,
+          "req": "Do not lose a single Market or Port in Byzantium during \"Wrath of the Regent\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-friend-of-the-helots",
+          "name": "Friend of the Helots",
+          "gs": 15,
+          "req": "Complete \"Pyres on the Coast\" without looting any Messenian tombs.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tomb-raider",
+          "name": "Tomb Raider",
+          "gs": 15,
+          "req": "Complete \"Pyres on the Coast\" after looting every Messenian tomb.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sack-and-burn",
+          "name": "Sack and Burn",
+          "gs": 15,
+          "req": "Loot Notium, Priene, and the three cities specified by Cyrus in \"Blood and Gold\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-crisis-management",
+          "name": "Crisis Management",
+          "gs": 15,
+          "req": "Complete \"The Fruits of Empire\" without demanding medium or high tribute.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-blockade-breaker",
+          "name": "Blockade Breaker",
+          "gs": 15,
+          "req": "Destroy both naval blockades in \"Divine Salamis\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-philolacon",
+          "name": "Philolacon",
+          "gs": 15,
+          "req": "Give a relic to the Spartans in both \"Across the Wine-Dark Sea\" and \"Wrath of the Regent\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-reject-the-regent",
+          "name": "Reject the Regent",
+          "gs": 15,
+          "req": "Give a relic to Salamis in \"Across the Wine-Dark Sea\" and to Polycritus in \"Wrath of the Regent\".",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-combined-arms",
+          "name": "Combined Arms",
+          "gs": 15,
+          "req": "Complete \"The Fall of Athens\" without researching any special infantry technologies.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-by-ahuramazda-s-grace",
+          "name": "By Ahuramazda's Grace",
+          "gs": 5,
+          "req": "Research an Achaemenid Town Center upgrade.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-political-animal",
+          "name": "Political Animal",
+          "gs": 5,
+          "req": "Change your policy as the Athenians.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-promachos",
+          "name": "Promachos",
+          "gs": 5,
+          "req": "Kill 10 enemy units with a Spartan Polemarch.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-achaemenid-victory",
+          "name": "Achaemenid Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Achaemenid in Chronicles: Battle for Greece.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-athenian-victory",
+          "name": "Athenian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Athenians in Chronicles: Battle for Greece.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-spartan-victory",
+          "name": "Spartan Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Spartans in Chronicles: Battle for Greece.",
+          "how": "Chronicles: Battle for Greece pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "victors-and-vanquished-title-update",
+      "title": "Victors and Vanquished Title Update",
+      "filter_label": "Victors and Vanquished T",
+      "intro": "1 achievements / 10G.",
+      "achievements": [
+        {
+          "id": "ach-but-it-s-provocative",
+          "name": "But It's Provocative",
+          "gs": 10,
+          "req": "Provoke Fu Jian before he is ready in \"Xie An (383)\".",
+          "how": "Victors and Vanquished Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-three-kingdoms",
+      "title": "The Three Kingdoms",
+      "filter_label": "The Three Kingdoms",
+      "intro": "28 achievements / 260G.",
+      "achievements": [
+        {
+          "id": "ach-wei-victory",
+          "name": "Wei Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Wei.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-shu-victory",
+          "name": "Shu Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Shu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-wu-victory",
+          "name": "Wu Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Wu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-imperial-uncle",
+          "name": "The Imperial Uncle",
+          "gs": 10,
+          "req": "Complete the Liu Bei campaign.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-a-hero-comes-he-gains-renown",
+          "name": "A Hero Comes; He Gains Renown",
+          "gs": 15,
+          "req": "Use one of your heroes' active abilities in Liu Bei 1.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-awaken-the-dragon",
+          "name": "Awaken the Dragon",
+          "gs": 15,
+          "req": "Deploy Zhuge Liang's fire trap in Liu Bei 3.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-man-of-the-people",
+          "name": "Man of the People",
+          "gs": 20,
+          "req": "Bring all Civilian Carriages to Sun Quan in Liu Bei 4.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hero-of-chaos",
+          "name": "Hero of Chaos",
+          "gs": 10,
+          "req": "Complete the Cao Cao campaign.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-horses-for-courses",
+          "name": "Horses for Courses",
+          "gs": 15,
+          "req": "Train no military units aside from mounted units in Cao Cao 1.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-like-taking-candy-from-a-baby",
+          "name": "Like Taking Candy From A Baby",
+          "gs": 15,
+          "req": "Take Ye before defeating any of the brothers in Cao Cao 4.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-do-not-pursue-l-bu",
+          "name": "Do Not Pursue Lü Bu",
+          "gs": 20,
+          "req": "Defeat Lü Bu before 20 minutes have elapsed in Cao Cao 2.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-king-of-the-southlands",
+          "name": "King of the Southlands",
+          "gs": 10,
+          "req": "Complete the Sun Clan campaign.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-tiger-of-jiangdong",
+          "name": "The Tiger of Jiangdong",
+          "gs": 15,
+          "req": "Defeat Dong Zhuo's Raiders in Sun Clan 1.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-little-conqueror",
+          "name": "The Little Conqueror",
+          "gs": 15,
+          "req": "Defeat the White Tiger in Sun Clan 3.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-am-coming-for-you-liu-biao",
+          "name": "I Am Coming For You, Liu Biao",
+          "gs": 20,
+          "req": "Capture all Castles in Sun Clan 4.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-drive-by-barrage",
+          "name": "Drive-By Barrage",
+          "gs": 5,
+          "req": "Build 20 War Chariots as the Shu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-shu-ing-enemies",
+          "name": "Shu'ing Enemies",
+          "gs": 5,
+          "req": "Kill 50 units with White Feather Guards as the Shu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-time-for-a-raise",
+          "name": "Time for a Raise",
+          "gs": 5,
+          "req": "Fully promote 10 Tiger Cavalry as the Wei.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-wei-march-on-our-stomachs",
+          "name": "Wei March on Our Stomachs",
+          "gs": 5,
+          "req": "Generate 5000 food with Tuntian as the Wei.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-acid-rain",
+          "name": "Acid Rain",
+          "gs": 5,
+          "req": "Destroy 20 buildings with Fire Archers as the Wu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-dare-to-die",
+          "name": "Dare to Die",
+          "gs": 5,
+          "req": "Re-equip 20 shields with Jian Swordsmen as the Wu.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-jurchens-victory",
+          "name": "Jurchens Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Jurchens.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-khitans-victory",
+          "name": "Khitans Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Khitans.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-m-on-fire",
+          "name": "I'm On Fire...",
+          "gs": 5,
+          "req": "Kill 50 units with Fire Lancers' charged attacks.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-am-the-storm",
+          "name": "I Am the Storm",
+          "gs": 5,
+          "req": "Do 10000 damage with Grenadiers or Rocket Carts with Thunderclap Bombs.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-steppe-people",
+          "name": "Steppe People",
+          "gs": 5,
+          "req": "Build 50 Pastures as the Khitans.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-iron-army",
+          "name": "Iron Army",
+          "gs": 5,
+          "req": "Block 100 attacks with Iron Pagodas as the Jurchens.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-medieval-slasher",
+          "name": "Medieval Slasher",
+          "gs": 5,
+          "req": "Kill 50 units with Liao Daos as the Khitans.",
+          "how": "The Three Kingdoms pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-three-kingdoms-title-update",
+      "title": "The Three Kingdoms Title Update",
+      "filter_label": "The Three Kingdoms TU",
+      "intro": "1 achievements / 5G.",
+      "achievements": [
+        {
+          "id": "ach-fireworks-show",
+          "name": "Fireworks Show",
+          "gs": 5,
+          "req": "Fire 100 projectiles with Rocket Carts.",
+          "how": "The Three Kingdoms Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "chronicles-alexander-the-great",
+      "title": "Chronicles: Alexander the Great",
+      "filter_label": "Chronicles: Alexander th",
+      "intro": "13 achievements / 120G.",
+      "achievements": [
+        {
+          "id": "ach-the-great",
+          "name": "The Great",
+          "gs": 20,
+          "req": "Finish the entire Chronicles: Alexander the Great campaign.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-more-danger-more-glory",
+          "name": "More Danger, More Glory",
+          "gs": 5,
+          "req": "Always side with Cleitus in \"Let the Prince Decide\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-basileus",
+          "name": "Basileus",
+          "gs": 10,
+          "req": "Reach 100 Legitimacy in \"Right to Rule\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-blood-in-the-streets",
+          "name": "Blood in the Streets",
+          "gs": 15,
+          "req": "In \"Woe unto Thebes\", capture all four Theban landmarks as Alexander in under 25 minutes.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-supply-surplus",
+          "name": "Supply Surplus",
+          "gs": 5,
+          "req": "Gather the required resources in under 25 minutes in \"The Cillician Gates\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-alexandria-eschate",
+          "name": "Alexandria Eschate",
+          "gs": 5,
+          "req": "Fully upgrade every district in \"The City at the End of the World\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-amphibious-assault",
+          "name": "Amphibious Assault",
+          "gs": 10,
+          "req": "In \"The Battle of the Hydaspes\", hold every landing zone simultaneously.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-chokehold",
+          "name": "Chokehold",
+          "gs": 10,
+          "req": "Complete \"No Escape\" without allowing more than half of the specified number of Cathaeans to escape.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-indica",
+          "name": "Indica",
+          "gs": 10,
+          "req": "Complete the Indica (discover all events) and gather all treasures in \"A Voyage of Discovery\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-sing-goddess-the-wrath-of-alexander",
+          "name": "Sing, Goddess, the Wrath of Alexander",
+          "gs": 15,
+          "req": "Defeat all 4 Cossaean Tribes in \"Wrath\".",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-macedonian-victory-chronicles",
+          "name": "Macedonian Victory (Chronicles)",
+          "gs": 5,
+          "req": "Win a game playing as the Macedonians in Chronicles: Alexander the Great.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-thracian-victory",
+          "name": "Thracian Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Thracians.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-puru-victory",
+          "name": "Puru Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Puru.",
+          "how": "Chronicles: Alexander the Great pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-last-chieftains",
+      "title": "The Last Chieftains",
+      "filter_label": "The Last Chieftains",
+      "intro": "13 achievements / 155G.",
+      "achievements": [
+        {
+          "id": "ach-chile-con-carnage",
+          "name": "Chile Con Carnage",
+          "gs": 10,
+          "req": "Complete the Lautaro campaign.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-homeland-insecurity",
+          "name": "Homeland Insecurity",
+          "gs": 15,
+          "req": "Always have at least three allied villages under your control in \"Gods of Death and Terror\".",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-our-little-ponies",
+          "name": "Our Little Ponies",
+          "gs": 15,
+          "req": "Bring all 25 horses to the allied corral in \"The Battle of Tucapel.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-golden-paths",
+          "name": "Golden Paths",
+          "gs": 10,
+          "req": "Complete the El Dorado campaign",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-one-does-not-simply-take-iraca",
+          "name": "One Does Not Simply Take Iraca",
+          "gs": 20,
+          "req": "Do not allow your enemy to ever win the state of Iraca over to their side in \"Zipa and Zaque.\"",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-expedition-impossible",
+          "name": "Expedition Impossible",
+          "gs": 20,
+          "req": "Defeat Quesada's and Federmann's expeditions in \"The Golden King\" before the timer runs out.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-warden-of-the-jungle",
+          "name": "Warden of the Jungle",
+          "gs": 10,
+          "req": "Complete the Arariboia campaign.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-dynamite-deluxe",
+          "name": "Dynamite Deluxe",
+          "gs": 15,
+          "req": "Find and blow up all gunpowder barrels in \"Up in Smoke\".",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tupi-or-not-tupi",
+          "name": "Tupi or not Tupi",
+          "gs": 20,
+          "req": "Win the mission \"Exodus\" without losing more than 3 refugee carts.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-mapuche-victory",
+          "name": "Mapuche Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Mapuche.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-muisca-victory",
+          "name": "Muisca Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Muisca.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-tupi-victory",
+          "name": "Tupi Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Tupi.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-surveillance-network",
+          "name": "Surveillance Network",
+          "gs": 5,
+          "req": "Construct 10 Outposts with Champi Warriors.",
+          "how": "The Last Chieftains pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-viking-sagas",
+      "title": "The Viking Sagas",
+      "filter_label": "The Viking Sagas",
+      "intro": "12 achievements / 150G.",
+      "achievements": [
+        {
+          "id": "ach-the-hero-s-journey",
+          "name": "The Hero's Journey",
+          "gs": 10,
+          "req": "Complete The Exiled Prince Campaign.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-the-stuff-of-legend",
+          "name": "The Stuff of Legend",
+          "gs": 15,
+          "req": "Complete every side quest related to defeating a Sicilian town in \"Death's Handmaid\".",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-gettin-the-gang-back-together",
+          "name": "Gettin' the Gang Back Together",
+          "gs": 20,
+          "req": "Find all Varangian soldiers scattered throughout Constantinople in \"The Warrior Who Fed the Wolves\".",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-horned-helmet-tyrant",
+          "name": "Horned Helmet Tyrant",
+          "gs": 10,
+          "req": "Complete The Hard Ruler Campaign.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-leave-magnus-alone",
+          "name": "Leave Magnus Alone!!",
+          "gs": 15,
+          "req": "Do not allow the enemy to destroy a single allied Dock in \"Through the Slaughter-Reeds\".",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-i-m-your-god-now",
+          "name": "I'm Your God Now",
+          "gs": 20,
+          "req": "Pacify at least 2 jarldoms by placing a Relic in their Monasteries in \"The Wayward Men of Norway\".",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-seven-feet-of-english-ground",
+          "name": "Seven Feet of English Ground",
+          "gs": 10,
+          "req": "Complete The Last Viking Campaign.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-get-out-of-my-swamp",
+          "name": "Get Out Of My Swamp!",
+          "gs": 15,
+          "req": "Do not allow the enemy to ever capture the Monument in Riccall in \"Fulford Gate\".",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-hoardrada",
+          "name": "Hoardrada",
+          "gs": 20,
+          "req": "Win \"The Battle of Stamford Bridge\" with all legendary items collected.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-saxons-victory",
+          "name": "Saxons Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Saxons.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-varangians-victory",
+          "name": "Varangians Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Varangians.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        },
+        {
+          "id": "ach-danes-victory",
+          "name": "Danes Victory",
+          "gs": 5,
+          "req": "Win a game playing as the Danes.",
+          "how": "The Viking Sagas pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    },
+    {
+      "id": "the-viking-sagas-title-update",
+      "title": "The Viking Sagas Title Update",
+      "filter_label": "The Viking Sagas TU",
+      "intro": "1 achievements / 5G.",
+      "achievements": [
+        {
+          "id": "ach-murder-for-hire",
+          "name": "Murder for Hire",
+          "gs": 5,
+          "req": "Accumulate 10000 gold using Varangian Guards.",
+          "how": "The Viking Sagas Title Update pack. Requirement as listed; see the linked TrueAchievements guides for mission specifics."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Xbox Game Studios",
+    "developer": "World's Edge, Forgotten Empires",
+    "release": "14 November 2019 (Windows), 31 January 2023 (Xbox)",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Online multiplayer",
+      "Online co-op"
+    ],
+    "completion": "150-200 hours (base game)",
+    "notes": [
+      "On Game Pass (Xbox and PC) as of Dec 2026. Dated snapshot 30 December 2026: new expansions add achievements."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.40318.13991012152837663.1297136a-f273-41f1-947f-59044c848c55.f4593f31-dd4c-4ede-850a-bed086930be1?q=90&w=850&h=478",
+    "credit": "Xbox Game Studios",
+    "source": "Xbox store"
+  }
+}
