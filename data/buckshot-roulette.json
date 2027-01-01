@@ -1,0 +1,184 @@
+{
+  "slug": "buckshot-roulette",
+  "title": "Buckshot Roulette",
+  "tagline": "Shotgun roulette against the Dealer. Short list, brutal RNG tail.",
+  "windows": "shared",
+  "order_note": "Most of the list falls out of a few story runs plus Double or Nothing starts. The tail is RNG: 1000K and Know When To Quit need the same million-plus climb with opposite endings, so they take separate runs, and Full House needs all nine items on one table. Count shells on every load; that is the only real skill lever.",
+  "scope_note": "Full Xbox list: 16 achievements / 1,000G, shared between console and Windows through Xbox Play Anywhere and Game Pass. The 140K and Know When To Quit unlock bugs were fixed in the July 2026 update. Route notes paraphrased from the linked sources.",
+  "total_count": 16,
+  "total_gs": 1000,
+  "storage_key": "buckshot-roulette-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Buckshot-Roulette/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/1960998926/buckshot-roulette"
+    }
+  ],
+  "sections": [
+    {
+      "id": "story",
+      "title": "Story mode",
+      "filter_label": "Story",
+      "intro": "Waiver, nightclub, three rounds, item stunts.",
+      "achievements": [
+        {
+          "id": "ach-name-taken",
+          "name": "Name Taken",
+          "gs": 50,
+          "req": "Deicide.",
+          "how": "Sign the waiver as GOD (or Dealer); the name is refused and the achievement pops."
+        },
+        {
+          "id": "ach-soak-it-in",
+          "name": "Soak It In",
+          "gs": 50,
+          "req": "Listen to the music in the nightclub for over a minute.",
+          "how": "Wait in the nightclub before entering the back room."
+        },
+        {
+          "id": "ach-high-rollers",
+          "name": "High Rollers",
+          "gs": 50,
+          "req": "Check the leaderboard.",
+          "how": "Open the leaderboard once."
+        },
+        {
+          "id": "ach-70k",
+          "name": "70K",
+          "gs": 100,
+          "req": "Beat the game.",
+          "how": "Win all three story rounds against the Dealer."
+        },
+        {
+          "id": "ach-bronze-gates",
+          "name": "Bronze Gates",
+          "gs": 50,
+          "req": "Lose, and die on the third round on Story Mode.",
+          "how": "Reach round three, then deliberately lose."
+        },
+        {
+          "id": "ach-coin-flip",
+          "name": "Coin Flip",
+          "gs": 50,
+          "req": "Successfully shoot yourself with a blank, facing 50/50 odds.",
+          "how": "When exactly one live and one blank remain, shoot yourself and hope."
+        },
+        {
+          "id": "ach-why",
+          "name": "Why?",
+          "gs": 50,
+          "req": "Uncover a live round with the magnifier and shoot yourself.",
+          "how": "Magnifier shows live, shoot yourself anyway. Do it at full health."
+        },
+        {
+          "id": "ach-going-out-with-style",
+          "name": "Going Out With Style!",
+          "gs": 50,
+          "req": "Uncover a live round with the magnifier, then use the saw and shoot yourself.",
+          "how": "Magnifier, saw, then yourself. Death is fine, style is the point."
+        },
+        {
+          "id": "ach-digita-orava-and-koni",
+          "name": "Digita, Orava and Koni",
+          "gs": 50,
+          "req": "Use the Beer, Cigarette Pack, and Expired Medicine, all in 1 turn.",
+          "how": "Hoard all three items, use them in one turn before shooting."
+        }
+      ]
+    },
+    {
+      "id": "double-or-nothing",
+      "title": "Double or Nothing",
+      "filter_label": "Double or Nothing",
+      "intro": "Pills, cash-outs, the million climbs, Full House.",
+      "achievements": [
+        {
+          "id": "ach-chasing-losses",
+          "name": "Chasing Losses",
+          "gs": 50,
+          "req": "Consume the 'Double or Nothing' pills.",
+          "how": "After beating story, take the pills in the bathroom."
+        },
+        {
+          "id": "ach-overdose",
+          "name": "Overdose",
+          "gs": 50,
+          "req": "Start the 'Double or Nothing' mode 10 times.",
+          "how": "Ten separate pill starts.",
+          "counter": {
+            "group": "don-starts",
+            "label": "Double or Nothing starts",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-nope",
+          "name": "Nope!",
+          "gs": 50,
+          "req": "Cash out immediately in 'Double or Nothing'.",
+          "how": "Win the first block, cash out at the first offer."
+        },
+        {
+          "id": "ach-140k",
+          "name": "140K",
+          "gs": 100,
+          "req": "Double your earnings in 'Double or Nothing' and win.",
+          "how": "Accept one double, win the next block, cash out."
+        },
+        {
+          "id": "ach-1000k",
+          "name": "1000K",
+          "gs": 100,
+          "req": "Cash out over $1,000,000 in 'Double or Nothing'.",
+          "how": "Keep doubling past a million, then cash out. Count shells every load."
+        },
+        {
+          "id": "ach-know-when-to-quit",
+          "name": "Know When To Quit",
+          "gs": 100,
+          "req": "Lose more than 1000K in 'Double or Nothing'.",
+          "how": "Separate run from 1000K: pass a million, accept the double, then die."
+        },
+        {
+          "id": "ach-full-house",
+          "name": "Full House",
+          "gs": 50,
+          "req": "Use all items in a single turn in 'Double or Nothing'.",
+          "how": "All nine item types in one turn, stealing with Adrenaline counts. Pure RNG, reset until the table cooperates."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "CRITICAL REFLEX",
+    "developer": "Mike Klubnika",
+    "release": "8 July 2026 (Xbox)",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Simulation",
+      "Horror"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Xbox Game Pass",
+      "PC Game Pass"
+    ],
+    "completion": "8-10 hours",
+    "notes": [
+      "On Xbox and PC Game Pass as of January 2027."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.53110.14572562994901136.49cdcd3b-62a2-4cc7-977e-e23a6d5ae650.0e70da86-249b-4d95-8d23-2db11eab68ac?q=90&w=850&h=478",
+    "credit": "CRITICAL REFLEX",
+    "source": "Xbox store"
+  }
+}

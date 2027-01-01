@@ -37,8 +37,8 @@ visitor starts on All. Platform icons name the tracked list: a
 gamepad for a console list, a Windows logo for a Windows list,
 both when one list is earnable on both. Separate console and
 Windows stacks get separate trackers. The footer totals the
-whole library (currently: 51 games · 2,802 achievements ·
-70,775G) and links to this repo. The site is an installable PWA
+whole library (currently: 52 games · 2,818 achievements ·
+71,775G) and links to this repo. The site is an installable PWA
 and works offline after the first visit.
 
 Each game page has a Gamerscore progress bar, a Game
@@ -143,7 +143,8 @@ committed rather than built on deploy.
 | Minecraft (Console / Windows / Android / iOS) | 133 each | 2,980G each | Separate stack per platform, dated snapshot Dec 2026 |
 | FINAL FANTASY II | 27 | 1,000G | Pixel Remaster, shared Play Anywhere list |
 | Terminull Brigade | 32 | 1,000G | Shared Play Anywhere list; servers close 30 Mar 2027 |
-| **Total** | **2,802** | **70,775G** | |
+| Buckshot Roulette | 16 | 1,000G | Shared Play Anywhere list, Game Pass |
+| **Total** | **2,818** | **71,775G** | |
 
 ## Prerequisites
 
