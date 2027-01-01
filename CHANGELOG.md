@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Terminull Brigade added (32 achievements / 1,000G, shared
+  Play Anywhere list; server shutdown 30 March 2027 flagged).
 - FINAL FANTASY II added (27 achievements / 1,000G, shared
   Play Anywhere list).
 - Minecraft added as four platform stacks (Console, Windows,

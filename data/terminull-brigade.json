@@ -1,0 +1,407 @@
+{
+  "slug": "terminull-brigade",
+  "title": "Terminull Brigade",
+  "tagline": "Free-to-play co-op roguelike shooter. Servers close 30 March 2027.",
+  "windows": "shared",
+  "order_note": "Servers shut down 30 March 2027 and every achievement becomes unobtainable, so treat this as a deadline grind: account level 40, 200 boss kills, 100 legendary relics, and both difficulty 10 clears are the long poles. Three achievements need co-op or friends (Social Newcomer, Social Celebrity, Teamwork), so line up partners early while matchmaking still lives.",
+  "scope_note": "Full Xbox list: 32 achievements / 1,000G, shared between console and Windows through Xbox Play Anywhere. Online-only free-to-play game; shutdown announced for 30 March 2027. Route notes paraphrased from the linked sources.",
+  "total_count": 32,
+  "total_gs": 1000,
+  "storage_key": "terminull-brigade-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Terminull-Brigade/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/2040514027/terminull-brigade"
+    }
+  ],
+  "sections": [
+    {
+      "id": "progression",
+      "title": "Progression",
+      "filter_label": "Progression",
+      "intro": "Account, proficiency, talents, perks.",
+      "achievements": [
+        {
+          "id": "ach-new-to-virtrealis",
+          "name": "New To Virtrealis",
+          "gs": 10,
+          "req": "Account level reaches level 5.",
+          "how": "Early account levels from completing worlds."
+        },
+        {
+          "id": "ach-practice-makes-perfect",
+          "name": "Practice Makes Perfect",
+          "gs": 50,
+          "req": "Account level reaches level 40.",
+          "how": "The long account grind; daily/weekly tasks speed it.",
+          "counter": {
+            "group": "account-level",
+            "label": "Account level",
+            "max": 40
+          }
+        },
+        {
+          "id": "ach-intimacy",
+          "name": "Intimacy",
+          "gs": 10,
+          "req": "A character's proficiency reaches level 4.",
+          "how": "Stick with one Rogueteer early."
+        },
+        {
+          "id": "ach-intimate-relationship",
+          "name": "Intimate Relationship",
+          "gs": 20,
+          "req": "Three characters' proficiency reaches level 4.",
+          "how": "Rotate three Rogueteers through runs."
+        },
+        {
+          "id": "ach-class-planning",
+          "name": "Class Planning",
+          "gs": 10,
+          "req": "Activate the enhancement branch of one talent.",
+          "how": "Spend talent points in the module tree."
+        },
+        {
+          "id": "ach-comprehensive-growth",
+          "name": "Comprehensive Growth",
+          "gs": 100,
+          "req": "Activate all 3 talent module enhancement branches.",
+          "how": "Needs deep talent investment; plan points toward all three branches."
+        },
+        {
+          "id": "ach-child-of-the-divine",
+          "name": "Child of the Divine",
+          "gs": 10,
+          "req": "Upgrade the perk quality 10 times.",
+          "how": "Upgrade perks whenever offered in runs.",
+          "counter": {
+            "group": "perk-upgrades",
+            "label": "Perk quality upgrades",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-smart-favor",
+          "name": "Smart Favor",
+          "gs": 50,
+          "req": "Gain dual perks 10 times.",
+          "how": "Take dual-perk offers when they appear.",
+          "counter": {
+            "group": "dual-perks",
+            "label": "Dual perks gained",
+            "max": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "runs",
+      "title": "Runs and bosses",
+      "filter_label": "Runs",
+      "intro": "World clears, boss counters, difficulty 10.",
+      "achievements": [
+        {
+          "id": "ach-momentum-unstoppable",
+          "name": "Momentum Unstoppable",
+          "gs": 10,
+          "req": "Successfully complete any world once.",
+          "how": "First clear."
+        },
+        {
+          "id": "ach-breakthrough",
+          "name": "Breakthrough",
+          "gs": 50,
+          "req": "Successfully complete 50 worlds.",
+          "how": "Core grind; short worlds count.",
+          "counter": {
+            "group": "worlds",
+            "label": "Worlds completed",
+            "max": 50
+          }
+        },
+        {
+          "id": "ach-regulator",
+          "name": "Regulator",
+          "gs": 10,
+          "req": "Defeat the Punisher once.",
+          "how": "Boss kill."
+        },
+        {
+          "id": "ach-giant-catcher",
+          "name": "Giant Catcher",
+          "gs": 10,
+          "req": "Defeat the boss 10 times.",
+          "how": "Boss kills accumulate.",
+          "counter": {
+            "group": "boss-kills",
+            "label": "Boss defeats",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-giant-terminator",
+          "name": "Giant Terminator",
+          "gs": 100,
+          "req": "Defeat the boss 200 times.",
+          "how": "The longest counter; farm the fastest boss route.",
+          "counter": {
+            "group": "boss-kills-200",
+            "label": "Boss defeats",
+            "max": 200
+          }
+        },
+        {
+          "id": "ach-idealism",
+          "name": "Idealism",
+          "gs": 50,
+          "req": "Complete difficulty 10 of the Ringed City once.",
+          "how": "Endgame difficulty; bring a geared build and co-op help."
+        },
+        {
+          "id": "ach-true-faith",
+          "name": "True Faith",
+          "gs": 50,
+          "req": "Complete difficulty 10 of Blazing Wasteland once.",
+          "how": "Endgame difficulty; bring a geared build and co-op help."
+        }
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combat and co-op",
+      "filter_label": "Combat",
+      "intro": "Weak points, MVP, rescues.",
+      "achievements": [
+        {
+          "id": "ach-cleaning-expert",
+          "name": "Cleaning Expert",
+          "gs": 10,
+          "req": "Defeat 400 enemies.",
+          "how": "Comes naturally.",
+          "counter": {
+            "group": "kills",
+            "label": "Enemies defeated",
+            "max": 400
+          }
+        },
+        {
+          "id": "ach-precise-hit",
+          "name": "Precise Hit",
+          "gs": 20,
+          "req": "Hit the enemy's weak point 2000 times.",
+          "how": "Aim for glowing weak points.",
+          "counter": {
+            "group": "weakpoints",
+            "label": "Weak point hits",
+            "max": 2000
+          }
+        },
+        {
+          "id": "ach-bullseye",
+          "name": "Bullseye",
+          "gs": 50,
+          "req": "Hit the enemy's weak point 10,000 times.",
+          "how": "Long counter; weak-point builds help.",
+          "counter": {
+            "group": "weakpoints-10k",
+            "label": "Weak point hits",
+            "max": 10000
+          }
+        },
+        {
+          "id": "ach-on-fire",
+          "name": "On Fire",
+          "gs": 10,
+          "req": "Blow up 10 explosive barrels.",
+          "how": "Shoot barrels near enemies.",
+          "counter": {
+            "group": "barrels",
+            "label": "Barrels blown up",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-first-place",
+          "name": "First Place",
+          "gs": 10,
+          "req": "Get MVP 3 times.",
+          "how": "Co-op MVP awards.",
+          "counter": {
+            "group": "mvp",
+            "label": "MVP awards",
+            "max": 3
+          }
+        },
+        {
+          "id": "ach-battle-master",
+          "name": "Battle Master",
+          "gs": 20,
+          "req": "Get MVP 10 times.",
+          "how": "Co-op MVP awards.",
+          "counter": {
+            "group": "mvp-10",
+            "label": "MVP awards",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-teamwork",
+          "name": "Teamwork",
+          "gs": 10,
+          "req": "Rescue teammates 10 times.",
+          "how": "Co-op only; revive downed teammates.",
+          "counter": {
+            "group": "rescues",
+            "label": "Teammate rescues",
+            "max": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "loot",
+      "title": "Loot and social",
+      "filter_label": "Loot",
+      "intro": "Store, relics, intel, friends.",
+      "achievements": [
+        {
+          "id": "ach-welcome",
+          "name": "Welcome",
+          "gs": 10,
+          "req": "Purchase goods from the store 10 times.",
+          "how": "In-run store purchases.",
+          "counter": {
+            "group": "purchases",
+            "label": "Store purchases",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-shopping-list",
+          "name": "Shopping List",
+          "gs": 50,
+          "req": "Purchase goods from the store 300 times.",
+          "how": "Buy cheap items every run.",
+          "counter": {
+            "group": "purchases-300",
+            "label": "Store purchases",
+            "max": 300
+          }
+        },
+        {
+          "id": "ach-tycoon",
+          "name": "Tycoon",
+          "gs": 50,
+          "req": "Accumulate 20,000 Tycho Coins in battle.",
+          "how": "Hoard coins across runs; spend after milestones.",
+          "counter": {
+            "group": "tycho",
+            "label": "Tycho Coins accumulated",
+            "max": 20000
+          }
+        },
+        {
+          "id": "ach-relic-seeker",
+          "name": "Relic Seeker",
+          "gs": 10,
+          "req": "Obtain a Legendary-relic for the first time.",
+          "how": "Legendary relic drops."
+        },
+        {
+          "id": "ach-relic-collector",
+          "name": "Relic Collector",
+          "gs": 20,
+          "req": "Obtain 20 Legendary-relics.",
+          "how": "Higher difficulties drop more.",
+          "counter": {
+            "group": "relics",
+            "label": "Legendary relics",
+            "max": 20
+          }
+        },
+        {
+          "id": "ach-relic-expert",
+          "name": "Relic Expert",
+          "gs": 100,
+          "req": "Obtain 100 Legendary-relics.",
+          "how": "Long grind at high difficulty.",
+          "counter": {
+            "group": "relics-100",
+            "label": "Legendary relics",
+            "max": 100
+          }
+        },
+        {
+          "id": "ach-little-episode",
+          "name": "Little Episode",
+          "gs": 10,
+          "req": "Collect 10 data intel in the scene.",
+          "how": "Pick up intel items in levels.",
+          "counter": {
+            "group": "intel",
+            "label": "Data intel collected",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-vignette",
+          "name": "Vignette",
+          "gs": 50,
+          "req": "Collect 50 data intel in the scene.",
+          "how": "Sweep levels for intel.",
+          "counter": {
+            "group": "intel-50",
+            "label": "Data intel collected",
+            "max": 50
+          }
+        },
+        {
+          "id": "ach-social-newcomer",
+          "name": "Social Newcomer",
+          "gs": 10,
+          "req": "Have your first friend.",
+          "how": "Add a friend in game. Co-op/social."
+        },
+        {
+          "id": "ach-social-celebrity",
+          "name": "Social Celebrity",
+          "gs": 20,
+          "req": "Have 10 friends.",
+          "how": "Add 10 friends; boosting partners count."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Level Infinite",
+    "developer": "Pew Pew Games",
+    "release": "8 December 2025 (Xbox)",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Shooter",
+      "Action & adventure"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Online co-op",
+      "Cross-platform co-op",
+      "Free to play"
+    ],
+    "completion": "20-25 hours",
+    "notes": [
+      "Servers shut down 30 March 2027; all achievements become unobtainable after that date."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.46366.13852618521586125.f5994d2a-107c-4a37-ac46-e40e989044c3.1cd7be2c-98e6-454a-851f-ebc8d0a0fb39?q=90&w=850&h=478",
+    "credit": "Level Infinite",
+    "source": "Xbox store"
+  }
+}
