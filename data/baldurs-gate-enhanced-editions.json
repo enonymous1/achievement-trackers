@@ -1,0 +1,1307 @@
+{
+  "slug": "baldurs-gate-enhanced-editions",
+  "title": "Baldur's Gate and Baldur's Gate II: Enhanced Editions",
+  "tagline": "Two classics plus Siege of Dragonspear. 140 of 171 are missable.",
+  "windows": "shared",
+  "order_note": "Follow a walkthrough: about 140 achievements are missable and opposite choices (Silkie, Dynaheir, Tamoko, guild allegiance, endings) force branching saves or extra runs, roughly five playthroughs across both games. Do a good and an evil pass, keep saves before every fork, and save Legacy of Bhaal for a dedicated optimized run in each game.",
+  "scope_note": "Full Xbox list: 171 achievements / 3,000G across Baldur's Gate: Enhanced Edition, Siege of Dragonspear, and Baldur's Gate II: Enhanced Edition with Throne of Bhaal. Shared between console and Windows through Xbox Play Anywhere. Route notes paraphrased from the linked sources.",
+  "total_count": 171,
+  "total_gs": 3000,
+  "storage_key": "baldurs-gate-ee-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Baldurs-Gate-and-Baldurs-Gate-II/achievements"
+    },
+    {
+      "label": "TrueAchievements: Walkthrough",
+      "url": "https://www.trueachievements.com/game/Baldurs-Gate-and-Baldurs-Gate-II/walkthrough"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/2140283055/baldur-s-gate-and-baldur-s-gate-ii-enhanced-editions"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bg1-story",
+      "title": "Baldur's Gate: story",
+      "filter_label": "BG1 story",
+      "intro": "Candlekeep to Sarevok, plus Durlag's Tower and Aec'Letec.",
+      "achievements": [
+        {
+          "id": "ach-on-my-own",
+          "name": "On My Own",
+          "gs": 15,
+          "req": "Leave Candlekeep",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-friendly-faces-at-the-friendly-arm",
+          "name": "Friendly Faces at the Friendly Arm",
+          "gs": 15,
+          "req": "Speak to Khalid and Jaheira at the Friendly Arm Inn",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-victory-is-mine",
+          "name": "Victory Is Mine",
+          "gs": 15,
+          "req": "Kill Mulahey, end the Nashkel mines threat",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-bandits-banished",
+          "name": "Bandits Banished",
+          "gs": 25,
+          "req": "Kill Tazok, end the bandit threat",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-on-the-trail",
+          "name": "On the Trail",
+          "gs": 20,
+          "req": "Report Rieltar to Duke Eltan",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-hero-of-baldur-s-gate",
+          "name": "Hero of Baldur's Gate",
+          "gs": 50,
+          "req": "Kill Sarevok",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-legend-of-durlag-s-tower",
+          "name": "The Legend of Durlag's Tower",
+          "gs": 30,
+          "req": "Clear Durlag's Tower",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-judge-jury-executioner",
+          "name": "Judge, Jury, Executioner",
+          "gs": 20,
+          "req": "End Captain Brage's rampage",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-completionist",
+          "name": "Completionist",
+          "gs": 15,
+          "req": "Finish all Candlekeep chores before leaving",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-an-ancient-evil",
+          "name": "An Ancient Evil",
+          "gs": 30,
+          "req": "Destroy Aec'Letec",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-water-water-everywhere",
+          "name": "Water, Water Everywhere",
+          "gs": 30,
+          "req": "Kill Davaeorn, shut down his mine",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-on-my-own-again",
+          "name": "On My Own... Again",
+          "gs": 20,
+          "req": "Escape the catacombs beneath Candlekeep",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-safe-for-now",
+          "name": "Safe For Now",
+          "gs": 15,
+          "req": "Defeat Carbos and Shank",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-back-to-basics",
+          "name": "Back to Basics",
+          "gs": 15,
+          "req": "Speak to all Candlekeep tutors",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-foreshadowing",
+          "name": "Foreshadowing?",
+          "gs": 15,
+          "req": "Bring Firebead a copy of The Fateful Coin",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "bg1-side",
+      "title": "Baldur's Gate: side quests and choices",
+      "filter_label": "BG1 side",
+      "intro": "Forks everywhere: keep branching saves.",
+      "achievements": [
+        {
+          "id": "ach-mercenary-of-the-month",
+          "name": "Mercenary of the Month",
+          "gs": 15,
+          "req": "Side with Silkie against the Beregost mercenaries",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-worst-bodyguard-ever",
+          "name": "Worst Bodyguard Ever",
+          "gs": 15,
+          "req": "Side with the mercenaries against Silkie",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-scent-of-a-kobold",
+          "name": "Scent of a Kobold",
+          "gs": 15,
+          "req": "Discover who let kobolds into Gullykin",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-only-mostly-dead",
+          "name": "Only Mostly Dead",
+          "gs": 20,
+          "req": "Return Drienne's cat",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-unpetrified",
+          "name": "Unpetrified",
+          "gs": 20,
+          "req": "Restore Camah to life",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-sobering-news",
+          "name": "Sobering News",
+          "gs": 15,
+          "req": "Return Joseph's greenstone ring",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-save-the-cow",
+          "name": "Save the Cow!",
+          "gs": 20,
+          "req": "Save Hulrik's cow",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-forest-friend",
+          "name": "Forest Friend",
+          "gs": 15,
+          "req": "Side with Seniyad in Cloakwood",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-noble-assistant",
+          "name": "Noble Assistant",
+          "gs": 15,
+          "req": "Side with Aldest Sashenstar in Cloakwood",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-written-word",
+          "name": "The Written Word",
+          "gs": 15,
+          "req": "Appease the Ulcaster ghost",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-faerunian-idol",
+          "name": "Faerunian Idol",
+          "gs": 25,
+          "req": "Find and keep the dig artifact",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-this-belongs-in-a-museum",
+          "name": "This Belongs in a Museum",
+          "gs": 15,
+          "req": "Assist Charlston Nib at the dig",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-gallor-s-plot",
+          "name": "Gallor's Plot",
+          "gs": 15,
+          "req": "Assist Gallor at the dig",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-fishermen-s-friend",
+          "name": "Fishermen's Friend",
+          "gs": 15,
+          "req": "Side with the fishermen",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-fishermen-s-foe",
+          "name": "Fishermen's Foe",
+          "gs": 15,
+          "req": "Return Tanya's stolen property",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-second-chance",
+          "name": "Second Chance",
+          "gs": 15,
+          "req": "Convince Brage to return to the Temple of Helm",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-work-of-art",
+          "name": "A Work of Art",
+          "gs": 15,
+          "req": "Protect Prism until his masterpiece is done",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-philistine",
+          "name": "Philistine",
+          "gs": 15,
+          "req": "Return the stolen emeralds to Oublek",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-damsel-out-of-distress",
+          "name": "Damsel Out of Distress",
+          "gs": 15,
+          "req": "Help Abela escape",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-reunion",
+          "name": "Reunion",
+          "gs": 15,
+          "req": "Bring Casson's body to Tremain",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-master-thief",
+          "name": "Master Thief",
+          "gs": 25,
+          "req": "Steal a telescope from the Hall of Wonders",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-use-your-words",
+          "name": "Use Your Words",
+          "gs": 15,
+          "req": "Convince Marl to back down peacefully",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-he-started-it",
+          "name": "He Started It",
+          "gs": 15,
+          "req": "Teach Marl a lesson",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-witch-slayer",
+          "name": "Witch Slayer",
+          "gs": 15,
+          "req": "Send Dynaheir to the afterlife",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-witch-savior",
+          "name": "Witch Savior",
+          "gs": 15,
+          "req": "Free Dynaheir",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-stone-cleric",
+          "name": "The Stone Cleric",
+          "gs": 15,
+          "req": "Restore the Nashkel Carnival stone maiden",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-all-the-options",
+          "name": "All the Options",
+          "gs": 15,
+          "req": "Neera, Dorn, and Rasaad in party together",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-entertained",
+          "name": "Entertained",
+          "gs": 15,
+          "req": "Recruit Baeloth",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-lover-s-sacrifice",
+          "name": "Lover's Sacrifice",
+          "gs": 15,
+          "req": "Send Tamoko to the afterlife",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-lover-s-redemption",
+          "name": "Lover's Redemption",
+          "gs": 15,
+          "req": "Convince Tamoko to aid you",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "bg1-challenges",
+      "title": "Baldur's Gate: reputation and challenges",
+      "filter_label": "BG1 challenges",
+      "intro": "Reputation, status combos, Legacy of Bhaal.",
+      "achievements": [
+        {
+          "id": "ach-hero",
+          "name": "Hero",
+          "gs": 15,
+          "req": "Acquire Heroic reputation",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-villain",
+          "name": "Villain",
+          "gs": 15,
+          "req": "Acquire Despised reputation",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-murder-incarnate",
+          "name": "Murder Incarnate",
+          "gs": 15,
+          "req": "Kill 1,000 creatures",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-oathbreaker",
+          "name": "Oathbreaker",
+          "gs": 15,
+          "req": "Become a Fallen Paladin or Ranger",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-best-day-ever",
+          "name": "Best Day Ever",
+          "gs": 15,
+          "req": "Bless, Chant, and Luck active together",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-worst-day-ever",
+          "name": "Worst Day Ever",
+          "gs": 15,
+          "req": "Disease, Fatigue, and Poison active together",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-lord-of-murder",
+          "name": "Lord Of Murder",
+          "gs": 50,
+          "req": "Complete BG1 on Legacy of Bhaal difficulty",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-leave-no-friend-behind",
+          "name": "Leave No Friend Behind",
+          "gs": 30,
+          "req": "Complete BG1 full party, no deaths",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-sacrifices-must-be-made",
+          "name": "Sacrifices Must Be Made",
+          "gs": 15,
+          "req": "Finish BG1 with a full party of dead allies",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "sod",
+      "title": "Siege of Dragonspear",
+      "filter_label": "Dragonspear",
+      "intro": "The bridge expansion, story and side content.",
+      "achievements": [
+        {
+          "id": "ach-the-end-of-korlasz",
+          "name": "The End of Korlasz",
+          "gs": 15,
+          "req": "Deal with Korlasz",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-long-journey",
+          "name": "A Long Journey",
+          "gs": 15,
+          "req": "Set out for Dragonspear Castle",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-critical-moment",
+          "name": "A Critical Moment",
+          "gs": 15,
+          "req": "Save Boareskyr Bridge",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-defender",
+          "name": "Defender",
+          "gs": 15,
+          "req": "Defend the coalition camp",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-devil-you-know",
+          "name": "The Devil You Know",
+          "gs": 50,
+          "req": "Destroy Belhifet",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-dumathoin-s-disappointment",
+          "name": "Dumathoin's Disappointment",
+          "gs": 30,
+          "req": "Destroy Coldhearth and his phylactery",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-string-cutter",
+          "name": "String Cutter",
+          "gs": 30,
+          "req": "Destroy Darskhelin",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-complete-set",
+          "name": "A Complete Set",
+          "gs": 15,
+          "req": "Find all of Takos's heirlooms",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-riddlemaster",
+          "name": "Riddlemaster",
+          "gs": 15,
+          "req": "Answer all three riddles correctly",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-family-reunion",
+          "name": "Family Reunion",
+          "gs": 15,
+          "req": "Track down Glint's family",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-get-out",
+          "name": "Get Out!",
+          "gs": 15,
+          "req": "Remove the voice from Neera's head",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-harper-s-gift",
+          "name": "Harper's Gift",
+          "gs": 15,
+          "req": "Aid Khalid's romantic request",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-grub-doubled",
+          "name": "Grub... Doubled",
+          "gs": 15,
+          "req": "Help M'Khiin find her path",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-your-father-s-grave",
+          "name": "Your Father's Grave",
+          "gs": 15,
+          "req": "Reach Boareskyr Bridge",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-hasty-retreat",
+          "name": "Hasty Retreat",
+          "gs": 15,
+          "req": "Discover Hephernaan in Dragonspear Castle",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-know-thyself",
+          "name": "Know Thyself",
+          "gs": 15,
+          "req": "Help Ammon in the Korlasz tomb",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-family-secrets",
+          "name": "Family Secrets",
+          "gs": 15,
+          "req": "Find the Korlasz tomb secret",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-far-out",
+          "name": "Far Out",
+          "gs": 15,
+          "req": "Summon three creatures with the Spectacles of Spectacle",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-diffusion",
+          "name": "Diffusion",
+          "gs": 15,
+          "req": "Stop the spellstone energy",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-not-the-battle-we-came-for",
+          "name": "Not The Battle We Came For",
+          "gs": 15,
+          "req": "Surrender Bridgefort peacefully",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-give-the-enemy-no-quarter",
+          "name": "Give The Enemy No Quarter",
+          "gs": 15,
+          "req": "Push the crusade back across Boareskyr Bridge",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-inside-job",
+          "name": "Inside Job",
+          "gs": 15,
+          "req": "Sabotage the Bridgefort drawbridge",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-strange-bedfellow",
+          "name": "Strange Bedfellow",
+          "gs": 15,
+          "req": "Deliver amulets to Coldhearth",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-blessed-by-talona",
+          "name": "Blessed By Talona",
+          "gs": 15,
+          "req": "Poison Dragonspear Castle supplies",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-divine-pact",
+          "name": "Divine Pact",
+          "gs": 15,
+          "req": "Recruit Caelar Argent",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-atonement",
+          "name": "Atonement",
+          "gs": 15,
+          "req": "Leave Caelar to guard the portal",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-stand-alone",
+          "name": "Stand Alone",
+          "gs": 15,
+          "req": "Defeat Ashatiel one on one",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-reunion-of-friends",
+          "name": "A Reunion of Friends",
+          "gs": 15,
+          "req": "Reunite Daeros and Halatathlaer",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-thorough",
+          "name": "Thorough",
+          "gs": 15,
+          "req": "Defeat the rear castle elite crusaders",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-kanaglym-cleansed",
+          "name": "Kanaglym Cleansed",
+          "gs": 15,
+          "req": "Defeat the Kanaglym wizards",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-appeal-to-reason",
+          "name": "Appeal to Reason",
+          "gs": 15,
+          "req": "Present crusade evidence to Julann",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-detailed-investigation",
+          "name": "Detailed Investigation",
+          "gs": 15,
+          "req": "Find the coalition camp traitor",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-trivium",
+          "name": "Trivium",
+          "gs": 15,
+          "req": "Perform a task for the Terrible Trivium",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-it-wasn-t-me",
+          "name": "It Wasn't Me!",
+          "gs": 15,
+          "req": "Convince Duke Belt of innocence",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-breaking-point",
+          "name": "Breaking Point",
+          "gs": 15,
+          "req": "Persuade Rigah against Julann",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-in-the-name-of-the-father",
+          "name": "In the Name of the Father",
+          "gs": 15,
+          "req": "Command Madele to murder for Bhaal",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-amendments",
+          "name": "Amendments",
+          "gs": 15,
+          "req": "Order Madele to amend her deeds",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-painful-recital",
+          "name": "Painful Recital",
+          "gs": 15,
+          "req": "Fail to impress the menhirs by singing",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-he-s-just-misunderstood",
+          "name": "He's Just Misunderstood",
+          "gs": 15,
+          "req": "Side with Tsolak the vampire",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-four-on-one",
+          "name": "Four on One",
+          "gs": 15,
+          "req": "Defeat Sorcerous Sundries burglars alone",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-stone-to-flesh",
+          "name": "Stone to Flesh",
+          "gs": 15,
+          "req": "Save all Coast Way refugees",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-well-done",
+          "name": "Well Done",
+          "gs": 15,
+          "req": "Deal with the angry water elemental",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-whipped-into-shape",
+          "name": "Whipped Into Shape",
+          "gs": 15,
+          "req": "Train Halasan's recruits properly",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-nature-lover",
+          "name": "Nature Lover",
+          "gs": 15,
+          "req": "Side with the surface druids",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-dark-ally",
+          "name": "Dark Ally",
+          "gs": 15,
+          "req": "Side with Ferrusk",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-i-don-t-care",
+          "name": "I Don't Care",
+          "gs": 15,
+          "req": "Convince Corwin you did not murder",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-unpopular",
+          "name": "Unpopular",
+          "gs": 15,
+          "req": "Baeloth, Viconia, M'Khiin, Dorn, Edwin in party",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-newer-kids-on-the-block",
+          "name": "Newer Kids on the Block",
+          "gs": 15,
+          "req": "Corwin, Glint, M'Khiin, Voghiln in party",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-you-chose-poorly",
+          "name": "You Chose... Poorly",
+          "gs": 15,
+          "req": "Thrix claims a party member's soul",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-o-g",
+          "name": "The O.G.",
+          "gs": 15,
+          "req": "Reunite with old friends",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-explorer",
+          "name": "Explorer",
+          "gs": 25,
+          "req": "Explore all unique encounters",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-scales-of-the-beast",
+          "name": "Scales of the Beast",
+          "gs": 15,
+          "req": "Forge a dragonscale item",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-tapped-into-the-void",
+          "name": "Tapped into the Void",
+          "gs": 25,
+          "req": "Forge a void weapon",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-darkseer",
+          "name": "Darkseer",
+          "gs": 15,
+          "req": "Use infravision in darkness",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-well-it-s-heavy",
+          "name": "Well, It's Heavy",
+          "gs": 15,
+          "req": "Acquire a gold bust of yourself",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-i-m-a-wizard-and-that-looks",
+          "name": "I'm A Wizard and That Looks...",
+          "gs": 15,
+          "req": "Murder the trapped Temple of Cyric crusaders",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-all-the-allies",
+          "name": "All the Allies",
+          "gs": 15,
+          "req": "Recruit all bonus final-battle allies",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-all-the-enemies",
+          "name": "All the Enemies",
+          "gs": 15,
+          "req": "Fight all bonus final-battle enemies",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-hard-way",
+          "name": "The Hard Way",
+          "gs": 15,
+          "req": "Pick the least suitable coalition units",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-proud-of-yourself",
+          "name": "Proud of Yourself",
+          "gs": 30,
+          "req": "Reveal your identity to the crusaders",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-daring-escape",
+          "name": "A Daring Escape",
+          "gs": 15,
+          "req": "Escape the wizard's dungeon",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-picking-sides",
+          "name": "Picking Sides",
+          "gs": 15,
+          "req": "Raise gold to hire assistance",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "bg2-story",
+      "title": "Baldur's Gate II: story",
+      "filter_label": "BG2 story",
+      "intro": "Irenicus, Spellhold, Underdark, Bodhi.",
+      "achievements": [
+        {
+          "id": "ach-across-the-sea",
+          "name": "Across the Sea",
+          "gs": 15,
+          "req": "Set sail for Spellhold",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-inmates-running-the-asylum",
+          "name": "Inmates Running the Asylum",
+          "gs": 15,
+          "req": "Rescue an old friend from Spellhold",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-return-to-the-surface",
+          "name": "Return to the Surface",
+          "gs": 15,
+          "req": "Survive the Underdark",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-staked",
+          "name": "Staked",
+          "gs": 15,
+          "req": "Defeat Bodhi, return the Lanthorn",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-to-hell-and-back",
+          "name": "To Hell and Back",
+          "gs": 50,
+          "req": "Strike down Irenicus, reclaim your soul",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-shadow-ally",
+          "name": "Shadow Ally",
+          "gs": 15,
+          "req": "Ally with the Shadow Thieves",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-friend-of-darkness",
+          "name": "Friend of Darkness",
+          "gs": 15,
+          "req": "Ally with the vampire guild",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-unknown-risks",
+          "name": "Unknown Risks",
+          "gs": 15,
+          "req": "Risk the Spellhold portal",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-took-a-chance",
+          "name": "Took a Chance",
+          "gs": 15,
+          "req": "Trust Saemon Havarian again",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-hell-s-pocket",
+          "name": "Hell's Pocket",
+          "gs": 15,
+          "req": "Find the pocket plane in Hell",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-wand-collector",
+          "name": "Wand Collector",
+          "gs": 15,
+          "req": "Disarm the lower dungeon traps",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "bg2-side",
+      "title": "Baldur's Gate II: side quests and companions",
+      "filter_label": "BG2 side",
+      "intro": "Athkatla quests, companion arcs, dragons.",
+      "achievements": [
+        {
+          "id": "ach-the-great-detective",
+          "name": "The Great Detective",
+          "gs": 15,
+          "req": "Solve the Skinner Murders",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-best-friends",
+          "name": "Best Friends",
+          "gs": 15,
+          "req": "Return Wellyn's bear",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-new-ownership",
+          "name": "New Ownership",
+          "gs": 15,
+          "req": "Put Hendak in charge of the Copper Coronet",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-heart-of-the-abyss",
+          "name": "Heart of the Abyss",
+          "gs": 15,
+          "req": "Discover Planar Sphere secrets",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-close-the-eye",
+          "name": "Close the Eye",
+          "gs": 15,
+          "req": "Destroy the Cult of the Unseeing Eye",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-trade-must-flow",
+          "name": "Trade Must Flow",
+          "gs": 15,
+          "req": "Break the Trademeet monopoly",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-fang-and-claw",
+          "name": "Fang and Claw",
+          "gs": 15,
+          "req": "Stop the Trademeet animal attacks",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-light-in-darkness",
+          "name": "Light in Darkness",
+          "gs": 15,
+          "req": "Find the Umar Hills temple evil",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-no-child-left-behind",
+          "name": "No Child Left Behind",
+          "gs": 15,
+          "req": "Return Garren Windspear's child",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-freedom",
+          "name": "Freedom",
+          "gs": 15,
+          "req": "Free Vithal in the Underdark",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-battle-for-the-ages",
+          "name": "A Battle for the Ages",
+          "gs": 15,
+          "req": "Defeat Kangaxx",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-twisted-victory",
+          "name": "Twisted Victory",
+          "gs": 15,
+          "req": "Defeat the Twisted Rune",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-double-cross",
+          "name": "Double Cross",
+          "gs": 15,
+          "req": "Double-cross Ardulace in Ust Natha",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-triple-cross",
+          "name": "Triple Cross",
+          "gs": 15,
+          "req": "Double-cross Phaere in Ust Natha",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-don-t-mind-us",
+          "name": "Don't Mind Us",
+          "gs": 25,
+          "req": "Destroy the hidden mind flayer lair",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-to-the-limit",
+          "name": "To the Limit",
+          "gs": 15,
+          "req": "Cast Limited Wish, deal with results",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-i-dub-thee",
+          "name": "I Dub Thee",
+          "gs": 15,
+          "req": "Anomen joins the Radiant Heart",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-reunited",
+          "name": "Reunited",
+          "gs": 15,
+          "req": "Reunite Cernd with his family",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-nether-scroll",
+          "name": "The Nether Scroll",
+          "gs": 15,
+          "req": "Help Edwin find the Nether Scroll",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-planehopper",
+          "name": "Planehopper",
+          "gs": 15,
+          "req": "Rescue Haer'Dalis",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-restored",
+          "name": "Restored",
+          "gs": 15,
+          "req": "Break Jaheira's curse",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-homecoming",
+          "name": "Homecoming",
+          "gs": 15,
+          "req": "Help Jan's loved ones",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-family-matters",
+          "name": "Family Matters",
+          "gs": 15,
+          "req": "Help Keldorn's family",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-book-of-kaza",
+          "name": "The Book of Kaza",
+          "gs": 15,
+          "req": "Find the Book of Kaza for Korgan",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-sisters",
+          "name": "Sisters",
+          "gs": 15,
+          "req": "Help Mazzy's sister",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-absolute-power",
+          "name": "Absolute Power",
+          "gs": 15,
+          "req": "Help Nalia expose the Roenalls",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-friends-like-these",
+          "name": "Friends Like These",
+          "gs": 15,
+          "req": "Discover a traitor in your midst",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-peace-at-last",
+          "name": "Peace At Last",
+          "gs": 15,
+          "req": "Put Yoshimo's soul to rest",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-red-dragon-slayer",
+          "name": "Red Dragon Slayer",
+          "gs": 15,
+          "req": "Slay Firkraag",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-shadow-dragon-slayer",
+          "name": "Shadow Dragon Slayer",
+          "gs": 15,
+          "req": "Slay Thaxll'ssillyia",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-black-dragon-slayer",
+          "name": "Black Dragon Slayer",
+          "gs": 15,
+          "req": "Slay Nizidramanii'yt",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-silver-dragon-slayer",
+          "name": "Silver Dragon Slayer",
+          "gs": 15,
+          "req": "Slay Adalon",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-green-dragon-saviour",
+          "name": "Green Dragon Saviour",
+          "gs": 15,
+          "req": "Free Fil'Yissetat with the scroll of reversal",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-felling-the-giant",
+          "name": "Felling the Giant",
+          "gs": 20,
+          "req": "Defeat Yaga-Shura",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    },
+    {
+      "id": "tob",
+      "title": "Throne of Bhaal and endings",
+      "filter_label": "Throne of Bhaal",
+      "intro": "Bhaalspawn, both endings, Legacy of Bhaal.",
+      "achievements": [
+        {
+          "id": "ach-dragon-s-demise",
+          "name": "Dragon's Demise",
+          "gs": 20,
+          "req": "Slay Abazigal",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-seven-statues",
+          "name": "The Seven Statues",
+          "gs": 20,
+          "req": "Overpower Sendai",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-solar-supremacy",
+          "name": "Solar Supremacy",
+          "gs": 25,
+          "req": "Defeat Balthazar",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-in-balduran-s-image",
+          "name": "In Balduran's Image",
+          "gs": 25,
+          "req": "Don Balduran's sword, shield, helm, plate",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-welcome-brother",
+          "name": "Welcome, Brother",
+          "gs": 30,
+          "req": "Recruit Sarevok",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-a-sister-s-sacrifice",
+          "name": "A Sister's Sacrifice",
+          "gs": 15,
+          "req": "Imoen restores Sarevok with her soul",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-sieze-the-throne",
+          "name": "Sieze the Throne",
+          "gs": 15,
+          "req": "Destroy Amellyssan, take godhood",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-heavy-is-the-head",
+          "name": "Heavy Is the Head",
+          "gs": 15,
+          "req": "Destroy Amellyssan, refuse godhood",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-the-fifth-challenge",
+          "name": "The Fifth Challenge",
+          "gs": 30,
+          "req": "Strike down the Ravager",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        },
+        {
+          "id": "ach-true-lord-of-murder",
+          "name": "True Lord of Murder",
+          "gs": 50,
+          "req": "Complete BG2 on Legacy of Bhaal difficulty",
+          "how": "Missable in most cases: follow the linked walkthrough order and keep branching saves before choices."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Beamdog",
+    "developer": "Beamdog",
+    "release": "15 October 2019 (Xbox)",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Xbox Game Pass",
+      "PC Game Pass"
+    ],
+    "completion": "150-250 hours",
+    "notes": [
+      "On Xbox and PC Game Pass as of January 2027. About five playthroughs; 140 missables."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.41515.13560318840337204.7fb799bf-0c83-4102-a67b-891603f5661f.61d8b2a3-ce6d-46f0-ae01-93297c55d905?q=90&w=850&h=478",
+    "credit": "Beamdog",
+    "source": "Xbox store"
+  }
+}

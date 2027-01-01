@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Baldur's Gate and Baldur's Gate II: Enhanced Editions added
+  (171 achievements / 3,000G, shared Play Anywhere list).
 - Diablo II: Resurrected added (43 achievements / 1,000G,
   console list only).
 - Hades and Hades II added (49 achievements / 1,000G each,
