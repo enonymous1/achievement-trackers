@@ -1,0 +1,446 @@
+{
+  "slug": "hades-ii",
+  "title": "Hades II",
+  "tagline": "Melinoe, two routes, one Titan. Prophecies are the completion.",
+  "windows": "shared",
+  "order_note": "Nothing is missable. Alternate the underworld and surface routes so bonds, incantations, familiars, and prophecies advance together. The long poles are 60 Minor Prophecies, full Arcana, familiar upgrades, Chaos Trials, and the Vow of Rivals Gifts of the Veil.",
+  "scope_note": "Full Xbox list: 49 achievements / 1,000G, shared between console and Windows through Xbox Play Anywhere and Game Pass. Route notes paraphrased from the linked sources.",
+  "total_count": 49,
+  "total_gs": 1000,
+  "storage_key": "hades-ii-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Hades-II/achievements"
+    }
+  ],
+  "sections": [
+    {
+      "id": "regions",
+      "title": "Regions and story",
+      "filter_label": "Regions",
+      "intro": "Both routes, finale, epilogue.",
+      "achievements": [
+        {
+          "id": "ach-witch-of-the-woods",
+          "name": "Witch of the Woods",
+          "gs": 15,
+          "req": "Clear Erebus",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-depths",
+          "name": "Witch of the Depths",
+          "gs": 15,
+          "req": "Clear Oceanus",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-plains",
+          "name": "Witch of the Plains",
+          "gs": 15,
+          "req": "Clear the Fields of Mourning",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-abyss",
+          "name": "Witch of the Abyss",
+          "gs": 30,
+          "req": "Clear Tartarus",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-outskirts",
+          "name": "Witch of the Outskirts",
+          "gs": 15,
+          "req": "Clear the City of Ephyra",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-waters",
+          "name": "Witch of the Waters",
+          "gs": 15,
+          "req": "Clear the Rift of Thessaly",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-mountains",
+          "name": "Witch of the Mountains",
+          "gs": 15,
+          "req": "Clear Mount Olympus",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-witch-of-the-clouds",
+          "name": "Witch of the Clouds",
+          "gs": 30,
+          "req": "Clear the Summit",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-death-to-chronos",
+          "name": "Death to Chronos",
+          "gs": 65,
+          "req": "Complete the lifelong task of the Princess of the Underworld",
+          "how": "Story finale below."
+        },
+        {
+          "id": "ach-golden-age",
+          "name": "Golden Age",
+          "gs": 30,
+          "req": "Reach the epilogue of the story",
+          "how": "Bonds plus both routes after the finale."
+        }
+      ]
+    },
+    {
+      "id": "crossroads",
+      "title": "Crossroads",
+      "filter_label": "Crossroads",
+      "intro": "Incantations, Arcana, bonds, familiars, keepsakes.",
+      "achievements": [
+        {
+          "id": "ach-so-mote-it-be",
+          "name": "So Mote It Be",
+          "gs": 15,
+          "req": "Cast 50 Incantations at the Crossroads Cauldron",
+          "how": "Cast everything as reagents allow.",
+          "counter": {
+            "group": "incantations",
+            "label": "Incantations cast",
+            "max": 50
+          }
+        },
+        {
+          "id": "ach-mind-for-magick",
+          "name": "Mind for Magick",
+          "gs": 15,
+          "req": "Gain 30 Grasp at the Altar of Ashes",
+          "how": "Psyche upgrades."
+        },
+        {
+          "id": "ach-unassailable-insight",
+          "name": "Unassailable Insight",
+          "gs": 15,
+          "req": "Fully upgrade all Arcana",
+          "how": "Moon Dust grind."
+        },
+        {
+          "id": "ach-soothing-soak",
+          "name": "Soothing Soak",
+          "gs": 15,
+          "req": "Take one of your comrades to the Hot Springs",
+          "how": "Bond events at the Crossroads."
+        },
+        {
+          "id": "ach-catch-of-the-night",
+          "name": "Catch of the Night",
+          "gs": 15,
+          "req": "Take one of your comrades to the Fishing Pier",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-ambrosia-for-two",
+          "name": "Ambrosia for Two",
+          "gs": 15,
+          "req": "Take one of your comrades to the Taverna",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-close-comrades",
+          "name": "Close Comrades",
+          "gs": 15,
+          "req": "Forge a bond with 10 comrades",
+          "how": "Nectar widely, Ambrosia at locks.",
+          "counter": {
+            "group": "bonds",
+            "label": "Bonds forged",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-giving-back",
+          "name": "Giving Back",
+          "gs": 15,
+          "req": "Earn 10,000 Kudos",
+          "how": "Spend at the broker and cauldron economy.",
+          "counter": {
+            "group": "kudos",
+            "label": "Kudos earned",
+            "max": 10000
+          }
+        },
+        {
+          "id": "ach-sentimental-value",
+          "name": "Sentimental Value",
+          "gs": 30,
+          "req": "Collect every Keepsake",
+          "how": "Nectar to everyone once."
+        },
+        {
+          "id": "ach-animal-whisperer",
+          "name": "Animal Whisperer",
+          "gs": 15,
+          "req": "Recruit all Animal Familiars",
+          "how": "Incantations plus treats."
+        },
+        {
+          "id": "ach-beast-master",
+          "name": "Beast Master",
+          "gs": 15,
+          "req": "Fully upgrade all Animal Familiars",
+          "how": "Treats grind."
+        },
+        {
+          "id": "ach-unfamiliar-forms",
+          "name": "Unfamiliar Forms",
+          "gs": 15,
+          "req": "Alter the appearance of each Animal Familiar",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        }
+      ]
+    },
+    {
+      "id": "prophecies",
+      "title": "Prophecies",
+      "filter_label": "Prophecies",
+      "intro": "Minor Prophecies and named Fated List entries.",
+      "achievements": [
+        {
+          "id": "ach-hand-of-the-fates",
+          "name": "Hand of the Fates",
+          "gs": 15,
+          "req": "Fulfill 60 Minor Prophecies",
+          "how": "Fated List; most fill through normal play.",
+          "counter": {
+            "group": "minor-prophecies",
+            "label": "Minor Prophecies fulfilled",
+            "max": 60
+          }
+        },
+        {
+          "id": "ach-breadth-of-knowledge",
+          "name": "Breadth of Knowledge",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Breadth of Knowledge'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-the-arms-of-night",
+          "name": "The Arms of Night",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'The Arms of Night'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-familiar-confidant",
+          "name": "Familiar Confidant",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Familiar Confidant'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-improbable-outcomes",
+          "name": "Improbable Outcomes",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Improbable Outcomes'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-natural-talent",
+          "name": "Natural Talent",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Natural Talent'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-unfinished-business",
+          "name": "Unfinished Business",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Unfinished Business'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-haunted-by-the-past",
+          "name": "Haunted by the Past",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Haunted by the Past'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-soundest-of-sleepers",
+          "name": "Soundest of Sleepers",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Soundest of Sleepers'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-silk-and-spitefulness",
+          "name": "Silk and Spitefulness",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Silk and Spitefulness'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-voice-and-vanity",
+          "name": "Voice and Vanity",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Voice and Vanity'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-denizens-of-the-depths",
+          "name": "Denizens of the Depths",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Denizens of the Depths'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-born-to-win",
+          "name": "Born to Win",
+          "gs": 15,
+          "req": "Fulfill the Prophecy 'Born to Win'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-the-unseen-sentinel",
+          "name": "The Unseen Sentinel",
+          "gs": 30,
+          "req": "Fulfill the Prophecy 'The Unseen Sentinel'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-unrivaled-prowess",
+          "name": "Unrivaled Prowess",
+          "gs": 30,
+          "req": "Fulfill the Prophecy 'Unrivaled Prowess'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-arcana-of-the-ages",
+          "name": "Arcana of the Ages",
+          "gs": 30,
+          "req": "Fulfill the Prophecy 'Arcana of the Ages'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-bearing-dark-gifts",
+          "name": "Bearing Dark Gifts",
+          "gs": 30,
+          "req": "Fulfill the Prophecy 'Bearing Dark Gifts'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-sword-of-the-night",
+          "name": "Sword of the Night",
+          "gs": 65,
+          "req": "Fulfill the Prophecy 'Sword of the Night'",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        }
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "Trials and challenges",
+      "filter_label": "Challenges",
+      "intro": "Chaos Trials, Nemesis, Vow of Rivals, stunts.",
+      "achievements": [
+        {
+          "id": "ach-infinite-possibility",
+          "name": "Infinite Possibility",
+          "gs": 15,
+          "req": "Clear 20 Chaos Trials",
+          "how": "Trials at the Crossroads.",
+          "counter": {
+            "group": "trials",
+            "label": "Chaos Trials cleared",
+            "max": 20
+          }
+        },
+        {
+          "id": "ach-chaos-in-hell",
+          "name": "Chaos in Hell",
+          "gs": 15,
+          "req": "Clear the 'Great Chaos Below' Trial",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-fair-fight",
+          "name": "Fair Fight",
+          "gs": 15,
+          "req": "Earn 1,000 Gold competing against Nemesis",
+          "how": "Win her gold contests repeatedly."
+        },
+        {
+          "id": "ach-sheep-s-clothing",
+          "name": "Sheep's Clothing",
+          "gs": 15,
+          "req": "Slay a Sister of the Dead while afflicted with Twilight Curse",
+          "how": "Circe curse during the Erebus boss."
+        },
+        {
+          "id": "ach-breaking-up-the-band",
+          "name": "Breaking Up the Band",
+          "gs": 15,
+          "req": "Use Night Bloom to raise a Siren",
+          "how": "Selene hex in Oceanus."
+        },
+        {
+          "id": "ach-dressed-to-kill",
+          "name": "Dressed to Kill",
+          "gs": 15,
+          "req": "Reach the final confrontation in an Arachne outfit",
+          "how": "Keep the outfit intact to the end of a route."
+        },
+        {
+          "id": "ach-behold-night-s-champion",
+          "name": "Behold Night's Champion",
+          "gs": 30,
+          "req": "Earn the first Gift of the Veil",
+          "how": "Vow of Rivals clears."
+        },
+        {
+          "id": "ach-mercy-night-s-executioner",
+          "name": "Mercy, Night's Executioner",
+          "gs": 30,
+          "req": "Earn the second Gift of the Veil",
+          "how": "Higher Vow of Rivals clears."
+        },
+        {
+          "id": "ach-elysian-glory",
+          "name": "Elysian Glory",
+          "gs": 30,
+          "req": "Prevail in the Contest of Champions",
+          "how": "Surface route contest boss."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Supergiant Games",
+    "developer": "Supergiant Games",
+    "release": "14 April 2026 (Xbox)",
+    "platforms": [
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Xbox Game Pass",
+      "PC Game Pass"
+    ],
+    "completion": "60-80 hours",
+    "notes": [
+      "On Xbox and PC Game Pass as of January 2027."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.27301.14168713998280490.8d3f0bc6-dc82-4bda-9c1c-76349d5e0ee1.de55aa0c-75b9-4bb1-ab90-9aa06b1ab747?q=90&w=850&h=478",
+    "credit": "Supergiant Games",
+    "source": "Xbox store"
+  }
+}

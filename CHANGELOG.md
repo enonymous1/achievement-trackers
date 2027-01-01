@@ -6,6 +6,8 @@ versioned; the git log is the release history.
 
 ## 2026-12-30
 
+- Hades and Hades II added (49 achievements / 1,000G each,
+  shared Play Anywhere lists).
 - Buckshot Roulette added (16 achievements / 1,000G, shared
   Play Anywhere list).
 - Terminull Brigade added (32 achievements / 1,000G, shared

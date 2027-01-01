@@ -55,7 +55,7 @@ test("console-only filter hides Windows-list trackers", async ({ page }) => {
   await page.click('.platform-toggle [data-platform="mobile"]');
   await expect(page.locator(".game:visible")).toHaveCount(2);
   await page.click('.platform-toggle [data-platform="shared"]');
-  await expect(page.locator(".game:visible")).toHaveCount(38);
+  await expect(page.locator(".game:visible")).toHaveCount(40);
   await page.click('.platform-toggle [data-platform="all"]');
   await expect(page.locator(".game:visible")).toHaveCount(total);
 });
@@ -104,7 +104,7 @@ test("sync link merges progress without unticking", async ({ page }) => {
   page.once("dialog", (d) => d.accept());
   await page.goto("about:blank");
   await page.goto("/#sync=" + code);
-  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,818 achievements");
+  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,916 achievements");
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("digging-a-hole-tracker-v1")));
   expect(saved.checked["ach-treasure"]).toBe(true);

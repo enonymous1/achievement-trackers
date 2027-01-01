@@ -1,0 +1,474 @@
+{
+  "slug": "hades",
+  "title": "Hades",
+  "tagline": "Escape the Underworld, die, repeat. Prophecies are the completion.",
+  "windows": "shared",
+  "order_note": "Nothing is missable. The long poles are bonds and Ambrosia for companions and the epilogue, Titan Blood for all aspects, keepsake ranks, and Skelly's 16 Heat prize. Give Nectar early, rotate weapons and keepsakes every run, and raise Heat steadily instead of saving it for the end.",
+  "scope_note": "Full Xbox list: 49 achievements / 1,000G, shared between console and Windows through Xbox Play Anywhere and Game Pass. Route notes paraphrased from the linked sources.",
+  "total_count": 49,
+  "total_gs": 1000,
+  "storage_key": "hades-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Hades/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/1790216132/hades"
+    }
+  ],
+  "sections": [
+    {
+      "id": "escapes",
+      "title": "Escapes and story",
+      "filter_label": "Escapes",
+      "intro": "Regions, first clear, Heat boss, epilogue.",
+      "achievements": [
+        {
+          "id": "ach-escaped-tartarus",
+          "name": "Escaped Tartarus",
+          "gs": 25,
+          "req": "Clear Tartarus",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-escaped-asphodel",
+          "name": "Escaped Asphodel",
+          "gs": 25,
+          "req": "Clear Asphodel",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-escaped-elysium",
+          "name": "Escaped Elysium",
+          "gs": 25,
+          "req": "Clear Elysium",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-is-there-no-escape",
+          "name": "Is There No Escape?",
+          "gs": 50,
+          "req": "Clear an escape attempt",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-champion-of-elysium",
+          "name": "Champion of Elysium",
+          "gs": 30,
+          "req": "Clear Elysium with the 'Extreme Measures' Condition",
+          "how": "Pact of Punishment Extreme Measures rank 3 for the Elysium boss."
+        },
+        {
+          "id": "ach-hold-the-onions",
+          "name": "Hold the Onions",
+          "gs": 5,
+          "req": "Clear an Erebus Gate without taking damage",
+          "how": "Erebus gates appear at higher Heat; flawless clear."
+        },
+        {
+          "id": "ach-weapon-of-fate",
+          "name": "Weapon of Fate",
+          "gs": 5,
+          "req": "Clear an escape attempt with a hidden Weapon Aspect",
+          "how": "Unlock a hidden aspect via its waking phrase, clear with it."
+        },
+        {
+          "id": "ach-the-family-secret",
+          "name": "The Family Secret",
+          "gs": 100,
+          "req": "Complete the main quest in the story",
+          "how": "Repeated clears advance the story."
+        },
+        {
+          "id": "ach-one-for-the-ages",
+          "name": "One for the Ages",
+          "gs": 25,
+          "req": "Reach the epilogue of the story",
+          "how": "Max bonds with Olympians, then the epilogue quest."
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "title": "House of Hades",
+      "filter_label": "House",
+      "intro": "Bonds, contractor, fishing, codex.",
+      "achievements": [
+        {
+          "id": "ach-back-to-work",
+          "name": "Back to Work",
+          "gs": 5,
+          "req": "Earn access to and enter the Administrative Chamber",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-three-headed-boy",
+          "name": "Three-Headed Boy",
+          "gs": 5,
+          "req": "Pet Cerberus 10 times",
+          "how": "Pet him every return.",
+          "counter": {
+            "group": "cerberus",
+            "label": "Cerberus pets",
+            "max": 10
+          }
+        },
+        {
+          "id": "ach-skelly-slayer",
+          "name": "Skelly Slayer",
+          "gs": 5,
+          "req": "Slay Skelly 15 times",
+          "how": "Training dummy in the courtyard.",
+          "counter": {
+            "group": "skelly",
+            "label": "Skelly slain",
+            "max": 15
+          }
+        },
+        {
+          "id": "ach-the-useless-trinket",
+          "name": "The Useless Trinket",
+          "gs": 25,
+          "req": "Earn the first of Skelly's prizes",
+          "how": "Clear at 8 Heat."
+        },
+        {
+          "id": "ach-skelly-s-last-lamentations",
+          "name": "Skelly's Last Lamentations",
+          "gs": 75,
+          "req": "Earn the second of Skelly's prizes",
+          "how": "Clear at 16 Heat."
+        },
+        {
+          "id": "ach-grown-close",
+          "name": "Grown Close",
+          "gs": 25,
+          "req": "Forge a bond with any character",
+          "how": "Nectar, then Ambrosia at the lock."
+        },
+        {
+          "id": "ach-urge-to-sing",
+          "name": "Urge to Sing",
+          "gs": 15,
+          "req": "Compel Orpheus to sing again",
+          "how": "Free Orpheus and Eurydice via contracts and bonds."
+        },
+        {
+          "id": "ach-home-makeover",
+          "name": "Home Makeover",
+          "gs": 15,
+          "req": "Pay for 50 jobs from the House Contractor",
+          "how": "Buy cheap jobs early.",
+          "counter": {
+            "group": "contractor",
+            "label": "Contractor jobs",
+            "max": 50
+          }
+        },
+        {
+          "id": "ach-day-or-night-trader",
+          "name": "Day-or-Night Trader",
+          "gs": 5,
+          "req": "Trade 20 times with the Wretched Broker",
+          "how": "Small trades count.",
+          "counter": {
+            "group": "trades",
+            "label": "Broker trades",
+            "max": 20
+          }
+        },
+        {
+          "id": "ach-river-denizens",
+          "name": "River Denizens",
+          "gs": 10,
+          "req": "Catch a fish from each region",
+          "how": "Fish every region including the surface."
+        },
+        {
+          "id": "ach-well-versed",
+          "name": "Well Versed",
+          "gs": 10,
+          "req": "Fully Unlock the Olympians' Codex entries",
+          "how": "Meet gods repeatedly and spend Darkness on entries."
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "title": "Arms, keepsakes, boons",
+      "filter_label": "Gear",
+      "intro": "Aspects, keepsakes, companions, boon variety.",
+      "achievements": [
+        {
+          "id": "ach-arms-collector",
+          "name": "Arms Collector",
+          "gs": 25,
+          "req": "Unlock each of the Infernal Arms",
+          "how": "Six weapons, keys."
+        },
+        {
+          "id": "ach-blood-bound",
+          "name": "Blood Bound",
+          "gs": 5,
+          "req": "Max any Weapon Aspect",
+          "how": "Titan Blood into one aspect."
+        },
+        {
+          "id": "ach-infernal-arms",
+          "name": "Infernal Arms",
+          "gs": 40,
+          "req": "Unlock all Weapon Aspects",
+          "how": "Titan Blood grind; hidden aspects included."
+        },
+        {
+          "id": "ach-something-from-everyone",
+          "name": "Something From Everyone",
+          "gs": 25,
+          "req": "Unlock each standard Keepsake",
+          "how": "Nectar to everyone once."
+        },
+        {
+          "id": "ach-friends-forever",
+          "name": "Friends Forever",
+          "gs": 50,
+          "req": "Max-rank each standard Keepsake",
+          "how": "Three clears per keepsake.",
+          "counter": {
+            "group": "keepsakes",
+            "label": "Keepsakes maxed",
+            "max": 25
+          }
+        },
+        {
+          "id": "ach-rare-collectible",
+          "name": "Rare Collectible",
+          "gs": 5,
+          "req": "Equip a Chthonic Companion",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-complete-set",
+          "name": "Complete Set",
+          "gs": 25,
+          "req": "Earn all Chthonic Companions",
+          "how": "Max bonds: Megaera, Thanatos, Dusa, Achilles/Patroclus, Sisyphus, Skelly."
+        },
+        {
+          "id": "ach-nyx-s-mirror",
+          "name": "Nyx's Mirror",
+          "gs": 25,
+          "req": "Have at least one rank in each Mirror of Night Talent",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-blessed-by-the-gods",
+          "name": "Blessed by the Gods",
+          "gs": 15,
+          "req": "Choose 100 different Olympian Boon effects",
+          "how": "Vary gods and boons.",
+          "counter": {
+            "group": "boons",
+            "label": "Different boons chosen",
+            "max": 100
+          }
+        },
+        {
+          "id": "ach-tools-of-the-architect",
+          "name": "Tools of the Architect",
+          "gs": 15,
+          "req": "Choose 50 different Daedalus Hammer enchantments",
+          "how": "Rotate weapons.",
+          "counter": {
+            "group": "hammers",
+            "label": "Different hammer enchantments",
+            "max": 50
+          }
+        },
+        {
+          "id": "ach-thanks-but-no-thanks",
+          "name": "Thanks, But No Thanks",
+          "gs": 10,
+          "req": "Purge a Legendary Boon",
+          "how": "Sell a legendary at a Pool of Purging."
+        },
+        {
+          "id": "ach-to-charon-s-credit",
+          "name": "To Charon's Credit",
+          "gs": 30,
+          "req": "Earn a Loyalty Card",
+          "how": "Spend heavily at Charon's final shop repeatedly."
+        },
+        {
+          "id": "ach-well-stocked",
+          "name": "Well Stocked",
+          "gs": 10,
+          "req": "Buy 9 'Well of Charon' items in one escape attempt",
+          "how": "Buy from every well you pass."
+        }
+      ]
+    },
+    {
+      "id": "prophecies",
+      "title": "Prophecies",
+      "filter_label": "Prophecies",
+      "intro": "Fated List completions.",
+      "achievements": [
+        {
+          "id": "ach-had-to-happen",
+          "name": "Had to Happen",
+          "gs": 15,
+          "req": "Fulfill any 15 Prophecies",
+          "how": "Fated List at the courtyard.",
+          "counter": {
+            "group": "prophecies",
+            "label": "Prophecies fulfilled",
+            "max": 15
+          }
+        },
+        {
+          "id": "ach-night-and-darkness",
+          "name": "Night and Darkness",
+          "gs": 10,
+          "req": "Fulfill the 'Night and Darkness' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-chthonic-colleagues",
+          "name": "Chthonic Colleagues",
+          "gs": 10,
+          "req": "Fulfill the 'Chthonic Colleagues' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-war-god-s-bloodlust",
+          "name": "War-God's Bloodlust",
+          "gs": 10,
+          "req": "Fulfill the 'War-God's Bloodlust' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-end-to-torment",
+          "name": "End to Torment",
+          "gs": 10,
+          "req": "Fulfill the 'End to Torment' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-musician-and-muse",
+          "name": "Musician and Muse",
+          "gs": 10,
+          "req": "Fulfill the 'Musician and Muse' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-divided-by-death",
+          "name": "Divided by Death",
+          "gs": 10,
+          "req": "Fulfill the 'Divided by Death' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-dark-reflections",
+          "name": "Dark Reflections",
+          "gs": 10,
+          "req": "Fulfill the 'Dark Reflections' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-slashed-benefits",
+          "name": "Slashed Benefits",
+          "gs": 10,
+          "req": "Fulfill the 'Slashed Benefits' Prophecy",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-harsh-conditions",
+          "name": "Harsh Conditions",
+          "gs": 30,
+          "req": "Fulfill the 'Harsh Conditions' Prophecy",
+          "how": "Clear with each Pact condition active."
+        },
+        {
+          "id": "ach-master-of-arms",
+          "name": "Master of Arms",
+          "gs": 30,
+          "req": "Fulfill the 'Master of Arms' Prophecy",
+          "how": "Clear with each weapon aspect."
+        }
+      ]
+    },
+    {
+      "id": "challenges",
+      "title": "Run challenges",
+      "filter_label": "Challenges",
+      "intro": "Keepsake feats, Thanatos, Calls.",
+      "achievements": [
+        {
+          "id": "ach-thorn-of-thanatos",
+          "name": "Thorn of Thanatos",
+          "gs": 25,
+          "req": "Get 30% bonus damage with the Pierced Butterfly",
+          "how": "Flawless rooms stack 1% each; 30 flawless rooms one run."
+        },
+        {
+          "id": "ach-haste-of-hermes",
+          "name": "Haste of Hermes",
+          "gs": 25,
+          "req": "Get 20% dodge chance with the Lambent Plume",
+          "how": "Fast clears per region stack dodge."
+        },
+        {
+          "id": "ach-death-dealer",
+          "name": "Death Dealer",
+          "gs": 10,
+          "req": "Beat Thanatos by 15 kills or more",
+          "how": "Let him spawn, out-kill him hard."
+        },
+        {
+          "id": "ach-friends-in-high-places",
+          "name": "Friends in High Places",
+          "gs": 5,
+          "req": "Use Greater Call to invoke an Olympian's aid",
+          "how": "Comes through normal runs; check the prophecy list in game for exact conditions."
+        },
+        {
+          "id": "ach-bad-call",
+          "name": "Bad Call",
+          "gs": 15,
+          "req": "Use an Olympian's Greater Call against them in a Trial",
+          "how": "Save Greater Call for a Trial of the Gods."
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Supergiant Games",
+    "developer": "Supergiant Games",
+    "release": "13 August 2021 (Xbox)",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S",
+      "Windows"
+    ],
+    "genres": [
+      "Action & adventure",
+      "Role playing"
+    ],
+    "features": [
+      "Xbox Play Anywhere",
+      "Xbox Game Pass",
+      "PC Game Pass"
+    ],
+    "completion": "60-80 hours",
+    "notes": [
+      "On Xbox and PC Game Pass as of January 2027."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.23383.14093828725404571.e8c4fd85-da7e-4c33-9a85-c97c9f3eeb38.d4808fda-8607-464f-91cf-a9228cda620e?q=90&w=850&h=478",
+    "credit": "Supergiant Games",
+    "source": "Xbox store"
+  }
+}
