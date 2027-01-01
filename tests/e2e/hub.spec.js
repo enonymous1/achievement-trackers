@@ -32,7 +32,7 @@ test("windows-only filter shows only Windows-list games", async ({ page }) => {
   const total = await page.locator(".game").count();
   await page.click('.platform-toggle [data-platform="windows"]');
   const visible = page.locator(".game:visible");
-  await expect(visible).toHaveCount(total - 8);
+  await expect(visible).toHaveCount(total - 9);
   await expect(page.locator(
     '.game[data-slug="batman-the-enemy-within"]')).toBeHidden();
   await expect(page.locator(
@@ -104,7 +104,7 @@ test("sync link merges progress without unticking", async ({ page }) => {
   page.once("dialog", (d) => d.accept());
   await page.goto("about:blank");
   await page.goto("/#sync=" + code);
-  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,916 achievements");
+  await expect(page.locator("#libraryTotals")).toContainText("2 / 2,959 achievements");
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("digging-a-hole-tracker-v1")));
   expect(saved.checked["ach-treasure"]).toBe(true);

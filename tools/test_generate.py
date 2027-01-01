@@ -1445,7 +1445,7 @@ class WindowsMarkerTest(unittest.TestCase):
                           "monster-sanctuary-console",
                           "wreckfest-console"])
         self.assertEqual(sorted(by_kind["none"]),
-                         ["genshin-impact", "goldeneye-007"])
+                         ["diablo-ii-resurrected", "genshin-impact", "goldeneye-007"])
         hub = render_hub(games)
         # Sidebar marks: 40 shared + 6 windows-list; separate-stack
         # console entries show the gamepad only.

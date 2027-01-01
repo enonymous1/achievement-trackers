@@ -1,0 +1,427 @@
+{
+  "slug": "diablo-ii-resurrected",
+  "title": "Diablo II: Resurrected",
+  "tagline": "Seven classes through Hell, then level 99 twice. A 1,000-hour list.",
+  "windows": "none",
+  "order_note": "Plan around the two level 99 grinds, especially Hardcore: one death deletes the character. Clear Hell with all seven classes sharing gear through the shared stash, keep the Hardcore character overleveled with maxed resists, and treat Uber Tristram (Standard of Heroes) and the Stone of Jordan farm as side projects. Macabre Mark needs PvP ears, so a boosting partner saves real time.",
+  "scope_note": "Full Xbox list: 43 achievements / 1,000G. Console list only: the Windows version runs through Battle.net without Xbox achievements, so there is no shared or Windows stack. Route notes paraphrased from the linked sources.",
+  "total_count": 43,
+  "total_gs": 1000,
+  "storage_key": "diablo-ii-resurrected-tracker-v1",
+  "sources": [
+    {
+      "label": "TrueAchievements: Achievements",
+      "url": "https://www.trueachievements.com/game/Diablo-II-Resurrected/achievements"
+    },
+    {
+      "label": "XCT.live: Achievements",
+      "url": "https://xct.live/game/2041941014/diablo-ii-resurrected-infernal-edition"
+    }
+  ],
+  "sections": [
+    {
+      "id": "acts",
+      "title": "Acts and mercenaries",
+      "filter_label": "Acts",
+      "intro": "Five acts, quests, waypoints, hires.",
+      "achievements": [
+        {
+          "id": "ach-hey-there-delilah-what-s-it-like-in-eastgate",
+          "name": "Hey there Delilah what's it like in Eastgate",
+          "gs": 15,
+          "req": "Complete Act 1",
+          "how": "Kill Andariel."
+        },
+        {
+          "id": "ach-greater-hydralisk-down",
+          "name": "Greater hydralisk down",
+          "gs": 15,
+          "req": "Complete Act 2",
+          "how": "Kill Duriel."
+        },
+        {
+          "id": "ach-yes-yes-let-the-hate-flow-through-you",
+          "name": "Yes, yes, let the hate flow through you",
+          "gs": 15,
+          "req": "Complete Act 3",
+          "how": "Kill Mephisto."
+        },
+        {
+          "id": "ach-cim-turry-slayer",
+          "name": "Cim Turry slayer",
+          "gs": 15,
+          "req": "Complete Act 4",
+          "how": "Kill Diablo."
+        },
+        {
+          "id": "ach-the-destroyer-becomes-the-destroyed",
+          "name": "The destroyer becomes the destroyed",
+          "gs": 15,
+          "req": "Complete Act 5",
+          "how": "Kill Baal."
+        },
+        {
+          "id": "ach-completed-grimoire",
+          "name": "Completed Grimoire",
+          "gs": 25,
+          "req": "Complete all Act Quests with a character",
+          "how": "Every quest on one character; the Cow King and socket quests count."
+        },
+        {
+          "id": "ach-explorer-reporting",
+          "name": "Explorer Reporting",
+          "gs": 60,
+          "req": "Acquire all Act waypoints with a character",
+          "how": "All waypoints, one character, any difficulty."
+        },
+        {
+          "id": "ach-you-have-my-bow",
+          "name": "You have my bow",
+          "gs": 10,
+          "req": "Hire a Rogue Scout",
+          "how": "Act 1 mercenary."
+        },
+        {
+          "id": "ach-poke-poke",
+          "name": "Poke Poke",
+          "gs": 10,
+          "req": "Hire a Desert Mercenary",
+          "how": "Act 2 mercenary."
+        },
+        {
+          "id": "ach-they-call-me-tim",
+          "name": "They call me... Tim",
+          "gs": 10,
+          "req": "Hire an Iron Wolf",
+          "how": "Act 3 mercenary."
+        },
+        {
+          "id": "ach-crush-your-enemies",
+          "name": "Crush your enemies",
+          "gs": 10,
+          "req": "Hire a Barbarian",
+          "how": "Act 5 mercenary."
+        }
+      ]
+    },
+    {
+      "id": "hell",
+      "title": "Hell, Hardcore, level 99",
+      "filter_label": "Hell",
+      "intro": "Difficulty clears per class and the two 99s.",
+      "achievements": [
+        {
+          "id": "ach-it-wasn-t-all-a-bad-dream",
+          "name": "It wasn't all a bad dream",
+          "gs": 20,
+          "req": "Complete the game on Nightmare difficulty",
+          "how": "Kill Hell Baal unlocks... no, Nightmare Baal first."
+        },
+        {
+          "id": "ach-is-it-warm-in-here-or-was-that-you",
+          "name": "Is it warm in here or was that you?",
+          "gs": 25,
+          "req": "Complete the game on Hell difficulty",
+          "how": "Kill Hell Baal."
+        },
+        {
+          "id": "ach-power-level-9000",
+          "name": "Power level 9000!",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Sorceress",
+          "how": "Teleport makes her the fastest clear."
+        },
+        {
+          "id": "ach-never-doubt-my-skills",
+          "name": "Never doubt my skills",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Necromancer",
+          "how": "Summoner is safe, slow."
+        },
+        {
+          "id": "ach-cleanser-of-the-wilderness",
+          "name": "Cleanser of the wilderness",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Paladin",
+          "how": "Hammerdin classic."
+        },
+        {
+          "id": "ach-beware-foul-demons-and-beasts",
+          "name": "Beware, foul demons and beasts",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Barbarian",
+          "how": "Gear dependent; War Cry or Whirlwind."
+        },
+        {
+          "id": "ach-purged-the-land-of-the-shadow",
+          "name": "Purged the land of the shadow",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Amazon",
+          "how": "Lightning Fury javazon."
+        },
+        {
+          "id": "ach-99-problems-but-a-wolf-ain-t-one",
+          "name": "99 problems but a wolf ain't one",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Druid",
+          "how": "Wind or summoner."
+        },
+        {
+          "id": "ach-it-s-all-in-the-execution",
+          "name": "It's all in the execution!",
+          "gs": 20,
+          "req": "Complete the game on Hell difficulty with the Assassin",
+          "how": "Trapsin."
+        },
+        {
+          "id": "ach-i-like-the-heat",
+          "name": "I like the heat.",
+          "gs": 60,
+          "req": "Complete the game with each class on Hell",
+          "how": "All seven original classes. Rushing and shared gear help."
+        },
+        {
+          "id": "ach-you-ain-t-hardcore-unless-you-live-hardcore",
+          "name": "You ain't hardcore, unless you live hardcore",
+          "gs": 50,
+          "req": "Complete the game with a Hardcore character",
+          "how": "One death ends the character. Overlevel, stack resists."
+        },
+        {
+          "id": "ach-it-s-only-3-520-485-254-xp",
+          "name": "It's only 3,520,485,254 XP",
+          "gs": 25,
+          "req": "Reach Level 99",
+          "how": "The infamous grind; Terror Zones and full games speed it.",
+          "counter": {
+            "group": "level",
+            "label": "Character level",
+            "max": 99
+          }
+        },
+        {
+          "id": "ach-i-m-gonna-do-what-s-called-a-pro-gamer-move",
+          "name": "I'm gonna do what's called a pro gamer move",
+          "gs": 60,
+          "req": "Reach Level 99 with a Hardcore Character",
+          "how": "The rarest on the list. Do not die at 98.",
+          "counter": {
+            "group": "hc-level",
+            "label": "Hardcore level",
+            "max": 99
+          }
+        }
+      ]
+    },
+    {
+      "id": "loot",
+      "title": "Cube, sets, and uniques",
+      "filter_label": "Loot",
+      "intro": "Horadric Cube recipes, runewords, rare drops.",
+      "achievements": [
+        {
+          "id": "ach-socket-to-me",
+          "name": "Socket to me",
+          "gs": 15,
+          "req": "Socket a gem into an item",
+          "how": "Any socketed item plus gem."
+        },
+        {
+          "id": "ach-shiny",
+          "name": "Shiny!",
+          "gs": 30,
+          "req": "Use the Horadric Cube to Create a Perfect Gem",
+          "how": "Three flawless of one type."
+        },
+        {
+          "id": "ach-all-the-colors-of-the-rainbow",
+          "name": "All the colors of the rainbow",
+          "gs": 25,
+          "req": "Use the Horadric Cube to Create a Prismatic Amulet",
+          "how": "Six perfect gems plus amulet."
+        },
+        {
+          "id": "ach-your-service-is-still-required",
+          "name": "Your service is still required",
+          "gs": 10,
+          "req": "Repair and Recharge a Weapon with the Horadric Cube",
+          "how": "Ort rune plus chipped gem recipe."
+        },
+        {
+          "id": "ach-do-over",
+          "name": "Do over!",
+          "gs": 10,
+          "req": "Unsocket a Piece of Equipment using the Horadric Cube",
+          "how": "Hel rune plus Town Portal scroll."
+        },
+        {
+          "id": "ach-rus-do-fah-so-la-te-do",
+          "name": "Rus Do Fah So La Te Do!",
+          "gs": 15,
+          "req": "Upgrade a Rune using the Horadric Cube",
+          "how": "Three same runes plus gem."
+        },
+        {
+          "id": "ach-rus-do-fah",
+          "name": "Rus Do Fah!",
+          "gs": 20,
+          "req": "Successfully complete a rune word",
+          "how": "Exact runes, exact order, grey base. Stealth is cheapest."
+        },
+        {
+          "id": "ach-accessorizing-for-fun-and-profit",
+          "name": "Accessorizing for fun and profit",
+          "gs": 35,
+          "req": "Equip a complete set",
+          "how": "Low sets like Sigon's or Angelic count."
+        },
+        {
+          "id": "ach-they-see-me-rollin-they-hatin",
+          "name": "They see me rollin', they hatin'",
+          "gs": 20,
+          "req": "Equip all inventory slots with unique items",
+          "how": "Every slot unique; stash mules help."
+        },
+        {
+          "id": "ach-i-ll-give-you-8-soj-for-it",
+          "name": "I'll give you 8 SoJ for it",
+          "gs": 25,
+          "req": "Obtain the Stone of Jordan",
+          "how": "Nightmare Andariel is the classic farm."
+        },
+        {
+          "id": "ach-it-has-a-purpose",
+          "name": "It has a purpose!",
+          "gs": 50,
+          "req": "Obtain the Standard of Heroes",
+          "how": "Uber Tristram reward; needs keys and organs."
+        },
+        {
+          "id": "ach-card-counter",
+          "name": "Card Counter",
+          "gs": 15,
+          "req": "Acquire a unique item from gambling",
+          "how": "Gamble rings and amulets at high level; patience."
+        }
+      ]
+    },
+    {
+      "id": "grind",
+      "title": "Counters and PvP",
+      "filter_label": "Counters",
+      "intro": "Kills, gold, vendoring, ears.",
+      "achievements": [
+        {
+          "id": "ach-baseline-brawler",
+          "name": "Baseline Brawler",
+          "gs": 20,
+          "req": "Defeat 500 Enemies",
+          "how": "Natural.",
+          "counter": {
+            "group": "kills",
+            "label": "Enemies defeated",
+            "max": 500
+          }
+        },
+        {
+          "id": "ach-adept-aggressor",
+          "name": "Adept Aggressor",
+          "gs": 20,
+          "req": "Defeat 5000 Enemies",
+          "how": "Natural.",
+          "counter": {
+            "group": "kills-5k",
+            "label": "Enemies defeated",
+            "max": 5000
+          }
+        },
+        {
+          "id": "ach-murder-machine",
+          "name": "Murder Machine",
+          "gs": 25,
+          "req": "Defeat 10,000 Enemies",
+          "how": "Natural.",
+          "counter": {
+            "group": "kills-10k",
+            "label": "Enemies defeated",
+            "max": 10000
+          }
+        },
+        {
+          "id": "ach-deep-pockets",
+          "name": "Deep Pockets",
+          "gs": 20,
+          "req": "Pick up 500,000 Gold",
+          "how": "Sell wands and staves.",
+          "counter": {
+            "group": "gold",
+            "label": "Gold picked up",
+            "max": 500000
+          }
+        },
+        {
+          "id": "ach-mr-money-bags",
+          "name": "Mr. Money Bags",
+          "gs": 20,
+          "req": "Pick up 1,000,000 Gold",
+          "how": "Gold Find gear speeds it.",
+          "counter": {
+            "group": "gold-1m",
+            "label": "Gold picked up",
+            "max": 1000000
+          }
+        },
+        {
+          "id": "ach-maybe-i-should-set-up-my-own-shop",
+          "name": "Maybe I should set up my own shop?",
+          "gs": 15,
+          "req": "Vendor 1,000 items",
+          "how": "Sell everything early.",
+          "counter": {
+            "group": "vendored",
+            "label": "Items vendored",
+            "max": 1000
+          }
+        },
+        {
+          "id": "ach-macabre-mark",
+          "name": "Macabre Mark",
+          "gs": 30,
+          "req": "Collect 20 player ears",
+          "how": "PvP kills drop ears; boosting partner fastest.",
+          "counter": {
+            "group": "ears",
+            "label": "Player ears",
+            "max": 20
+          }
+        }
+      ]
+    }
+  ],
+  "info": {
+    "publisher": "Blizzard Entertainment",
+    "developer": "Vicarious Visions",
+    "release": "23 September 2021 (Xbox)",
+    "platforms": [
+      "Xbox One",
+      "Xbox Series X|S"
+    ],
+    "genres": [
+      "Role playing",
+      "Action & adventure"
+    ],
+    "features": [
+      "Online co-op",
+      "Cross-progression via Battle.net"
+    ],
+    "completion": "1,000+ hours",
+    "notes": [
+      "On Xbox Game Pass as of January 2027. Windows version has no Xbox achievements."
+    ]
+  },
+  "header_art": {
+    "src": "https://store-images.s-microsoft.com/image/apps.8234.14357505034575924.27607c86-9992-48ed-bec3-f49a9af6a5d8.2223a2d2-1a17-4282-a3c1-0a50796b392a?q=90&w=850&h=478",
+    "credit": "Blizzard Entertainment",
+    "source": "Xbox store"
+  }
+}
